@@ -1,3 +1,4 @@
+import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
@@ -27,6 +28,28 @@ theorem fiber_factorization {R : Type*} [CommRing R] (u : R) :
     (1+u)^2 + u^5 - u^2*(1+u)^5 =
       -(u^2+u+1)^2 * (u^3+3*u^2-1) := by ring
 
+/-- The tangent on the Hermitian cover has contact at least 512. -/
+theorem hermitian_expansion {K : Type*} [CommSemiring K] [CharP K 2] (x a t : K) :
+    (x+t*a)^513 = x^513 + t*x^512*a + t^512*a^512*x + t^513*a^513 := by
+  have hf : (x+t*a)^512 = x^512+(t*a)^512 :=
+    add_pow_char_pow x (t*a) 2 9
+  rw [show (x+t*a)^513 = (x+t*a)^512*(x+t*a) from pow_succ _ 512, hf, mul_pow]
+  ring
+
+/-- The quadratic residual divisor gives both conjugate cubic local centers. -/
+theorem quadratic_section {R : Type*} [CommRing R] (a b : R) :
+    quartic a b (-a-b) = (a+b)^2*(5*a^2+3*a*b+2*b^2) := by
+  unfold quartic
+  ring
+
+theorem degree_twelve_section {R : Type*} [CommRing R] (x : R) :
+    (1+x)^19-x^19-1 = 19*x*(x+1)*(x^2+x+1)^2*
+    (x^12 + 6*x^11 + 28*x^10 + 85*x^9 + 184*x^8 + 292*x^7 + 341*x^6 +
+     292*x^5 + 184*x^4 + 85*x^3 + 28*x^2 + 6*x + 1) := by ring
+
 end FermatNineteen
 #print axioms FermatNineteen.canonical_image
 #print axioms FermatNineteen.fiber_factorization
+#print axioms FermatNineteen.hermitian_expansion
+#print axioms FermatNineteen.quadratic_section
+#print axioms FermatNineteen.degree_twelve_section

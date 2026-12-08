@@ -1,0 +1,296 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,microtype}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\Fr}{\operatorname{Fr}}\newcommand{\Tr}{\operatorname{Tr}}
+\begin{document}
+\begin{center}
+{\Large\bfseries The least field degree on the Fermat curve of exponent nineteen}\\[5pt]
+{\small Computer-assisted proof draft}
+\end{center}
+Let $F$ be $X^{19}+Y^{19}+Z^{19}=0$. A torus point is non-torsion if at
+least one ratio of its coordinates has infinite multiplicative order.
+Let $T_0$ be the degree-two divisor consisting of $(\omega:\omega^2:1)$
+and its conjugate, where $\omega^2+\omega+1=0$.
+\begin{theorem}
+Every effective divisor over $\Q$ of degree at most eleven on $F$ is a
+sum of rational cusps and copies of $T_0$. The least field degree of a
+non-torsion torus point is twelve.
+\end{theorem}
+We work at 2 and use published rank bounds. The finite computation in \path{verify_minimum.py} uses no uniform
+$abc$ assumption. The proof and its implementation await independent review.
+
+\section*{Reduction to one symmetric power}
+Add copies of the rational cusp $(0:-1:1)$ to reach degree eleven. It
+suffices to classify rational points on $F^{(11)}$. Properness gives
+a reduction in $F^{(11)}(\F_2)$ for every such point.
+For $n\le11$, the map $x\mapsto x^{19}$ is bijective on $\F_{2^n}$
+since 2 has order 18 modulo 19. An affine point is determined by its
+$x$-coordinate, and there is one point at infinity. The Frobenius orbit
+of a point has the same length as that of its coordinate. Thus the
+closed places through degree eleven have the same counts as on
+$\mathbb P^1$, and there are $2^{12}-1=4095$ degree-eleven residue divisors.
+A disk is called standard if its support consists of rational cusps and
+the reduction of $T_0$. Each has a specified rational lift with the same
+multiplicities.
+
+For $h=7,2$ write $H_h$ for the smooth model of $v^{19}=t(1-t)^h$,
+$I$ for its point at infinity, and $J_h$ for its Jacobian. In the chart
+$Z=1$ put $t=-x^{19}$ and $v=(-1)^{h+1}xy^h$. The resulting
+map $\pi_h:F\to H_h$ is the quotient by the geometric diagonal
+order-19 group of weights $(-h,1,0)$. Its distinct weights and the
+absence of coordinate vertices on $F$ give a free action, also on the
+good fiber at 2. We use $\pi_h\sigma$ for each of the six coordinate
+permutations $\sigma$. The three cusp types map to branch points;
+their differences are killed by 19 by the divisors of $t$ and $1-t$.
+\href{https://archive.math.arizona.edu/wmc/Research/McCallumTzermiasFinal.pdf}{McCallum--Tzermias},
+Theorem 1.6 and the paragraph following it, give rank one for $J_7(\Q)$
+and rank at most two for $J_2(\Q)$. Their example after Theorem 1.4
+is $y^{19}=x^2(1-x)$, which is $H_2$ after $x=1-t$.
+The rational torsion has odd order in both cases
+(\href{https://www.cambridge.org/core/services/aop-cambridge-core/content/view/2473FC3A5FDDFD3418414308F9C7E1AE/S0010437X9700016Xa.pdf/torsion_in_mordellweil_groups_of_fermat_jacobians.pdf}{Tzermias},
+\emph{Torsion in Mordell--Weil groups of Fermat Jacobians}, \S2).
+
+Index the nine pulled-back differentials by $w=(i,j,k)$, with
+$i+j+k=19$, $i,j,k>0$ and $j\equiv hi\pmod {19}$, in order of
+increasing $i$. Plane adjunction identifies these with precisely the
+invariant monomial forms. In an affine chart ordered (free, dependent,
+fixed) with coordinates $(u,v,1)$ the form, after a common scaling by 19,
+is $\pm u^{w_{\rm free}-1}v^{w_{\rm dep}-19}du$. The sign is the
+parity of the chart permutation. Permuting a whole quotient block adds
+only a common sign.
+
+\section*{The first two congruence tests}
+Let $J_{h,s}$ be the kernel of reduction modulo $2^s$. The graded
+quotients $J_{h,s}/J_{h,s+1}$ are dual to the nine regular forms over
+$\F_2$. We compute the class of $513[(\pi_h\sigma)_*B_0-nI]$ for an
+unramified lift $B_0$ of a closed residue place $B$ of degree $n$.
+At a cusp use the rational cusp as reference. At a torus place use
+the Teichm\"uller lift of the free coordinate and lift the dependent
+coordinate by the Fermat equation. This gives the exact standard pair
+at $B=\overline T_0$.
+
+In characteristic two take the cover $F_{513}\to F$ by raising
+coordinates to their 27th powers. Put $q=512$. At a geometric point
+$S$ its Hermitian tangent $\ell_S=\sum S_i^q X_i$ cuts
+$qS+\Fr^{18}S$. Indeed the tangent expansion has order at least $q$,
+and $S^{q^2}$ is on the line. In the coincident case take $S$ normalized
+over $\F_{q^2}$ and raise the tangent equation to the $q$th power
+to see the order-$q$ coefficient vanish. The line has degree-$513$
+intersection with the smooth plane curve. Over the torus the cover is
+\'etale. Multiply the normalized lines of all $27^2$ lifts of each
+conjugate of $B$, using last coordinate one. The product is invariant
+under $\mu_{27}^2$ since the lines permute with constant coefficient one.
+It descends to a degree-$27n$ form whose section divisor is $513B$.
+Indeed the product has degree $27^2 n$ and its first two exponents are
+multiples of 27, hence so is the last. Lifting the normalized tangent
+coefficients by Teichm\"uller representatives preserves the deck and
+Galois invariance over the unramified integers. A coordinate hyperplane
+pushes to $19I$ up to linear equivalence under each $\pi_h\sigma$.
+The descended form therefore puts the class above in $J_{h,1}$.
+
+For the explicit residue formula set $s=1,2$, $b=2^{s-1}$, $L=513b$.
+Write $A=[x^{19}], B'=[y^{19}]$ at one torus residue point, where
+brackets mean Teichm\"uller lift. In local coordinates on the cover
+$U=1+T$ and $1+AU^{513}+B'V^{513}=0$, with $V(0)\equiv1\bmod2$.
+The coordinates downstairs are $[x]U^{27},[y]V^{27}$. One tangent
+factor is $1+AU+B'V$. When $n\nmid9$ there is a second factor
+$1+\Fr^{-9}(A)U+\Fr^{-9}(B')V$, from the unique inverse
+$\Fr^{18}$-image of the chosen lift. Its coefficients follow from
+$u^{1+2^{-9}}=(u^{513})^{2^{-9}}$ in the multiplicative group of
+the algebraic residue field. Distinctness follows since $x^{19}$
+has degree $n$. When $n\mid9$ choose the lift in $\F_{512}$, possible
+since $\gcd(27,511)=1$; then the two tangent points coincide. Every
+other factor is a local unit. Call the product of the displayed factors
+$G$, omitting these units.
+
+The class for $b$ times the indicated divisor lies in $J_{h,s}$.
+The coefficients of $G^b$ below $T^L$ are divisible by $2^s$,
+since $G$ has order 513 modulo two and squaring gives the assertion
+for $s=2$. Write $E=(G^b\bmod T^L)/2^s\bmod2$,
+$V_0=(G^b\bmod2)/T^L$. For the form $f(T)dT$ the coordinate is
+\[
+  \Tr_{\F_{2^n}/\F_2}[T^{L-1}]E V_0^{-1} f(T).
+\]
+The comparison of the section with the local divisor $T^L$ modulo
+$2^{s+1}$ gives the principal part $E/(T^L V_0)$, up to sign and a
+regular term. Multiplying the section by a local unit leaves that
+principal part unchanged modulo regular functions. Taking the Serre
+duality residue gives the formula, also after pushforward by duality.
+The differential here is $[x]^i[y]^{j-19}U^{27i-1}V^{27(j-19)}dT$
+modulo two, with the appropriate permutation of indices.
+
+The binary encodings of the rational class for $T_0$ at levels one and
+two (the latter doubled) are respectively $(350,262)$ for $h=7$ and
+$(243,444)$ for $h=2$. The lowest bit is the first differential.
+At each level the rank-one rational image is the line generated by the
+corresponding vector. The rank-two image has dimension at most two
+and contains its known vector. This follows by applying the rank bounds
+to the subgroup of rational points in $J_{h,s}$, which is torsion-free.
+At $s\ge2$, doubling preserves the leading graded coordinate at the
+next level by the formal group law. In particular the same deep
+directions apply at every $s\ge2$.
+
+At each place of multiplicity $m$ use the signed elementary coefficients
+of the $m$ displaced roots $u_r$ as formal coordinates. After unramified
+splitting these are coordinates on the smooth symmetric power, including
+at repeated points. A displacement with digits $\delta_1,\ldots,\delta_m$
+gives the binary tangent
+$\Tr\sum_{j=1}^m [T^{j-1}] f(T)\delta_j$ in each form.
+This follows by differentiating $\prod_r(1-u_r z)$, or by the formula
+for integrals below. After subtracting known rational components, sum
+the offsets and add these tangent columns. The six $h=7$ vectors must
+lie on the specified line. For $h=2$ the rank of the six vectors
+together with the known vector must be at most two. The odd scalar
+513 acts identically on the tangent quotients. If the unique first
+digit is zero and all nonstandard multiplicities are even, the next
+offset is computed with halved multiplicities and doubled classes.
+On a standard disk a different rational divisor must have a nonzero
+first displacement at some depth. Both graded tests apply with zero offset.
+
+\section*{Higher logarithms and rational reference divisors}
+Let $C=H_7/\langle\rho\rangle$ where $\rho$ cycles the three coordinates,
+and denote the map $H_7\to C$ by $q_C$. Use the canonical coordinates
+$a,b,c$ given by cyclic sums with exponent triples $(0,6,10)$,
+$(1,13,2)$, $(3,8,5)$. Their plane quartic equation $G_C$ and the
+section algorithm appear in the companion \emph{Low-degree points at
+Fermat exponent nineteen}; the quotient description is given by
+\href{https://arxiv.org/abs/2611.08176}{Tafazolian}, Lemma 7.1 and Remark 7.2.
+In characteristic two the gradient is $(a^2c+b^3,ab^2,a^3)$,
+which has no common zero on the quartic. In particular its adjunction
+basis is integral. Put $O=(1:0:0)$ and $P=(-1:1:0)$.
+The line $c=0$ cuts $3O+P$. The degree-eleven section vanishing to
+order at least 41 at $O$ has a degree-three residual divisor $A'$.
+Unit-pivot elimination in the monomial basis with $b$-exponent at most
+three gives a unique section up to unit and verifies that $A'$ reduces
+to $O+2P$. Hence $[A'-O-2P]=9[P-O]$. Hensel lifting the simple and
+double clusters, then integrating the three adjunction forms, gives
+\[
+      \log(9[P-O])/4\equiv (232,207,362)\pmod {512}.
+\]
+Here the log is evaluated on a divisor difference in the first
+congruence kernel. Modulo $2^{18}$ the section coefficients suffice:
+for the double cluster the $j$th root power sum has valuation at least
+$\lceil j/2\rceil$. For $j>40$ the integrated terms have valuation
+at least 11; for $j\le40$ division by $j$ loses at most five bits.
+The function \texttt{log\_direction} reconstructs the vector.
+
+On the rank-one rational logarithm space for $H_7$, cycling acts
+trivially since a rational scalar of order dividing three equals one.
+The three entries in each cyclic orbit of weights therefore agree.
+Their ratios across orbits are the coordinates of the vector just
+computed. Indeed the cyclic sums are invariant forms, descending to
+$C$; their projective ratios are the canonical coordinates $(a:b:c)$.
+The pulled-back quartic basis and these sums span the same invariant
+space. A rational function multiplying one triple into the other must
+be constant, since multiplication by it preserves that finite-dimensional
+space. The sum of three equal entries introduces the same factor for
+each orbit. Finally $q_C^*[P-O]$ is non-torsion by pushforward and the
+nonzero logarithm above, so it spans the rational direction on $H_7$.
+These observations give eight independent linear equations per quotient
+block from the unit middle entry of the vector. We use the identity
+and the transposition $\tau$ exchanging $X,Y$.
+
+Every nonstandard disk remaining here has two multiplicity-one cubic
+places $A=(\theta,\theta^2+\theta+1,1)$ and
+$B=(\theta+1,\theta^2,1)$, with $\theta^3+\theta+1=0$ in $\F_8$.
+The other components are standard. For each of $\pi_7$ and $\pi_7\tau$
+choose a separate local reference divisor with rational image.
+The line $a+b+c=0$ cuts the quartic in $2P$ and the rational degree-two
+divisor $D_2$ specified by $5t^2+3t+2=0$, $t=a/b$. Its two roots
+are simple modulo two and lift to $\Q_2$. On $C$ they specialize to
+$\bar P$ and $(0:1:1)$. Fix their respective free coordinates
+$c/b=-1-t_{\rm odd}$ and $b/c=-1/(1+t_{\rm even})$.
+For the identity map the two cubic places map respectively to these
+two disks; for the transposition their roles reverse. The three
+conjugate images of each cubic in $H_7$ are distinct: on the affine
+torus the target coordinate $-x^{19}$ separates them in $\F_8$,
+also after the transposition. Each therefore fills the degree-three
+geometric fiber on $H_7$. The maps are unramified there, since each
+degree-three fiber has three distinct points and $F\to H_7$ is \'etale.
+The indicated quartic coordinates are uniformizers after translation
+by their center (the respective dependent partials are units).
+Lifting in each of the two unramified cubic disks gives a unique
+center per map and place. The joint pushforward of these packets to
+$H_7$ is $q_C^*D_2$, a rational divisor. Add the specified standard
+part. This makes the projected difference from a putative rational
+lift a rational Jacobian class for each map. The centers for the two
+maps need not agree on $F$.
+
+\section*{The finite test on higher digits}
+On a standard disk subtract its exact rational lift and write the
+signed local coefficients as $2^s z_j$, with at least one nonzero
+digit modulo two. On a two-cubic disk use $s=1$ and allow every first
+digit. For each regular form $f(u)du=\sum_{k\ge1} f_{k-1}u^{k-1}du$
+the integral on the divisor difference, divided by $2^s$, is the trace
+of $2^{-s}\sum_k f_{k-1}\sum_r u_r^k/k$. The root expression is
+computed over the base ring by
+\[
+ \sum_{k\ge1}\frac{\sum_r u_r^k}{k}t^k
+ =-\log\!\left(1+2^s\sum_{j=1}^m z_jt^j\right).
+\]
+The integrated form agrees with the formal Abel--Jacobi logarithm by
+pullback to the product of the curve and addition; the symmetric
+expression descends and converges also for ramified roots. Terms of
+total degree $l$ in the normalized polynomial have valuation at least
+$(l-1)s-v_2(l)$. At precision $2^h$ it suffices to use $l<2h+3$
+since $v_2(l)\le l/2$. For $s\ge h+1$ only linear terms remain.
+The local series for the dependent coordinate is obtained by taking the
+unique nineteenth root in the given residue disk.
+
+The two linear systems for $H_7$ are imposed on the computed integrals.
+On the mixed disks we integrate first from the identity-map centers.
+For the second block we subtract the integral between its two choices
+of origin. A single cubic root with centers $x_0,x_1$ has signed
+coefficient $(x_0-x_1)/2$ in normalized coordinates; it gives precisely
+this offset. On standard disks we also use all six integral vectors for
+$H_2$. They lie in one rational $2$-adic subspace of dimension at most
+two. Its saturated lattice contains a primitive vector reducing to 444,
+from the logarithm of the doubled reference class divided by four.
+For a matrix modulo $2^h$ choose a nonzero entry of minimum valuation
+$t$, divide that row by $2^t$ and normalize its pivot to one. Keep
+its reduction modulo two and use its pivot to eliminate the column
+from all rows. Each resulting row is known to the original precision:
+its multiplier of the divided row is divisible by $2^t$. Using exact
+lifts in the rational subspace justifies each operation, with the
+normalized rows in the saturated lattice. Successive nonzero reduced
+pivots are independent by the earlier zero columns. Their joint binary
+rank with 444 cannot exceed two.
+
+The search lifts digits one bit at a time. Every normalized polynomial
+has integral coefficients. Its derivative modulo two is constant:
+differentiating the degree-$l$ logarithm term cancels its denominator
+$l$, leaving the factor $2^{(l-1)s}$ for $l>1$. Thus, after the first
+bit, the compatible lifts for $H_7$ are exactly the solutions of one
+binary linear system per candidate. The verifier enumerates every
+binary correction with the required image and evaluates all retained
+equations again. The 41 standard disks requiring this test use
+$h=7$ and $s=1,\ldots,8$; the last depth also covers every larger $s$.
+The 34 mixed disks use $h=9$. Enumeration gives
+\[
+\begin{array}{lr}
+\toprule
+\text{Degree-eleven residue divisors} &4095\\
+\midrule
+\text{Excluded by the first offset test modulo four}&3733\\
+\text{Excluded on doubled support modulo eight}&125\\
+\text{Standard, isolated by first-displacement tests}&162\\
+\text{Standard, isolated using higher logarithms}&41\\
+\text{Two cubic places, excluded using higher logarithms}&34\\
+\bottomrule
+\end{array}
+\]
+All disks are tested individually. This leaves exactly the prescribed
+standard divisors. On $X+Y+Z=0$ the polynomial
+$((1+x)^{19}-x^{19}-1)/(19x(x+1)(x^2+x+1)^2)$ is monic of degree
+twelve. Its roots yield non-torsion points: the two zero-coordinate
+roots and both primitive cube roots have been removed with their full
+multiplicities, and two unit-modulus affine coordinates on that line
+force a primitive cube root. The lower bound just proved also forces
+this residual polynomial to be irreducible. As a positive control the
+code factors it over $\Q$, lifts its three quartic residue places and
+checks that their true tangent digit 780 is the unique digit retained
+by the first sieve on that degree-twelve disk.\hfill$\square$
+\end{document}
