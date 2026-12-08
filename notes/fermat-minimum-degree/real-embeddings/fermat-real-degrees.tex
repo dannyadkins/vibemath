@@ -1,0 +1,254 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,microtype}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
+\begin{document}
+\begin{center}
+{\Large\bfseries Real embeddings and the degree of a Fermat point}\\[3pt]
+{\small Conditional proof draft}
+\end{center}
+For an odd prime $p$, consider $x^p+y^p=1$ with $xy\ne0$. Write
+$K=\Q(x,y)$, $d=[K:\Q]$ and $r_1(K)$ for the number of real embeddings.
+For $0<\rho\le1$, let $D_\rho(p)$ be the least such $d$ with
+$r_1(K)\ge\rho d$. A real embedding automatically excludes the torus
+points at which both coordinates are roots of unity. At $\rho=1$ this
+is Kraus's Question 1.1. Pop's largeness theorem gives existence at this
+endpoint, and Kraus proved $D_1(5)=6$.
+
+\begin{theorem}\label{main}
+Assume the slope-two all-number-fields $abc$ inequality at $t=0$ in
+Alp\"oge's supplied relative statement. For every fixed $0<\rho\le1$
+there is a $c_\rho>0$ such that $D_\rho(p)\ge c_\rho p^2$.
+For each $0<\rho<1$ there is unconditionally a $C_\rho$ such that
+$D_\rho(p)\le C_\rho p^2$ for every odd prime $p$.
+\end{theorem}
+Thus even a fixed positive proportion of real embeddings changes the
+growth rate from the elementary unrestricted upper bound $p$ to a quadratic
+lower bound. The upper construction covers every fixed proportion below one.
+Whether $D_1(p)=O(p^2)$ is a further question.
+
+\section*{Counting real points on sections}
+\begin{lemma}\label{real}
+Let $F_p$ have affine equation $x^p+y^p=1$. A reduced plane curve of
+degree $e$ defined over $\R$, sharing no component with $F_p$, contains
+at most $20e^2$ distinct real points of their intersection in $xy\ne0$.
+\end{lemma}
+\begin{proof}
+On the entire reduced auxiliary curve there are at most $e(e-1)$
+singular points by B\'ezout with a general polar. Every remaining
+real point belongs to a unique geometrically irreducible component,
+which is defined over $\R$ by conjugation. We count these smooth
+points component by component. A vertical or horizontal line contributes
+at most one since $p$ is odd. Coordinate and infinity lines contribute none.
+
+Let $f(x,y)=0$ define any other component of degree $a$, and let $X$
+be its smooth projective normalization, of genus $g\le(a-1)(a-2)/2$.
+Its homogeneous equation is $F$. On $X$ remove all zeros of the pullbacks
+of $XYZF_XF_Y$ (where $X,Y,Z$ here denote plane coordinates).
+The factors do not vanish identically. The removed set $S$ has size
+$s\le a(3+2(a-1))=2a^2+a$ by degrees of hyperplane sections.
+The real normalization minus $S$ consists of at most $N=s+g+1$
+intervals or circles by Harnack's inequality. Each retained point
+has a local coordinate $x$, with $dy/dx=-f_x/f_y$.
+
+Set $w=x^p+y^p$, $r=f_x/f_y$ and $U=(x/y)^{p-1}/r$.
+On these arcs
+\[
+        \frac{dw}{dx}=p y^{p-1}r(U-1).
+\]
+If $U$ is nonconstant, the nonzero meromorphic differential
+$dU/U$ has only simple poles, all in $S$. Its zero divisor has degree
+at most $s+2g-2$ by the canonical degree. On each interval or circle,
+Rolle's theorem bounds the number of distinct roots of a nonconstant
+level function by one plus the number of zeros of its differential.
+Apply this first to $U-1$, then to $w-1$. Their real zeros on the arcs
+are finite, and the number for $w-1$ is at most $2N+s+2g-2$.
+If $U$ is constant and different from $1$, $w$ has no critical point
+on these arcs. If $U=1$, $w$ is constant, and this component misses
+the level $w=1$ by hypothesis. Restoring at most $s$ removed points
+bounds the contribution by $4s+4g+2\le16a^2$ in all cases.
+Summing over the components and adding the singular points proves the lemma.
+\end{proof}
+
+\section*{From real intersections to the field discriminant}
+Let $e$ be the least degree of a nonzero rational homogeneous equation
+through the point. An equation of least degree is irreducible over
+$\Q$, since evaluation in $K$ is multiplicative. The space of forms
+in degree $j$ has dimension $\binom{j+2}{2}$ and evaluation has rank
+at most $d$. In particular $e\le 2\sqrt d$ (take $j=\lfloor2\sqrt d\rfloor$).
+If the equation is the Fermat equation then $p=e\le2\sqrt d$ and we
+are done. Otherwise it is geometrically reduced, has no Fermat component,
+and contains all the $r_1(K)$ distinct real conjugates. Lemma~\ref{real} gives
+\[
+                  \sqrt{\rho d/20}\le e\le 2\sqrt d.
+\]
+We record the field discriminant estimate to keep the arithmetic
+argument independent of the asymptotic minimum-degree drafts. Write
+$\eta=h([1:x:y])$ for absolute logarithmic projective height and
+$\Delta_K=d^{-1}\log|\operatorname{disc} K|$. Then
+\[
+ \Delta_K\le \log d+2j\eta,\qquad
+ j=e+\lceil d/e\rceil+e-2\le (\sqrt{20/\rho}+4)\sqrt d .
+\]
+Indeed put $m=\lceil d/e\rceil+e$. The dimension of degree-$m$ forms
+modulo the minimal equation is $e(m+1)-e(e-1)/2>d$. Some independent
+form of degree $m$ also vanishes on the orbit. A shared geometric
+factor would bring all its Galois conjugates and hence the full
+rational minimal equation. The complete intersection of the two forms
+is therefore finite. Its ideal resolution, twisted by $j=m+e-2$,
+and $H^2(\mathbb P^2,\mathcal O(-2))=0$ show that degree-$j$ forms
+span its sections. Restriction to the closed point is surjective
+on this finite scheme. In the chart $Z=1$, it follows that monomials
+of degree at most $j$ span $K$ over $\Q$.
+
+Choose a basis $b_1,\ldots,b_d$ from those monomials. The determinant
+of their values at the embeddings is the discriminant square root
+of the basis lattice in absolute value. Comparing this lattice with
+the fractional ideal $I=\sum_i\mathcal O_K b_i$ gives a lower bound
+$|\operatorname{disc}K|^{1/2}N(I)$.
+Hadamard's inequality gives an upper bound
+$d^{d/2}\prod_\sigma\max_i|\sigma b_i|$.
+The archimedean product and $-\log N(I)$ yield
+$\Delta_K\le\log d+2h([b_1:\cdots:b_d])\le\log d+2j\eta$.
+
+\section*{The single arithmetic hypothesis}
+The supplied inequality at $t=0$ has absolute constants $C,E$ and reads
+$h(z)\le 3\operatorname{rad}_K(z)+3\Delta_K+C(1+\log d)^E$,
+where the normalized radical counts the finite primes supporting $z$ or
+$1-z$. For $z=x^p$ these primes support $x$ or $y$, so their weight
+is at most $2h(x)+2h(y)\le4\eta$ by the product formula. The Fermat
+equation gives $\eta\le h(x)+\log(2)/p$ by the triangle inequality
+at the infinite places and the ultrametric inequality at the finite ones.
+Consequently
+\[
+  p\eta\le(12+6j)\eta+3\log d+C(1+\log d)^E+\log2.
+\]
+At least one coordinate $\alpha$ differs from $0,1,-1$. At least a
+fraction $\rho$ of its conjugates are real, since each embedding of
+$\Q(\alpha)$ extends to exactly $[K:\Q(\alpha)]$ complex embeddings
+of $K$. Garza's Theorem 1 gives $h(\alpha)\ge b_\rho>0$ uniformly
+for such numbers. Thus $\eta\ge b_\rho$. For fixed $E$ the ratio
+$(1+\log d)^E/\sqrt d$ is bounded on $[1,\infty)$. Division by
+$\eta$ gives $p\ll_\rho\sqrt d$, as asserted. The constants inherited
+from $abc$ make this an order-of-growth bound.
+
+\clearpage\section*{An explicit section giving the upper bound}
+Fix $e\ge p$. Use the $N$ monomials $x^i[p(1-y)]^j$ with $0\le i<p$,
+$j\ge0$, $i+j\le e$. Their weights $w=i+pj$ are distinct. In increasing
+order denote them by $w_k$, with index $0\le k<N$ and monomial $m_k$.
+Then $N-1=ep-g_p$ where $g_p=(p-1)(p-2)/2$. Choose integers
+$M=1+\max w_k$, $B=2Np^e$, and set
+\[
+         G=\sum_{k=0}^{N-1}(-1)^k B^{-(M-w_k)^2}m_k .
+\]
+On the real arc $0<x<1$, $y=(1-x^p)^{1/p}$, put
+$u=p(1-y)/x^p=p/(1+y+\cdots+y^{p-1})$. Then $1\le u\le p$ and
+$m_k=x^{w_k}u^{j_k}$. Evaluate at the increasing sample points
+$x_\ell=B^{-2(M-w_\ell)}$. Relative to the pure power of $B$ in term
+$\ell$, term $k$ has the additional factor $B^{-(w_k-w_\ell)^2}$,
+by completing the square. The normalized leading magnitude is at least
+one, and the sum of the other magnitudes is at most
+$(N-1)p^e/B<1$. The signs thus alternate. There are at least $ep-g_p$
+distinct real torus points in the section by the intermediate value theorem.
+
+Homogenize $G$ to degree $e$. The sign evaluations preclude the Fermat
+curve as a component, so B\'ezout gives total intersection degree $ep$.
+The torus orbits, counted with intersection multiplicity, contain at
+least $ep-g_p$ real points counted with multiplicity. Since their total
+degree is at most $ep$, some torus orbit has a real fraction at least
+$1-g_p/(ep)$ and degree at most $ep$. Taking
+$e=p\lceil1/(1-\rho)\rceil$ proves the upper bound. In particular $e=p$
+already gives a point of degree at most $p^2$ with more than half of its
+embeddings real. For example, at $p=e=17$ the section has degree $289$ on the Fermat
+curve and at least $169$ distinct real torus points. It yields a field
+of degree at most $289$ for which at least $169/289$ of the embeddings
+are real. An individual orbit may have smaller degree and a larger real
+fraction. At the totally real endpoint, even one nonreal conjugate
+on each orbit can prevent this construction from furnishing a witness.
+
+One can also prescribe a finite list of points to avoid. The strict signs
+at the sample points persist under a small real perturbation of the
+coefficients. Vanishing at any specified point imposes a proper linear
+condition, so a rational perturbation preserves the signs while avoiding
+the list. The resulting divisor contains at most $g_p$ nonreal points
+with multiplicity, since its total degree is $ep$ and at least $ep-g_p$
+distinct points are real. In particular, for each fixed $p$ this gives
+infinitely many closed points with at most $g_p$ nonreal embeddings:
+remove all previously obtained orbits and repeat the construction.
+One may keep $e$ fixed for this last assertion.
+
+\paragraph{A check at the totally real endpoint.}
+In Kraus's symmetric conic family, take $t=9/4$. Normalize the sum
+of the three Fermat coordinates to one. The conic fixes the second
+elementary symmetric function to $-4$. By Newton's identities the
+fifth power sum vanishes precisely when the third elementary symmetric
+function equals $-101/25$. Thus the three roots of
+\[
+                        25T^3-25T^2-100T+101
+\]
+give a Fermat triple. There is one root in each of
+$(-3,-2)$, $(1,11/10)$ and $(11/10,2)$ by the signs at the endpoints.
+The cubic has no root modulo three and its discriminant is
+$5^4\cdot43\cdot2011$, a nonsquare. Its splitting field is totally
+real of degree six. The projective point generates that field since
+the coordinates can be recovered from their ratios and their sum one.
+This reproduces an instance of the known quintic result.
+
+\clearpage\section*{Two exponents and fixed diagonal coefficients}
+The same quadratic order applies to a wider family. Fix nonzero rational
+$a,b$. Let $m,n\ge 3$ be odd integers, put $l=\min(m,n)$, $q=\max(m,n)$,
+and consider $a x^m+b y^n=1$ on the non-torsion torus locus. For
+$0<\rho<1$, its least degree with real fraction at least $\rho$ satisfies
+\[
+       c_{a,b,\rho}\, l^2\ \le\ D_\rho(a,b;m,n)\ \le       \lceil1/(1-\rho)\rceil\,q^2 .
+\]
+The lower bound uses the same $abc$ hypothesis and includes $\rho=1$
+whenever the point exists. The upper bound is unconditional. In particular
+the order is quadratic uniformly when $q/l$ is bounded.
+
+For the lower bound, the affine curve is geometrically irreducible by
+Eisenstein in the variable $y$ at any simple root of $1-a x^m$.
+In Lemma~\ref{real} replace $w$ by $a x^m+b y^n$ and $U$ by
+$(am/bn)(x^{m-1}/y^{n-1})/r$. The zeros and poles of $U$ remain in $S$,
+and $dw/dx=bn y^{n-1}r(U-1)$. The same count holds. Put
+$H=\max(h(x),h(y))$ and $z=a x^m$. Then $lH\le h(z)+O_{a,b}(1)$ by
+$1-z=b y^n$, and the support of the fixed coefficients adds only
+$O_{a,b}(1)$ to the bound $4H$ for the radical. Use $\eta\le2H$ in the
+discriminant estimate. Garza gives $H\ge b_\rho$ since some coordinate
+is non-torsion, so division by $H$ gives $l\ll_{a,b,\rho}\sqrt d$.
+If the minimal equation is the curve itself then $l\le q=e\le2\sqrt d$.
+
+For the upper bound let $e=q\lceil1/(1-\rho)\rceil$. Take a small
+smooth real torus arc avoiding $(\pm1,\pm1)$, in the chart $Z=1$.
+Such arcs exist since $m,n$ are odd. The dimension of degree-$e$
+plane forms restricted to the arc is
+$N=eq+1-(q-1)(q-2)/2$. Indeed the arc is Zariski dense in its
+irreducible curve and the homogeneous ideal is principal. Evaluations
+on the arc span the full dual of this restriction space, since a section
+in their common kernel is zero. Choose $N$ independent evaluations,
+order their points along the arc, and interpolate alternating values
+$+1,-1$. Approximate the real coefficients by rational ones while
+preserving the strict signs. The resulting section has at least $N-1$
+distinct real torus zeros on the arc. B\'ezout gives total degree $eq$.
+Discard cusps and torsion orbits before taking the weighted average.
+All real zeros counted on the arc survive, since the only real roots
+of unity are $\pm1$. This gives the claimed upper bound.
+
+\smallskip\noindent\small
+\textbf{Context and verification.}
+A. Kraus, \href{https://jtnb.centre-mersenne.org/articles/10.5802/jtnb.1328/}
+{\emph{Points totalement r\'eels de la courbe $x^5+y^5+z^5=0$}},
+Question 1.1 and the corollary to Theorem 2.
+J. Garza, \href{https://www.impan.pl/shop/en/publication/transaction/download/product/83776}
+{\emph{On the height of algebraic numbers with real conjugates}}, Theorem 1.
+P. Koiran, N. Portier and S. Tavenas,
+\href{https://arxiv.org/abs/1310.2447}{\emph{On the intersection of a sparse curve and a low-degree curve}},
+give a general $O(e^3)$ bound for fixed sparsity.
+The quadratic estimate above uses the particular derivative of the Fermat equation.
+The supplied $abc$ inequality is a hypothesis. The geometric and arithmetic
+proofs await independent review. The companion Lean file checks the weight
+comparison and the passage from counts to a residue field.
+\end{document}
