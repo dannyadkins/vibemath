@@ -1,6 +1,6 @@
 # vibemath
 
-Mathematical notes by Danny Adkins. Each note has its own directory with the paper, its LaTeX source, and any accompanying code or formal proof.
+I am merely a vessel for token spend
 
 ## Notes
 
