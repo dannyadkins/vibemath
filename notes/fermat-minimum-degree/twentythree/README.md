@@ -1,6 +1,6 @@
 # Low-degree points at Fermat exponent 23
 
-The genus-eleven quotient $H:v^{23}=t(1-t)^3$ has Mordell–Weil rank exactly two over $\mathbb Q$. The two explicit classes below determine the binary congruence conditions used by all six permutations of the Fermat coordinates. Every rational effective divisor of degree at most fourteen on $F_{23}$ is supported on its three rational cusps and the single quadratic point $T_0$ represented by $(\omega:\omega^2:1)$, where $\omega^2+\omega+1=0$. This proves $15\le D(23)\le18$ in the computer-assisted argument. It uses the published quotient rank bound and is independent of a uniform $abc$ hypothesis. Independent mathematical review is outstanding.
+The genus-eleven quotient $H:v^{23}=t(1-t)^3$ has Mordell–Weil rank exactly two over $\mathbb Q$. The two explicit classes below determine the binary congruence conditions used by all six permutations of the Fermat coordinates. Every rational effective divisor of degree at most seventeen on $F_{23}$ is supported on its three rational cusps and the single quadratic point $T_0$ represented by $(\omega:\omega^2:1)$, where $\omega^2+\omega+1=0$. This proves $D(23)=18$ in the computer-assisted argument. It uses the published quotient rank bound and is independent of a uniform $abc$ hypothesis. Independent mathematical review is outstanding.
 
 ## A rational logarithm direction
 
@@ -163,12 +163,42 @@ For $m\le3$, moments with $l>16m$ have valuation greater than $7s$. Indeed the r
 
 The final cusp column counts six choices of the large orbit and respectively seven or fifteen degree-two or degree-three residue divisors for the padding. The total in each row agrees independently with the zeta count above.
 
+## Degrees fifteen through seventeen and the exact minimum
+
+For the rational cusp disks with the missing thirteenth jet, the same second-order obstruction above works with multiplicities through seventeen and with standard padding. The verifier checks linear independence of every other first-order coefficient on the whole divisor and separates the two obstruction vectors on each disk.
+
+For a large nonrational cusp with four, five or six points of standard padding, the absolute values of the leading padding moments need sharper control. For a monomial with multiplicities $r_j$ in $-\log(1+\sum c_jT^j)$ write $k=\sum r_j$ and $l=\sum j r_j$. The absolute coefficient is $(k-1)!/\prod r_j!$. Its binary valuation is
+$$
+ \sum_j \operatorname{popcount}(r_j)-\operatorname{popcount}(k-1)-1.
+$$
+Consequently a known lower bound for each $v_2(c_j)$ gives a lower bound for the nonlinear part of $M_l$ by taking the minimum over these monomials of length at least two. All terms with $k\ge9$ have valuation greater than $7s$: the coefficient also has valuation at least $-v_2(k)$ by the multinomial theorem and $ks-v_2(k)>7s$ for $k\ge9$, $s\ge1$. Thus only $k\le8$ and $l\le8m$ matter to the tests.
+
+At a test level $h\le7s$, retain the large-cusp coordinates as above, and form the matrix whose columns are the six logarithm planes and the admissible padding moments. The reduced columns must be independent to use a test. The rank check gives an integral left inverse on a square minor. Reducing the resulting coefficients at depth $h$ gives two conclusions simultaneously. First the digit of the large cusp must lie in the binary span. Second, each surviving unit digit determines the unique digits of the unknown coefficients at that level. The code computes these coordinates by Gaussian elimination, keeping the unit candidates as bit sets. For a padding moment whose coefficient column has required no division by two, this bounds $v_2(M_l)$ below by $h$, or by $h+1$ when its digit vanishes for every surviving unit. At the quadratic padding place both integral basis components must vanish. For $l\le m$, the linear term of $M_l$ is $-c_l$, so the minimum of the new moment bound and the bound for its nonlinear part is a lower bound for $v_2(c_l)$. These improvements can be applied at the next level. Omitted terms of valuation greater than $h$ do not affect either conclusion. [Moment and digit calculations](refined_moments.py) · [Integral minor identity in Lean](MomentMinor.lean)
+
+Test $s=1,\ldots,11$ individually. A single further calculation works on the entire interval $s=12+t$, $t\ge0$. In that calculation a pair $(a,b)$ certifies valuation at least $a+bt$. Adding bounds adds their two components. Taking the componentwise minimum gives a valid lower bound on a sum; a proposed improvement replaces an old bound only if both components dominate. A column may be omitted above level $(h_0,h_1)$ if $a>h_0$ and $b\ge h_1$. The verifier keeps a large-cusp coordinate only if its valuation bound is identically the test level or is strictly greater for every $t$. Thus the equalities used for the trace digit hold on the entire interval. This verifies all positive integer depths without an extrapolation from a sample of larger depths.
+
+For nonstandard padding use the first Picard offset of the padding and admit the eleven tangent digits at the large cusp. Only the doubled cubic padding in degree seventeen survives. Its six padding columns are independent modulo the first plane and the large cusp tangent columns, so all six elementary digits vanish. The doubled reference offset is then known in the second kernel from the Cartier calculation. Test its digit at depth two, where the padding contributes its six linear columns. Retain the coordinates of the large cusp whose valuation bound is at least two. The deep planes have full binary rank on these rows. For $s=1$ impose the first-kernel condition as well. For $s=2$ only weight one contributes at level two, and for $s\ge3$ the large cusp contributes zero there. The affine systems exclude both cubic places in both Frobenius orbits.
+
+| Degree | Standard, linear test | Standard, quadratic test | Excluded modulo 4 | Excluded modulo 8 | Excluded modulo 16 | Large cusp disks excluded | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 15 | 423 | 21 | 58433 | 866 | 26 | 186 | 59955 |
+| 16 | 486 | 39 | 117441 | 1340 | 47 | 378 | 119731 |
+| 17 | 549 | 66 | 235841 | 1988 | 77 | 762 | 239283 |
+
+The full degree-seventeen census therefore leaves only divisors supported on the three rational cusps and the standard quadratic point. Padding with a rational cusp gives the same conclusion in all lower degrees.
+
+For a separate certificate attaining the upper bound, put
+$$
+ R(T)=\frac{(1+T)^{23}-T^{23}-1}{23T(1+T)(1+T+T^2)} .
+$$
+This is a monic integral polynomial of degree eighteen. All irreducible factors of its reduction have degree six at $q=3$ and degree nine at $q=23$. The verifier checks $T^{q^d}=T\pmod R$ for these pairs $(q,d)$ and also $\gcd(R,T^{q^{d/\ell}}-T)=1$ for each prime $\ell\mid d$. Any monic rational factor must therefore have degree divisible by both six and nine. Thus $R$ is irreducible over $\mathbb Q$. Any root supplies the point $(T:1:-1-T)$ with exact field degree eighteen. Its coordinate ratios cannot both be roots of unity, since $|T|=|1+T|=1$ would give $T^2+T+1=0$. This proves $D(23)=18$ in the computer-assisted argument.
+
 ## Reproduction
 
 With the pinned dependencies from [exponent 19](../nineteen/README.md), run the following in this directory.
 
 ```sh
-../nineteen/.venv/bin/python rank_sieve.py 6 7 8 9 10 11 12 13 14
+../nineteen/.venv/bin/python rank_sieve.py
 ```
 
-The earlier independent degree-two and degree-three checks remain in `quadratic.py` and `cubic.py`. From the pinned `thirteen/lean` environment, run `lake env lean ../../twentythree/QuinticSection.lean` and `lake env lean ../../twentythree/ThreeCusps.lean`. The rank and completeness arguments above combine the algebra, the Python/FLINT computation, and the cited arithmetic results.
+The earlier independent degree-two and degree-three checks remain in `quadratic.py` and `cubic.py`. From the pinned `thirteen/lean` environment, run `lake env lean ../../twentythree/QuinticSection.lean`, `lake env lean ../../twentythree/ThreeCusps.lean`, and `lake env lean ../../twentythree/MomentMinor.lean`. The rank and completeness arguments above combine the algebra, the Python/FLINT computation, and the cited arithmetic results.

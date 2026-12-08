@@ -71,7 +71,7 @@ def support(target, seed_degree):
     """Find a simple principal divisor supported on the target and smaller places."""
     n, a = target
     smaller = smaller_places(seed_degree)
-    terms = monomials(n + 21)
+    terms = monomials(n + 22)
     pivots = {}
     kernel = []
     for i, term in enumerate(terms):

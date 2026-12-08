@@ -9,6 +9,7 @@ from flint import fmpz_poly, nmod_poly
 from local17 import PERMS, chart
 from mod_four import projected_offset
 from quadratic import known_direction
+from refined_moments import check_large_cusp
 from sections import (
     WEIGHTS,
     JetRing,
@@ -18,7 +19,7 @@ from sections import (
     graded_class,
 )
 from short_sections import first_offset, polynomial
-from special_disks import check_large_cusp, check_missing_jet
+from special_disks import check_missing_jet
 from verify17 import basis, remainder
 
 
@@ -59,7 +60,7 @@ def places(n):
 def divisors(degree):
     # The six degree-eleven cusp places are tested separately by their exact
     # logarithm expansions, including rational cusp padding in degree twelve.
-    assert 1 <= degree <= 14
+    assert 1 <= degree <= 17
     pp = sum((places(n) for n in range(1, degree + 1) if n != 11), ())
 
     def visit(left, start):
@@ -126,6 +127,14 @@ def control():
     f, rem = divmod((one + X) ** 23 - X**23 - one, 23 * X * (1 + X) * (1 + X + X**2))
     assert rem == 0 and f.degree() == 18
     co = list(map(int, f.coeffs()))
+    # Independent certificate of the exact degree of this non-torsion point.
+    # All factors have degree six modulo 3 and degree nine modulo 23.
+    for q, d, proper in ((3, 6, (2, 3)), (23, 9, (3,))):
+        t = nmod_poly([0, 1], q)
+        reduction = nmod_poly(co, q)
+        assert pow(t, q**d, reduction) == t
+        for k in proper:
+            assert (pow(t, q**k, reduction) - t).gcd(reduction).degree() == 0
     value = 0
     degree = 0
     for n in (3, 4):
@@ -168,7 +177,7 @@ def quotient_test(cols, value, plane):
 
 
 def check_degree(degree, first, deep):
-    assert 1 <= degree <= 14
+    assert 1 <= degree <= 17
     counts = Counter()
     for D in divisors(degree):
         cols = [c for p, m in D for c in columns(p, m)]
@@ -219,7 +228,7 @@ def check_degree(degree, first, deep):
         counts["excluded degree-eleven cusp with padding"] = 18
     if degree >= 13:
         counts["excluded degree-eleven cusp with padding"] = check_large_cusp(
-            degree, divisors, columns, offset
+            degree, divisors, columns, offset, doubled
         )
     correction = 180 * ((1 << (degree - 10)) - 1) if degree >= 11 else 0
     expected = (1 << (degree + 1)) - 1 - correction
@@ -259,4 +268,6 @@ def check(degrees):
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("The certificate requires Python assertions.")
-    check([int(d) for d in sys.argv[1:]] or [6, 7, 8, 9, 10, 11, 12, 13, 14])
+    check(
+        [int(d) for d in sys.argv[1:]] or [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    )

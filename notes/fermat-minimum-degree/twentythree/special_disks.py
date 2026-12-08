@@ -180,25 +180,3 @@ def check_standard_padding(D, z, columns):
             if not possible:
                 break
         assert not possible, (D, z, depth, possible.bit_count())
-
-
-def check_large_cusp(degree, divisors, columns, offset):
-    assert degree in (13, 14)
-    ff = field(11)
-    z = next(z for z in range(2, 2048) if ff.power(z, 23) == 1)
-    count = 0
-    for D in divisors(degree - 11):
-        for root in (z, ff.power(z, -1)):
-            unusual = [(p, m) for p, m in D if p[0] > 2]
-            if unusual:
-                value = 0
-                for p, m in unusual:
-                    if m % 2:
-                        value ^= offset(p)
-                cs = [c for p, m in D for c in columns(p, m)]
-                cs.extend(tangent(root, 1 << i) for i in range(11))
-                assert remainder(value, basis(tuple(cs) + directions(FIRST)))
-            else:
-                check_standard_padding(D, root, columns)
-            count += 3  # The three images of the large cusp under axis permutation.
-    return count

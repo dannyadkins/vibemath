@@ -22,4 +22,11 @@ checkcase(11,1,1,22);
 checkcase(13,1+13^3,1,2*13^2);
 checkcase(7,2+7^2,2,7);
 if(checkcase(11,1+11^5,1,11^4)!=[1,2,2,2,2,2],error("quadratic boundary case"));
+twoprimes(p) = {
+  my(g=(p-1)/2, a=1+2*p^g, c=(p+1)*p^(g-1), F=1+x^p-(a+c*x)^p);
+  my(atp=checkcase(p,a,1,c), at2=factorpadic(F,2,8));
+  if(atp!=concat([1],vector(g,i,2)),error("quadratic factors at p",p));
+  if(matsize(at2)[1]!=1 || poldegree(at2[1,1])!=p,error("Eisenstein at two",p));
+};
+forprime(p=5,19,twoprimes(p));
 quit
