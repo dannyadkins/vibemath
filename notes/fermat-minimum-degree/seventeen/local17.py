@@ -7,7 +7,7 @@ import numpy as np
 
 # The residue field has its polynomial basis over F_2. The same monic
 # polynomial with coefficients 0,1 defines its unramified lift over Z/2^s.
-MODULI = (0, 2, 7, 11, 19, 37, 67, 131, 283, 515, 1033, 2053, 4179)
+MODULI = (0, 2, 7, 11, 19, 37, 67, 131, 283, 515, 1033, 2053, 4179, 8219, 16427)
 PERMS = tuple(permutations(range(3)))
 
 

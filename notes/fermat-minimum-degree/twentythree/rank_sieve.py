@@ -18,6 +18,7 @@ from sections import (
     graded_class,
 )
 from short_sections import first_offset, polynomial
+from special_disks import check_large_cusp, check_missing_jet
 from verify17 import basis, remainder
 
 
@@ -58,7 +59,7 @@ def places(n):
 def divisors(degree):
     # The six degree-eleven cusp places are tested separately by their exact
     # logarithm expansions, including rational cusp padding in degree twelve.
-    assert 1 <= degree <= 12
+    assert 1 <= degree <= 14
     pp = sum((places(n) for n in range(1, degree + 1) if n != 11), ())
 
     def visit(left, start):
@@ -167,7 +168,7 @@ def quotient_test(cols, value, plane):
 
 
 def check_degree(degree, first, deep):
-    assert 1 <= degree <= 12
+    assert 1 <= degree <= 14
     counts = Counter()
     for D in divisors(degree):
         cols = [c for p, m in D for c in columns(p, m)]
@@ -175,8 +176,11 @@ def check_degree(degree, first, deep):
         unusual = [(p, m) for p, m in D if p[0] > 2]
         if not unusual:
             # Subtract the exact rational lift supported on cusps and T0.
-            assert all(quotient_test(cols, 0, plane)[1] for plane in (first, deep)), D
-            counts["isolated reference"] += 1
+            if all(quotient_test(cols, 0, plane)[1] for plane in (first, deep)):
+                counts["isolated reference"] += 1
+            else:
+                check_missing_jet(D, columns)
+                counts["isolated by second-order obstruction"] += 1
             continue
         value = 0
         for p, m in unusual:
@@ -213,6 +217,10 @@ def check_degree(degree, first, deep):
         check_cusp_orbits()
         check_padded_cusp_orbits()
         counts["excluded degree-eleven cusp with padding"] = 18
+    if degree >= 13:
+        counts["excluded degree-eleven cusp with padding"] = check_large_cusp(
+            degree, divisors, columns, offset
+        )
     correction = 180 * ((1 << (degree - 10)) - 1) if degree >= 11 else 0
     expected = (1 << (degree + 1)) - 1 - correction
     assert sum(counts.values()) == expected
@@ -251,4 +259,4 @@ def check(degrees):
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("The certificate requires Python assertions.")
-    check([int(d) for d in sys.argv[1:]] or [6, 7, 8, 9, 10, 11, 12])
+    check([int(d) for d in sys.argv[1:]] or [6, 7, 8, 9, 10, 11, 12, 13, 14])

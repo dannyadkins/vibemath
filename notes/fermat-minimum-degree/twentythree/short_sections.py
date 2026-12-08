@@ -52,10 +52,25 @@ def value(n, a, term):
     )
 
 
+@cache
+def smaller_places(seed_degree):
+    return tuple((d, t) for d in range(2, seed_degree + 1) for t in parameters(d))
+
+
+@cache
+def packed_values(seed_degree, term):
+    """Place each value in a separate byte for simultaneous binary addition."""
+    assert seed_degree <= 8
+    return sum(
+        value(d, t, term) << (8 * i)
+        for i, (d, t) in enumerate(smaller_places(seed_degree))
+    )
+
+
 def support(target, seed_degree):
     """Find a simple principal divisor supported on the target and smaller places."""
     n, a = target
-    smaller = [(d, t) for d in range(2, seed_degree + 1) for t in parameters(d)]
+    smaller = smaller_places(seed_degree)
     terms = monomials(n + 21)
     pivots = {}
     kernel = []
@@ -70,22 +85,31 @@ def support(target, seed_degree):
         else:
             kernel.append(rep)
     # Each new kernel vector is the highest set bit of every new relation.
-    old = [0]
+    ones = sum(1 << (8 * i) for i in range(len(smaller)))
+    low_bits, high_bits = 127 * ones, 128 * ones
+    old = [(0, 0)]
     for gen in kernel:
-        new = [m ^ gen for m in old]
-        for mask in new:
-            chosen = tuple(t for i, t in enumerate(terms) if (mask >> i) & 1)
-            bound = chosen[-1][0]
+        gen_values = reduce(
+            xor,
+            (
+                packed_values(seed_degree, t)
+                for i, t in enumerate(terms)
+                if (gen >> i) & 1
+            ),
+        )
+        new = [(m ^ gen, v ^ gen_values) for m, v in old]
+        bound = terms[gen.bit_length() - 1][0]
+        for mask, v in new:
+            # A nonzero low seven-bit digit carries into bit seven on adding
+            # 127. No byte can overflow into its neighbour.
+            zeros = ~(((v & low_bits) + low_bits) | v) & high_bits
             points = [target]
-            for d, t in smaller:
-                if d > bound - n:
-                    break
-                total = 0
-                for term in chosen:
-                    total ^= value(d, t, term)
-                if total == 0:
-                    points.append((d, t))
+            while zeros:
+                bit = zeros & -zeros
+                points.append(smaller[(bit.bit_length() - 1) // 8])
+                zeros ^= bit
             if sum(d for d, t in points) == bound:
+                chosen = tuple(t for i, t in enumerate(terms) if (mask >> i) & 1)
                 return chosen, tuple(points)
         old.extend(new)
     return None
@@ -134,16 +158,35 @@ def base_offsets():
     terms = monomials(31)
     # Each mask selects terms in increasing order of pole degree.
     witnesses = (
-        0x3, 0x7, 0xD, 0x15, 0xFD, 0x36D, 0x3C5, 0x797,
-        0xA43, 0x24CD, 0x1A381, 0x1057D, 0x36105, 0x347CB,
-        0x3C15D, 0x54FA1, 0x585A3, 0x4AFBF, 0x4A4D5, 0x1EC277, 0x1DC69B,
+        0x3,
+        0x7,
+        0xD,
+        0x15,
+        0xFD,
+        0x36D,
+        0x3C5,
+        0x797,
+        0xA43,
+        0x24CD,
+        0x1A381,
+        0x1057D,
+        0x36105,
+        0x347CB,
+        0x3C15D,
+        0x54FA1,
+        0x585A3,
+        0x4AFBF,
+        0x4A4D5,
+        0x1EC277,
+        0x1DC69B,
     )
     pivots = {}
     for mask in witnesses:
         assert 0 < mask < 1 << len(terms)
         chosen = tuple(t for j, t in enumerate(terms) if (mask >> j) & 1)
         zeros = [
-            i for i, p in enumerate(places)
+            i
+            for i, p in enumerate(places)
             if reduce(xor, (value(*p, t) for t in chosen)) == 0
         ]
         assert sum(places[i][0] for i in zeros) == chosen[-1][0]

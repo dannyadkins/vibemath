@@ -1,6 +1,6 @@
 # Low-degree points at Fermat exponent 23
 
-The genus-eleven quotient $H:v^{23}=t(1-t)^3$ has Mordell–Weil rank exactly two over $\mathbb Q$. The two explicit classes below determine the binary congruence conditions used by all six permutations of the Fermat coordinates. Every rational effective divisor of degree at most twelve on $F_{23}$ is supported on its three rational cusps and the single quadratic point $T_0$ represented by $(\omega:\omega^2:1)$, where $\omega^2+\omega+1=0$. This proves $13\le D(23)\le18$ in the computer-assisted argument. It uses the published quotient rank bound and is independent of a uniform $abc$ hypothesis. Independent mathematical review is outstanding.
+The genus-eleven quotient $H:v^{23}=t(1-t)^3$ has Mordell–Weil rank exactly two over $\mathbb Q$. The two explicit classes below determine the binary congruence conditions used by all six permutations of the Fermat coordinates. Every rational effective divisor of degree at most fourteen on $F_{23}$ is supported on its three rational cusps and the single quadratic point $T_0$ represented by $(\omega:\omega^2:1)$, where $\omega^2+\omega+1=0$. This proves $15\le D(23)\le18$ in the computer-assisted argument. It uses the published quotient rank bound and is independent of a uniform $abc$ hypothesis. Independent mathematical review is outstanding.
 
 ## A rational logarithm direction
 
@@ -130,12 +130,45 @@ It suffices to test $1\le s,t\le252$ for all positive *integer* depths. Fix ever
 
 The two disks requiring modulus sixteen consist of four copies of a cubic residue place. Their first two displacement digits must both be zero by column independence. In the next system the reference term is the first digit of the doubled class after one more doubling. For $1+4h$, squaring gives $1+8h$ modulo sixteen, so this digit is unchanged. The resulting two affine systems are inconsistent. The degree-twelve total also follows from the zeta count $8191-180(4-1)$. Adding rational cusps embeds each smaller effective divisor into the tested degrees.
 
+## A missing tangent coefficient in degrees thirteen and fourteen
+
+A rational cusp with multiplicity at least thirteen has no linear coefficient for the thirteenth signed elementary displacement $c_{13}$ in any of the 66 forms. To see this, let $x$ vanish at the cusp and solve for the other affine coordinate. Up to a constant unit, a weight $(a,b,23-a-b)$ has the expansion
+$$
+ x^{a-1}(1+x^{23})^{(b-23)/23}\,dx .
+$$
+Write $A_l$ for the vector of coefficients of $x^{l-1}dx$ in all the forms, including the actual chart units. The list of weights has no $a=13$. The verifier checks that, after removing the zero column, the other jets of the full divisor are independent modulo both rank planes. Consequently if the first nonzero joint elementary displacement has depth $s$, it occurs only in $c_{13}$ at that depth. Every other coefficient belongs to $2^{s+1}\mathbb Z_2$ (or its unramified analogue).
+
+Choose an integral linear combination of the 66 forms annihilating the six rational logarithm spaces and *all* first-order jets. This includes the jets at any other support point. To choose its reduction one may take any binary functional annihilating those columns and the deep plane. Indeed the nonzero columns together with integral bases of the six logarithm spaces are independent modulo two. They extend to an integral basis over $\mathbb Z_2$, so the functional lifts with the stated exact annihilations.
+
+For roots of $1+\sum c_j T^j=\prod(1-x_rT)$, the sum of primitives pairs the coefficients of the differential with $-\log(1+\sum c_j T^j)$. In total degree two the pure $c_{13}^2$ term pairs with $A_{26}/2$. Every contributing weight has $a=3$ and $b-23$ even, so $A_{26}$ is even. Its half reduces in each such row to $(b-23)/2\bmod2$. Mixed quadratic terms have integral coefficient and contain a further factor of two. Squares of other elementary coefficients have valuation at least $2s+1$ after division by two. Terms of total degree three have valuation at least $3s$. Terms of degree $k\ge5$ have valuation at least $ks-v_2(k)>2s$. The only further possible digit at depth $2s$ is the pure fourth power when $s=1$, contributing $A_{52}$ modulo two. Only $a=6$ occurs there, with coefficient $\binom{(b-23)/23}{2}$. Constant signs and odd units do not affect these binary digits. The verifier finds both $A_{26}/2$ and $A_{26}/2+A_{52}$ outside the span of the deep plane and the first-order jets modulo two. Choose the lifted annihilator separating the relevant vector. Its integral has a nonzero digit at depth $2s$, contradicting rationality. This isolates all three singular standard disks in degree thirteen and all nine in degree fourteen. [Higher-order verifier](special_disks.py)
+
+## The eleven-point cusp with two or three additional points
+
+Place the large cusp orbit on $x=0$ by symmetry, and write its free coordinate as $2^s u$ as above. An undeformed cusp cluster is globally impossible in the degrees considered. In a standard padding disk the exact reference padding has rational support as a divisor. Before depth $s$, the large cluster has zero Picard displacement, and the standard padding columns are independent modulo the rank planes. Thus every signed elementary coefficient in the padding is divisible by $2^s$. At depth $s$, allow the eleven binary components of $u$ as unknowns. Their Picard columns are the traces at weight one, since this is the first variation of the divisor. Use the first plane for $s=1$ and the deep plane thereafter. A padding column independent of all other columns and the plane forces that bit to vanish. When every bit of a coefficient vanishes write $\epsilon_j=1$, and otherwise put $\epsilon_j=0$. The resulting bound is $v_2(c_j)\ge s+\epsilon_j$.
+
+For a cluster of multiplicity $m$ let $M_l=\sum x_r^l/l$, with $x_r$ the free-coordinate displacements from its center. In the expansion of the negative formal logarithm above, a monomial of length $k$ contributing to $M_l$ has valuation at least
+$$
+ ks+\sum_{t=1}^k\epsilon_{j_t}-v_2(k),\qquad \sum j_t=l,\quad 1\le j_t\le m .
+$$
+The verifier takes the minimum over all compositions, using dynamic programming. Over the unramified quadratic center use both trace components of each $M_l$. At a rational cusp only the weights $a\equiv l\pmod{23}$ with $a\le l$ contribute to the column of $M_l$. The entries are signed unit multiples of $\binom{(b-23)/23}{(l-a)/23}$. The verifier divides this vector on the retained rows by its common power of two and adds that valuation to the bound for $M_l$.
+
+At each level $h=is-v_2(i)\le7s$ from the large cluster, retain the coordinates with valuation bound at least $h$. Their binary digit at $h$ is the known trace when equality holds, and zero otherwise. On these coordinates allow the six rational logarithm planes, and every padding moment column whose bound is at most $h$. If the reduced columns are independent they span a saturated lattice. In particular, any linear combination over $\mathbb Q_2$ that is divisible by $2^h$ in all retained coordinates has its digit at $h$ in this binary span. This remains valid modulo terms of valuation greater than $h$, by completing the columns to an integral basis. A dependent system supplies no test at that level. Intersect the resulting requirements on $\bar u$ over the tested levels. The verifier excludes all 2047 units for each orbit and each standard padding disk.
+
+For $m\le3$, moments with $l>16m$ have valuation greater than $7s$. Indeed the roots have valuation at least $s/m$ by their monic equation, and $l/m-\log_2 l>7$ for $l>16m$, as follows from monotonicity in this range. For the other moments $l,k\le48$. The computed bounds are minima of affine functions $ks+e-v_2(k)$ with $0\le e\le k$. Each retained cusp coefficient adds at most five to the intercept, since only binomial indices zero, one or two occur and $1\le b\le21$. All slopes in the comparisons are integers and all intercepts lie between $-5$ and $53$. Thus the orderings at $s=65$ persist for every larger integer $s$. The finite test covers depths one through 65. For the nonstandard cubic padding places in degree fourteen, the first Picard offset alone lies outside the span even after admitting all eleven tangent digits of the large cluster.
+
+| Degree | Standard, linear test | Standard, quadratic test | Excluded modulo 4 | Excluded modulo 8 | Excluded modulo 16 | Large cusp disks excluded | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 13 | 305 | 3 | 14417 | 350 | 6 | 42 | 15123 |
+| 14 | 363 | 9 | 29025 | 566 | 14 | 90 | 30067 |
+
+The final cusp column counts six choices of the large orbit and respectively seven or fifteen degree-two or degree-three residue divisors for the padding. The total in each row agrees independently with the zeta count above.
+
 ## Reproduction
 
 With the pinned dependencies from [exponent 19](../nineteen/README.md), run the following in this directory.
 
 ```sh
-../nineteen/.venv/bin/python rank_sieve.py 6 7 8 9 10 11 12
+../nineteen/.venv/bin/python rank_sieve.py 6 7 8 9 10 11 12 13 14
 ```
 
 The earlier independent degree-two and degree-three checks remain in `quadratic.py` and `cubic.py`. From the pinned `thirteen/lean` environment, run `lake env lean ../../twentythree/QuinticSection.lean` and `lake env lean ../../twentythree/ThreeCusps.lean`. The rank and completeness arguments above combine the algebra, the Python/FLINT computation, and the cited arithmetic results.
