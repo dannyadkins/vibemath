@@ -1,0 +1,218 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.91in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}
+\newcommand{\Disc}{\operatorname{Disc}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Eventual irreducibility of the nontrivial part\\
+of every rational line section of a Fermat curve}\par\smallskip
+{\small Conditional proof draft}
+\end{center}
+
+\begin{theorem}\label{main}
+Assume the two all-fields bounds in Alp\"oge's stated relative $abc$.
+For every sufficiently large prime $p$ and every rational line through
+a non-torsion point on $X^p+Y^p+Z^p=0$, the non-torsion part of the
+intersection is a single reduced closed point over $\Q$.
+On $X+Y+Z=0$ its degree is $p-5$ for $p\equiv5\pmod6$, and $p-7$
+for $p\equiv1\pmod6$. On every other such line its degree is $p$ or $p-1$.
+\end{theorem}
+In particular the Cauchy--Liouville--Mirimanoff residual polynomial
+is irreducible for every sufficiently large prime exponent.
+The threshold is uniform in the line. The general minimum field degree
+also involves points whose conjugates do not lie on a rational line.
+No numerical threshold is obtained here.
+
+\paragraph{The two inputs.}
+For a degree-$d$ number field $K$ put $\Delta_K=\log|\Disc K|/d$.
+Write $\operatorname{rad}_K(z)$ for the normalized log sum of norms of
+primes supporting $z$ or $1-z$. The slope-two bound with coefficients
+tending to $2$ is used in the companion
+\emph{A half-exponent lower bound for degrees on Fermat curves}.
+The second bound is that for each $\epsilon=1/(t+1)$ there are constants
+$B,C,E$ depending only on $t$ such that
+\begin{equation}\label{one}
+ h(z)\le(1+\epsilon)\operatorname{rad}_K(z)
+      +B\Delta_K+C(1+\log d)^E\qquad(z\ne0,1).
+\end{equation}
+The distinction between the radical and discriminant coefficients matters
+here. We apply \eqref{one} only in splitting fields of explicit binomials.
+
+\paragraph{What a counterexample would require.}
+Use affine coordinates $x=X/(-Z),y=Y/(-Z)$; write the line $ax+by=c$
+with primitive integral coefficients, and put $V=(a^2+b^2+c^2)^{1/2}$.
+Pass to a sequence of counterexamples with $p\to\infty$. By the companion
+half-exponent theorem there must be two non-torsion factors $f_1,f_2$
+each of degree $d_i/p\to1/2$, counted with multiplicity. That proof
+gives more: on a sequence with $V\to\infty$ one has
+$\eta_i/\log V\to1$, with $\eta_i$ the projective point heights.
+For a fixed line only $L\colon x+y=1$ can be a counterexample, and
+there $h(x_i)\to A$, where
+\[
+  A=\frac1{2\pi}\int_0^{2\pi}\log^+|1+e^{i\theta}|\,d\theta>0 .
+\]
+These assertions follow from equality in the two-term height budget. The
+line argument there uses the two discriminant estimates, the slope-two
+bound and the elementary reduction obstruction for fixed lines.
+Let $\mathcal D$ be the sum of $\log|\Disc f|$ over the distinct
+non-torsion irreducible factors. For a moving line take the discriminant
+of the primitive binary form in a saturated integral lattice basis.
+For $L$ take monic univariate residual factors.
+The discriminant upper bounds in Lemmas 2 and 3 of the companion apply
+to the polynomial discriminants themselves: the moving-line estimate
+bounds the scaled Vandermonde product, and the fixed-line estimate bounds
+the unscaled Vandermonde product of monic factors. Consequently
+\begin{equation}\label{upper}
+ \limsup\frac{\mathcal D}{p^2\log V}\le\tfrac12\quad(V\to\infty),
+ \qquad
+ \limsup\frac{\mathcal D}{p^2A}\le\tfrac12\quad(\ell=L).
+\end{equation}
+Counting a repeated factor only once can only decrease these bounds.
+
+\section*{Simple critical values force ramification inside a factor}
+A line with a zero coefficient either contains only cusps or, after a
+coordinate permutation, fixes a rational nonzero coordinate $x$.
+The remaining equation $y^p=1-x^p\ne0$ is irreducible by the
+prime-exponent binomial criterion and Fermat's last theorem over $\Q$.
+We can therefore assume $abc\ne0$, where here $a,b,c$ are the line
+coefficients. Put $n=p-1$. In a common field
+$K=\Q(\mu_n,a^{1/n},b^{1/n},c^{1/n})$ choose $n$th roots
+$A_0,B_0,C_0$ of $a^p,b^p,c^p$, respectively. For $\zeta\in\mu_n$ set
+\[
+ t_\zeta=(\zeta A_0+B_0)/C_0,\qquad w_\zeta=t_\zeta^n.
+\]
+The field is Galois, of degree at most $n^4$, and ramifies only at primes
+dividing $nabc$. Its log root discriminant is $O(\log p+\log V)$.
+Indeed the local different bound $v_{\mathfrak q}(\mathfrak D)\le
+e-1+e v_q(e)$ bounds the normalized global contribution at $q$ by
+$(1+v_q([K:\Q]))\log q$, using that $e\mid[K:\Q]$ in a Galois field.
+Summation gives the claim.
+
+Let $S$ consist of primes over the rational divisors of $6pnabc$.
+For $w_\zeta\ne0,1$ let $J_\zeta$ be the sum of
+$\log N\mathfrak q/[K:\Q]$ over $\mathfrak q\notin S$ with
+$v_{\mathfrak q}(w_\zeta-1)=1$ (integral normalized valuations).
+Set $J_\zeta=0$ when $w_\zeta=0,1$.
+\begin{lemma}\label{local}
+$\mathcal D\ge\sum_{\zeta\in\mu_n}J_\zeta$.
+\end{lemma}
+\begin{proof}
+Work at a rational $q\nmid6pnabc$ over the completed maximal unramified
+extension of $\Q_q$. The parameters $u$ with $u^n=a/b$ are distinct
+units modulo $q$. The $n$ expressions $b(au+b)^n/c^p$ are exactly the
+$w_\zeta$, indexed by $u$ (choose $u=\zeta A_0b/(aB_0)$).
+If $w_\zeta\equiv1$, then $au+b$ is a unit. Put
+$y_0=c/(au+b)$, $x_0=u y_0$. These are units and $x_0$ is a critical point of
+\[
+ F(x)=x^p+((c-ax)/b)^p-1.
+\]
+Indeed $F'=p(x^n-(a/b)y^n)$; its zero at $x_0$ is simple modulo $q$
+because $x/y$ is a local parameter there and $q\nmid pnabc$.
+Moreover $F(x_0)=w_\zeta^{-1}-1$. Distinct such $u$ give distinct
+reductions of $x_0$ by the same fractional linear transformation.
+
+If $v(w_\zeta-1)=1$, then in $T=x-x_0$ the local equation has
+reduction of order two and constant coefficient of valuation one.
+Weierstrass preparation isolates a monic quadratic with both lower
+coefficients divisible by $q$, and constant coefficient of valuation
+one. It is Eisenstein. Both roots therefore belong to the same rational
+irreducible factor, and their difference has valuation exactly $1/2$
+by the quadratic discriminant formula ($q$ odd). Neither is a cusp.
+A nonstandard torsion point has degree at least $2(p-1)>p$, and the two
+standard torsion points are defined over $\Q(\mu_6)$, unramified at $q$.
+Thus this disk contributes at least one to $v_q(\Disc f)$ for a non-torsion
+factor. For clarity, a primitive binary factor splits over the algebraic
+closure of $\Q_q$ into determinants of primitive integral root vectors,
+times a unit by Gauss's lemma. Its discriminant valuation is twice the
+sum of all pairwise determinant valuations; every term is nonnegative.
+The local affine parameter above is related to a saturated integral
+parameter by a change of basis in $\mathrm{GL}_2(\Z_q)$, since $a,b,c$
+are $q$-units. The degree-two disk gives the asserted unit of valuation
+even when other roots are at infinity. Distinct disks add.
+
+For a fixed prime of $K$ over $q$, this counts distinct geometric disks.
+Galois automorphisms permute the parameters and preserve their valuation
+tests, so the count is independent of that prime. Since $q$ is unramified,
+summing its residue degrees over primes of $K$ gives $[K:\Q]$. This
+is exactly the normalization in $\sum J_\zeta$.
+\end{proof}
+
+\section*{A lower bound for the sum of simple valuations}
+Let $R$ count with normalized log weights the primes outside $S$ with
+$v(w-1)>0$, and let $M$ count them with valuation multiplicities, for
+$w=t^n\ne0,1$. Then $J\ge2R-M$, with $M\le h(w-1)\le h(w)+\log2$
+by the product formula. The support of $w$ has weight at most $2h(t)$.
+Removing $S$ costs at most $\log|6pnabc|$. Applying \eqref{one} yields,
+uniformly in the line and $\zeta$,
+\begin{equation}\label{squarefree}
+ J_\zeta\ge\left(\frac2{1+\epsilon}-1\right)n h(t_\zeta)
+ -O_\epsilon\bigl(\log V+(1+\log p)^{E'}\bigr).
+\end{equation}
+Here $E'$ depends only on $\epsilon$. We used
+$h(t_\zeta)\le (p/n)\log\max(|a|,|b|,|c|)+\log2$ by the projective height
+inequality for a sum. If $w=0,1$ then $h(t)=0$, so \eqref{squarefree}
+still holds with our convention for $J$.
+
+\begin{lemma}\label{height}
+For $M_0=\max(|a|,|b|,|c|)$ one has
+\[
+ \sum_{\zeta\in\mu_n}h(t_\zeta)
+ \ \ge\ (n-1)\bigl((p/n)\log M_0-\log2\bigr).
+\]
+On $a=b=c=1$ the sum is $n(A+o(1))$.
+\end{lemma}
+\begin{proof}
+At a place $v$, use absolute values extending the usual rational ones.
+Let $M_v$ be the largest absolute value of the three coefficients.
+If it equals $|A_0|_v$, choose
+$\zeta_0$ minimizing $|\zeta A_0+B_0|_v$. For $\zeta\ne\zeta_0$ this
+gives, by the triangle inequality,
+\[
+   |\zeta A_0+B_0|_v\ge |A_0|_v|\zeta-\zeta_0|_v/k_v ,
+\]
+where
+$k_v=2$ at infinity and $1$ at finite places.
+For $M_v=|B_0|_v$ interchange $A_0,B_0$ and invert the roots of unity.
+The product of the $n-1$ root separations is $|n|_v$ by differentiation. Thus
+\[
+ \prod_{\zeta}\max(|C_0|_v,|\zeta A_0+B_0|_v)
+ \ge |C_0|_v M_v^{n-1}|n|_v/k_v^{n-1}.
+\]
+For $M_v=|C_0|_v$ this holds directly. Sum logs over places with the usual
+weights; the $n$ and $C_0$ terms vanish by the product formula.
+Use $h([A_0:B_0:C_0])=(p/n)\log M_0$ by primitivity.
+On $L$ choose all three roots equal to one. The $1+\zeta$ are integral
+and Galois permutes them, so the sum of their heights is the sum of
+$\log^+|1+\zeta|$ around the unit circle. The Riemann sums converge.
+\end{proof}
+
+\paragraph{Proof of Theorem~\ref{main}.}
+Add \eqref{squarefree} and use Lemmas~\ref{local} and~\ref{height}.
+For $V\to\infty$, divide by $p^2\log V$, using
+$\log M_0=\log V+O(1)$. On $L$, divide by $p^2 A$.
+In either case the normalized total error tends to zero for fixed
+$\epsilon$, and the liminf of the normalized $\mathcal D$ is at least
+$2/(1+\epsilon)-1$. Taking, for example, $\epsilon=1/4$ already gives
+$3/5>1/2$, contradicting \eqref{upper}. A repeated non-torsion factor
+would also yield two factors counted with multiplicity, so the residual
+point is reduced. On $L$ the trivial part has the three rational cusps
+and the two primitive-sixth-root points with multiplicity $b=1$ or $2$,
+as follows by differentiation. Off $L$ at most one rational cusp lies
+on a line, because any two span $L$. The tangent at a rational cusp
+contains only that cusp. A nonrational cusp spans a coordinate line
+with its conjugates. This proves the two degree assertions.\hfill$\square$
+
+\smallskip\noindent\small
+\textbf{Context.} P. Tzermias,
+\href{https://doi.org/10.4153/CMB-2007-030-7}{\emph{On Cauchy--Liouville--Mirimanoff polynomials}}
+and \href{https://doi.org/10.7169/facm/2012.46.1.2}{Part II}.
+P. Nanninga, \href{https://openresearch-repository.anu.edu.au/bitstreams/858747a8-a489-4738-b8b8-aa6879b57521/download}{\emph{On Cauchy--Mirimanoff and related polynomials}}, Chapter 4 and Appendix B,
+verifies the prime exponents below $10{,}000$. The present argument uses
+the two stated all-fields $abc$ hypotheses and is asymptotic.
+The arithmetic and analytic steps are manuscript arguments pending
+independent review. The companion Lean files check the limiting budget
+and selected algebraic identities.
+\end{document}

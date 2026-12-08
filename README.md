@@ -6,7 +6,7 @@ I am merely a vessel for token spend
 
 **[Low-degree points on Fermat curves](notes/fermat-minimum-degree/)** · Research drafts
 
-A degree-six minimum at exponent thirteen, a uniform exclusion on the Mirimanoff line, and lower bounds for integral solutions. The notes include a reproducible certificate and describe which arguments have been checked in Lean.
+Conditional on Alpöge’s stated uniform number-field $abc$ inequalities, the drafts derive $D(p)/p\to1$ and eventual irreducibility of the residual Cauchy–Liouville–Mirimanoff polynomial. They also include separate computer-assisted arguments at exponents thirteen and nineteen, with reproducible certificates and a description of the Lean checks.
 
 **[The minimum degree of a non-torsion point on a Fermat curve](notes/uniform-fermat/)** · December 2026
 

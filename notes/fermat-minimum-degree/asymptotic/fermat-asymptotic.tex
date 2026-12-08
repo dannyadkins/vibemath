@@ -1,0 +1,233 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\Disc}{\operatorname{Disc}}\newcommand{\covol}{\operatorname{covol}}
+\begin{document}
+\begin{center}
+{\Large\bfseries The asymptotic minimum degree on prime Fermat curves}\par\smallskip
+{\small Conditional proof draft}
+\end{center}
+For prime $p$, let $D(p)$ be the smallest $[\Q(x,y):\Q]$ among solutions
+of $x^p+y^p=1$ with $xy\ne0$ and at least one coordinate of infinite
+multiplicative order.
+\begin{theorem}\label{main}
+Assume the two all-fields inequalities in Alp\"oge's stated relative $abc$.
+Then $D(p)/p\to1$ along the primes. For every sufficiently large $p$, a
+non-torsion point off $x+y=1$ of degree at most $p-2$, if one exists,
+lies on a unique rationally defined irreducible plane conic. Its degree is $p-o(p)$ along any such sequence.
+\end{theorem}
+The residual Mirimanoff polynomial on $x+y=1$ has degree $p-5$ or $p-7$ according as $p$ is
+$5$ or $1$ modulo six. Its roots attain that degree at large $p$ by the
+companion line-irreducibility theorem. The theorem here gives the leading
+term for the minimum on the entire curve. It leaves an additive gap in
+the possible conic case. Debarre and Klassen asked whether all points of
+degree at most $p-2$ lie on the distinguished line; see
+P. Tzermias, \href{https://www.impan.pl/shop/en/publication/transaction/download/product/83103}{\emph{Parametrization of low-degree points on a Fermat curve}}, introduction.
+
+\paragraph{Inputs.} Write $\eta=h([1:x:y])$ and $\Delta_K=\log|\Disc K|/d$,
+where $d=[K:\Q]$ and $K=\Q(x,y)$. The companion degree-reduction note,
+Theorems 1, 2 and 4, gives $p\mid d$ in multiplicative rank one, a
+uniform lower bound $d\ge(1/4-o(1))p$ in either non-torsion rank, and a
+rational plane curve of degree at most four through every point with $d<p$
+for all sufficiently large $p$. It also gives, for fixed $s=2+1/(t+1)$,
+\begin{equation}\label{abc}
+ p\eta\le s\Delta_K+4s\eta+C_t(1+\log d)^E+\log2 .
+\end{equation}
+This is the slope-two part of the stated $abc$ bound on $x^p$. The radical
+is at most $4\eta$, and $h(x)\le\eta\le h(x)+(\log2)/p$. The second,
+near-one radical bound is used in the companion line-irreducibility theorem.
+In rank two the two-variable Amoroso--David bound gives $\eta\gg d^{-3/4}$.
+
+\section*{A discriminant estimate using the relations between monomials}
+Let $F\in\Z[X,Y,Z]$ be a primitive, rationally irreducible homogeneous
+equation of degree $e$, distinct from the coordinate lines. Write
+$m=m(F)$ for its logarithmic Mahler measure, equivalently that of
+$F(X,Y,1)$. We use the affine model with $Z=1$; changing signs of
+coordinates leaves this measure unchanged.
+
+\begin{lemma}\label{det}
+For an affine closed point of degree $d$ on $F=0$, as $d\to\infty$ with
+$e$ fixed, one has uniformly in $F$ and the point
+\[
+ \Delta_K\le (2d/e+O_e(1))\eta
+             -(d/e^2+O_e(1))m+O_e(\log d).
+\]
+\end{lemma}
+\begin{proof}
+Put $j=\lfloor(d-1)/e\rfloor$. By B\'ezout, every rational polynomial of
+degree at most $j$ vanishing on the orbit is a multiple of $F(X,Y,1)$:
+a common geometric component with a rational polynomial would bring
+all conjugate components of the irreducible rational equation.
+Consequently the kernel on this monomial space is the space of multiples of
+$F$ by polynomials of degree at most $j-e$.
+Extend the list of degree-at-most-$j$ monomials to a spanning list for
+$K$ by adjoining only monomials independent modulo the previous image,
+of degree at most $J=d/e+O_e(1)$. To see these suffice, take an independent
+rational equation of degree $k=\lceil d/e\rceil+e$ through the orbit
+by counting dimensions modulo $F$. Its intersection with $F$ is a plane
+complete intersection, on which forms of degree $e+k-2$ span all sections
+by the Koszul resolution. Restriction surjects to the finite orbit, and
+trivialization by its nonzero last coordinate gives the claim.
+In the enlarged list of $N=O_e(d^2)$ monomials the integral kernel
+$\Lambda$ therefore has basis $F X^iY^l$, $i+l\le j-e$, with zero
+adjoined entries. This uses Gauss's lemma and the primitivity of $F$.
+
+Its Euclidean covolume is at least $\exp(Lm)$ for
+$L=\binom{j-e+2}{2}=d^2/(2e^2)+O_e(d)$.
+Indeed order the multipliers lexicographically and apply Gram--Schmidt.
+Each residual vector has the coefficient norm of $FQ$ where $Q$ has
+leading monomial of coefficient one. Iterated Jensen in lexicographic
+variable order gives $m(Q)\ge0$, even for real coefficients. Parseval
+and Jensen give $\|FQ\|_2\ge\exp m(FQ)\ge\exp m$. Multiply all $L$
+orthogonal lengths.
+
+Let $T$ be the $d$-by-$N$ matrix evaluating these monomials at all
+embeddings. Use real Minkowski coordinates with both real and imaginary
+parts scaled by $\sqrt2$ on a complex pair, unitarily equivalent to the
+full complex embedding matrix. The image lattice $T\Z^N$ has covolume
+$\sqrt{\det(TT^*)}/\covol(\Lambda)$: the projection of $\Z^N$ to the
+orthogonal complement of a primitive sublattice has covolume reciprocal
+to that of the sublattice. This last identity follows by completing an
+integral kernel basis to a unimodular basis and taking Euclidean volumes.
+The image lies in the fractional ideal $I$ generated by the monomial
+values, so its covolume is at least $|\Disc K|^{1/2}N(I)$ in these
+coordinates. Hadamard bounds the matrix numerator by
+$N^{d/2}\prod_\sigma\max(1,|x^\sigma|,|y^\sigma|)^J$. The finite
+height contribution times $dJ$ bounds $-\log N(I)$, since all monomials
+have degree at most $J$ and include $1$. We obtain
+$\Delta_K\le 2J\eta-2Lm/d+\log N$, as asserted.
+\end{proof}
+
+\section*{The height and mass of the complete intersection}
+Canonical arithmetic B\'ezout in the standard projective embedding gives
+\begin{equation}\label{budget}
+ \sum_{P\in C\cdot F_p} d_P\eta_P \le p m+e\log3 ,
+\end{equation}
+where $C$ is the curve defined by $F$, the sum uses closed points with
+intersection multiplicities, and $C$ does not contain the Fermat curve.
+Indeed the canonical height of a primitive hypersurface is its logarithmic
+Mahler measure and the Fermat equation has sup norm at most three on
+the unit torus. This is the one-projective-space case of D'Andrea--Krick--Sombra,
+Theorem 2.58. The canonical height of a closed point is its absolute
+projective height times its degree in this cycle convention.
+
+Take a sequence of potential minimizers with $d<p$ and choose a least-degree
+rational equation $F$, irreducible over $\Q$ by transitivity. Pass to a fixed
+$e\le4$. If $m=0$, \eqref{budget} gives $d\eta\le e\log3$, impossible
+for large $d$: the point has rank two and $d\eta\gg d^{1/4}$.
+Otherwise $m$ is bounded below by a positive constant depending only on $e$.
+Indeed the coefficients are bounded by $2^{2e}\exp m$ by the usual
+iterated univariate coefficient--Mahler inequalities on the dehomogenization.
+There are finitely many primitive integer polynomials with $m\le1$.
+
+We treat $e\ge2$. The trivial intersections consume $O_e(1)$ geometric
+degree uniformly in $C,p$. A coordinate line cuts at most $e$ geometric
+cusps on $C$. At a Fermat cusp the tangent has contact $p$; in coordinates
+with that tangent as first local coordinate, the smooth Fermat branch
+agrees with its tangent modulo the $p$th power of a local parameter.
+A degree-$e$ equation restricts nontrivially to the tangent with order
+at most $e$. For $p>e$ this bounds the local intersection at the cusp.
+For torsion points, $x^p$ and $y^p$ are primitive sixth roots. Any coordinate
+outside $\mu_6$ then has order $6p$, so degree at least $2(p-1)$.
+Lemma~\ref{det} with $\eta=0$ excludes such a point for $m$ bounded below
+and $p$ large. For the two standard torsion points use the following uniform
+contact bound, valid at every point of the coordinate torus.
+
+Set $N_e=\binom{e+2}2$. In the function field of $x^p+y^p=1$ let
+$T=x^p$ and use the derivation $D=xy^p\,d/dx$. The $N_e$ monomials
+$M=x^iy^j$, $i+j\le e<p$, are linearly independent over $\mathbb C$
+by irreducibility of the Fermat equation. They satisfy
+\[
+ D(M)=(i-(i+j)T)M,\qquad D(T)=pT(1-T).
+\]
+It follows by induction that $D^k M/M$ is a polynomial in $T$ of degree
+at most $k$. The Wronskian of these monomials is nonzero by the
+characteristic-zero Wronskian criterion (the constant field is $\mathbb C$).
+After division by their product it is a polynomial in $T$ of degree at
+most $\binom{N_e}2$. On the torus $T$ is an unramified parameter, and
+$D$ is a unit multiple of local differentiation. Replacing a column of
+the Wronskian by a linear combination having nonzero coefficient in that
+column changes the determinant by a nonzero constant. A combination vanishing
+to order $k\ge N_e-1$ thus forces Wronskian order at least $k-N_e+1$.
+This bounds all contact orders by $\binom{N_e}2+N_e-1$.
+
+\section*{Limits}
+By geometric B\'ezout and the preceding estimates the non-torsion orbits
+in $C\cdot F_p$, counted with multiplicity, have total degree $ep-O_e(1)$.
+Every such orbit has degree at least $(1/4-o(1))p$ by the initial uniform
+bound, so their number is bounded. Set
+\[
+   r_i=d_i/(ep),\qquad H_i=e\eta_i/m .
+\]
+Equation \eqref{budget} gives $\sum_i r_iH_i\le1+o(1)$.
+The $r_i$ are bounded away from zero, hence all $H_i$ are bounded.
+After taking subsequences with fixed number of terms we denote the limits
+by the same letters. Then $\sum_i r_i=1$, $H_i\ge0$ and $\sum_i r_iH_i\le1$.
+Use Lemma~\ref{det} in \eqref{abc}, divide by $pm/e$, and first take
+limits for fixed $s$. The result is $H_i\le sr_i(2H_i-1)$. All errors
+vanish uniformly since $m$ is bounded below, $e$ is fixed, $d_i\asymp_e p$
+and the normalized heights are bounded. Send $s\downarrow2$ to obtain
+\[
+ r_iH_i\ge\frac{2r_i^2}{4r_i-1}
+ =\frac12+\frac{(2r_i-1)^2}{2(4r_i-1)} .
+\]
+Here $4r_i-1>0$ follows from $(4r_i-1)H_i\ge2r_i>0$.
+One orbit gives $r_1=1$; two give $r_1=r_2=1/2$; three are impossible.
+In particular every limiting ratio $d_i/p$ is at least $e/2$.
+For $e=2$ this proves the lower bound one, and for $e=3,4$ it rules
+out $d<p$ altogether. For $e=1$ the companion line-irreducibility
+theorem gives the exact residual degrees and the same limiting lower bound.
+The residual line always furnishes $D(p)\le p-3-2b<p$ for $p\ge11$,
+where $b$ is one or two as above. This proves the limit. A smaller
+degree than the distinguished residual degree must have $e=2$ for
+sufficiently large $p$. More generally an off-line point of degree at most $p-2$ cannot be on any
+rational line, by the exact degree statement for those lines. It too must
+have $e=2$. Two distinct irreducible rational conics through
+an orbit of degree exceeding four contradict B\'ezout, proving uniqueness.
+
+\section*{A first estimate for the remaining conics}
+Suppose $C$ is geometrically irreducible of degree two, with affine equation
+$f(x,y)=0$. A critical point of $w=x^p+y^p$ on the coordinate torus
+satisfies $t^{p-1}=f_x/f_y$ for $t=x/y$, since the two gradients are
+proportional. The denominator is nonzero: the conic is smooth and both
+coordinates are nonzero. Its field $K=\Q(x,y)$ satisfies, uniformly,
+\[
+ h(t)\ll (1+m)/p,\qquad h([1:x:y])\ll 1+m,
+ \qquad \Delta_K\ll 1+m+\log p .
+\]
+Indeed $y$ solves $f(tY,Y)=0$, a nonzero polynomial of degree at most
+two, with coefficient-vector height $\ll 1+m+h(t)$ by the coefficient
+bound for $f$. The usual height bound for any root (factor height via
+Mahler measure at each place) gives $h(y)\ll1+m+h(t)$. The gradient
+identity now gives $(p-1)h(t)\ll1+m+h(t)$, as asserted for large $p$.
+The critical equation $x^{p-1}f_y-y^{p-1}f_x=0$ cuts the conic properly:
+otherwise $w$ is constant on $C$ in characteristic zero, whereas every
+nonzero constant fiber is an irreducible plane curve of degree $p$ and
+the zero fiber is a union of lines. Hence $[K:\Q]\le2p$ by B\'ezout.
+The single-generator discriminant bound on $\Q(t)$ gives
+$\Delta_{\Q(t)}\le2([\Q(t):\Q]-1)h(t)+\log[\Q(t):\Q]$.
+The relative generator bound for $y$ in the extension of degree at most
+two adds at most $2h(y)+\log2$, proving the discriminant estimate.
+
+For $w\ne0$ one has $w=y^{p-1}(x f_x/f_y+y)$.
+Thus the normalized radical of the support of $w$ itself is $O(1+m)$.
+The near-one $abc$ inequality can consequently be applied to $w\ne0,1$
+with small field and support terms, just as in the line argument. Two
+estimates remain to turn this observation into an exclusion: enough total
+height in the critical values, and control of critical disks that collide or
+have bad reduction. Geometrically reducible rational conics also require a
+separate argument.
+
+\smallskip\noindent\small
+\textbf{Sources and verification.}
+C. D'Andrea, T. Krick and M. Sombra,
+\href{https://www.maia.ub.edu/~sombra/publications/MixedHeightsAndNss/MixedHeightsAndNss.pdf}{\emph{Heights of varieties in multiprojective spaces and arithmetic Nullstellens\"atze}},
+especially the canonical height of hypersurfaces and Theorem 2.58.
+The proof uses the companion degree-reduction and line-irreducibility
+drafts. The normalized height-budget inequalities are checked in
+\texttt{HeightBudget.lean}. The determinant, intersection and limiting
+arguments are manuscript proofs and await independent review.
+\end{document}

@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}
+\newcommand{\rad}{\operatorname{rad}}\newcommand{\Disc}{\operatorname{Disc}}
+\begin{document}
+\begin{center}
+{\Large\bfseries A half-exponent lower bound for degrees on Fermat curves}\par\smallskip
+{\small Conditional proof draft}
+\end{center}
+
+Let $D(p)$ be the least $[\Q(x,y):\Q]$ among $x^p+y^p=1$ with $xy\ne0$
+and at least one coordinate of infinite multiplicative order. Put $L\colon X+Y+Z=0$
+in the projective model $F_p\colon X^p+Y^p+Z^p=0$.
+The arithmetic hypothesis is the all-fields slope-two part of Alp\"oge's
+stated relative $abc$ inequality. For every fixed $s=2+1/(t+1)$, $t\ge0$ integral,
+and every $z\ne0,1$ in a number field $K$ of degree $d$, it gives
+\[
+ h(z)\le s\bigl(\rad_K(z)+\Delta_K\bigr)+C_t(1+\log d)^E,
+ \qquad \Delta_K=\log|\Disc K|/d .
+\]
+Here $h$ is the absolute logarithmic height and the radical counts finite
+places in the support of $z$ or $1-z$, with normalized weights.
+
+\begin{theorem}\label{main}
+Under this hypothesis, $\liminf_{p\to\infty}D(p)/p\ge1/2$ along primes.
+For every sufficiently large prime, any rational line carrying a non-torsion
+point has at most two non-torsion irreducible factors in its intersection
+with $F_p$, counted with multiplicity. In a sequence with $p\to\infty$,
+one such factor has degree $p-O(1)$ if it is the only one. When there are
+two, both have degree $p/2+o(p)$, uniformly in the line.
+\end{theorem}
+In particular, remove $pX(X-1)(X^2-X+1)^b$ from $X^p+(1-X)^p-1$,
+where $b=1$ for $p\equiv5\pmod6$ and $b=2$ for $p\equiv1\pmod6$.
+The monic residual $R_p$ has degree $p-3-2b$. The theorem leaves a split
+into two nearly equal factors as the sole alternative to Mirimanoff's
+irreducibility conjecture at large prime exponents.
+
+\paragraph{Reduction to lines.}
+Write $\eta=h([x:y:1])$. At finite places the Fermat equation gives
+$|y|\le\max(1,|x|)$, and at infinite places one may insert a factor
+$2^{1/p}$. Consequently $h(x)\le\eta\le h(x)+\log(2)/p$, and likewise
+for $y$. Zeros and poles of $x,y$ give $\rad_K(x^p)\le4\eta$ by the
+product formula. Hence in the generated field $K$,
+\begin{equation}\label{abc}
+ p\eta\le s\Delta_K+4s\eta+C_t(1+\log d)^E+\log 2.
+\end{equation}
+We use the degree estimates proved in the companion
+\emph{Low-degree points on Fermat curves}, Theorems 1, 2 and 4.
+Uniformly, $d\ge(1/4-o(1))p$. If $d<p$ and $e$ is the minimum degree of
+a rational plane form through the point, then $p\le2sd/e+o(d)$ for
+each fixed $s$. Briefly, rank one implies $p\mid d$. In rank two the
+Amoroso--David bound gives $\eta\gg d^{-3/4}$. Intersect a minimal degree
+$e$ form with an independent form of degree $\lceil d/e\rceil+e$ through the
+orbit, obtained by a dimension count. The complete intersection regularity
+bound spans $K$ by monomials of degree $j\le d/e+O(\sqrt d)$.
+Their embedding determinant gives $\Delta_K\le2j\eta+\log d$. Substitution
+in \eqref{abc} gives the asserted uniform estimate. Thus $e\ge2$ already gives
+the half bound by letting $s\downarrow2$. We analyze the case $e=1$.
+
+\paragraph{Exceptional and trivial intersections.}
+For a fixed line other than $L$, Theorem 5 of the companion rules out
+degrees $2$ through $p-2$ for all sufficiently large $p$, except on the
+three lines $X+Y=0$ and their cyclic permutations, which meet $F_p$ at
+a single cusp. Indeed a line allowing such a degree reduces at $p$ to
+one of those three lines or $L$, and a fixed different line has such
+reduction only at finitely many primes. A nonrational cusp and its conjugates
+span a coordinate line, which contains only cusps. A rational cusp has
+intersection multiplicity one unless its unique tangent is the corresponding
+line of the form $X+Y=0$. For a torsion point with nonzero coordinates,
+$x^p$ and $y^p$ are conjugate primitive sixth roots since their sum is one.
+A coordinate outside $\mu_6$ therefore has order $6p$ and degree $2(p-1)>p$.
+The remaining pair of conjugate points spans $L$, where their multiplicities
+are at most two by differentiation. Thus on any line containing a non-torsion
+point the degrees of the non-torsion factors sum to $p-O(1)$ with absolute
+constant, including multiplicities. In particular, the relevant fixed lines
+other than $L$ already satisfy the theorem.
+
+\section*{Lines of unbounded height}
+Let $\mathbf a$ be a primitive integral normal to the line, $V=\|\mathbf a\|_2$,
+and take an integral $3$-by-$2$ matrix $B$ giving a basis of
+$\mathbf a^\perp\cap\Z^3$. Its columns have cross product $\pm\mathbf a$.
+The lattice is saturated, hence $B$ has an integral left inverse.
+At every finite place $\|Bv\|_\infty=\|v\|_\infty$. Write $B=UT$ with
+$U$ having orthonormal real columns and $|\det T|=V$.
+
+\begin{lemma}\label{line}
+For each irreducible factor $f$ of degree $d\ge2$ in the binary line section,
+let $K$ be its residue field and $\eta_f$ its projective point height. Then
+\[
+ \Delta_K\le (d-1)(2\eta_f-\log V+\log3).
+\]
+For the entire section, counting all factors with multiplicity,
+$\sum_f d_f\eta_f\le p\log V+p\log2+\log3$.
+\end{lemma}
+\begin{proof}
+Let $a_f>0$ be the absolute leading coefficient of the primitive factor
+and $v_j=(t_j,1)$ its roots in homogeneous coordinates. For a rational
+root at infinity take $a_f=1$ and $v=(1,0)$. The primitive polynomial
+height formula and the finite-place isometry give
+$d\eta_f=\log a_f+\sum_j\log\|Bv_j\|_\infty$.
+For $d\ge2$ the field discriminant divides the binary polynomial
+discriminant. Indeed, for $I=\mathcal O_K+\mathcal O_K t_1$ the local Gauss
+norm formula for the primitive polynomial gives $N(I)=1/a_f$.
+The lattice spanned by $1,t_1,\ldots,t_1^{d-1}$ is contained in
+$I^{d-1}$. Comparing discriminants proves
+$|\Disc K|\le a_f^{2d-2}\prod_{i<j}|t_i-t_j|^2$.
+The exterior product satisfies
+$V|t_i-t_j|=\|Bv_i\wedge Bv_j\|_2\le3\|Bv_i\|_\infty\|Bv_j\|_\infty$.
+Multiply these inequalities over pairs and take logarithms.
+
+Set $G(v)=\sum_{i=1}^3(Bv)_i^p$. Its content is a positive integer.
+The logarithmic Mahler measure of $G(T^{-1}(z,1))$ equals
+\[
+ \log\operatorname{cont}(G)+\sum_f\log a_f+
+ \sum_j\log\|Tv_j\|_\infty-p\log V .
+\]
+Indeed each linear determinant $\det(T^{-1}(z,1),v_j)$ contributes
+$\log\|Tv_j\|_\infty-\log V$ by Jensen, including an infinity root.
+On $|z|=1$, orthonormality bounds $|G(T^{-1}(z,1))|$ by
+$3(\sqrt2)^p$. Finally $\|Bv_j\|_\infty\le\sqrt2\|Tv_j\|_\infty$.
+\end{proof}
+
+\section*{The fixed line \texorpdfstring{$L$}{L}}
+Define $g(z)=\log\max(1,|z|,|1-z|)$, let $\sigma$ be normalized
+arclength on the unit circle, and set $A=\int g\,d\sigma>0$.
+\begin{lemma}\label{fixed}
+For a monic irreducible factor of $R_p$ of degree $d$ and root $x$,
+\[
+ \Delta_{\Q(x)}/d\le 2h(x)-A+O\bigl((1+\log d)/d+1/p\bigr).
+\]
+For all the residual factors, $\sum_f d_f h(x_f)\le pA+\log3$.
+\end{lemma}
+\begin{proof}
+Put $\mu=\Delta g/(2\pi)$ with the distributional Laplacian.
+This is a probability measure with potential
+$U_\mu(z)=\int\log|z-w|\,d\mu(w)=g(z)$.
+Here are details for the unbounded support. The Laplacian is the jump
+in normal derivative along the two circular arcs separating a constant
+and a logarithm, and along $\Re z=1/2$, $|z|\ge1$. Its density on
+the latter is $1/(2\pi(y^2+1/4))$ in the ordinate $y$.
+There are no vertex atoms since $g$ is Lipschitz. The potential therefore
+exists, is continuous, and is $\mu(\C)\log|z|+o(1)$ at infinity
+(split at $|w|=|z|/2$ and use the quadratic tail density).
+The outward flux of $g$ around a large circle tends to $2\pi$,
+so $\mu(\C)=1$. The harmonic difference $g-U_\mu$ vanishes at infinity.
+On the support one has $g(z)=\log^+|z|$, since strict inequality would make
+$\log|1-z|$ uniquely maximal and harmonic nearby. Thus by Jensen and Fubini
+\[
+ \iint\log|z-w|\,d\mu(z)d\mu(w)
+ =\int\log^+|z|\,d\mu(z)=\int U_\mu\,d\sigma=A .
+\]
+For a finite-energy probability measure $\nu$ of compact support, write
+$\mathcal E(\nu)=\int U_\nu\,d\nu$. Negative semidefiniteness of logarithmic
+energy on zero-mass measures gives $\mathcal E(\nu)\le2\int g\,d\nu-A$.
+Equivalently, integrate by parts the potential of $\nu-\mu$ to get
+$-(2\pi)^{-1}\int |\nabla U_{\nu-\mu}|^2\le0$ for its energy.
+One may perform this calculation on the sphere with the chordal kernel:
+the added one-variable terms integrate to zero against a zero-mass measure.
+Smoothing then gives the identity for the finite-energy measures used here.
+
+Take $\nu$ to be the average of uniform circles of radius $1/d$ about
+the $d$ distinct conjugates $x_i$. By Jensen twice, off-diagonal energies
+are at least $\log|x_i-x_j|$, and each diagonal energy is $-\log d$.
+The monic polynomial discriminant bounds the field discriminant above.
+Consequently $\Delta_{\Q(x)}/d\le\mathcal E(\nu)+(\log d)/d$.
+The function $g$ is $1$-Lipschitz, and
+$g(x_i)\le\log^+|x_i|+(\log2)/p$ by the Fermat equation.
+Since $x$ is integral, averaging gives the first bound.
+On $|z|=1$ the absolute value of $z^p+(1-z)^p-1$ is at most $3e^{pg(z)}$.
+Its Mahler measure is $p$ times the product of the measures of the residual
+factors, since the removed monic factors all have measure one.
+Taking logarithms proves the second bound.
+\end{proof}
+
+\section*{The limiting inequalities}
+Take any sequence of lines carrying non-torsion points with $p\to\infty$.
+Pass to a subsequence with $V\to\infty$ or a fixed line. For $V\to\infty$
+use $H_f=\eta_f/\log V$; on $L$ use $H_f=h(x_f)/A$. Set $r_f=d_f/p$.
+For completeness the preliminary quarter bound on lines also follows directly
+from the two lemmas here, independently of the general rank and plane-curve
+results. By Fermat's last theorem the factors have $d\ge2$. When $V\to\infty$,
+Lemma~\ref{line} and $\Delta_K\ge0$ give $\eta_f\ge(\log V-\log3)/2$.
+Dividing \eqref{abc} by $p\eta_f$ then shows that $d/p$ stays bounded away from
+zero. On $L$, bounded $d$ in \eqref{abc} and Lemma~\ref{fixed} would force
+$h(x),h(1-x)\to0$, impossible for bounded-degree non-torsion points by
+Northcott. Thus $d\to\infty$ and that same lemma gives $h(x)\ge A/2-o(1)$.
+Division in \eqref{abc} again bounds $d/p$ away from zero.
+Consequently the number of non-torsion factors counted with multiplicity is bounded. Label them in increasing degree, pass to a subsequence with
+constant number of factors, and take limits of $r_f,H_f$ (the height
+budgets in Lemmas~\ref{line} and~\ref{fixed} bound $H_f$). Denote the limits
+by $r_i,H_i$. Nonnegativity and the count of trivial intersections give
+\[
+ \sum_i r_i=1,\qquad \sum_i r_i H_i\le1,\qquad H_i\ge0.
+\]
+For each fixed $s$, divide \eqref{abc} by $p\log V$ or $pA$.
+The polylogarithmic error tends to zero and the respective discriminant
+bounds give $H_i\le sr_i(2H_i-1)$. On $L$ we used
+$|\eta-h(x)|\le(\log2)/p$. Sending $s\downarrow2$ yields
+$(4r_i-1)H_i\ge2r_i>0$ and hence
+\[
+ r_iH_i\ge\frac{2r_i^2}{4r_i-1}
+ =\frac12+\frac{(2r_i-1)^2}{2(4r_i-1)} .
+\]
+There are at most two terms. Two terms force $r_1=r_2=1/2$; one forces
+$r_1=1$. This subsequence conclusion gives the uniform assertions of
+Theorem~\ref{main}, including the lower bound by the reduction to lines.
+The equality configuration $r_1=r_2=1/2$, $H_1=H_2=1$ satisfies every
+limiting inequality above. Excluding it requires further arithmetic input.
+
+\smallskip\noindent\small
+\textbf{Sources and verification.}
+The arithmetic input is \texttt{SlopeTwoExplicit} in \texttt{AbcInequalityRelative.lean}.
+The companion degree-reduction note supplies the initial degree bound and the local
+line obstruction. For the irreducibility question see P. Tzermias,
+\href{https://doi.org/10.4153/CMB-2007-030-7}{\emph{On Cauchy--Liouville--Mirimanoff polynomials}},
+Canad. Math. Bull. 50 (2007), 313--320.
+The file \texttt{HeightBudget.lean} checks the final real inequalities and factor count.
+The height, discriminant, and potential arguments above are manuscript proofs.
+\end{document}
