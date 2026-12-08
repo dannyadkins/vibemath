@@ -4,7 +4,7 @@ from collections import Counter
 from functools import cache
 from itertools import combinations_with_replacement
 
-MOD = (0, 3, 7, 11, 19, 37)
+MOD = (0, 3, 7, 11, 19, 37, 67)
 
 
 @cache

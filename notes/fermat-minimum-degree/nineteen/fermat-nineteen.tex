@@ -238,6 +238,56 @@ suffice even modulo 64 by $l-v_2(l)\ge6$ for $l\ge9$.
 These checks finish the exclusion. The upper bound follows by removing
 the trivial roots from $x^{19}+(1-x)^{19}-1$ on $x+y=1$.
 
+\section{Two tests at degree six}
+A rational effective divisor of degree six cannot reduce at 2 to a single
+closed point of residue degree six. Indeed the same finite-field enumeration
+finds nine such points on $F$ using $\mathbb F_{64}=\mathbb F_2[t]/(t^6+t+1)$.
+Six fail the pair of torsion-class tests above. The last three are conjugate
+by coordinate permutations. The representative $(t:t^4+t^3+t^2+t+1:1)$
+has the two torsion indices 7 and 11 in the cusp-weight convention above.
+The six residue points in this orbit are distinct. Thus a rational divisor
+in its disk lifts the representative unramified point, together with its
+Frobenius conjugates. There are 64 free-coordinate lifts modulo four.
+None satisfies both required torsion classes modulo four, using the
+basepoint-free product test in the exponent-thirteen companion with the
+monomials and weights given above. The script \texttt{sextic.py} checks
+the nine reductions and all 64 lifts. Other sextic reduction types remain.
+
+Four quadratic points of $C$ arise on three rational lines. For the
+coefficient triples $(1,1,1)$, $(1,0,2)$ and $(4,-5,7)$ the quadratics
+in $s=a/b$ are respectively $5s^2+3s+2$, $3s^2+4$, and the two polynomials
+$164s^2-165s+146$, $13s^2-43s+61$. The first three quadratic points
+(in the order just listed) each lift to a single closed point of degree
+114 on $F$; the fourth has only torsion preimages. In particular none
+of these four provides a sextic non-torsion point.
+
+To verify this computation, use the torus variables $u,v$ from the degree-57
+fiber, and put $T=u+v$. Their equation is $v^2+u^5+u^2v^5=0$.
+The canonical image, up to a common monomial, is
+\[
+ (u^2v^2+u^2+v^2:\ u^3+v+uv^3:\ uv(u+v+1)).
+\]
+The torus base points have $v=-1-u$ and $u^2+u+1=0$ by taking the gcd
+of the first two coordinates on this line. Their Fermat preimages are torsion
+by the inverse monomial equations. On each of the three line sections,
+elimination of $u$ after setting $v=T-u$ leaves, outside $T=0,-1$,
+one irreducible sextic in $T$. At $T=0$ there is no torus solution, and
+at $T=-1$ a non-base point has $c=0$ and hence rational image.
+A linear specialized subresultant recovers $u$ from $T$ over the sextic
+field in each case. Substitution verifies both the curve and line
+equations and the claimed quadratic image polynomial. In line order the
+following triples give a good prime, a simple residue root of the sextic,
+and the residue of $u^2v^3$:
+\[
+ (1559,1529,385),\qquad(1483,1349,25),\qquad(457,420,9).
+\]
+Each last entry is a nonzero non-nineteenth power at that prime.
+Consequently $x^{19}=1/(u^2v^3)$ is irreducible over the sextic field
+and $y=x^8uv$ recovers the full point. These operations are replayed by
+\texttt{quadratic\_fibers.py}. Each resulting orbit accounts for all
+$2\cdot57$ geometric preimages of its quadratic image. For the fourth
+quadratic, the only possible torus preimages are the torsion base points.
+
 \smallskip\noindent\small
 W. G. McCallum and P. Tzermias,
 \href{https://archive.math.arizona.edu/wmc/Research/McCallumTzermiasFinal.pdf}{On Shafarevich--Tate groups and the arithmetic of Fermat curves}, Theorem 1.6.\par

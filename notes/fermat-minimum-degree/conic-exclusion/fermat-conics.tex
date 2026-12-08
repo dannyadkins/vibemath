@@ -1,0 +1,283 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.91in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\Disc}{\operatorname{Disc}}
+\begin{document}
+\begin{center}
+{\Large\bfseries An eventual exact minimum for Fermat point degrees}\\[3pt]
+{\small Conditional proof draft}
+\end{center}
+Let $D(p)$ be the least field degree of $x^p+y^p=1$ with $xy\ne0$ and
+at least one coordinate of infinite multiplicative order.
+\begin{theorem}\label{main}
+Assume the two uniform all-fields inequalities of the supplied relative $abc$
+statement. For all sufficiently large prime $p$, every closed point of
+degree at most $p-2$ on the projective Fermat curve lies on its distinguished
+line $X+Y+Z=0$. In particular
+\[
+ D(p)=\begin{cases}p-5 & (p\equiv5\bmod 6),\\
+                      p-7 & (p\equiv1\bmod 6).
+       \end{cases}
+\]
+\end{theorem}
+This gives a conditional large-prime answer to the question of Debarre
+and Klassen, in the formulation of
+\href{https://www.impan.pl/shop/en/publication/transaction/download/product/83103}{Tzermias}.
+The argument supplies no numerical onset. Determining every exponent $p\ge11$
+requires handling the finite exceptional range.
+
+\paragraph{Starting estimates.}
+We use the companion drafts on the asymptotic minimum and line irreducibility.
+If the first assertion fails for unbounded $p$, we may take a sequence of
+non-torsion points of degree at most $p-2$ lying on irreducible rational
+conics. Indeed the standard torsion pair and the rational cusps are on the
+distinguished line, other cusps have degree $p-1$, and the other torus
+torsion points have degree at least $2(p-1)$. Write $F$ for a primitive
+integral equation of the conic, and $f(x,y)=F(x,y,1)$ in affine coordinates
+with $x^p+y^p=1$ (one can absorb the chart sign into $F$). Let $m$ be
+its logarithmic Mahler measure. The asymptotic-minimum proof gives $m\gg1$.
+Its two-orbit alternative forces two non-torsion intersection orbits
+counted with multiplicity, each of degree $d_i\sim p$ and projective
+height $\eta_i/m\to1/2$. The single-orbit alternative would have degree
+$(2+o(1))p$. Lemma 2 of that proof gives
+$\log|\Disc K_i|/d_i\le(d_i+O(1))\eta_i-(d_i/4+O(1))m+O(\log d_i)$.
+In particular, summing once per distinct non-torsion closed point,
+\begin{equation}\label{upper}
+ \mathcal D:=\sum_i\log|\Disc K_i|\le(1/2+o(1))p^2m .
+\end{equation}
+Our task is to contradict \eqref{upper}, including for changing conics.
+
+If a geometric component is a line through a vertex of the coordinate
+triangle, then its conjugate is also such a line through that same rational
+vertex. After permuting coordinates the point has a fixed nonzero coordinate
+$x$ of degree at most two. Over $k=\Q(x)$ the other coordinate satisfies
+$y^p=1-x^p$. A non-torsion solution of degree below $p$ forces the binomial
+to be reducible, hence to have a root $y_0\in k$ by the prime-exponent
+binomial criterion. The point $(x,y_0)$ is also non-torsion, contradicting
+the companion uniform lower bound on $D(p)$ at large $p$.
+We exclude these components henceforth. In particular no horizontal or
+vertical line, or line of constant $x/y$, is a component.
+
+\section*{The two sets of points}
+Let $n=p-1$, $t=x/y$, $r=f_x/f_y$, $U=t^n/r$, $w=x^p+y^p$ and
+$D=f_y\partial_x-f_x\partial_y$. On the open set of the conic where the
+denominators are units, the identities
+\[
+ \frac{DU}{U}=\frac{S}{xyf_xf_y},\qquad Dw=p y^n f_y r(U-1)
+\]
+hold, where
+\[
+ S=n(yf_y+xf_x)f_xf_y-xy(f_y^2f_{xx}-2f_xf_yf_{xy}+f_x^2f_{yy}).
+\]
+We use the open set where $x,y,f_x,f_y,S$ and $xf_x+yf_y$ are all nonzero.
+The omitted geometric points number $O(1)$ independently of $p,F$.
+Indeed neither partial vanishes identically on a component and the radial
+derivative cannot vanish identically there: by Euler's identity it equals
+$-F_Z$ on the affine conic, and in the two-line case each component has
+all three line coefficients nonzero. Moreover $t$ is nonconstant on
+each component, while $r$ has degree at most two there. The function
+$U$ is nonconstant for $n>2$, so its logarithmic derivative is nonzero
+in characteristic zero. B\'ezout with these bounded-degree equations proves
+the count.
+
+Let $\mathcal C$ consist of the geometric points of this open set with $U=1$;
+there are at most $2p$ since $x^n f_y-y^n f_x=0$ cuts the conic properly.
+For a prime integer $M$ fixed independently of $p$, form the set $\mathcal B$
+of geometric points of $f=0$ over $y\in\mu_M$. Discard an entire fiber if
+it loses degree in $x$, has a repeated root, or meets the omitted set.
+Only $O(1)$ fibers are discarded: the nonzero discriminant and leading
+coefficient of $f(X,Y)$ in $X$ have bounded degree in $Y$. The polynomial
+is separable generically since $f$ is reduced without horizontal components.
+Both sets are invariant under Galois. Sums over geometric points use
+absolute logarithmic heights; summing an orbit multiplies its height by
+its degree.
+
+Here and below implicit constants without subscripts are absolute for conics.
+The coefficient height of $f$ is $m+O(1)$ by the coefficient--Mahler
+inequalities. For $Q\in\mathcal C$ we have
+\begin{equation}\label{qheight}
+ h([1:x:y])\ll1+m,\quad n h(t)\ll1+m,\quad
+ \Delta_{K_Q}:=\log|\Disc K_Q|/[K_Q:\Q]\ll1+m+\log p .
+\end{equation}
+In fact $f(tY,Y)$ is nonzero as a polynomial in $Y$ and its
+coefficient-vector height is $O(1+m+h(t))$. The root-height bound gives
+the same bound for $h(y)$, hence for $h([1:x:y])$. Use $t^n=r$ to get
+the first two estimates. The one-generator discriminant bound for $t$,
+with degree at most $2p$, and the relative generator bound for $y$
+over $\Q(t)$, with relative degree at most two, give the third.
+At $P\in\mathcal B$ the height of $x$ is $O(1+m)$ because $y$ is a
+root of unity, and $[K_P:\Q]\le2M$. The generator-tower bound again
+gives $\Delta_{K_P}\ll_M1+m$. In both sets the quantities defining
+the open set have heights $O(1+m+\log p)$ by their degrees and coefficients.
+
+\section*{Counting two successive reductions}
+Use the near-one all-fields inequality, in the form
+$h(z)\le(1+\epsilon)\operatorname{rad}_K(z)+
+ B_\epsilon\Delta_K+C_\epsilon(1+\log[K:\Q])^{E_\epsilon}$,
+with $\epsilon=1/(t_0+1)$ fixed. Prime weights below are
+$\log N\mathfrak q/[K:\Q]$ in the point's field. At either set of points
+discard primes above $6pM$ and primes where any of
+$x,y,f_x,f_y,S,xf_x+yf_y$ is a nonunit. A nonzero element of height $h$
+has support of weight at most $2h$. The discarded weight is therefore
+$O_M(1+m+\log p)$ at each point. All reductions below are at the
+remaining primes, and integral models use the given primitive equation.
+
+\begin{lemma}\label{slice}
+For fixed $M,\epsilon$,
+\[
+ M\sum_{Q\in\mathcal C}h(y_Q)+2p\log2
+ \ \ge\ \frac{n}{1+\epsilon}\sum_{P\in\mathcal B}h(x_P)
+        -O_{M,\epsilon}(1+m+\log p).
+\]
+\end{lemma}
+\begin{proof}
+At $P$, $h(U)\ge n h(x_P)-O(1+m)$, since $h(t)=h(x_P)$ and $h(r)\ll1+m$.
+The support of $U$ has weight $O(1+m)$ by its power representation.
+Thus the weight of good primes with $U\equiv1$ is at least
+$n h(x_P)/(1+\epsilon)-O_{M,\epsilon}(1+m+\log p)$ by $abc$.
+If $U=1$ identically at this point, give it zero weight; $n h(x_P)=h(r)$
+makes the same lower estimate valid.
+
+Fix a rational prime $q$ and count geometric reductions over
+$\overline{\mathbb F}_q$. A counted slice point is uniquely lifted from its
+reduction over the maximal unramified completion, since $q\nmid M$ and $f_x$
+is a unit. Thus the good slice degrees at $q$ count precisely the distinct
+good residue points, weighted by $\log q$ after summing over all embeddings.
+At such a residue $U=1$. Since $f_y$ is a unit the conic is smooth there,
+and $DU/U$ is a unit. Hensel's lemma gives a unique unramified critical
+lift $Q$ with $U=1$; the required open conditions persist.
+If $y_Q^M=1$ in characteristic zero, the uniqueness of the slice lift would
+give $Q=P$ in this embedding, excluded by $U(P)\ne1$. Hence each counted
+disk contributes to the positive valuations of $y_Q^M-1$ with $y_Q^M\ne1$.
+Distinct residue points give distinct disks. More explicitly, each unramified
+place of residue degree $b$ represents $b$ geometric embeddings in this
+count. Summing across $q$, the product formula bounds the resulting weight
+by $\sum_Q (M h(y_Q)+\log2)$, which proves the claim.
+\end{proof}
+
+For the second reduction let $J_Q$ count the good primes at $Q$ with
+$v(w-1)=1$ (valuation of a uniformizer one). Set $J_Q=0$ if $w=1$.
+The identity $w=y^n(xr+y)$ gives
+$h(w)\ge n h(y_Q)-O(1+m)$ and shows that the support of $w$ has weight
+$O(1+m)$. We have $w\ne0$ by the open conditions.
+Write $R$ for the good prime weight with $v(w-1)>0$, and $A$ for its sum
+with multiplicity. Then $J_Q\ge2R-A$, where $A\le h(w)+\log2$.
+Applying $abc$ and \eqref{qheight}, we get, including the $w=1$ convention,
+\begin{equation}\label{simple}
+ J_Q\ge\left(\frac2{1+\epsilon}-1\right)n h(y_Q)
+       -O_{M,\epsilon}(1+m+(1+\log p)^{E'})
+\end{equation}
+for an exponent $E'$ depending on $\epsilon$.
+
+At a counted prime $Q$ is an unramified lift, by the simple critical
+equation just used. In the local parameter $x-x_Q$ the fiber $w-1$ has
+reduction of order exactly two. Indeed $Dw$ has a simple zero since $U-1$
+does, $p,y,f_y,r$ are units and $q\ne2$. Its constant term has valuation
+one. Weierstrass preparation therefore gives an Eisenstein quadratic in this
+disk. It cuts out a tame quadratic extension of the maximal unramified
+completion. Its two embeddings belong to the same global closed point of
+the Fermat intersection. All Fermat torus torsion points are unramified
+away from $6p$ because their coordinates are in $\mu_{6p}$. These quadratic disks therefore belong to non-torsion points.
+Distinct critical reductions at $q$ give distinct disks, by the uniqueness
+of the lift with $U=1$. A place of residue degree $b$ and ramification
+index two contributes $b$ to the exponent of the absolute field discriminant
+and gives $b$ such geometric disks. This follows equally by base change to
+the maximal unramified completion, where the local algebra is a product
+over residual embeddings. We conclude
+\begin{equation}\label{Dlower}
+                 \mathcal D\ge\sum_{Q\in\mathcal C} J_Q .
+\end{equation}
+
+\section*{Heights of the horizontal fibers}
+Write $f(X,Y)=\sum_j a_j(Y)X^j$. The integer polynomials $a_j$ have
+no common zero over $\mathbb C$. There are integer polynomials $b_j$ of
+bounded degree and a nonzero integer $D_0$ with $\sum_j b_j a_j=D_0$
+and
+\[
+ \log|D_0|,\ \log^+\max_j\|b_j\|_\infty\ll1+m .
+\]
+For example the univariate Euclidean algorithm gives a bounded-degree
+representation of $1$ over $\Q$ (iterate the two-polynomial identity for
+degrees at most two). In the resulting fixed-size linear system Cramer's
+rule and clearing one nonzero maximal minor give the displayed estimates.
+
+For the full fiber sum $T_M$, count the heights $h(x)$ of all finite
+roots of $f(X,\zeta)$, with multiplicity, for all $\zeta^M=1$.
+Then
+\begin{equation}\label{fibers}
+ \sum_{P\in\mathcal B} h(x_P)\ge T_M-O(1+m).
+\end{equation}
+Indeed the discarded fibers have at most two roots of height $O(1+m)$.
+Compute $T_M$ by summing the local logarithmic Mahler measures of the
+univariate polynomials $f(X,\zeta)$ over all $\zeta$ and the normalized
+places of $\Q(\mu_M)$. This follows by factoring at each place and using
+the product formula for the leading coefficients. The finite-place
+measure here is the logarithm of the Gauss norm. At infinity all
+embeddings permute $\mu_M$.
+
+For fixed $F$ and primes $M\to\infty$, $T_M/M\to m$.
+The archimedean statement is the Riemann-sum formula for the continuous
+function $z\mapsto m_X(f(X,z))$ on $|z|=1$; continuity holds also at
+degree drops by continuity of homogeneous Mahler measure on nonzero forms.
+Its mean is $m$ by Fubini. Only rational primes dividing $D_0$ can have
+negative finite terms, by the identity above. For $M>|D_0|$ the $M$ roots
+reduce distinctly at these primes. At most two of them make all coefficients
+vanish modulo a given place because $F$ is primitive. Even there the local
+Gauss norm is at least $|D_0|_v$. Thus the total finite contribution divided
+by $M$ tends to zero.
+
+For varying $F$ we need the uniform estimate
+\begin{equation}\label{moving}
+                  T_M\ge M m-O(1+m)-O_M(1)
+                  \quad(M\ge3),
+\end{equation}
+where the first constant is absolute.
+At infinity let $A_0=\max_{i,j}|[Y^i] a_j|$. At all but two $M$th roots,
+$\max_j|a_j(\zeta)|\ge A_0/C_M$. Indeed any three distinct evaluations
+recover each degree-at-most-two coefficient polynomial by interpolation
+with inverse norm bounded in terms of $M$. At the two exceptions the
+B\'ezout identity gives $\log\max_j |a_j(\zeta)|\ge-O(1+m)$.
+A univariate quadratic has logarithmic measure at least the log of
+its largest coefficient minus $\log2$. Thus the archimedean contribution
+is at least $M m-O(1+m)-O_M(1)$.
+At a finite place let $\delta_v$ be the minimum absolute separation of
+distinct $M$th roots. Any three evaluations recover coefficients over the
+valuation ring with denominators of norm at least $\delta_v^3$ in the
+Vandermonde inverse. Since $F$ is primitive, all but two specialized Gauss
+norms are at least $\delta_v^3$. At the exceptions use $|D_0|_v$.
+The sum of the normalized $-\log\delta_v$ is at most $\log M$:
+the other root separations from any given root are at most one and their
+product has norm $|M|_v$. This bounds the entire finite loss by
+$2\log|D_0|+3M\log M$, proving \eqref{moving}.
+
+\section*{Contradiction}
+Along a counterexample sequence pass to $m\to\infty$ or to a fixed
+$F$ (bounded measure bounds the integer coefficients). Choose
+$\epsilon=1/9$, so $1/(1+\epsilon)=9/10$ and
+$2/(1+\epsilon)-1=4/5$. Equations \eqref{simple} and \eqref{Dlower}
+and Lemma~\ref{slice} give, on dividing by $p^2m$,
+\[
+ \liminf\frac{\mathcal D}{p^2m}
+ \ \ge\ \frac{18}{25}
+       \liminf\frac{\sum_{P\in\mathcal B}h(x_P)}{M m}
+       -\frac{8\log2}{5M}\limsup\frac1m .
+\]
+All other errors tend to zero for each fixed $M$, since $m\gg1$ and powers
+of $\log p$ are $o(p)$. Now send the prime $M$ to infinity. For fixed $F$
+use the Riemann sum and \eqref{fibers}; for $m\to\infty$ use
+\eqref{moving} and \eqref{fibers}, taking the $p$ limit first.
+The resulting lower bound $18/25$ is strictly larger than $1/2$, in
+contradiction to \eqref{upper}. This proves the asserted line classification.
+The companion line theorem gives the degree of its single residual orbit
+after deleting the cusps and standard torsion points, proving the formula.
+\hfill$\square$
+
+\smallskip\noindent\small
+\textbf{Verification status.} The companion proofs and the two global
+height comparisons here are manuscript arguments pending independent
+review. The accompanying Lean file checks polynomial identities and the
+numerical gap. The finite residue tests exercise both local maps on
+examples. The supplied $abc$ statements are hypotheses.
+\end{document}

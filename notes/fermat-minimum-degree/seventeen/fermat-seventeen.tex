@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\begin{document}
+\begin{center}
+{\Large\bfseries Quadratic points and cubic orbits on the Fermat curve of degree seventeen}\\[4pt]
+{\small Computer-assisted proof draft}
+\end{center}
+Let $F$ be the projective curve $X^{17}+Y^{17}+Z^{17}=0$ over $\Q$,
+and let $\rho$ cycle the three coordinates.
+\begin{theorem}
+The sole quadratic closed point of $F$ is the pair of standard sixth-root
+points. Every cubic closed point, if one exists, consists of a single orbit
+under $\rho$ and has a cyclic cubic residue field. Consequently
+$3\le D(17)\le12$.
+\end{theorem}
+This argument uses published rank and torsion bounds and a finite
+characteristic-two tangent calculation. It is independent of the supplied
+$abc$ hypotheses.
+
+\paragraph{The quotient.}
+Let $H$ be the smooth projective curve with $v^{17}=t(1-t)^3$ and
+$J=\operatorname{Jac}(H)$. The quotient map $\pi:F\to H$ has
+$t=-X^{17}/Z^{17}$ and $v=XY^3/Z^4$. The geometric deck group has
+weights $(-3,1,0)$ modulo 17 and order 17; it acts freely, since the
+weights are distinct and no coordinate vertex is on $F$.
+Over $\Z_2$ the smooth quotient and the quotient morphism extend by tame
+descent (the roots of unity needed to split the action are unramified).
+McCallum gives rank one over $\Z[\mu_{17}]$ for the cyclotomic-field
+Mordell--Weil groups of two quotient classes, with the only exceptional
+class represented by $(1,2,14)$ (Invent. Math. 93 (1988), p.~665,
+Remark 2 after Theorem 7.5). Under the transformations $k\mapsto1/k$
+and $k\mapsto-1-k$ the orbit of $2$ is
+$\{2,5,7,9,11,14\}$; $k=3$ is outside it. Thus $J(\Q)$ has rank at most
+one: two rational points in a one-dimensional cyclotomic vector space
+are rationally proportional, since the Galois action on scalars is the
+usual one. Moreover $J(\Q)$ has no 2-torsion, by the prime-to-17 torsion
+result for these quotients (Tzermias, Sec.~2, before Proposition 2.2).
+
+\paragraph{A criterion that avoids computing a Mordell--Weil generator.}
+For each coordinate permutation $\sigma$ consider the Abel map from
+$\mathrm{Sym}^d F$ to $J$, obtained by pushing forward by $\pi\sigma$
+and subtracting a fixed rational divisor of degree $d$ on $H$.
+Let two rational divisors have the same reduction modulo $2^n$, $n\ge1$.
+Their six image differences are rational elements of the $n$th congruence
+subgroup. Its rational subgroup is cyclic or trivial: the local kernel is
+pro-2, so the preceding rank and torsion statements apply. Its image in
+the next congruence quotient, the vector space $\operatorname{Lie}(J)(\F_2)$,
+has dimension at most one. If the divisors first differ modulo $2^{n+1}$,
+their nonzero difference vector $\delta$ in the tangent space of the
+symmetric power therefore has at most one distinct nonzero image among
+the six tangent maps. This uses only first-order Taylor expansion in
+the square-zero ideal $(2^n)/(2^{n+1})$, including $n=1$.
+
+\paragraph{Tangent calculations.}
+An integral basis of pulled-back differentials for $H$ corresponds to
+the eight adjunction monomials with positive indices $i,j,k$ such that
+$i+j+k=17$ and $j=3i\pmod{17}$. Indeed these are exactly the invariant
+monomials in the standard plane-curve basis, which descend under the
+finite \emph{\'etale} quotient. In the chart $Z=1$ they are
+$x^{i-1} y^{j-17}\,dx$ up to the same unit $1/17$ and chart sign.
+Permuting coordinates permutes the indices; signs disappear in the residue
+field. At a cluster of $m$ equal points, use the first $m$ coefficients
+of the local expansion of each differential. This rule for the cotangent
+map on a symmetric power holds in characteristic two: the sum of
+$u_l^{k-1}du_l$ has linear coefficient $(-1)^{k-1}de_k$ at the origin
+in elementary symmetric coordinates. This follows by taking the differential
+of $\prod_l(1-u_lT)$ and comparing its logarithmic derivative with respect
+to the $u_l$. For a closed point of degree $b$ use the field trace pairing
+with its $\F_{2^b}$ tangent coordinate, equivalently express the differential
+in a field basis and use the dual basis for tangent vectors.
+
+The 17th-power map is bijective on $\F_{2^b}$ for $b=1,2,3$.
+The reduction has three rational cusps, one quadratic point and two cubic
+points (enumerate $x$ in the affine equation; at infinity only a rational
+cusp occurs over these fields). At a cusp the local parameter is its zero
+coordinate and the remaining normalized coordinate is $1+O(u^{17})$;
+the $l$th jet is consequently one precisely when the index of the zero
+coordinate is $l+1$, numbering jets from zero.
+At the quadratic point $(\alpha,\alpha^2,1)$ with
+$\alpha^2+\alpha+1=0$, the untraced value of a differential in the chart
+above is $\alpha^{i-1+2(j-17)}$. At a cubic residue point use the same
+monomial evaluation in $\F_8$.
+
+\[
+\begin{array}{l|r|r}
+\text{residue divisor} & \text{number of classes}&
+   \text{nonzero directions passing the rank test per class}\\ \hline
+\text{degree two, all types} & 7 &0\\
+\text{degree three, three distinct cusps} &1&1\\
+\text{degree three, all other types} &14&0
+\end{array}
+\]
+For the exceptional row the direction has coordinate one at each cusp.
+For reproducibility, for each of the $2^d-1$ nonzero binary tangent
+vectors take the dot product with each jet row of each permuted basis.
+The result is six binary vectors of length eight; discard zeros and count
+distinct vectors. At most one distinct value passes. The Python certificate
+performs these computations and checks every row. The kernel-checked Lean
+calculation independently treats the three degree-two types up to permutation.
+
+\paragraph{Conclusion.}
+Each degree-two disk contains a known rational effective divisor: a sum
+of two rational cusps, or the standard quadratic torsion point. The
+congruence criterion proves uniqueness throughout each disk, hence the
+quadratic assertion. In degree three, every disk supported only on cusps
+and the quadratic residue point has a known lift of that shape. Apart
+from the distinct-cusp case these lifts are unique, so contribute no
+closed cubic point. The two disks of full residue degree three each
+contain at most one rational divisor. They are each fixed by $\rho$,
+since a group of order three acts trivially on a set of two elements.
+Therefore a rational lift in one of them is $\rho$-invariant.
+
+In the distinct-cusp disk suppose that $D$ differs from $\rho D$, and
+take their first nonzero difference vector. By the table it must be
+$(1,1,1)$. But the differences of $D,\rho D,\rho^2D,D$ around the cycle
+sum to zero in the first differing tangent quotient. Thus
+$(1+\rho+\rho^2)\delta=0$. Cycling permutes the cusp tangent coordinates
+(the only nonzero residue scalar is one), and the norm of $(1,1,1)$ is
+itself. This contradiction proves invariance in that disk as well.
+The fixed geometric points of $\rho$ on $F$ have torus coordinates of
+order dividing six, so a closed cubic divisor invariant under $\rho$
+is a free three-cycle. The transitive Galois action commutes with that
+cycle, and hence is cyclic. The upper bound on $D(17)$ follows from
+the degree-12 residual polynomial on the distinguished line.
+
+\smallskip\noindent\small
+W. G. McCallum, \href{https://www.academia.edu/1050802/On_the_Shafarevich_Tate_group_of_the_Jacobian_of_a_quotient_of_the_Fermat_curve}{\emph{On the Shafarevich--Tate group of the Jacobian of a quotient of the Fermat curve}},
+Invent. Math. 93 (1988), 637--666.
+P. Tzermias, \href{https://www.cambridge.org/core/services/aop-cambridge-core/content/view/2473FC3A5FDDFD3418414308F9C7E1AE/S0010437X9700016Xa.pdf}{\emph{Torsion in Mordell--Weil groups of Fermat Jacobians}}, Sec.~2.
+The geometric argument and its application to these quotient maps await
+independent review.
+\end{document}
