@@ -1,0 +1,290 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,hyperref}
+\hypersetup{hidelinks}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The least degree of a non-torsion point on the Fermat curve of exponent thirteen}
+\author{Computer-assisted proof draft}
+\date{}
+\begin{document}
+\begin{center}
+{\Large\bfseries The least degree of a non-torsion point on the\\
+Fermat curve of exponent thirteen\par}
+\smallskip
+{\small Computer-assisted proof draft}
+\end{center}
+\begin{theorem}
+Let $F/\Q$ be the smooth plane curve $X^{13}+Y^{13}+Z^{13}=0$.
+It has no closed points of degrees four or five. The minimum of
+$[\Q(x,y):\Q]$ for $x^{13}+y^{13}=1$, with $xy\ne0$ and at least one
+coordinate of infinite multiplicative order, is six.
+\end{theorem}
+The exclusion in degrees four and five uses two genus-six quotients and local
+calculations at $2$. The finite certificate uses exact integers and rational
+numbers. It runs with Python 3.11 or later via \texttt{python3 verify.py}.
+The argument is independent of a uniform $abc$ hypothesis.
+
+\section{The other degrees}
+The rational points are the three rational cusps by Fermat's last theorem.
+Tzermias computes the two quadratic points, which have root-of-unity coordinates.
+His cubic-point argument reduces to the rational points of the quotient of the
+Snyder quintic by coordinate cycling. In the quartic model of his 2005
+Proposition 3.1 put $u=r+1$, $t=s/u$, $w=2u+t^3-4t-4$. Dividing the quartic
+equation by $u^2$ and completing the square gives
+\[
+ w^2=t^6-8t^4-8t^3+8t^2+12t-8.
+\]
+The substitution has rational inverse on dense opens. The smooth projective
+model is \href{https://www.lmfdb.org/Genus2Curve/Q/28561/a/371293/1}{LMFDB
+28561.a.371293.1}. Its proved complete rational-point list has three entries.
+In Tzermias's argument these three fibers account for the rational cusps and
+two cubic orbits on the Snyder quintic which do not lift to cubic points on $F$.
+Thus $F$ has no cubic points.
+[\href{https://www.impan.pl/shop/en/publication/transaction/download/product/82157}{Tzermias, 2005, pp.~279--282};
+\href{https://www.lmfdb.org/Genus2Curve/Q/Reliability}{LMFDB verification convention}.]
+
+On $x+y=1$ the residual polynomial after removing $x(x-1)(x^2-x+1)^2$ and the
+constant $13$ is $x^6-3x^5+8x^4-11x^3+8x^2-3x+1$. For $z=x(1-x)$ its
+vanishing is equivalent to $z^3-5z^2+3z-1=0$. This cubic is irreducible by
+the rational root test. Under the real embedding taking $z$ to its root in $(4,5)$,
+the discriminant $1-4z$ of the quadratic for $x$ is negative. Thus $x$ has
+degree six. Both coordinates could be roots of unity only if
+$|x|=|1-x|=1$, hence $z=1$, which fails the cubic.
+
+\section{Two rational torsion constraints}
+Write $H$ for the smooth model of $v^{13}=t(1-t)^3$, with cusps $a,b,I$
+above $0,1,\infty$. Use
+\[
+ \pi:F\longrightarrow H,\qquad
+ t=-X^{13}/Z^{13},\quad v=XY^3/Z^4.
+\]
+Let $\rho$ cyclically permute $(X,Y,Z)$ and $\tau$ interchange $X,Y$.
+The cyclic group generated geometrically by
+$(X,Y,Z)\mapsto(\zeta^{-3}X,\zeta Y,Z)$ is the deck group of $\pi$;
+coordinate cycling normalizes it. These maps extend over $\Z_2$:
+the group scheme of thirteenth roots is finite étale there and the action
+on $F$ is free, since its three weights are distinct modulo 13. Thus $H$
+has smooth proper reduction and $\pi$ is étale. Denote also by $\rho_H$ the
+automorphism induced by $\rho$. Define, for an effective divisor $D$ of degree $d$,
+\[
+ \Phi(D)=\big([(1-\rho_H)\pi_*D],\;[(1-\rho_H)\pi_*\tau D]\big)
+   \in J_H^2 .
+\]
+The rank of $J_H(\Q)$ is one, as recorded by Tzermias from the work of
+Faddeev and Gross--Rohrlich. The order-three automorphism acts trivially
+on the free rank-one quotient. Differences of cusps are torsion because
+$\operatorname{div}(t)=13(a-I)$, $\operatorname{div}(1-t)=13(b-I)$ and
+$\operatorname{div}(v)=a+3b-4I$. Subtracting $d$ times a rational cusp
+shows that each component of $\Phi(D)$ is torsion for every rational
+effective $D$. [\href{https://doi.org/10.1090/S0002-9947-03-03454-8}{Tzermias,
+2004, Sections 2--4}.]
+
+In fact $J_H(\Q)_{\rm tors}=\langle[b-I]\rangle\simeq\Z/13$. The cusp
+class is nonzero by the genus. For an independent upper bound, $H$ has good
+reduction at 2 and 3. Counting in degrees $1$ to $6$ at 2 gives $2^n+1$
+points in each degree because raising to the thirteenth power is bijective.
+At 3 the respective counts are $4,10,55,82,244,913$. They follow by summing
+the numbers of solutions of the Kummer equation over $t$ and including the
+unique point at infinity. Newton identities and the genus-six functional
+equation give Jacobian orders 65 and 1053, respectively. Their greatest
+common divisor is 13. Prime-to-residue-characteristic torsion injects under
+good reduction, and each order excludes the other residue characteristic.
+In particular reduction at 2 distinguishes every possible rational value of
+$\Phi$. Its two constants on any residue class can therefore be determined there.
+
+\section{The 94 residue classes}
+A closed point of degree $d$ determines a rational point of $\Sym^d F$.
+Properness extends it over $\Z_2$. In $\F_{2^n}$ for $n\le5$ the thirteenth
+power is bijective, so one can enumerate all points by choosing the affine
+$x$, solving for $y$, and adjoining the point at infinity. Grouping into
+Frobenius orbits and taking multisets of total degree $d$ gives the table.
+Here a residue class means a point of $\Sym^d F(\F_2)$.
+\[
+\begin{array}{c|rrrr|r}
+d &\text{isolated known lift}&\text{cyclic triple plus }E&
+\text{excluded mod }4&\text{repeated cusp}&\text{total}\\ \hline
+4&16&9&3&3&31\\
+5&18&21&15&9&63
+\end{array}
+\]
+
+For the cotangent test use the forms
+$\omega_{ijk}=x^{i-1}y^{j-13}dx$ with $i,j,k>0$ and $i+j+k=13$ in the
+chart $Z=1$. They are the plane adjunction basis up to a common unit at 2.
+The pullbacks from $H$ are those with $j\equiv3i\pmod {13}$.
+Interchanging the coordinates gives $i\equiv3j\pmod {13}$. These twelve
+triples form four cyclic orbits of length three. Take two independent
+differences in each orbit, giving eight pullbacks from $\Phi$. A coordinate
+permutation permutes the indices with its determinant as the common sign.
+This follows by writing the forms as projective Poincaré residues. A cyclic
+permutation has positive sign.
+
+At a divisor with multiplicity $m$ at a geometric point, evaluate a differential
+in a uniformizer through order $m-1$. The ranks of these jets are the ranks
+of the Abel-map pullbacks on the symmetric power. Indeed a term $T^{j-1}dT$
+on the curve pulls back additively on the ordered product; at the repeated
+point the coefficient on the $j$th elementary symmetric coordinate is
+$(-1)^{j-1}$ for $1\le j\le m$, by the Newton identities over the integers.
+Use one representative per Frobenius orbit, expanding over its residue field.
+The certificate evaluates these matrices directly on $F$. In the first column
+of cases the rank is $d$. There is a known rational lift assembled from the
+rational cusps and the quadratic orbit. The formal inverse function theorem
+on $d$ independent target coordinates gives uniqueness in the disk, since
+the rational value of $\Phi$ is fixed.
+
+For the second column the divisor is $E$ plus a full orbit of three distinct
+points under $\rho$. These triples are the three cusps together or one of two
+closed cubic residue orbits. Here $E$ is the reduction of a fixed rational
+effective divisor of positive degree consisting of cusps or the quadratic
+orbit. Write $h:F\to F/\langle\rho\rangle$ for the quotient. The family
+$E+h^*(P)$ lies in a constant fiber of $\Phi$, including the component from
+$\tau$ since $\tau\rho\tau=\rho^{-1}$. At the residue triple $h$ is étale.
+The orbit family is an immersion there: on separated residue disks varying
+$P$ varies a point with unit derivative, and adding a fixed effective divisor
+is a closed immersion on symmetric powers. The jet rank is $d-1$ in all
+these cases. Consequently the formal fiber of $d-1$ independent target
+coordinates is a smooth formal curve and the orbit family maps isomorphically
+onto it at the residue point. This last assertion follows from the formal
+inverse function theorem in one variable, since the family has nonzero
+tangent there. The family is smooth over $\Z_2$ and has a lift by Hensel's
+lemma. Reduction fixes the target torsion values, so every rational solution
+in the disk contains $E$. Faithful base change from $\Q$ to $\Q_2$ detects
+containment of divisors; such a solution cannot be a single closed point.
+
+\section{The modulus-four check}
+The third column consists of a quartic residue orbit, a cusp plus such an
+orbit, or a quintic residue orbit. Coordinate permutations give respectively
+one, two, and one representative. For each representative the multiplicities
+are one, so all $2^d$ lifts to $\Z/4$ are obtained by adding $2\delta$ to a
+local parameter at each point, $\delta$ in its residue field. The other
+affine coordinate is a unit uniquely determined by the Fermat equation,
+since its thirteenth-power derivative is a unit. Both quotient classes must
+agree modulo 4 with the unique pair of rational cusp torsion classes obtained
+modulo 2. The certificate finds no lift satisfying those equalities.
+
+Here are details sufficient to reconstruct the test. Represent each torsion
+class by $[U-V]$ with $U,V$ effective cusp divisors of equal degree at most
+two. The relations above give weights $-3,1,0$ on $a,b,I$, and exhausting
+these pairs represents all 13 residues. For either quotient let $A=\pi_*D+V$,
+$B=\rho_H\pi_*D+U$ (replace $D$ by $\tau D$ for the other one).
+Put $M=12+\deg A$, and $L_A=H^0(H,\mathcal O(MI-A))$, with $L_B$ defined
+likewise. These free modules of rank 7 commute with reduction, by
+Riemann--Roch and $\deg(MI-A)=2g$. A basis of $L(MI)$ consists of
+\[
+ t^i w_j,\quad w_j=v^j/(1-t)^{\lfloor3j/13\rfloor},\quad
+ 0\le j<13,\quad i\ge0,\quad 13i+4j-13\lfloor3j/13\rfloor\le M .
+\]
+The cyclic characters separate $j$ and the orders at the three cusps give
+exactly these constraints. Equivalently the distinct pole orders and the
+Riemann--Roch dimension verify the basis for the degrees used. On pullback,
+multiplication by $Z^M$ turns a basis element into a signed ordinary monomial
+in $X,Y,Z$. Vanishing on each divisor is therefore direct linear algebra.
+If a moving cusp specializes to a fixed cusp of multiplicity $s$, the
+evaluation ideal in a local parameter $u$ is $(u^s(u-u_0))$; one first
+removes the prescribed $s$ zeros and then evaluates at the moving point.
+
+Choose $s_0\in L_A$ with nonzero reduction. If $A\sim B$, multiplication
+by the function giving this equivalence takes $s_0$ to a primitive
+$w\in L_B$ satisfying $wL_A\subseteq s_0 L_B$. An equivalence on the
+generic fiber extends integrally after scaling, since the special fiber is
+geometrically integral and a vertical divisor is a multiple of that fiber.
+Over the residue field the containment is sufficient as well: $L_A$ is
+basepoint free as sections of $\mathcal O(MI-A)$, so $w/s_0$ takes all of
+$L_A$ into $L_B$ only when its divisor covers $B-A$. Both have degree
+zero. Thus the solutions form one line when the divisors are equivalent.
+Over $\Z/4$ the certificate checks the necessary primitive-kernel condition
+by unit-pivot elimination, retaining the equations with even residual entries.
+Products are computed by $v^{13}=t(1-t)^3$. This gives respectively
+$0/16$, $0/32$, $0/32$, and $0/32$ admissible lifts for the four representatives.
+
+\section{The repeated-cusp calculation}
+Up to permutation the last column consists of $4A$, $5A$, and $4A+B$,
+where $A,B$ are distinct rational Fermat cusps, chosen with $X=0$ and
+$Y=0$, respectively. Near $A$ take $u=X/Z$, near $B$ take $u=Y/Z$.
+At a block of size $m$ use the coefficients $c_1,\ldots,c_m$ of
+$\prod_i (T-u_i)=T^m+c_1T^{m-1}+\cdots+c_m$. They are in $2\Z_2$.
+The origin is a rational lift, so the eight integrals of the differential
+differences from the origin vanish for any rational solution in the disk.
+Indeed the abelian logarithm annihilates the fixed torsion difference.
+These integrals can also be computed by formal integration in characteristic
+zero; additivity on the symmetric power gives the sum over the roots.
+
+Write $S_k=\sum_i u_i^k$. For one chart ordered $(a,b,c)$, meaning
+$u=X_a/X_c$ and the other affine coordinate is $X_b/X_c=-(1+u^{13})^{1/13}$,
+the contribution of an index triple $v$ is
+\[
+ \operatorname{sgn}(a,b,c)(-1)^{v_b-13}
+ \sum_{h\ge0}\binom{(v_b-13)/13}{h}
+           \frac{S_{v_a+13h}}{v_a+13h}.
+\]
+Take differences within the orbits in the order $0,\ldots,7$ below.
+Within each listed row subtract the second, then the third triple from the first:
+\[
+\begin{array}{lll}
+(1,3,9)&(9,1,3)&(3,9,1)\\
+(1,9,3)&(3,1,9)&(9,3,1)\\
+(2,5,6)&(6,2,5)&(5,6,2)\\
+(2,6,5)&(5,2,6)&(6,5,2).
+\end{array}
+\]
+Denote the resulting series by $F_0,\ldots,F_7$ and let $s=c_4$ in the
+first block. The certificate obtains the following by Newton identities
+and rational series arithmetic. In each case the linear minor in the
+other $d-1$ variables is a 2-adic unit. Setting the indicated equations
+to zero determines those variables formally in $s$ over $\Q_2$.
+\[
+\begin{array}{c|c|c|c}
+\text{shape}&\text{equations solved}&\text{residual row}&\text{residual through degree 8}\\ \hline
+4A&0,1,4&2&2s^4/13\\
+5A&0,1,4,5&2&2s^4/13\\
+4A+B&0,1,2,4&3&2s^4/13
+\end{array}
+\]
+
+To control the infinite tails, $S_k/k$ is the coefficient of $T^k$ in
+$-\log(1+\sum_{i=1}^m c_iT^i)$. Its terms of total degree $l$ have
+denominators dividing $l$ before multiplication by 2-adically integral
+binomial coefficients. Thus $G_j(z)=F_j(2z)/2\in\Z_2[[z]]$ for each $j$.
+Suppose $s\equiv0\pmod4$. All the $c_i$ vanish modulo 4 in this case:
+apply the integral morphism $\Phi$ to the origin plus twice a tangent
+vector modulo 4. Its differential kills that vector and the same unit
+minor on the other coordinates forces the vector to be zero.
+Here the logarithm has identity tangent at the origin.
+Now $t=s/2$ and all $z_i$ are in $2\Z_2$. Integral formal implicit
+inversion gives convergent series for the other $z_i$ in $t$. The
+remaining normalized row in the table is
+\[
+       t^4\big(16/13+t^5 H(t)\big),\qquad H\in\Z_2[[t]].
+\]
+The bracket has valuation four for $t\in2\Z_2$. Thus $t=0$ and formal
+uniqueness gives the original cusp divisor.
+
+Finally suppose $s\equiv2\pmod4$. To compute the unnormalized integrals
+modulo 64 for $c_i=2z_i$, only total degrees $l\le8$ contribute, since
+$l-v_2(l)\ge6$ for $l\ge9$. Enumerate the parities of the $z_i$ and
+lift the surviving tuples one bit at a time. Values modulo $2^k$ are
+determined by $c_i$ modulo $2^k$: this follows directly by expanding the
+logarithm of the quotient of $1+\sum c_iT^i$ after such a change.
+For each of the three shapes the survivor counts at moduli $4,8,16,32,64$
+are $1,2,4,8,0$. This exhausts the last column and proves the theorem.
+
+\section*{Reproduction and formal scope}
+The included \texttt{verify.py} checks the finite-field counts, cotangent
+ranks, residue classes, modulus-four obstructions, exact coefficient tables
+and the modulus-64 sieve. The program uses the Python standard library.
+Run without the \texttt{-O} flag so its assertions are active.
+The project also includes Lean proofs of the model changes, the bound
+$D(13)\le6$ for the actual minimum, and the final deep-cusp
+nonvanishing implication. The geometric reduction, formal
+immersion arguments and abelian integrals above are mathematical arguments
+accompanying the executable certificate. Independent mathematical review
+and an end-to-end proof in Lean remain outstanding. No claim of publication
+priority is made.
+\end{document}

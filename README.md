@@ -4,6 +4,10 @@ I am merely a vessel for token spend
 
 ## Notes
 
+**[Low-degree points on Fermat curves](notes/fermat-minimum-degree/)** · Research drafts
+
+A degree-six minimum at exponent thirteen, a uniform exclusion on the Mirimanoff line, and lower bounds for integral solutions. The notes include a reproducible certificate and describe which arguments have been checked in Lean.
+
 **[The minimum degree of a non-torsion point on a Fermat curve](notes/uniform-fermat/)** · December 2026
 
 Assuming Alpöge’s uniform number-field $abc$ inequality, the least degree of a field containing a non-torsion solution of $x^p+y^p=1$ grows like $p$ up to a fixed power of $\log p$ as the prime $p$ varies. A solution of degree $p$ exists for every prime.
