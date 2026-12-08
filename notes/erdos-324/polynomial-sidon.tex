@@ -1,0 +1,148 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[textwidth=5.65in,top=1.0in,bottom=1.05in,hcentering]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A height criterion for polynomial Sidon sequences},
+  pdfauthor={Danny Adkins},pdfsubject={A conditional result on Erdős problem 324}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}[proposition]{Theorem}
+\newtheorem{corollary}[proposition]{Corollary}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\ack}{\operatorname{Ack}}
+
+\title{A height criterion for polynomial Sidon sequences}
+\author{Danny Adkins}
+\date{December 7, 2026}
+
+\begin{document}
+\begin{abstract}
+A bound on the primitive nontrivial positive solutions of
+$x^k+y^k=z^k+w^k$ gives an arithmetic progression on which the $k$th
+powers form a Sidon sequence. Under Alpöge's proposed four-term height inequality, this yields
+an explicit degree-seven polynomial for Erdős problem~324. The same
+inequality implies that all positive $k$th powers form a Sidon sequence
+for sufficiently large~$k$.
+\end{abstract}
+\maketitle
+
+Erdős and Graham~\cite[p.~53]{EG} asked for a polynomial $f\in\Z[X]$
+whose sums $f(a)+f(b)$ are distinct as $(a,b)$ ranges over pairs of
+nonnegative integers with $a<b$. They suggested $X^5$. Ruzsa~\cite{Ruzsa}
+showed that the integer parts of the values of a real quintic can form a
+Sidon set.
+
+Here a sequence $(s_n)_{n\ge0}$ is \emph{Sidon} if
+$s_a+s_b=s_c+s_d$ implies $(a,b)=(c,d)$ or $(a,b)=(d,c)$.
+This includes sums with $a=b$. Tao~\cite{Tao} suggested restricting
+a polynomial to an arithmetic progression to avoid exceptional collisions. For powers, it suffices to bound the solutions after removing
+their common factor.
+
+For an integer $k\ge1$, consider the equation
+\begin{equation}\label{eq:powers}
+  x_1^k+x_2^k=x_3^k+x_4^k, \qquad x_i\in\Z_{>0}.
+\end{equation}
+A solution is \emph{primitive} if $\gcd(x_1,x_2,x_3,x_4)=1$ and
+\emph{nontrivial} if $(x_1,x_2)$ is neither $(x_3,x_4)$ nor $(x_4,x_3)$.
+
+\begin{proposition}\label{prop:progression}
+Let $M$ be a positive integer. If every primitive nontrivial solution
+of~\eqref{eq:powers} satisfies $\max_i x_i<M$, then the sequence
+$\bigl((Mn+1)^k\bigr)_{n\ge0}$ is Sidon.
+\end{proposition}
+
+\begin{proof}
+A collision between distinct unordered pairs of indices gives a nontrivial
+solution $x_i=Mn_i+1$, since $n\mapsto Mn+1$ is injective.
+Put $g=\gcd(x_1,x_2,x_3,x_4)$ and $u_i=x_i/g$.
+Dividing~\eqref{eq:powers} by $g^k$ gives a primitive nontrivial solution.
+For each $i$ we have $gu_i\equiv1\pmod M$, so $g$ is invertible modulo
+$M$ and all four $u_i$ are congruent. They lie in $[1,M)$ by hypothesis,
+so they are equal. This contradicts nontriviality.
+\end{proof}
+
+Write $\ack$ for the Ackermann function with the normalization
+$\ack(0,n)=n+1$, $\ack(m+1,0)=\ack(m,1)$, and
+$\ack(m+1,n+1)=\ack(m,\ack(m+1,n))$.
+
+\begin{theorem}\label{thm:main}
+Assume the four-term height inequality stated by Alpöge~\cite{Alpoge}.
+Let $C=\ack(13,30)$ and $M=2^{C+1}$. For every integer $k\ge7$ with
+$k\ne8$, the sequence $\bigl((Mn+1)^k\bigr)_{n\ge0}$ is Sidon.
+In particular, $f(X)=(MX+1)^7$ gives a degree-seven example for the
+question of Erdős and Graham.
+\end{theorem}
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix such a $k$ and let $u=(u_1,u_2,u_3,u_4)$ be a primitive nontrivial
+solution of~\eqref{eq:powers}. We first show that the assumed inequality
+gives
+\begin{equation}\label{eq:height}
+  k\log\max_{1\le i\le4} u_i \le C.
+\end{equation}
+Apply the inequality over $\Q$ with coefficient vector $c=(1,1,-1,-1)$.
+It requires that no two of the signed terms $c_i u_i^k$ sum to zero.
+Two terms of the same sign have nonzero sum. Cancellation between
+opposite signs would give equal bases on opposite sides of~\eqref{eq:powers},
+since $t\mapsto t^k$ is injective on the positive integers. Subtracting
+the common power would then identify the remaining bases as well,
+contrary to nontriviality.
+
+Let $h$ denote logarithmic projective height. The coefficient vector
+$(c_i^{-1})$ has height zero, and every $c_i$ is a unit at every finite
+prime, so the exceptional-prime sum in the inequality is empty.
+The degree and absolute discriminant of $\Q$ are both~$1$.
+The resulting inequality is therefore
+\[
+  k\,h(u)\le \ack(13,1+29)(1+\log 1)=C.
+\]
+At each prime $p$, the $u_i$ are integers and at least one is a $p$-adic
+unit by primitivity. Thus $\max_i |u_i|_p=1$ at every finite place.
+Only the real place contributes to $h(u)$, giving
+$h(u)=\log\max_i u_i$ and hence~\eqref{eq:height}.
+
+Since $k\ge7$ and $\log 2>1/2$, we have
+\[
+  \max_i u_i\le e^{C/k}\le e^{C/7}<2^{C+1}=M .
+\]
+Proposition~\ref{prop:progression} now applies. For $k=7$ the leading
+coefficient is $M^7>0$, so the polynomial has degree seven.
+\end{proof}
+
+\begin{corollary}\label{cor:pure}
+Under the hypothesis of Theorem~\ref{thm:main}, if $k\ge7$, $k\ne8$,
+and $k\log 2>C$, then $(n^k)_{n\ge1}$ is Sidon. In particular this holds
+for every integer $k\ge2C+9$.
+\end{corollary}
+
+\begin{proof}
+Any nontrivial collision would give a primitive nontrivial solution by
+division by the common factor. Its largest coordinate is at least two,
+as $(1,1,1,1)$ is trivial. Inequality~\eqref{eq:height} would then give
+$k\log 2\le C$. The stated integer threshold follows from $\log 2>1/2$.
+\end{proof}
+
+\smallskip
+\noindent\emph{Formalization.}
+The accompanying \href{https://github.com/dannyadkins/vibemath/tree/main/notes/erdos-324/lean}{Lean~4 formalization}
+takes the four-term inequality as a hypothesis in Theorem~\ref{thm:main}
+and Corollary~\ref{cor:pure}. Codex assisted with the formalization and
+exposition.
+
+\begin{thebibliography}{9}
+\bibitem{Alpoge} L. Alpöge,
+\href{https://alpo.ge/statements_only.tar.gz}{\texttt{FourTermEquation.lean}},
+in \texttt{statements\_only.tar.gz}, December 2026.
+The archive supplies the statement of the height inequality only.
+\bibitem{EG} P. Erdős and R. L. Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf}{\emph{Old and New Problems and Results in Combinatorial Number Theory}},
+Monographies de L'Enseignement Mathématique, no.~28, Geneva, 1980.
+\bibitem{Ruzsa} I. Z. Ruzsa,
+\href{https://doi.org/10.1556/SScMath.38.2001.1-4.27}{An almost polynomial Sidon sequence},
+\emph{Studia Sci. Math. Hungar.} \textbf{38} (2001), 367--376.
+\bibitem{Tao} T. Tao,
+\href{https://www.erdosproblems.com/forum/thread/324}{Comment on Erdős problem~324},
+\emph{Erdős Problems}, September 6, 2025.
+\end{thebibliography}
+\end{document}
