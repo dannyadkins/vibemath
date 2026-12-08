@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Artin holomorphy and icosahedral reciprocity over the rationals}}
+\definecolor{ink}{HTML}{15394A}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Icosahedral reciprocity over the rationals}\rhead{\small Conditional theorem}\cfoot{\thepage}
+\setlength{\emergencystretch}{1em}\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}\newcommand{\A}{\mathbb A}
+\newcommand{\GL}{\mathrm{GL}}\newcommand{\Sym}{\operatorname{Sym}}\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Ad}{\operatorname{Ad}}\newcommand{\rec}{\operatorname{rec}}
+\newcommand{\sect}[1]{\vspace{5pt}{\large\bfseries\color{ink}#1}\par}
+\begin{document}
+\thispagestyle{plain}
+{\LARGE\bfseries\color{ink} Artin holomorphy and icosahedral\\[3pt] reciprocity over the rationals\par}
+\vspace{7pt}
+\textbf{Theorem.} Assume Artin holomorphy for nontrivial irreducible finite-image complex Galois representations over $\Q$. Let $L/\Q$ be Galois with group $A_5$. For every irreducible complex representation $V$ of $\Gal(L/\Q)$ there is a unique cuspidal automorphic representation $\Pi_V$ of $\GL_{\dim V}(\A_\Q)$, up to isomorphism, such that
+\[
+       \rec_v((\Pi_V)_v)\;\simeq\; V|_{W_{\Q_v}}\qquad\text{for every place }v.
+\]
+Here $V$ is inflated to $G_\Q$. We use the local Langlands normalization matching Artin and standard Euler factors. At a finite place the right side is a Frobenius-semisimple Weil--Deligne parameter with zero monodromy. The assertion includes every ramified prime and the real place. In degree one we use the usual convention that Hecke characters are cuspidal.
+
+\sect{1. From an icosahedral field to two cusp forms}
+Choose a surjection $q:G_\Q\twoheadrightarrow A_5$ with fixed field $L$. Let $B=2.A_5\cong\mathrm{SL}_2(\mathbb F_5)$ be the binary icosahedral group, with defining representation $U:B\hookrightarrow\mathrm{SL}_2(\C)$. The rotation group of the icosahedron supplies the corresponding $A_5\hookrightarrow\mathrm{PGL}_2(\C)$. Write $U'$ for the two-dimensional representation obtained by conjugating the character of $U$ under $\sqrt5\mapsto-\sqrt5$. For instance one may realize $U$ over $\overline{\Q}$ and apply a field automorphism. Both determinants are one and the central involution acts by $-I$ on both spaces [1, 2].
+
+Tate's projective lifting theorem [1] gives a continuous finite-image lift $r:G_\Q\to\GL_2(\C)$ of the composite projective representation. For $g\in G_\Q$ write $r(g)=zU(b)$ with $b$ above $q(g)$. Set
+\[
+                   r'(g)=zU'(b),\qquad \delta(g)=\det r(g)=z^2 .
+\]
+The two choices are $(z,b)$ and $(-z,-b)$ and give the same $r'(g)$. Multiplication respects this rule. Thus $r'$ factors through the finite image of $r$, is continuous, and satisfies $\det r'=\delta$. This construction permits the scalar extension required by Tate's lift. Its kernel over $A_5$ may be larger than $\{\pm1\}$. Both representations are irreducible, since a reducible finite two-dimensional representation has abelian projective image.
+
+Artin holomorphy applies separately to $r$ and $r'$, factoring each through a finite Galois extension of $\Q$. These are the only two applications. Booker's theorem [3] gives cuspidal $\pi,\pi'$ on $\GL_2(\A_\Q)$. Its hypothesis is entireness of the individual Artin $L$-function. It applies to even and odd representations. Martin--Ramakrishnan [4, Prop.~1.5] gives the correspondence at every place from agreement at almost all places. Both central characters equal the Hecke character $\omega$ corresponding to $\delta$. For a totally real $L$, the two archimedean parameters are scalar on complex conjugation. In classical terms the lifts give weight-zero Maass cusp forms with Laplace eigenvalue $1/4$, since the spectral parameter is zero.
+
+\newpage
+\sect{2. Identifying the representations that descend to $A_5$}
+The following are genuine representations of $G_\Q$. The scalar $z$ cancels, so each factors through $q$. The last column gives its isobaric automorphic transfer.
+\begin{center}\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{cll}\toprule
+Dimension & Galois construction & Automorphic construction\\\midrule
+1 & $\mathbf1$ & trivial Hecke character\\
+3 & $\Sym^2 r\otimes\delta^{-1}$ & $\Sym^2\pi\otimes\omega^{-1}$\\
+3 & $\Sym^2 r'\otimes\delta^{-1}$ & $\Sym^2\pi'\otimes\omega^{-1}$\\
+4 & $(r\otimes r')\otimes\delta^{-1}$ & $(\pi\boxtimes\pi')\otimes\omega^{-1}$\\
+5 & $\Sym^4 r\otimes\delta^{-2}$ & $\Sym^4\pi\otimes\omega^{-2}$\\\bottomrule
+\end{tabular}\end{center}
+
+Label the two order-five classes so chosen lifts have $U$-traces $\phi=(1+\sqrt5)/2$ and $\bar\phi=(1-\sqrt5)/2$. The remaining traces are $2,0,1$ above the identity, a double transposition and a three-cycle. These choices follow either from the binary character table [2] or from the half-angle eigenvalues of the spin lift of an icosahedral rotation. For a fivefold axis the two nonidentity rotation angles up to inverse are $2\pi/5$ and $4\pi/5$ and either lift sign is available. The $U'$-traces are the conjugates of the chosen $U$-traces.
+
+For a determinant-one pair with traces $t,t'$, the last four rows have traces $t^2-1$, $(t')^2-1$, $tt'$, and $t^4-3t^2+1$. The latter formulas follow by summing the symmetric-power eigenvalue monomials. They give
+\begin{center}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lrrrrr}\toprule
+Class & $1$ & $2A$ & $3A$ & $5A$ & $5B$\\
+Size & 1 & 15 & 20 & 12 & 12\\\midrule
+$\mathbf1$ & 1 & 1 & 1 & 1 & 1\\
+$V_3$ & 3 & $-1$ & 0 & $\phi$ & $\bar\phi$\\
+$V_{3'}$ & 3 & $-1$ & 0 & $\bar\phi$ & $\phi$\\
+$V_4$ & 4 & 0 & 1 & $-1$ & $-1$\\
+$V_5$ & 5 & 1 & $-1$ & 0 & 0\\\bottomrule
+\end{tabular}\end{center}
+There are $5\cdot3=15$ double transpositions and $\binom53\cdot 2=20$ three-cycles. The 24 five-cycles split into two classes since their centralizer has order five and lies in $A_5$. The displayed weights give Gram matrix $I_5$ after division by $60$, using $\phi+\bar\phi=1$ and $\phi\bar\phi=-1$. Thus the five representations are irreducible and pairwise inequivalent. Their squared dimensions sum to $60=|A_5|$, proving exhaustiveness.
+
+\sect{3. Parameters at the bad places}
+Apply the symmetric-square transfer of Gelbart--Jacquet, the tensor product of Ramakrishnan, and the symmetric fourth of Kim. Explicit all-place statements are in [5, Prop.~5.1.5, Cor.~5.1.7, Thm.~7.3.2]. The last theorem concerns the normalized symmetric fourth $\Sym^4\pi\otimes\omega^{-2}$ itself. They compare full local parameters, including wild inertia at 2 and 3. Compatibility of local Langlands with character twists gives the displayed normalization in the other rows. Together with the all-place comparison in rank two, this proves the asserted local identity for each isobaric transfer.
+
+\newpage
+\sect{4. Why each transfer is cuspidal}
+Fix one of the four higher-dimensional rows, write $V$ for its Galois representation and $\Pi$ for its isobaric transfer. Choose $S$ containing the archimedean and ramified places. At every $p\notin S$ the Satake eigenvalues of $\Pi_p$ are roots of unity. To see that its cuspidal constituents are unitary, write each one as $\tau|\det|^t$ for $\tau$ unitary and $t$ real. The determinant of each unramified Satake block has absolute value both one and $p^{-t\dim\tau}$. Thus $t=0$.
+
+Write $\Pi=\boxplus_j m_j\Pi_j$ with distinct unitary cuspidal $\Pi_j$ and positive multiplicities. Rankin--Selberg factorization, the simple self-pole and nonvanishing on $\Re s=1$ [6] give
+\[
+ -\operatorname{ord}_{s=1} L^S(s,\Pi\times\widetilde\Pi)=\sum_j m_j^2.
+\]
+At good primes the Euler product is that of $V\otimes V^\vee$. For any finite-image complex representation $W$, Brauer induction and Hecke's nonvanishing at 1 give
+\[
+ -\operatorname{ord}_{s=1} L^S(s,W)=\dim W^{G_\Q}.
+\]
+Indeed, for a representation induced from a one-dimensional finite character, Artin formalism gives its Hecke $L$-function. The pole order is one for the trivial character and zero otherwise, exactly its inner product with the trivial representation by Frobenius reciprocity. Additivity on virtual characters proves the formula. Removing finitely many Euler factors has no effect at $1$, since the eigenvalues of a finite-image representation have absolute value one.
+
+Meromorphic continuation identifies the two partial products. Taking $W=\operatorname{End}(V)$, Schur's lemma gives $\sum_jm_j^2=1$. Therefore $\Pi$ is cuspidal. Strong multiplicity one gives uniqueness. The determinant of each $V$ is trivial since $A_5$ is perfect. Thus each resulting central character is trivial as well. This proves the theorem.
+
+\sect{5. Both signatures and an arithmetic consequence}
+Complex conjugation $c$ maps to $1$ or a double transposition. The signatures of $L$ are respectively $(60,0)$ and $(0,30)$. In the first case each binary lift sends $c$ to a scalar $\pm I$ and is even. In the second it has eigenvalues $1,-1$ and is odd. For the five descended representations the multiplicities of the signs at the real place are
+\[
+\begin{array}{c|ccccc}
+ &\mathbf1 & V_3 & V_{3'} & V_4 & V_5\\ \hline
+ q(c)=1 &(1,0)&(3,0)&(3,0)&(4,0)&(5,0)\\
+ q(c)\ne1 &(1,0)&(1,2)&(1,2)&(2,2)&(3,2).
+\end{array}
+\]
+A pair $(a,b)$ contributes $\Gamma_{\mathbb R}(s)^a\Gamma_{\mathbb R}(s+1)^b$, where $\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)$. All finite conductors and local epsilon factors agree under the same choice of additive characters.
+
+Let $K=L^{A_4}$ for a point stabilizer. Its signature is $(5,0)$ or $(1,2)$. The permutation character on five letters is $\mathbf1+V_4$, and the regular character contains each row with multiplicity its degree. Consequently, including ramified Euler factors,
+\[
+\begin{aligned}
+  \zeta_K(s)&=\zeta(s)L(s,\Pi_4),\\
+  \zeta_L(s)&=\zeta(s)L(s,\Pi_3)^3 L(s,\Pi_{3'})^3 L(s,\Pi_4)^4 L(s,\Pi_5)^5.
+\end{aligned}
+\]
+
+\newpage
+\sect{Provenance and scope}
+The supplied file \texttt{ArtinHolomorphy.lean} defines a statement about the existence of an entire continuation of the Artin Euler product. Its final declaration uses \texttt{sorry}. We use the statement as a hypothesis. For each finite lift, take the fixed field of its kernel, the base field $\Q$, and its complex representation space. The Frobenius determinant on inertia invariants is the usual Artin factor, so entireness in the supplied statement supplies precisely the input to [3]. No quantitative bound, Riemann hypothesis, or holomorphy for symmetric powers is required.
+
+There is an established precedent for the reconstruction in Section 2. Kim [7] treats automorphic induction and symmetric powers of icosahedral type, and Calegari [8] explicitly describes reconstruction of the $A_5$ representations in the odd case. The additional reach of the present deduction under the hypothesis is the systematic inclusion of the totally real fields, for which the auxiliary lifts are even. The conditional deduction uses these established transfers.
+
+\sect{What the Lean kernel checks}
+The companion project enumerates conjugacy in \texttt{alternatingGroup (Fin 5)}, sums the character inner products over the actual group, and uses Maschke's theorem to prove irreducibility and exhaustion for any five complex representations realizing these traces. It also checks scalar cancellation, signature traces, the permutation and regular character identities, and the deduction of cuspidality and uniqueness. The theorem \texttt{Icosahedral.allA5} quantifies over a number field, a Galois group isomorphism with $A_5$, and an arbitrary irreducible representation.
+
+The automorphic theory, the local restriction map, the Artin pole law, and the realization of the binary lifts and their local parameters are explicit inputs of \texttt{allA5}. Sections 1--4 justify these inputs mathematically. The project contains their conditional use in Lean. A kernel proof starting from Artin holomorphy alone would also require their concrete constructions and proofs.
+
+\sect{References}
+\small
+[1] J.-P. Serre, \emph{Modular forms of weight one and Galois representations}, in \emph{Algebraic Number Fields}, Academic Press (1977), 193--268, \S6 (Tate's projective lifting theorem).
+
+[2] A. R. Booker, \href{https://arxiv.org/abs/1712.06876}{\emph{A note on Maass forms of icosahedral type}}, Math. Z. See the character table of $\mathrm{SL}_2(\mathbb F_5)$.
+
+[3] A. R. Booker, \href{https://annals.math.princeton.edu/2003/158-3/p11}{\emph{Poles of Artin $L$-functions and the strong Artin conjecture}}, Ann. of Math. 158 (2003), 1089--1098.
+
+[4] K. Martin and D. Ramakrishnan, \href{https://arxiv.org/abs/1502.04175}{\emph{A comparison of automorphic and Artin $L$-series of $\mathrm{GL}(2)$-type agreeing at degree one primes}}, Proposition 1.5.
+
+[5] H. H. Kim, \href{https://doi.org/10.1090/S0894-0347-02-00410-1}{\emph{Functoriality for the exterior square of $\mathrm{GL}_4$ and the symmetric fourth of $\mathrm{GL}_2$}}, J. Amer. Math. Soc. 16 (2003), 139--183. See also S. Gelbart and H. Jacquet, \href{https://www.numdam.org/item/ASENS_1978_4_11_4_471_0/}{\emph{A relation between automorphic representations of $\mathrm{GL}(2)$ and $\mathrm{GL}(3)$}}, and D. Ramakrishnan, \href{https://arxiv.org/abs/math/0007203}{\emph{Modularity of the Rankin--Selberg $L$-series, and multiplicity one for $\mathrm{SL}(2)$}}.
+
+[6] D. Ramakrishnan, \href{https://www.its.caltech.edu/~dinakar/papers/mildTcheb-JNT.pdf}{\emph{A mild Tchebotarev theorem for $\mathrm{GL}(n)$}}, Theorem 1.1.
+
+[7] H. H. Kim, \href{https://doi.org/10.1007/s00222-003-0340-5}{\emph{An example of non-normal quintic automorphic induction and modularity of symmetric powers of cusp forms of icosahedral type}}, Invent. Math. 156 (2004), 495--502.
+
+[8] F. Calegari, \href{https://arxiv.org/abs/1112.1152}{\emph{The Artin conjecture for some $S_5$-extensions}}, introduction and discussion of $A_5$.
+\end{document}

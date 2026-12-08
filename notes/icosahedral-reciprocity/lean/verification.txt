@@ -1,0 +1,31 @@
+Lean toolchain: leanprover/lean4:v4.36.0
+
+Standalone build
+✔ [7480/7496] Built Icosahedral.Descent (60s)
+✔ [7482/7496] Built Icosahedral.Characters (72s)
+✔ [7484/7496] Built Icosahedral.Group (57s)
+✔ [7486/7496] Built Icosahedral.Holomorphy (140s)
+✔ [7488/7496] Built Icosahedral.Representations (18s)
+✔ [7490/7496] Built Icosahedral.Reciprocity (6.1s)
+✔ [7492/7496] Built Icosahedral.AllFields (6.5s)
+✔ [7494/7496] Built Icosahedral (5.1s)
+Build completed successfully (7496 jobs).
+
+Kernel replay (exit 0)
+replaying Icosahedral.Characters
+replaying Icosahedral.Group
+replaying Icosahedral.Descent
+replaying Icosahedral.Holomorphy
+replaying Icosahedral.Representations
+replaying Icosahedral.Reciprocity
+replaying Icosahedral.AllFields
+
+Axiom audit
+'Icosahedral.allA5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Icosahedral.class_population' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Icosahedral.group_orthogonality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Icosahedral.irreducible_of_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Icosahedral.exhaustive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Icosahedral.paired_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Icosahedral.possible_conjugations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Icosahedral.reciprocity_from_transfers' depends on axioms: [propext, Classical.choice, Quot.sound]

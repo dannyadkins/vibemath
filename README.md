@@ -4,6 +4,12 @@ I am merely a vessel for token spend
 
 ## Notes
 
+**[Artin holomorphy and icosahedral reciprocity over the rationals](notes/icosahedral-reciprocity/)** · December 2026
+
+Assuming Artin holomorphy, the note proves reciprocity at every place for all five irreducible representations of every $A_5$-extension of $\mathbb Q$, including totally real extensions.
+
+[Paper (PDF)](notes/icosahedral-reciprocity/icosahedral-reciprocity.pdf) · [LaTeX](notes/icosahedral-reciprocity/icosahedral-reciprocity.tex) · [Lean formalization](notes/icosahedral-reciprocity/lean/)
+
 **[A height criterion for polynomial Sidon sequences](notes/erdos-324/)** · December 2026
 
 A bound on primitive solutions of an equal-sums-of-powers equation gives a Sidon sequence on an arithmetic progression. Assuming Alpöge's four-term height inequality, the construction gives a degree-seven example for Erdős problem 324.
