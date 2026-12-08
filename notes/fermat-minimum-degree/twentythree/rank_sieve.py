@@ -1,10 +1,14 @@
 """Verify rational Mordell–Weil directions and symmetric-power disks for F_23."""
 
+import sys
 from collections import Counter
 from functools import cache
-import sys
 
+from cusp_orbits import check_cusp_orbits, check_padded_cusp_orbits
 from flint import fmpz_poly, nmod_poly
+from local17 import PERMS, chart
+from mod_four import projected_offset
+from quadratic import known_direction
 from sections import (
     WEIGHTS,
     JetRing,
@@ -12,10 +16,8 @@ from sections import (
     evaluate,
     field,
     graded_class,
-    projections,
 )
-from quadratic import known_direction
-from local17 import chart, PERMS
+from short_sections import first_offset, polynomial
 from verify17 import basis, remainder
 
 
@@ -54,7 +56,10 @@ def places(n):
 
 
 def divisors(degree):
-    pp = sum((places(n) for n in range(1, degree + 1)), ())
+    # The six degree-eleven cusp places are tested separately by their exact
+    # logarithm expansions, including rational cusp padding in degree twelve.
+    assert 1 <= degree <= 12
+    pp = sum((places(n) for n in range(1, degree + 1) if n != 11), ())
 
     def visit(left, start):
         if left == 0:
@@ -76,6 +81,17 @@ def columns(P, m):
     r = JetRing(n, 2, m)
     ff = field(n)
     a, b, _ = chart(xyz)
+    if m == 1:
+        out = [0] * n
+        for s, perm in enumerate(PERMS):
+            for i, w in enumerate(WEIGHTS):
+                form = ff.product(
+                    ff.power(xyz[a], w[perm.index(a)] - 1),
+                    ff.power(xyz[b], w[perm.index(b)] - 23),
+                )
+                for h in range(n):
+                    out[h] |= ff.traces[ff.product(form, 1 << h)] << (11 * s + i)
+        return out
     x = r.const(xyz[a])
     if m > 1:
         x = r.add(x, r.t)
@@ -99,12 +115,8 @@ def columns(P, m):
 @cache
 def offset(P):
     """Six first-kernel classes at a nonstandard unramified reference lift."""
-    n, xyz = P
-    assert n >= 3
-    r = JetRing(n, 4, 1)
-    x = r.const(xyz[0])
-    y = r.pow(r.neg(r.add(r.one, r.pow(x, 23))), pow(23, -1, r.exp))
-    return sum(v << (11 * s) for s, v in enumerate(projections(r, (x, y, r.one), 2001)))
+    assert P[0] >= 3
+    return projected_offset(P, first_offset, polynomial)
 
 
 def control():
@@ -155,7 +167,7 @@ def quotient_test(cols, value, plane):
 
 
 def check_degree(degree, first, deep):
-    assert 1 <= degree <= 10
+    assert 1 <= degree <= 12
     counts = Counter()
     for D in divisors(degree):
         cols = [c for p, m in D for c in columns(p, m)]
@@ -181,9 +193,29 @@ def check_degree(degree, first, deep):
         for p, m in unusual:
             if (m // 2) % 2:
                 value ^= doubled(offset(p))
+        consistent, independent = quotient_test(cols, value, deep)
+        if not consistent:
+            counts["excluded modulo eight"] += 1
+            continue
+        # For fourfold clusters the second digit is also forced to zero.
+        # Doubling in the second kernel preserves its digit in the third.
+        assert independent and all(m % 4 == 0 for _, m in unusual), D
+        value = 0
+        for p, m in unusual:
+            if (m // 4) % 2:
+                value ^= doubled(offset(p))
         assert not quotient_test(cols, value, deep)[0], D
-        counts["excluded modulo eight"] += 1
-    assert sum(counts.values()) == (1 << (degree + 1)) - 1
+        counts["excluded modulo sixteen"] += 1
+    if degree == 11:
+        check_cusp_orbits()
+        counts["isolated nonrational cusp orbit"] = 6
+    if degree == 12:
+        check_cusp_orbits()
+        check_padded_cusp_orbits()
+        counts["excluded degree-eleven cusp with padding"] = 18
+    correction = 180 * ((1 << (degree - 10)) - 1) if degree >= 11 else 0
+    expected = (1 << (degree + 1)) - 1 - correction
+    assert sum(counts.values()) == expected
     print(f"Degree {degree}: {dict(counts)}.", flush=True)
 
 
@@ -219,4 +251,4 @@ def check(degrees):
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("The certificate requires Python assertions.")
-    check([int(d) for d in sys.argv[1:]] or [6, 7, 8])
+    check([int(d) for d in sys.argv[1:]] or [6, 7, 8, 9, 10, 11, 12])

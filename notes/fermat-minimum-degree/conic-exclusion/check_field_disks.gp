@@ -14,3 +14,17 @@ checkdisk(b,c,expected) = {
 checkdisk(3,5,[1,2,2]);
 checkdisk(31,40,[2,4,0]);
 checkdisk(80,285,[3,6,2]);
+
+\\ Three distinct ramified places in the same number field above five.
+{
+  my(F = x^22+x^11-1, K, places, red);
+  if(!polisirreducible(F), error("reducible intersection"));
+  red = factormod(F,5);
+  if(vecsort(vector(matsize(red)[1],i,[poldegree(red[i,1]),red[i,2]]))
+      != [[1,2],[5,2],[5,2]], error("unexpected residue disks"));
+  K = nfinit([F,[5]]);
+  places = vecsort(apply(P->[P.e,P.f],idealprimedec(K,5)));
+  if(places != [[2,1],[2,5],[2,5]], error("wrong ramification or residue degrees"));
+  if(valuation(nfdisc([F,[5]]),5) != 11, error("wrong field discriminant at five"));
+  print("At five, (e,f) = ",places,", field-discriminant valuation 11");
+}

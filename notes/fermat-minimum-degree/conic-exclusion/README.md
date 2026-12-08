@@ -15,9 +15,11 @@ From the pinned environment in `../thirteen/lean`, run the following.
 ```sh
 lake env lean ../../conic-exclusion/ConicIdentities.lean
 lake env lean ../../conic-exclusion/FiniteConic.lean
+lake env lean ../../conic-exclusion/CriticalDisk.lean
+lake env lean ../../conic-exclusion/FieldDiscriminant.lean
 ```
 
-The Lean declarations cover the derivative and critical-value algebra, the simple-prime weight inequality, and the final numerical gap. The field-discriminant comparison, specialization estimate and global argument are manuscript proofs pending independent review.
+The Lean declarations cover the derivative and critical-value algebra, the simple-prime weight inequality, and the final numerical gap. Lean also checks the Eisenstein criterion for the prepared local polynomial and the contribution of a finite set of places to the absolute field discriminant. The chart identifying these places, the height estimates and the application to the Fermat curve are manuscript proofs pending independent review.
 
 ## A finite error bound for the conic specialization step
 
