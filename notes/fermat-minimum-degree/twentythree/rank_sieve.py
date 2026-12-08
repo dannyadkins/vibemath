@@ -104,9 +104,7 @@ def offset(P):
     r = JetRing(n, 4, 1)
     x = r.const(xyz[0])
     y = r.pow(r.neg(r.add(r.one, r.pow(x, 23))), pow(23, -1, r.exp))
-    return sum(
-        v << (11 * s) for s, v in enumerate(projections(r, (x, y, r.one), 2001))
-    )
+    return sum(v << (11 * s) for s, v in enumerate(projections(r, (x, y, r.one), 2001)))
 
 
 def control():
@@ -189,7 +187,18 @@ def check_degree(degree, first, deep):
     print(f"Degree {degree}: {dict(counts)}.", flush=True)
 
 
+def check_reduction_counts():
+    """Count the first extension on which raising to the 23rd power has a kernel."""
+    x = nmod_poly([0, 1], 2)
+    assert pow(2, 11, 23) == 1 and all(pow(2, n, 23) != 1 for n in range(1, 11))
+    assert (x**89 + 1).gcd((x + 1) ** 89 + 1).degree() == 0
+    torus_parameters = ((x * (x + 1) ** 3) ** 89 + 1).gcd(x**2048 + x).degree()
+    assert torus_parameters == 66
+    assert 2049 + (3 + 23 * torus_parameters - 2049) // 11 == 2001
+
+
 def check(degrees):
+    check_reduction_counts()
     assert known_direction() == 1789
     assert quintic_direction() == (1071, 1797)
     first, deep = (1399, 1071), (1789, 1797)
@@ -210,4 +219,4 @@ def check(degrees):
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("The certificate requires Python assertions.")
-    check([int(d) for d in sys.argv[1:]] or [6, 7])
+    check([int(d) for d in sys.argv[1:]] or [6, 7, 8])
