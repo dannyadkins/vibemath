@@ -6,7 +6,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "nineteen" / "minimum"))
 from hermitian import JetRing
-from local17 import field
+from local17 import field, PERMS
 from flint import nmod_poly
 
 WEIGHTS = tuple(
@@ -131,3 +131,49 @@ def canonical_offset(residue, polynomial, order, level):
         )
         offset |= ff.traces[rr.at(rr.mul(polar, form), length - 1)] << k
     return offset
+
+
+def graded_class(r, t, order, level):
+    """Class of the unramified orbit above t; the 23rd-power map is bijective here."""
+    assert r.m == 4 and r.L == 1 and level in (1, 2)
+    ff = field(r.n)
+    a = r.at(t, 0)
+    orbit = {ff.power(a, 1 << j) for j in range(r.n)}
+    assert len(orbit) == r.n
+    co = [1]
+    for root in sorted(orbit):
+        co = [ff.product(c, root) ^ d for c, d in zip(co + [0], [0] + co)]
+    assert set(co) <= {0, 1}
+    Q = tuple(co)
+    w = canonical_offset(min(orbit), Q, order, level)
+    d = evaluate(r, Q, t)
+    assert all(int(v[0]) % 2 == 0 for v in d)
+    digit = sum((int(v[0]) // 2) << b for b, v in enumerate(d))
+    # Doubling a point in the first kernel gives a class modulo eight.
+    # Its displacement uses both the constant and linear differential coefficients.
+    rr, t_series, _ = local(a, Q, level, 2)
+    xx = rr.pow(t_series, pow(23, -1, rr.exp))
+    yy = rr.pow(rr.sub(t_series, rr.one), pow(23, -1, rr.exp))
+    qprime = evaluate(rr, derivative(Q), t_series)
+    assert rr.at(qprime, 0)
+    jac = rr.pow(qprime, rr.exp - 1)
+    for col, (ii, jj, _) in enumerate(WEIGHTS):
+        form = rr.mul(
+            jac,
+            rr.mul(rr.pow(xx, (ii - 23) % rr.exp), rr.pow(yy, (jj - 23) % rr.exp)),
+        )
+        change = ff.product(digit, rr.at(form, 0))
+        if level == 2:
+            change ^= ff.product(ff.power(digit, 2), rr.at(form, 1))
+        w ^= ff.traces[change] << col
+    return w
+
+
+def projections(r, xyz, order, level=1):
+    """Apply the six permuted quotient maps to an unramified Fermat orbit."""
+    rows = []
+    for i, _, k in PERMS:
+        den = r.pow(xyz[k], r.exp - 1)
+        x = r.mul(xyz[i], den)
+        rows.append(graded_class(r, r.neg(r.pow(x, 23)), order, level))
+    return rows

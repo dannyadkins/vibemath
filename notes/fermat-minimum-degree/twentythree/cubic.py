@@ -1,45 +1,8 @@
 """Test all fifteen degree-three residue divisors of F_23 over F_2."""
 
 from quadratic import known_direction, standard_disk_ranks
-from sections import JetRing, WEIGHTS, canonical_offset, derivative, evaluate, field
-from local17 import PERMS
+from sections import JetRing, WEIGHTS, projections
 from verify17 import basis
-
-
-def projections(r, xyz, order):
-    """Compute all six graded Abel images directly for a divisor lift modulo four."""
-    n = r.n
-    ff = field(n)
-    rows = []
-    for i, j, k in PERMS:
-        den = r.pow(xyz[k], r.exp - 1)
-        x, y = (r.mul(xyz[a], den) for a in (i, j))
-        t = r.neg(r.pow(x, 23))
-        a = r.at(t, 0)
-        orbit = {ff.power(a, 1 << b) for b in range(n)}
-        assert len(orbit) == n
-        first = min(orbit)
-        if n == 2:
-            Q = (1, 1, 1)
-        elif first == 2:
-            Q = (1, 1, 0, 1)
-        else:
-            assert first == 3
-            Q = (1, 0, 1, 1)
-        offset = canonical_offset(first, Q, order, 1)
-        displacement = evaluate(r, Q, t)
-        assert all(int(v[0]) % 2 == 0 for v in displacement)
-        digit = sum((int(v[0]) // 2) << b for b, v in enumerate(displacement))
-        jac = r.at(evaluate(r, derivative(Q), t), 0)
-        assert jac
-        digit = ff.product(digit, ff.power(jac, -1))
-        for col, (u, v, _) in enumerate(WEIGHTS):
-            form = ff.product(
-                ff.power(r.at(x, 0), u - 23), ff.power(r.at(y, 0), v - 23)
-            )
-            offset ^= ff.traces[ff.product(digit, form)] << col
-        rows.append(offset)
-    return rows
 
 
 def check():
