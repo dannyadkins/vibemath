@@ -1,6 +1,7 @@
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
@@ -69,4 +70,24 @@ theorem product_eliminant {R : Type*} [CommRing R] (t u v w z : R) :
   ring
 
 #print axioms product_eliminant
+/-- The six possible exponents in a polynomial of total degree at most two. -/
+def conicSupport : List (ℕ × ℕ) := [(0,0), (0,1), (0,2), (1,0), (1,1), (2,0)]
+
+def oppositePairs (a b : ℕ) : List ((ℕ × ℕ) × (ℕ × ℕ)) :=
+  conicSupport.flatMap fun x => (conicSupport.filter fun y =>
+    3*x.1+x.2 < 3*y.1+y.2 && x.1+y.1 == a && x.2+y.2 == b).map (x, ·)
+
+theorem conic_centers :
+    ((List.range 5).flatMap fun a => ((List.range 5).filter fun b =>
+      (oppositePairs a b).length ≥ 2).map (a, ·)) = [(1,1), (1,2), (2,1)] := by
+  decide
+
+theorem sample_prime : Nat.Prime 17011 := by norm_num
+
+theorem fixed_sample_margin :
+    (63:ℚ)/100 < (18/25)*(1-122/1000)-(8/5)/(17011/4) := by norm_num
+
+#print axioms conic_centers
+#print axioms sample_prime
+#print axioms fixed_sample_margin
 end ConicMahler
