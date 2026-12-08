@@ -1,0 +1,21 @@
+Lean toolchain: leanprover/lean4:v4.36.0
+
+Standalone build (with cached mathlib dependencies)
+✔ [7231/7249] Built UniformFermat.Input (11s)
+✔ [7239/7249] Built UniformFermat.Witness (11s)
+✔ [7241/7288] Built UniformFermat.Radical (8.1s)
+✔ [7280/7288] Built UniformFermat.Bound (8.1s)
+✔ [7282/7288] Built UniformFermat.Torsion (4.8s)
+✔ [7284/7288] Built UniformFermat.HeightInputs (6.4s)
+✔ [7286/7288] Built UniformFermat (5.0s)
+Build completed successfully (7288 jobs).
+
+Axiom audit (lake env lean KernelAudit.lean)
+'UniformFermat.uniform_fermat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformFermat.uniform_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformFermat.occurs_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformFermat.radical_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformFermat.quadratic_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformFermat.torsion_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformFermat.nonstandard_coordinate_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformFermat.other_torsion_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
