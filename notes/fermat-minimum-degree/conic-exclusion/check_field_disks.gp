@@ -1,0 +1,16 @@
+\\ Local maximal-order checks for three degree-22 Fermat intersections.
+checkdisk(b,c,expected) = {
+  my(F=x^11+(x^2+b*x+c)^11-1, d=deriv(F), a, taylor, result);
+  if(!polisirreducible(F), error("reducible intersection"));
+  if(gcd(Mod(1,7)*F,Mod(1,7)*d) != Mod(1,7)*(x^2-x-1), error("critical residue"));
+  a = Mod((1+O(7^5))*t,t^2-t-1);
+  for(j=1,3, a-=subst(d,x,a)/subst(deriv(d),x,a));
+  if(valuation(lift(subst(d,x,a)),7)<5, error("critical lift"));
+  taylor=valuation(lift(subst(F,x,a)),7);
+  result=[taylor,valuation(poldisc(F),7),valuation(nfdisc([F,[7]]),7)];
+  if(result!=expected, error("local discriminants",result));
+  print([b,c], "  ", result);
+}
+checkdisk(3,5,[1,2,2]);
+checkdisk(31,40,[2,4,0]);
+checkdisk(80,285,[3,6,2]);

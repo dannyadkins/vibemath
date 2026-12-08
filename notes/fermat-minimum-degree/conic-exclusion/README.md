@@ -1,6 +1,6 @@
 # Eventual exact degree
 
-The manuscript assumes the two all-fields inequalities in the supplied relative abc statement. Its starting discriminant bound uses the companion [asymptotic minimum](../asymptotic/fermat-asymptotic.pdf) and [line-irreducibility](../line-irreducibility/fermat-lines.pdf) arguments. The numerical threshold and the exact values for all primes below it have yet to be determined.
+The manuscript assumes the two all-fields inequalities in the supplied relative abc statement. Its starting discriminant bound uses the companion [asymptotic minimum](../asymptotic/fermat-asymptotic.pdf) and [line-irreducibility](../line-irreducibility/fermat-lines.pdf) arguments. The [finite-threshold proof](finite-threshold.md) gives the conditional formula for every prime $p\ge2^{2^{655370}}$. It includes an exact local ramification criterion, a finite discriminant comparison, and an explicit reduction to curves of degree at most four. Values at the other primes remain to be classified.
 
 The new argument uses two reductions. The first transfers divisibility at a root-of-unity slice to a critical point of the Fermat power sum on the conic. The second forces tame quadratic ramification in a field of definition of a Fermat point. The specialization estimate in the manuscript controls the heights needed by the two abc applications.
 
@@ -14,6 +14,7 @@ From the pinned environment in `../thirteen/lean`, run the following.
 
 ```sh
 lake env lean ../../conic-exclusion/ConicIdentities.lean
+lake env lean ../../conic-exclusion/FiniteConic.lean
 ```
 
 The Lean declarations cover the derivative and critical-value algebra, the simple-prime weight inequality, and the final numerical gap. The field-discriminant comparison, specialization estimate and global argument are manuscript proofs pending independent review.
@@ -27,7 +28,7 @@ $$
 \le \frac{96\log(13H)}{M}.
 $$
 
-This estimate is unconditional. It applies to moving conics and gives a single quantitative substitute for the two limiting arguments in the horizontal-fiber step of the PDF. It leaves the other estimates entering the prime threshold to be quantified.
+This estimate is unconditional. It applies to moving conics and gives a single quantitative substitute for the two limiting arguments in the horizontal-fiber step of the PDF. The [finite argument](finite-threshold.md) combines it with explicit bounds for the other errors.
 
 **The archimedean estimate.** Write $g(\theta)=m_X(f(X,e^{i\theta}))$, with $m_X$ the logarithmic measure in one variable. It is continuous, including at degree drops, by continuity of homogeneous Mahler measure away from the zero polynomial. Its mean is $m(f)$. We bound its total variation by $24(\max g-\min g)$.
 
@@ -70,7 +71,7 @@ For a Bézout identity choose a nonzero coefficient polynomial $a_0$ and label t
 
 ### One sample prime for the Fermat argument
 
-In the manuscript's open conic locus one may take the horizontal slice order to be **$M=17011$** for every candidate conic of positive Mahler measure and every exponent $p>3$. This is a sample size, while the onset in $p$ of the full conditional theorem is still unknown.
+In the manuscript's open conic locus one may take the horizontal slice order to be **$M=17011$** for every candidate conic of positive Mahler measure and every exponent $p>3$. The [explicit bound for the Fermat exponent](finite-threshold.md) also uses the slope-two inequality and a height bound for multiplicatively independent coordinates.
 
 First, for a primitive integral polynomial of total degree at most two, either $m=0$ or $m>1/4$. To see this, take reciprocity up to sign and a Laurent monomial under simultaneous inversion. For a nonreciprocal polynomial, $f(X,X^n)$ stays nonreciprocal after removing powers of $X$ for all sufficiently large $n$. Indeed the exponent map is injective on the support and its reflection for large $n$; the largest and smallest projected exponents come from fixed vertices. A nonreciprocal integral polynomial of nonzero constant term has Mahler measure at least $\log\theta$, where $\theta$ is the real root of $z^3-z-1$. This follows from Smyth's theorem on a nonreciprocal irreducible factor, or the leading coefficient bound for a nonmonic factor. Pass to the limit by Lawton's theorem. Here $\theta>13/10$ and $\log(13/10)\ge6/23>1/4$. [Smyth](https://doi.org/10.1112/blms/3.2.169) · [Lawton](https://doi.org/10.1016/0022-314X%2883%2990063-X)
 
