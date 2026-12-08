@@ -3,6 +3,7 @@
 For each prime exponent, the question is the least field degree of a nonzero solution of the Fermat equation with at least one coordinate of infinite multiplicative order. Under the stated uniform number-field $abc$ inequalities, the new draft gives the predicted formula for all sufficiently large primes. An [explicit cutoff](conic-exclusion/finite-threshold.md) confines every possible exception to primes below $2^{2^{655370}}$. The exception list remains open.
 
 - [Real embeddings and the degree of a Fermat point](real-embeddings/fermat-real-degrees.pdf) gives a conditional quadratic lower bound when a fixed positive fraction of the embeddings are real, including totally real fields. An unconditional construction attains quadratic order for every fixed fraction below one. The argument extends to fixed diagonal coefficients and comparable odd exponents. The totally real upper bound remains open here. [Lean checks the section weights and orbit averaging](real-embeddings/SectionWeights.lean).
+- [CM fields](#the-minimum-over-cm-fields) attain degree $p-1$ unconditionally in infinitely many linearly disjoint fields for each odd prime $p$. For $p\ge7$ this is the smallest degree attained by infinitely many points with CM residue field. The conditional classification would make it the absolute CM minimum for all sufficiently large $p$. The [denominator restrictions](#denominators-of-quadratic-points) also apply at individual exponents.
 - [The least degree for fixed diagonal coefficients](diagonal/diagonal-degrees.pdf) gives five coefficient cases for the conditional large-prime minimum. In particular it gives $p-3$ for three nonzero powers in nonconstant arithmetic progression. The [reproduction instructions](diagonal/) cover five explicit families and the Lean algebra.
 - [Gaps in field degrees above the minimum](spectrum/fermat-spectrum.pdf) gives a conditional proof draft for the entire set of degrees through $2p$ at large primes. At any fixed multiple of $p$, the possible degrees lie within a bounded distance below integer multiples of $p$. The [calculation and Lean checks](spectrum/) cover the predicted gap endpoints and their intersection multiplicities.
 - [Eventual exact formula and the conic argument](conic-exclusion/fermat-conics.pdf) derives $D(p)=p-5$ for $p\equiv5\pmod6$ and $D(p)=p-7$ for $p\equiv1\pmod6$ for all sufficiently large primes. The proof uses the preceding drafts. A [finite specialization bound](conic-exclusion/#a-finite-error-bound-for-the-conic-specialization-step) gives a sharp-order replacement for the conic averaging limit and extends to arbitrary fixed bidegree. The [finite-threshold proof](conic-exclusion/finite-threshold.md) tracks the errors in both discriminant bounds. Independent verification is outstanding. [Lean checks selected identities and inequalities](conic-exclusion/ConicIdentities.lean). Lean also checks the [local Eisenstein criterion](conic-exclusion/CriticalDisk.lean) and [divisibility of the field discriminant](conic-exclusion/FieldDiscriminant.lean) by the contributions of distinct places. The [finite-field script](conic-exclusion/check_disks.py) exercises the two local lifting steps using SymPy.
@@ -33,6 +34,158 @@ A first moving family can also be settled inside the second exception. **If $p\e
 The two denominator conditions are necessary only. They describe where a uniform argument still has work to do, even though each fixed rational parameter has only finitely many exponents left to check.
 
 Each PDF has a LaTeX source beside it.
+
+## Denominators of quadratic points
+
+**Over any totally real number field, an integral affine sum forces a cusp.**
+Suppose $x^n+y^n=1$ for an odd integer $n\ge3$. At every real embedding,
+$0<x+y<2$. For positivity use $x^n>(-y)^n$. For the upper bound,
+two nonnegative coordinates are at most one and cannot both equal one.
+If one coordinate is $-b<0$, the other is $(1+b^n)^{1/n}<1+b$.
+If $x+y$ is an algebraic integer, every conjugate of $x+y-1$ has
+absolute value less than one. Its norm forces $x+y=1$. A negative
+coordinate is then impossible by the same strict inequality, and two
+positive coordinates would give $x^n+y^n<x+y$. Thus $xy=0$.
+[Lean proof](real-embeddings/IntegralSum.lean)
+
+**At three distinct finite places the residue field must contain a primitive $p$th root of unity.**
+Let $A^p+B^p+C^p=0$ in a totally real number field, with $ABC\ne0$
+and $p\ge5$ prime. Suppose every ramification index above $p$ is
+less than $p-1$, as holds in every quadratic field. By the preceding
+result applied to $x=-A/C,y=-B/C$, there is a finite place $v$ with
+$v(A+B)<v(C)$. Locally scale the triple to minimum valuation zero.
+Then $v(C)=k>0$, and both $A,B$ are units by the Fermat equation.
+Put $r=-A/B$. If its residue equals one and the residue characteristic
+differs from $p$, the binomial expansion gives
+$v(r^p-1)=v(r-1)$. In residue characteristic $p$, the same expansion
+gives $v(r^p-1)=v(p)+v(r-1)$, since
+$(p-1)v(r-1)>v(p)$. But $v(r^p-1)=pk$, so in either case
+$v(r-1)\ge k$, contradicting $v(A+B)<k$.
+Since $r^p$ reduces to one, the residue of $r$ has exact order $p$.
+Apply this argument with each coordinate as denominator. Each chosen
+place has just one coordinate of positive valuation, so the places are
+distinct. In a real quadratic field their underlying rational primes
+satisfy $q\equiv\pm1\pmod p$, with the minus sign possible only at
+an inert prime. At least two underlying rational primes are needed.
+In particular, in any affine normalization over a real quadratic field
+there must be a denominator prime above some $q\ge2p-1$. Indeed the
+place chosen for that normalization has this congruence, and $p-1,p+1$
+are even and exceed two. If all affine denominators are supported on
+rational primes at most $H$, then $p\le(H+1)/2$.
+
+For a check, the three roots from the specialization $t=9/4$ of Kraus's conic family
+$25T^3-25T^2-100T+101$ form a Fermat triple at exponent five.
+The cubic splits modulo 101 with roots $0,29,73$. The negative ratio
+$-29/73\equiv84\pmod{101}$ has order five. Permuting the three
+roots gives the three choices of vanishing coordinate.
+[Real-field construction](real-embeddings/fermat-real-degrees.pdf)
+
+**In an imaginary quadratic field, integral affine coordinates force torsion or a cusp.**
+Suppose $x,y\ne0$ are algebraic integers and $x^p+y^p=1$ for a prime
+$p\ge5$. Write $u=|x|^2,v=|y|^2$. The reverse triangle inequality
+gives $|u^{p/2}-v^{p/2}|\le1$. Since $(v+1)^{p/2}>v^{p/2}+1$ for
+$v>0$, we get $|u-v|<1$. These norms are integers, so $u=v$.
+The complex numbers $x^p,y^p$ have equal modulus and sum one, giving
+$y^p=\bar x^p$. The integer $t=x+\bar x$ divides
+$x^p+\bar x^p=1$ in the ring of integers, hence $t=\pm1$.
+Reduction modulo $p$ gives $t^p\equiv1$, so $t=1$.
+Expanding $(x+\bar x)^p-x^p-\bar x^p=0$ and dividing by
+$p x\bar x$ gives $\bar x^{p-2}+xQ=0$ with $Q$ integral.
+Modulo $(x)$, the first term is one because $\bar x=1-x$. Thus
+$x$ is a unit. Equality of norms makes $y$ a unit as well, and
+imaginary quadratic units are roots of unity.
+
+Combined, the real and imaginary cases show that every non-torsion
+quadratic Fermat point has **all six ordered ratios of its three
+projective coordinates nonintegral**. Indeed, if one affine coordinate is
+integral, the equation makes the other integral by transitivity of
+integrality. Permuting the homogeneous coordinates treats every ratio.
+These assertions concern the ratios, independently of projective scaling.
+
+**The distinguished line has no non-torsion points over any CM field.**
+For a prime $p\ge5$, let $x+y=x^p+y^p=1$, $xy\ne0$, and let $K$ be a CM field
+containing $x,y$, with complex conjugation $c$.
+Both coordinates are algebraic integers, since
+$(T^p+(1-T)^p-1)/p$ is monic integral. Expanding
+$(x+y)^p-x^p-y^p=0$ as above makes both units.
+For every embedding of $K$, the real number $xc(x)-yc(y)$ has
+absolute value less than one by the same norm inequality. It is an
+algebraic integer, so vanishes. The unit $r=x/y$ now has absolute
+value one at every embedding. Kronecker's theorem makes it a root of
+unity, of order $m$, say. The equation gives $(1+r)^p=1+r^p$.
+For $m\ge4$, choose an embedding taking $r$ to
+$\exp(2\pi i/m)$. The left side then has modulus at least
+$(\sqrt2)^p>2$, which contradicts the right side. Orders one and two
+are impossible since $2^p\ne2$ and $x+y\ne0$. For $m=3$,
+$y=1/(1+r)$ and $x=ry$ are both roots of unity.
+In particular, the residue field of each non-torsion point supplied
+by the distinguished line cannot embed into a CM field. The local
+denominator argument and the imaginary quadratic and CM deductions
+above are manuscript proofs.
+
+## The minimum over CM fields
+
+Let $D_{\rm CM}(p)$ be the least degree over $\mathbb Q$ of a CM field
+containing a non-torsion torus point on $x^p+y^p=1$. A CM field is a
+totally imaginary quadratic extension of a totally real number field.
+For every odd prime $p$ there exist infinitely many linearly disjoint
+CM fields of degree $p-1$ containing such a point. For sufficiently
+large $p$, the [conditional low-degree classification](conic-exclusion/finite-threshold.md)
+would therefore imply **$D_{\rm CM}(p)=p-1$**. The construction and
+the exclusion on the distinguished line above are unconditional.
+
+There is a sharp unconditional conclusion for every prime $p\ge7$.
+The least degree occurring for **infinitely many distinct non-torsion
+points whose residue fields are CM** is exactly $p-1$. The upper
+bound follows from the construction below. The lower bound follows
+from Debarre and Klassen's finiteness theorem for smooth plane curves.
+It permits finitely many points of smaller degree at a fixed exponent.
+[Debarre–Klassen](https://arxiv.org/abs/alg-geom/9210004)
+
+Fix a rational prime $q\ne p$ and put
+$$
+G_{p,q}(T)=T^p+(q-T)^p+1.
+$$
+This is the rescaling $q^pK_{1/q,p}(T/q)$ of a polynomial studied
+by Karapetyan and Hambardzumyan. Their Theorems 1.3(d) and 1.6 already
+give its irreducibility and vertical root locus. The direct proofs
+below record the ramification and CM consequences in this notation.
+[Karapetyan–Hambardzumyan](https://arxiv.org/html/2510.00020v4)
+
+Its degree is $p-1$ and its leading coefficient is $pq$. Its constant
+term $q^p+1$ is a $q$-adic unit, and every nonconstant coefficient is
+divisible by $q$. The reciprocal is Eisenstein at $q$, since $q^2$
+does not divide $pq$. Hence every root $\alpha$ has degree $p-1$.
+The place above $q$ is totally ramified. The coordinates $-\alpha$
+and $\alpha-q$ satisfy the affine Fermat equation.
+
+Every root of $G_{p,q}$ has real part $q/2$. To see this, write
+$T(\theta)=q(1+i\tan\theta)/2$ and $g=(p-1)/2$. At
+$\theta=k\pi/p$ for $-g\le k\le g$ the value of the polynomial is
+$$
+1+2(-1)^k\left(\frac{q}{2\cos\theta}\right)^p.
+$$
+It has sign $(-1)^k$, since $q\ge2$ and $\cos\theta>0$.
+Along this entire vertical line $q-T=\bar T$, so the polynomial takes
+real values. Consecutive sample angles give $p-1$ distinct roots.
+None is real, because $G_{p,q}(q/2)>0$. Put $z=2\alpha-q$.
+Every conjugate of $z^2$ is negative real, and $z$ is purely imaginary
+and nonzero at every embedding. Thus $\mathbb Q(z^2)$ is totally real,
+and $\mathbb Q(\alpha)=\mathbb Q(z)$ is its totally imaginary
+quadratic extension. Finally $|\alpha|>q/2\ge1$, so the point is
+non-torsion.
+
+Choose each new $q$ unramified in the compositum of the previously
+constructed fields. The reciprocal remains Eisenstein at a place over
+$q$ in the compositum, so adjoining the new root again multiplies
+the degree by $p-1$. This proves the linear disjointness assertion.
+
+For the lower bound, a point over a CM field of degree at most $p-2$
+itself has degree at most $p-2$. The conditional classification places
+every such point on $x+y=1$ for all primes above its explicit cutoff.
+The unconditional exclusion on that line then forces a cusp or a
+torsion point. This last deduction requires the global manuscript
+argument, which awaits independent review.
 
 ## A depth bound for lines carrying a quadratic point
 
