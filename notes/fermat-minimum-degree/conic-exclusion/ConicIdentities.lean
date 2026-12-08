@@ -56,3 +56,17 @@ theorem mass_gap :
 #print axioms mass_gap
 
 end FermatConic
+
+namespace ConicMahler
+
+/-- The four pairwise products of the two pairs of quadratic roots.
+The coefficients are symmetric separately in each pair. -/
+theorem product_eliminant {R : Type*} [CommRing R] (t u v w z : R) :
+    (t-u*w)*(t-u*z)*(t-v*w)*(t-v*z) =
+      t^4 - (u+v)*(w+z)*t^3 +
+      ((u+v)^2*(w*z) + (u*v)*(w+z)^2 - 2*u*v*w*z)*t^2 -
+      (u+v)*(w+z)*(u*v)*(w*z)*t + (u*v)^2*(w*z)^2 := by
+  ring
+
+#print axioms product_eliminant
+end ConicMahler

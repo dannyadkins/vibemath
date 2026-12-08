@@ -17,3 +17,53 @@ lake env lean ../../conic-exclusion/ConicIdentities.lean
 ```
 
 The Lean declarations cover the derivative and critical-value algebra, the simple-prime weight inequality, and the final numerical gap. The field-discriminant comparison, specialization estimate and global argument are manuscript proofs pending independent review.
+
+## A finite error bound for the conic specialization step
+
+Let $f(X,Y)=a(Y)X^2+b(Y)X+c(Y)$ be primitive over $\mathbb Z$, of degree at most two in each variable. Assume the three coefficient polynomials have no common complex zero. Let $H\ge1$ be the maximum absolute integer coefficient, $m(f)$ its logarithmic Mahler measure and $M\ge3$ a prime. Define $T_M$ to be the sum of the absolute logarithmic heights of the finite roots of $f(X,\zeta)$, with multiplicities, over all $M$th roots of unity $\zeta$. Then
+
+$$
+\left|\frac{T_M}{M}-m(f)\right|
+\le \frac{96\log(13H)}{M}.
+$$
+
+This estimate is unconditional. It applies to moving conics and gives a single quantitative substitute for the two limiting arguments in the horizontal-fiber step of the PDF. It leaves the other estimates entering the prime threshold to be quantified.
+
+**The archimedean estimate.** Write $g(\theta)=m_X(f(X,e^{i\theta}))$, with $m_X$ the logarithmic measure in one variable. It is continuous, including at degree drops, by continuity of homogeneous Mahler measure away from the zero polynomial. Its mean is $m(f)$. We bound its total variation by $24(\max g-\min g)$.
+
+For $y=e^{i\theta}$ use stars for complex conjugation, given by $y\mapsto y^{-1}$ on coefficient polynomials. Set $d=ac$. If $a\ne0$ and $r_1,r_2$ are the roots in $X$, the numbers $a r_i$ have polynomial $Z^2+bZ+d$. By Jensen's formula the exponential of $g$ is either $|a|$, $|c|$, or $|a r_i|$, according to how many roots have modulus greater than one. When $a=0$, the linear or constant formula gives $\max(|b|,|c|)$. In each case $s=\exp(2g)$ is a root of
+
+$$
+(s-aa^*)(s-cc^*)\left[s^4-bb^*s^3+
+(b^2d^*+d(b^*)^2-2dd^*)s^2-bb^*dd^*s+d^2(d^*)^2\right].
+$$
+
+The quartic lists the four products of the roots of $Z^2+bZ+d$ with the roots of its conjugate. Its factorization is checked in [Lean](ConicIdentities.lean). The whole expression is monic in $s$, and each Laurent exponent of $y$ is between $-12$ and $12$. After multiplication by $y^{12}$, any fixed level therefore has at most 24 preimages on $[0,2\pi)$, apart from finitely many levels where the polynomial vanishes identically in $y$. The latter levels are finite since evaluation at $y=1$ is monic in $s$. To bound variation, take any partition and express the sum of the absolute successive differences of $g$ as an integral over the real levels crossed. Apart from finitely many exceptional levels and partition endpoint values, each crossing requires a distinct preimage. This proves the variation estimate. The difference between the sum of the $M$ equally spaced evaluations and $M$ times the circle mean is at most the total variation, by integrating the oscillation on each grid arc.
+
+**Size of the coefficient polynomials.** There are integral polynomials $A_i$ with $A_1a+A_2b+A_3c=D\ne0$ constant, $|D|\le24(3H)^4$, and $S=\sum_i\|A_i\|_1\le48(3H)^3$, where the norm sums the absolute coefficients. If a nonzero coefficient polynomial is constant we may use it as $D$. Otherwise choose a nonzero polynomial among the three as $a_0$, and write the others as $b_0,c_0$. Each of the at most two roots of $a_0$ forbids at most one choice of $j$ for which $b_0+jc_0$ vanishes there. Choose $j\in\{0,1,2\}$ avoiding both. If this combination is constant it gives the desired identity directly. Otherwise the Sylvester determinant of $a_0,b_0+jc_0$ gives a nonzero integer $D$. Its size is at most four and its entries have absolute value at most $3H$. The adjugate gives Bézout multipliers of degree at most one with coefficients of size at most $6(3H)^3$. Expanding the combination gives the asserted bound on $S$.
+
+On the circle the maximum of $|a|,|b|,|c|$ lies between $|D|/S$ and $3H$. The exponential Mahler measure of a quadratic lies between half its maximum coefficient and the sum of its absolute coefficients. Thus the total archimedean error is at most $24\log(18HS/|D|)$.
+
+**Finite places.** For the splitting field of $Y^M-1$ use absolute values and local weights normalized for absolute height. At each finite place the specialized Gauss norms are at most one and at least $|D|_v$. Let $\delta_v$ be the minimum pairwise distance between distinct $M$th roots. If three specializations had Gauss norm strictly less than $\delta_v^3$, Vandermonde interpolation at those three roots would make every coefficient of $f$ strictly smaller than one there, contradicting primitivity. The total finite loss is thus bounded by $2\log|D|+3M\sum_v -n_v\log\delta_v$, with $n_v$ the normalized local weights. Away from $M$ the roots reduce distinctly. Above the prime $M$ all nonzero pairwise differences have absolute value $|M|_v^{1/(M-1)}$, by the cyclotomic polynomial at one. If $M$ does not divide $D$, all specialized Gauss norms above $M$ equal one by the Bézout identity. Hence the loss is bounded by $2\log|D|+3M\mathbf 1_{M\mid D}\log M/(M-1)\le (13/2)\log|D|$.
+
+By the product formula for the leading coefficients of the individual specializations, their normalized local measures sum to $T_M$, including fibers of lower degree. Adding the two errors gives at most $24\log(18HS)$, since $13/2<24$. Finally $18HS\le23328 H^4\le(13H)^4$, which proves the bound. In particular $H\le4\exp(m(f))$ by applying the univariate coefficient inequalities first in $X$ and then in $Y$. For every known positive lower bound on $m(f)$, one can now select a common sample size with any prescribed relative error. The variation argument and the finite-place estimate are manuscript proofs.
+
+**A family attaining the order of the error.** For $f_H(X,Y)=HX^2+Y-1$ and any integer $H\ge2$, Jensen gives $m(f_H)=\log H$. In each fiber the sum of the two root heights is $h((1-\zeta)/H)$, since $h(\alpha^2)=2h(\alpha)$. This is zero at $\zeta=1$. At the other $M$th roots all archimedean absolute values of $(1-\zeta)/H$ are at most one. Its denominator contributes $\log H$ to the height, less $\log M/(M-1)$ precisely when $M\mid H$, by the cyclotomic valuation of $1-\zeta$. Consequently
+
+$$
+M m(f_H)-T_M=\log H+\mathbf 1_{M\mid H}\log M.
+$$
+
+These smooth projective conics show that a uniform estimate must allow a loss on the order of $\log H/M$ for the average.
+
+### Curves of any fixed bidegree
+
+The same argument gives $|T_M/M-m(f)|\le C_{r,s}(1+\log H)/M$ for integral primitive $f$ of bidegree at most $(r,s)$, with no common complex zero of its coefficient polynomials in $X$, and any prime $M>s$. The constant is effective and independent of the coefficients. Here are the changes needed for the proof.
+
+Take $r$ to be the actual $X$-degree, $a$ its leading coefficient, and $C$ the companion matrix over $\mathbb Q(Y)$ of the monic polynomial $f/a$. The entries of $A=aC$ are polynomials of degree at most $s$. For each $1\le k\le r$ form the determinant
+$$
+\det\left((aa^*)^{k-1} Z I-(\wedge^k A)\otimes(\wedge^k A^*)\right),
+$$
+where the star replaces $Y$ by $Y^{-1}$ entrywise. Take the product of these determinants and $Z-aa^*$. Jensen's formula puts $Z=\exp(2g)$ among the roots: choose the subset of roots of $f$ outside the unit circle and the corresponding subset of their conjugates. Eigenvalues of the $k$th exterior power are products of $k$ eigenvalues, counted with multiplicity. The identity extends through zeros of $a$ by continuity. At any point of the unit circle where $a\ne0$ the product has nonzero leading coefficient in $Z$. Every Laurent exponent in $Y$ has absolute value at most $s(1+\sum_{k=1}^r k\binom{r}{k}^2)$. The level-crossing proof above therefore bounds the variation by a constant depending only on the bidegree times the range of $g$.
+
+For a Bézout identity choose a nonzero coefficient polynomial $a_0$ and label the others $b_0,\ldots,b_{r-1}$. At each of the at most $s$ roots of $a_0$, the polynomial $\sum b_i j^i$ in $j$ is nonzero and forbids at most $r-1$ choices. Some integer $0\le j\le s(r-1)$ therefore makes the combination coprime to $a_0$. The constant case is immediate; otherwise apply the Sylvester construction of size at most $2s$. It gives $\log |D|,\log S\ll_{r,s}1+\log H$ with computable constants. The univariate coefficient inequalities now bound the range of $g$ by $O_{r,s}(1+\log H)$. For the finite places interpolate at $s+1$ nodes. At most $s$ specializations can have Gauss norm less than $\delta_v^{s(s+1)/2}$. As before the place above $M$ contributes only if $M\mid D$, in which case $M\log M/(M-1)\le2\log|D|$. The total finite loss is also $O_{r,s}(1+\log H)$. If either bidegree is zero, the hypotheses give either a constant primitive polynomial in $Y$ alone, or a fixed univariate polynomial in $X$; the identity for $T_M$ then holds exactly.
