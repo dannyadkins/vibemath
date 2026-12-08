@@ -33,3 +33,17 @@ A first moving family can also be settled inside the second exception. **If $p\e
 The two denominator conditions are necessary only. They describe where a uniform argument still has work to do, even though each fixed rational parameter has only finitely many exponents left to check.
 
 Each PDF has a LaTeX source beside it.
+
+## Congruence tests for Mirimanoff's conjecture
+
+Helou's invariant polynomial $T_p(J)$ has one sixth the degree of the residual line polynomial and the same number of rational irreducible factors. Two finite certificates give irreducibility for $p=10009$ and $10037$, whose invariant degrees are 1667 and 1672. For each auxiliary prime, factor the monic invariant polynomial and compute the subset sums of the factor degrees, including multiplicities. A rational factor has the same degree after reduction at every prime. Intersecting the lists eliminates every degree between one and half the polynomial degree. The last surviving degree at $p=10009$ is eliminated modulo 29. [Tzermias, Section 2](https://doi.org/10.4153/CMB-2007-030-7) · [Finite certificate](mirimanoff/check_factor_degrees.py)
+
+The coefficient computation follows from the three roots of $z^3-Az-B$. Their power sums $s_n$ satisfy $\sum_{n\ge1}s_n t^n/n=-\log(1-At^2-Bt^3)$. The coefficient of $A^a B^b$ in $s_p/p$ is $\binom{a+b}{a}/(a+b)$ for $2a+3b=p$. Ordering terms by increasing $a$ and removing a common monomial gives $T_p$ in $J=A^3/B^2$. Indeed the triple $(x,1,-1-x)$ gives $A=x^2+x+1$ and $B=-x(x+1)$, the invariant in Tzermias's formula. Run `python check_factor_degrees.py` in `mirimanoff/` with the python-flint dependency used for exponent nineteen.
+
+**Fixed moduli leave a provable obstruction.** Fix $m\ge2$ and any monic $G\in\mathbb Z[J]$ of positive degree. There are arbitrarily large primes $p\equiv1\pmod6$, coprime to $m$, for which $G$ divides $T_p$ modulo $m$. In particular one can prescribe any fixed positive factor degree and any finite collection of auxiliary prime powers simultaneously.
+
+To see this, work in the finite ring $A=(\mathbb Z/m)[J]/(G)$ and let $j$ be the class of $J$. Write $R_n=R_n(j,1)$ for Tzermias's unnormalized polynomial, so that $R_p=pT_p(j)$. Lemma 2.1 advances a triple $(u,v,w)=(R_n,R_{n+6},R_{n+12})$ to
+$$
+(v,w,u+(6j-j^2-3)v+(2j+3)w).
+$$
+This map has an inverse over every ring. Start it at $(0,7,13(j+2))$, indexed by $n=1$. Direct calculation gives $R_{19}=19(j^2+7j+3)$ and $R_{25}=25j^3+375j^2+630j+100$, agreeing with Tzermias's initial polynomials; the published recurrence applies from $n=13$ onward on this progression. Let $h$ be the order of the permutation of $A^3$. At every prime $p\equiv1\pmod{6h}$ the first component returns to zero. Such primes are arbitrarily large. Taking $p>m$ makes $p$ a unit in $A$, proving the divisibility. Lean checks the two initial transitions and the existence of arbitrarily large prime returns in every finite commutative ring. The identification with $R_n$ uses the published recurrence. [Lean proof](mirimanoff/ModularRecurrence.lean) · [Published recurrence and initial polynomials](https://doi.org/10.4153/CMB-2007-030-7)
