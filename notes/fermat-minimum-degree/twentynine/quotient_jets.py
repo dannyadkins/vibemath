@@ -52,26 +52,26 @@ def shu_rank_bound(p, r):
     return numerator // 4
 
 
-def jet_rows(equation, groups, point, length):
+def jet_rows(equation, groups, point, length, q=Q):
     fixed = next(i for i, v in enumerate(point) if v)
-    dep = next(i for i in range(3) if i != fixed and equation.derivative(i)(*point) % Q)
+    dep = next(i for i in range(3) if i != fixed and equation.derivative(i)(*point) % q)
     free = 3 - fixed - dep
     e = {(0, 1, 0): 2, (0, 0, 1): 3}.get(point, 1)
     precision = e * length
-    t = nmod_poly([0, 1], Q)
-    coords = [nmod_poly([v], Q) for v in point]
+    t = nmod_poly([0, 1], q)
+    coords = [nmod_poly([v], q) for v in point]
     coords[free] += t
 
     def evaluate(form):
-        value = nmod_poly([], Q)
+        value = nmod_poly([], q)
         for monomial, coefficient in form.terms():
-            term = nmod_poly([int(coefficient)], Q)
+            term = nmod_poly([int(coefficient)], q)
             for x, exponent in zip(coords, monomial):
                 term = (term * x ** int(exponent)).truncate(precision)
             value += term
         return value
 
-    inverse = pow(int(equation.derivative(dep)(*point)), -1, Q)
+    inverse = pow(int(equation.derivative(dep)(*point)), -1, q)
     for i in range(1, precision):
         coords[dep] -= int(evaluate(equation)[i]) * inverse * t**i
     assert not evaluate(equation)

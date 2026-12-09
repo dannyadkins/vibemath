@@ -9,6 +9,8 @@ Put $Y_p=F_p/S_3$. The following upper bounds on $\#Y_p(\mathbb Q)$ use neither 
 | Rational points over the rationals, at most | 12 | 10 | 16 | 16 | 18 | 20 |
 | Sextic closed points, at most | 10 | 8 | 14 | 14 | 16 | 18 |
 
+The subsequent [two-adic computation](../sextic-points/) sharpens the entry at 29 to at most seven rational points and, under the same class-number hypothesis, five sextic closed points.
+
 ## Keeping the rank bounds separate
 
 Use the [cyclic quotient correspondences](permutation-quotient.md) from the Jacobian of $Y_p$ to the Jacobians of the Fermat quotients. For each orbit of weight lines pick its representative $(1,r,-1-r)$ up to permutation. The cotangent image $V_r$ is spanned by alternants indexed by $a<b<c$, $a+b+c=p$, whose weight lines belong to that orbit. The rank of the rational group in the target bounds the number of independent conditions imposed on $V_r$ by annihilating the logarithms of rational divisor classes. Indeed push a class into the target and pull back its pairing with target forms. For these regular primes, with twist parameter one, Shu bounds this rank by

@@ -2,7 +2,7 @@
 
 The [proof draft](fermat-thirteen.pdf) gives a computer-assisted argument that the smallest field degree of a non-torsion solution of $x^{13}+y^{13}=1$ with both coordinates nonzero is six. The [source](fermat-thirteen.tex) gives the geometric reductions and the derivation of the certificate.
 
-The [sextic orbit classification](sextic-orbits.md) extends the proof through degree seven. It gives between one and six sextic closed points, each with Galois group $S_3$, and excludes degree seven. The note includes both additional reproduction commands.
+The [sextic orbit classification](sextic-orbits.md) extends the proof through degree seven. The [exact quotient calculation](../sextic-points/) leaves one sextic closed point with Galois group $S_3$. The orbit classification also excludes degree seven. The note includes both additional reproduction commands.
 
 ## Replay the finite certificate
 
