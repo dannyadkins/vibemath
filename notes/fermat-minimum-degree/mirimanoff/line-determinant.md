@@ -72,9 +72,45 @@ $$
 $$
 The lower bound (3) exceeds this upper bound by $379/200208$. This contradicts the sequence of splits. [Lean proof of the numerical contradiction for all admissible $t,u$](LineDeterminant.lean)
 
+## A finite height budget and a wider choice of slopes
+
+Take $n=p-1$ and list all $n$ roots $a_i$ of the section with their multiplicities. Write $M_i=\max(1,|a_i|,|1-a_i|)$ and use the same $H_n$ as in (2). Then
+$$
+ n\sum_i\log M_i\ \le\ (n+1)H_n+(2n+1)\log(2n+3)+n\log6,\qquad
+ 2H_n\le n\log2.
+ \tag{4}
+$$
+Both inequalities are finite and unconditional. The first applies directly to the complex roots of the Fermat polynomial. [Lean proof](LineSampling.lean)
+
+For the first inequality choose $t$ among $2,4,\ldots,2n+2$ at distance at least one from all $|a_i|^n$. Each of the $n$ roots rules out at most one choice. Write $r=t^{1/n}$ and $s=-r$. For each $i$,
+$$
+ \max(1,|a_i|)^n\le(t+1)|a_i^n-s^n|
+       =(t+1)\prod_{\xi^n=1}|a_i-s\xi|.
+$$
+Indeed the modulus on the right before multiplication by $t+1$ is at least one by the reverse triangle inequality, and $|a_i|^n\le |a_i^n-s^n|+t$. At $s\xi$ one has $|1-s\xi|\le r\max(1,|1+\xi|)$. The section identity bounds the product over $i$ by $3r^{n+1}\max(1,|1+\xi|)^{n+1}$. Multiply, interchange the two finite products, take logs, and use $r^n=t$. Including the complementary coordinate costs at most $n\log 2$ in (4) because $|1-a_i|^p\le 1+|a_i|^p$. For the second inequality, pair each $\xi$ with $-\xi$. The two lengths $|1+\xi|,|1-\xi|$ have squares summing to four. If both lengths exceed one, their product is at most two. Otherwise the larger one is at most two. This gives at most $\log 2$ per pair.
+
+One can now normalize $u=L_f/H_n$, $t=\deg f/n$, and $D=D_p/(nH_n)$ in the split argument. The determinant loss coefficient $n\log2/(4H_n)$ is at least $1/2$. Since $H_n\ge n/6$, (4) yields $(L_f+L_g)/H_n\le 1+O(\log n/n)$. The normalization uses the same discrete height on both sides throughout.
+
+For example, the radical slope $41/40$ in (2) gives $\liminf D\ge39/41$. The slope $s=9/4$ in the unit-point bound permits a degree proportion $t\ge1/5$ for the smaller full block at large $n$. With the accumulated upper-bound errors at most $1/20000$ each, the remaining comparison is
+$$
+ \begin{split}
+ s t^2/2 &\le (2st-1)u+1/20000,\\
+ D &\le 2(1-t)-2(1-2t)u-\big((1-t)^2+t^2\big)/2+1/20000 .
+ \end{split}
+$$
+Lean proves that these are incompatible with $1/5\le t\le1/2$, $0\le u\le2$ and $D\ge19/20$. Thus the analytic part can be checked without evaluating a circle integral or extracting a convergent subsequence. To finish the line theorem in Lean, the comparisons must still be derived for the same proposed split, including the sum of the unit-height inequalities over its actual irreducible factors and the uniform error terms. [Finite contradiction](LineDeterminant.lean)
+
+### A route through individual fields
+
+The [maximal-order lower bound](../conic-exclusion/contact-discriminant.md) permits a shorter proof strategy. Here $D$ denotes the log product of the *field* discriminants divided by $nH_n$. Work at radical slope $81/80$, so the limiting lower coefficient is $79/81>97/100$. Work at discriminant slope $9/4$ on the units. Every residual orbit eventually has degree at least $11n/50$, since $11/50<2/9$. Each orbit field has discriminant dividing the discriminant of its monic minimal polynomial. Apply (1) to those individual polynomials, put $t=d_{\max}/n$, and keep just the negative quadratic term from the largest orbit. Inequality (4) then gives
+$$
+ D\le 2t-t^2/2+o(1).
+$$
+Indeed $\sum_i d_i L_i\le d_{\max}\sum_i L_i$, the factorial errors sum to $O(n\log n)$ since $\sum_i d_i\le n$, and the standard fields cost $O(1)$. Three or more residual orbits would force $t\le14/25$. On that interval the upper coefficient is at most $602/625$, strictly below $97/100$. Lean checks this contradiction with additive upper error $1/20000$. Thus after deriving the estimates for individual orbit fields, only a pair of residual orbits would require the two-block argument. In the pair case the smaller block is itself one field, the two degrees add to $n-O(1)$, and the scalar contradiction above applies with these bounded discrepancies absorbed in the errors. Each index comparison takes place inside one number field. Resultants between different orbits drop out of the argument. The per-field comparison between conjugate sums, heights and discriminants and the uniform error estimates still need integration in Lean. [Field lower bound](LineFieldDiscriminant.lean) · [Scalar contradiction](LineDeterminant.lean)
+
 ## Verification and scope
 
-Lean proves the lower bound for the actual two integer polynomial discriminants from the supplied proposition, including the local-to-global sum. Lean also proves the finite upper bound for a complex polynomial with a given root list and the final scalar contradiction. The Jensen and circle-limit steps, the aggregation of unit heights into the archimedean upper bound for these same blocks, and the passage to subsequential limits are manuscript mathematics. An end-to-end Lean theorem asserting eventual irreducibility of $R_p$ remains open. The method leaves a finite exceptional range and points off the line to the larger minimum-degree problem.
+Lean proves the lower bound for the actual two integer polynomial discriminants from the supplied proposition, including the local-to-global sum. Lean also proves the finite upper bound for a complex polynomial with a given root list and the final scalar contradiction. The finite sampling proof supplies the global archimedean height budget, and its scalar contradiction allows explicit slack. The aggregation of unit heights and determinant estimates into the two inequalities for the same integer blocks remains manuscript mathematics. An end-to-end Lean theorem asserting eventual irreducibility of $R_p$ remains open. The method leaves a finite exceptional range and points off the line to the larger minimum-degree problem.
 
 From `notes/uniform-fermat/lean` in the repository run
 
@@ -88,3 +124,5 @@ lake env lean -R "$src" -o .lake/build/lib/lean/CriticalFactors.olean "$src/Crit
 lake env lean "$src/CriticalSpecialization.lean"
 lake env lean "$src/LineDeterminant.lean"
 ```
+
+For the finite sampling argument, follow the [point-field build instructions](../conic-exclusion/contact-discriminant.md#reproduction), compiling `LargePointField.lean` with `-R "$src" -o .lake/build/lib/lean/LargePointField.olean`, then run `lake env lean "$src/LineSampling.lean"`.

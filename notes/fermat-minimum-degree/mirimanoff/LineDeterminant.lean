@@ -176,6 +176,33 @@ theorem no_two_blocks {t u D : ℝ} (ht : 0 < t) (ht' : t ≤ 1/2) (hu₀ : 0 �
   linarith only [lower, upper, h]
 
 
+/-- A finite contradiction at radical slope 41/40 and discriminant slope
+9/4. The two upper-bound comparisons each tolerate an additive 1/20000.
+The critical-weight lower target 19/20 lies strictly below 39/41. -/
+theorem no_split_with_errors {t u D : ℝ} (ht₀ : 1/5 ≤ t) (ht : t ≤ 1/2)
+    (hu₀ : 0 ≤ u) (hu₂ : u ≤ 2)
+    (small : (9/4)*(1/2)*t^2 ≤ (2*(9/4)*t-1)*u + 1/20000)
+    (upper : D ≤ 2*(1-t)-2*(1-2*t)*u-(1/2)*((1-t)^2+t^2) + 1/20000)
+    (lower : 19/20 ≤ D) : False := by
+  have tsq := mul_self_le_mul_self (by norm_num : (0:ℝ) ≤ 1/5) ht₀
+  have margin : (1/50:ℝ) ≤ 2*(9/4)*t-1 := by
+    by_contra! h
+    nlinarith only [small,tsq,hu₂,mul_nonneg (sub_nonneg.mpr h.le) hu₀]
+  have moved : (9/4:ℝ)*(1/2)*t^2 ≤ (2*(9/4)*t-1)*(u+1/400) := by
+    linarith only [small,margin]
+  have cap := split_ceiling (s := 9/4) (c := 1/2) (by norm_num) (by linarith only [margin])
+    ht (by norm_num) moved
+  nlinarith only [cap,upper,lower,ht₀]
+
+
+/-- Three residual factors of degrees at least 11n/50 force the largest
+degree proportion below 14/25. Even charging the determinant loss for
+only this largest factor then contradicts a 97/100 lower bound. -/
+theorem no_three_large_factors {t D : ℝ} (ht : t ≤ 14/25)
+    (upper : D ≤ 2*t-t^2/2+1/20000) (lower : 97/100 ≤ D) : False := by
+  have loss := mul_nonneg (sub_nonneg.mpr ht) (show (0:ℝ) ≤ 4-t-14/25 by linarith)
+  nlinarith only [loss,upper,lower]
+
 /-- Identify the squared Vandermonde with the actual polynomial discriminant.
 The enumeration may include repeated roots. -/
 theorem norm_discr_eq_vandermonde {d : ℕ} (hd : 0 < d) (x : Fin d → ℂ) (f : ℂ[X])
@@ -233,6 +260,8 @@ theorem line_discriminant_bound {d k : ℕ} (hd : 0 < d) (hk : 2*k ≤ d+1)
   exact pow_le_pow_left₀ (by positivity) (line_vandermonde_bound hk x) _
 
 #print axioms line_discriminant_bound
+#print axioms no_three_large_factors
+#print axioms no_split_with_errors
 #print axioms no_two_blocks
 #print axioms line_det
 #print axioms line_vandermonde_bound
