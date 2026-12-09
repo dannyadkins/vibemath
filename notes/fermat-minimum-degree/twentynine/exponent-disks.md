@@ -13,6 +13,8 @@ There is a sharper restriction when 29 has a single place in the degree-twelve o
 
 The cusp disk already puts a substantial lower bound on a rational search. Write $(1:B:C)=(d:b:c)$ with relatively prime integers and $d>0$. The [cusp valuation calculation](README.md#a-local-restriction-on-the-remaining-sextic-equation) gives $v_{29}(B)=v_{29}(C)=-n$ and $v_{29}(B-C)=13n-1$ with $n\ge1$. Primitivity forces $v_{29}(d)=n$, whence $v_{29}(b-c)=14n-1$. Also $B=C$ would factor the ordered cubic as $(T-1)(T^2+B)$, whose roots have 29th powers summing to one. Thus every rational noncentral solution in this disk has $\max(d,|b|,|c|)\ge29^{13}/2$. A search of primitive triples below that height can concentrate entirely on the cube-root disk.
 
+The [global cuspidal descent](cuspidal-descent.md) strengthens the primitive height bound to $10^{4641}$ in the cusp disk and gives $10^{662}$ in the cube-root disk.
+
 ## A criterion at the exponent prime
 
 Let $p\ge11$ be prime, write $M/\mathbb Q_p$ for a finite extension, and normalize $v(M^\times)=\mathbb Z$. Put $e=v(p)$ and assume $3e<p-2$. Write $s,b,c$ for elementary symmetric coordinates of weights $1,2,3$, and $N_p(s,b,c)$ for the sum of the $p$th powers of the three roots of $T^3-sT^2+bT-c$. It is the weighted equation of $Y_p$. An unordered triple up to scaling is determined by these invariants. On $s\ne0$ normalize to $(1,B,C)$, and on $bc\ne0$ one can instead normalize to $(\sigma,u,u)$ using the weight-one ratio $c/b$. Both normalizations are defined over the field of the quotient point.
