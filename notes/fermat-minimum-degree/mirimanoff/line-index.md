@@ -150,6 +150,22 @@ $$
 $$
 The sixfold orbit height bound $h(x)>\log(6/5)$ was proved in the [resultant argument](factor-resultant.md#from-the-derivative-to-the-resultant). A complementary factor would have $d=o(p)$ while (8) would have a left side $\gg p$ and a right side $o(p)$. This contradiction gives the eventual line theorem. Applying the separate [whole-curve proof draft](dominant-factor.md#consequence-for-the-whole-fermat-curve) then identifies $L$ with the unique residue field up to isomorphism of a minimum-degree non-torsion point for sufficiently large $p$. It gives $\log\operatorname{rd}(L)=Ap+O(p/\log\log p)$ for those fields. The exact minimum for all primes remains open.
 
+## Two fixed height inequalities suffice for the eventual line theorem
+
+Here is a narrower proof target for independent verification. Use the supplied slope-two instance $t=4$ just for the unit powers, and the slope-one instance $t=7$ just for $w=(1+\zeta)^n$ in cyclotomic fields. Their radical slopes are $11/5$ and $9/8$, respectively. The coefficient of the log root discriminant at the second instance can be any fixed finite constant.
+
+At $B=11/5$, take $\delta=1/100$ in [the uniform unit degree theorem](LineUnitDegree.lean). Each irreducible residual factor has degree at least $1+9p/40$ for large $p$. A nontrivial cut of smaller degree $d$ contains at least one such factor. The [archimedean cut estimate (3)](critical-index.md#no-single-prime-can-account-for-a-rational-split) then forces
+$$
+  \frac{\log I}{p^2}\ \ge\ \frac{9A}{80}-o(1),
+  \qquad A=m(1+X-Y)>0.
+$$
+For the upper bound keep the sum of heights in (6) before applying $h(w)\le n\log2$ term by term. At slope $9/8$ the excess at repeated primes of $w-1$ is bounded by $h(w)/9$ plus $O(1+B_7\log n+C_7(1+\log n)^{E_7})$. Indeed the radical of $w-1$ is bounded below by $(8/9)h(w)$ less these errors, and its finite valuation sum counted with multiplicity is at most $h(w)+\log2$. Summing gives
+$$
+  \sum_{\zeta^n=1,\ w\ne0,1}h(w)
+    =n\sum_{\zeta^n=1}\log^+|1+\zeta|=n^2 A+o(n^2).
+$$
+Here set $\log^+(0)=0$. Conjugation permutes the roots of unity, the summands are continuous on the circle, and Jensen gives their mean $A$. At the omitted zero and exact contacts the heights vanish. The exceptional-prime correction in (5) is $o(p^2)$. Consequently $\limsup\log I/p^2\le A/9$. The two bounds differ by $A/720>0$. This proof draft needs only these two fixed instances, with no dependence on how their constants vary with the slope. Independent proof of the cut estimate and the critical-index mass bound remains the principal step in formalizing this implication.
+
 ## Reproduction and scope of the checks
 
 With python-flint installed, run `python index_certificate.py --bound 401 --extra 1009 1051 --gp gp` from this directory. The script cross-checks the Smith index and both exact Wendt identities through exponent 61, and compares against independent PARI maximal-order field discriminants through 43. At $(p,q)=(61,11),(157,79)$ it also compares the positive local indices against PARI maximal orders at $q$.
