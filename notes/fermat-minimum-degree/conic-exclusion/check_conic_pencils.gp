@@ -14,7 +14,7 @@ fractional(m,wantBits,wantDisc) = {
 
 pencil(p,u,v,localcheck=0) = {
   my(d=2*v,e=u+v,A=e*x^2+d*x,B=d*(1+x),Q=B+e*x^2,H=A^p+B^p-Q^p);
-  if(u<0 || v<=0 || gcd(d*e,p)>1,error("outside theorem"));
+  if(v<=0 || gcd(d*e,p)>1,error("outside degree alternatives"));
   my(R=H/x^2,k=p-2);
   if(type(R)!="t_POL" || poldegree(R)!=2*k || pollead(R)!=-d*p*e^(p-1) || subst(R,x,0)!=-e*p*d^(p-1),error("endpoints", [p,u,v]));
   if(Mod(1,p)*R!=Mod(d,p)*x^k || !polisirreducible(R),error("residual section",[p,u,v]));
@@ -35,7 +35,10 @@ run() = {
   forprime(p=5,97,for(j=1,5,my(pair=[[0,1],[1,1],[1,2],[3,7],[101,11]][j],u=pair[1],v=pair[2]);
     if((2*v*(u+v))%p,pencil(p,u,v);count++)));
   print(count," eligible pencil sections checked");
-  pencil(29,0,1,1); pencil(29,3,7,1);
+  pencil(29,0,1,1); pencil(29,3,7,1); pencil(29,-49,50,1);
+  for(i=1,2,my(v=[50,10000][i],d=2*v,A=x^2+d*x,B=d*(1+x),Q=B+x^2,R=(A^29+B^29-Q^29)/x^2);
+    if(polsturm(R)!=[0,2][i] || !polisirreducible(R),error("real-root boundary",v)));
+
   diagonal(29,1,[[1,2],[54,1]]); diagonal(29,-1,[[1,2],[54,1]]);
   for(i=1,4,diagonal(29,[2,1/2,-2,5/7][i],[[56,1]]));
 };

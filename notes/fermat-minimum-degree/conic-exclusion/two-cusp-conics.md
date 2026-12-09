@@ -6,6 +6,12 @@ $$
 $$
 meets $(1:0:1)$ and $(0:1:1)$ with multiplicity two each. **The entire remaining intersection is a single closed point of degree $2p-4$ over $\mathbb Q$.** This holds unconditionally. In particular the unit circle has this property at every prime $p\ge5$. The parameters may vary with $p$. Lean proves irreducibility of the residual polynomial and the field-degree inequality for the original Fermat coordinates. [Formal proof](TwoCuspConic.lean)
 
+There is a larger range with an explicit threshold. Allow any rational $\lambda=u/v$ in lowest terms with $v>0$ and $p\nmid v(u+v)$. The only possible residual closed-point degrees are $p-2$ and $2p-4$. If
+$$
+                 (1+\lambda)p(p-1)>16,
+$$
+there is exactly one residual orbit of degree $2p-4$. In particular this holds eventually for **each fixed rational $\lambda>-1$**. For the nonnegative parameters the threshold is automatic at $p\ge5$. The field-degree alternatives, the threshold, and the degree lower bound over a number field are all checked by Lean.
+
 ## Why an even-degree polynomial must be irreducible
 
 Put $d=2v$, $e=u+v$ and take the coordinate $t=(x+y-1)/(1-x)$. The conic is parametrized by
@@ -29,6 +35,18 @@ Hence $x=A/Q$ and $y=B/Q$ lie in the closed unit disk. A real solution of $x^p+y
 The residual point is non-torsion. A coordinate cusp has degree one or $p-1$. At a torus torsion point the two $p$th powers are conjugate primitive sixth roots, so each affine coordinate has order $6$ or $6p$. The generated cyclotomic field then has degree two or $2(p-1)$. Each of these degrees differs from $2(p-2)$ for $p\ge5$.
 
 At $p=29$, both $\lambda=0$ and $\lambda=3/7$ give one rational orbit of degree 54. PARI factors each residual polynomial over $\mathbb Q_{29}$ as two factors of degree 27. The certificate also checks the residual shapes for 111 eligible choices with $5\le p\le97$. [Exact computations](check_conic_pencils.gp)
+
+## The threshold near the degenerate parameter
+
+Put $h=e/d=(1+\lambda)/2$. Suppose $h>0$ and a residual point is real. At its finite parameter $t\ne0$ we have $A=Q-d<Q$ and $B=Q-e t^2<Q$. The equation $A^p+B^p=Q^p$ and oddness of $p$ imply $Q>0$. Thus $x,y<1$, and the Fermat equation forces $x,y>0$. Interchange them so $y\le x$. Write $s=x+y-1$ and $u_0=1-x$. Direct substitution in the conic gives
+$$
+       (1-x)(1-y)=h s^2,\qquad s=dt/Q\ne0.
+$$
+Since $x^p\ge1/2$, the geometric series for $1-x^p$ gives $p u_0\le2y^p$. In particular $u_0\le 2y/p\le y/2$ and $s=y-u_0\ge y/2$. The geometric series for $1-y^{p-1}$ gives $(p-1)(1-y)y^{p-2}\le1$. Consequently
+$$
+ p(p-1)(1-x)(1-y)\le 2 y^2 (p-1)(1-y)y^{p-2}\le2y^2\le8s^2 .
+$$
+A residual real point therefore requires $p(p-1)h\le8$. This proves the threshold, since a proper rational factor has odd degree. The degree alternatives themselves only use reduction modulo $p$ and hold for either sign of $h$. At $p=29$ the parameter $-49/50$ satisfies the strict inequality. At $-9999/10000$ a Sturm count gives two real residual roots, while exact rational factorization still gives one degree-54 orbit. This is a limit on the real-root argument. Primes dividing $v(u+v)$ and conics outside this pencil require other methods.
 
 ## Other diagonal conics
 
