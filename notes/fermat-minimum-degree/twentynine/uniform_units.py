@@ -13,6 +13,33 @@ def generators(p):
         yield [(g, k, p * pow(2, -1, k) % k), ((p - k) // 4, k, p * pow(4, -1, k) % k)]
 
 
+def log_values(prime):
+    g = prime // 2
+    terms = list(generators(prime))
+    values = [0] * (g + 1)
+    for j in range(g, 0, -1):
+        raw = sum(
+            (sum(j <= hi and j % k == a for hi, k, a in mask) % 2) << i
+            for i, mask in enumerate(terms)
+        )
+        values[j] = raw ^ (values[2 * j] if 2 * j <= g else 0)
+        for h, k in enumerate((1, 3, 5), 2):
+            assert (values[j] >> h) & 1 == int((prime - 2 * j) % k == 0)
+
+    return values
+
+
+def project_digits(vector, values, width):
+    g = len(values) - 1
+    result = 0
+    while vector:
+        bit = vector & -vector
+        k, i = divmod(bit.bit_length() - 1, g)
+        result ^= values[i + 1] << (width * k)
+        vector ^= bit
+    return result
+
+
 def ranks(p):
     g = p // 2
     masks = list(generators(p))
