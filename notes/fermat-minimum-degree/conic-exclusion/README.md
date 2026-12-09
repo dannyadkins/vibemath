@@ -19,7 +19,7 @@ lake env lean ../../conic-exclusion/CriticalDisk.lean
 lake env lean ../../conic-exclusion/FieldDiscriminant.lean
 ```
 
-The Lean declarations cover the derivative and critical-value algebra, the simple-prime weight inequality, and the final numerical gap. Lean also checks the Eisenstein criterion for the prepared local polynomial and the contribution of a finite set of places to the absolute field discriminant. The chart identifying these places, the height estimates and the application to the Fermat curve are manuscript proofs pending independent review.
+The Lean declarations cover the derivative and critical-value algebra, the simple-prime weight inequality, and the final numerical gap. Lean also checks the Eisenstein criterion for the prepared local polynomial and the passage from local contact orders at distinct closed chart points to the absolute discriminant of their common point field. The proof constructs the field primes, preserves their residue fields and distinguishes different reductions. The smooth-chart hypotheses, height estimates and application to the Fermat curve remain manuscript arguments pending independent review. [Local ring and field identification](finite-threshold.md#the-local-ring-of-the-point-itself)
 
 ## A finite error bound for the conic specialization step
 
