@@ -61,7 +61,6 @@ private theorem integral_factor (F : ℤ[X]) (q : ℚ[X]) (dvd : q ∣ F.map (In
   refine ⟨P.primPart,(IsPrimitive.Int.dvd_iff_map_cast_dvd_map_cast _ _ P.isPrimitive_primPart).mpr
     (mq.trans dvd),?_⟩
   rw [P.natDegree_primPart,← natDegree_map_eq_of_injective (f := algebraMap ℤ ℚ) (Int.cast_injective (α := ℚ)) (p := P)]
-  change (P.map (algebraMap ℤ ℚ)).natDegree=_
   rw [eqn]
   exact natDegree_C_mul (show (algebraMap ℤ ℚ) a≠0 from an)
 
@@ -175,7 +174,7 @@ theorem homogenized (n : ℕ) (d e : ℤ) :
   unfold residual first
   linear_combination (norm := (simp only [mul_pow,pow_succ]; ring_nf)) -eq
 
-private theorem pencil_coefficients (n : ℕ) (hn : 0<n) (d e : ℤ) (dn : d≠0) (en : e≠0) :
+theorem pencil_coefficients (n : ℕ) (hn : 0<n) (d e : ℤ) (dn : d≠0) (en : e≠0) :
     (residual n d e).natDegree=2*n ∧
     (residual n d e).coeff 0= -e*(n+2)*d^(n+1) ∧
     (residual n d e).leadingCoeff= -d*(n+2)*e^(n+1) := by
@@ -347,6 +346,21 @@ private theorem pencil_digits (n : ℕ) [Fact (n+2).Prime] (hn : 0<n) (d e : ℤ
     · exact pb (pi.dvd_of_dvd_pow z)
   exact ⟨ds.1,ds.2.1 ▸ clean e d ne nd,ds.2.2 ▸ clean d e nd ne⟩
 
+/-- Degree alternatives for any positive-degree rational divisor of the residual section. -/
+theorem pencil_factor_choices {p : ℕ} (hp : p.Prime) (hp5 : 5≤p) (d e : ℤ)
+    (pd : ¬(p:ℤ) ∣ d) (pe : ¬(p:ℤ) ∣ e) (q : ℚ[X]) (qd : 0<q.natDegree)
+    (dvd : q ∣ (residual (p-2) d e).map (Int.castRingHom ℚ)) :
+    q.natDegree=p-2 ∨ q.natDegree=2*(p-2) := by
+  let n := p-2
+  have pn : n+2=p := Nat.sub_add_cancel (by omega)
+  let _ : Fact (n+2).Prime := ⟨pn ▸ hp⟩
+  have hn : 0<n := by dsimp only [n]; omega
+  have nd : ¬((n+2:ℕ):ℤ) ∣ d := pn ▸ pd
+  have ne : ¬((n+2:ℕ):ℤ) ∣ e := pn ▸ pe
+  have digits := pencil_digits n hn d e nd ne
+  exact factor_choices _ _ qd dvd hn digits.1 (d:ZMod (n+2)) (mt (ZMod.intCast_zmod_eq_zero_iff_dvd ..).mp nd)
+    (pencil_mod Fact.out d e) digits.2.1 digits.2.2
+
 /-- Every eligible rational conic in the pencil has one irreducible residual
 section of degree 2(p-2), unconditionally. Here d=2v and e=u+v for parameter u/v. -/
 theorem expanded_pencil_irreducible {p : ℕ} (hp : p.Prime) (hp5 : 5≤p) (d e : ℤ) (hd : 0<d) (he : 0<e)
@@ -425,18 +439,11 @@ theorem parameter_degree_choices {p : ℕ} (hp : p.Prime) (hp5 : 5≤p) (d e : �
     let t := (x+y-1)/(1-x)
     (minpoly ℚ t).natDegree=p-2 ∨ (minpoly ℚ t).natDegree=2*(p-2) := by
   let n := p-2
-  have pn : n+2=p := Nat.sub_add_cancel (by omega)
-  let _ : Fact (n+2).Prime := ⟨pn ▸ hp⟩
   let t := (x+y-1)/(1-x)
   have z := parameter_root (by omega : 2≤p) d e (fun h => pd (h ▸ dvd_zero _)) K x y hx hy conic ferm
   have zr : aeval t ((residual n d e).map (algebraMap ℤ ℚ))=0 := by rw [aeval_map_algebraMap]; exact z
-  have hn : 0<n := by dsimp only [n]; omega
-  have nd : ¬((n+2:ℕ):ℤ) ∣ d := pn ▸ pd
-  have ne : ¬((n+2:ℕ):ℤ) ∣ e := pn ▸ pe
-  have digits := pencil_digits n hn d e nd ne
-  exact factor_choices _ _ (minpoly.natDegree_pos (Algebra.IsIntegral.isIntegral (R := ℚ) t))
-    (minpoly.dvd ℚ t zr) hn digits.1 (d:ZMod (n+2)) (mt (ZMod.intCast_zmod_eq_zero_iff_dvd ..).mp nd)
-    (pencil_mod Fact.out d e) digits.2.1 digits.2.2
+  exact pencil_factor_choices hp hp5 d e pd pe _ (minpoly.natDegree_pos (Algebra.IsIntegral.isIntegral (R := ℚ) t))
+    (minpoly.dvd ℚ t zr)
 
 /-- The degree exclusion for points in actual number fields. No height or
 rank conjecture is assumed. -/

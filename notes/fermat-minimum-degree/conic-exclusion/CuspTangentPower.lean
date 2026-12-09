@@ -63,7 +63,7 @@ private theorem power_difference (p : ℕ) (t : K) :
   simp
 
 /-- The p*t term is uniquely dominant once |t|^(p-1) < |p|. -/
-private theorem fermat_value {p : ℕ} (hp : p.Prime) (V : Valuation K ℤᵐ⁰) {t : K}
+theorem fermat_value {p : ℕ} (hp : p.Prime) (V : Valuation K ℤᵐ⁰) {t : K}
     (ht : V t < 1) (nt : t ≠ 0) (deep : (V t)^(p-1) < V (p:K)) :
     V ((1+t)^p-1) = V (p:K)*V t := by
   classical

@@ -29,6 +29,35 @@ diagonal(p,r,shape) = {
   if(d!=shape,error("diagonal section",[p,r,d]));
 };
 
+degrees(F) = vecsort(vector(matsize(F)[1],i,poldegree(F[i,1])));
+
+localpencil(p,d,e,want) = {
+  my(A=x*(e*x+d),B=d*(1+x),R=(A^p+B^p-(A+d)^p)/x^2,n=p-2,k=valuation(e,p)-valuation(d,p));
+  if(subst(R,x,d/(e*x))*x^(2*n)!=(d/e)^n*R,error("reciprocal section"));
+  if(subst(R,x,0)!=-e*p*d^(p-1) || pollead(R)!=-d*p*e^(p-1),error("bad-fiber endpoints"));
+  my(slopes=if(k>=0,concat(vector(n,i,(k+1)/n),vector(n,i,-k-(k+1)/n)),vector(2*n,i,-k/2)));
+  if(newtonpoly(R,p)!=slopes,error("bad-fiber slopes",[p,d,e]));
+  if(degrees(factorpadic(R,p,8))!=want,error("bad-fiber local degrees",[p,d,e,want]));
+};
+
+denominator_edge(p,q,k) = {
+  my(n=p-2,e=q^k,A=x*(e*x+1),B=1+x,R=(A^p+B^p-(A+1)^p)/x^2);
+  my(slopes=concat(vector(n,i,k/n),vector(n,i,-k-k/n)));
+  if(q==p || newtonpoly(R,q)!=slopes,error("denominator-place valuations",[p,q,k]));
+};
+
+alllocal29() = {
+  my(p=29,P=Mod(1,p)*(((1+x)^p-1-x^p)/(p*x)));
+  if(poldegree(gcd(P,deriv(P))) || degrees(factor(P))!=[1,2,8,8,8],error("line residues"));
+  if(degrees(factor(subst(P,x,x^2)))!=[1,1,2,2,8,8,16,16] || degrees(factor(subst(P,x,x^2/2)))!=[2,2,2,8,8,16,16],error("square classes"));
+  localpencil(p,1,1,[27,27]); localpencil(p,1,p,[27,27]);
+  localpencil(p,1,p^2,[9,9,18,18]); localpencil(p,1,p^8,[3,3,6,6,18,18]);
+  localpencil(p,1,p^26,[1,1,2,2,6,6,18,18]);
+  localpencil(p,p,1,[2,4,16,16,16]); localpencil(p,-p,1,[2,4,16,16,16]);
+  localpencil(p,p^2,1,[1,1,2,2,8,8,16,16]); localpencil(p,2*p^2,1,[2,2,2,8,8,16,16]);
+  print("All seven local degree patterns at 29 checked");
+};
+
 run() = {
   fractional(1,3479,[3,1,59,1,1,1]); fractional(2,5161,[29,1,60,1,1,1]);
   my(count=0);
@@ -39,6 +68,19 @@ run() = {
   for(i=1,2,my(v=[50,10000][i],d=2*v,A=x^2+d*x,B=d*(1+x),Q=B+x^2,R=(A^29+B^29-Q^29)/x^2);
     if(polsturm(R)!=[0,2][i] || !polisirreducible(R),error("real-root boundary",v)));
 
+  my(Hp=2*(1+x)^29-(2+x)^29,Bp=polresultant(y^2-x,subst(Hp,x,y),y),branch=-x*Bp);
+  if(poldegree(Bp)!=29 || !polisirreducible(Bp) || poldegree(gcd(branch,deriv(branch)))!=0,error("branch polynomial"));
+  my(bound=10^7,points=hyperellratpoints(branch,[bound,bound]));
+  if(points!=[[0,0]],error("unexpected genus-14 point",points));
+  print("Affine points on the exponent-29 obstruction through parameter height ",bound,"  ",points);
+  my(r=Mod(x,x^2+1),H=2*(1+r)^29-(2+r)^29,target=norm(H));
+  if(subst(branch,x,-1)!=target,error("ratio square target"));
+  if(target%7!=6,error("hyperelliptic square obstruction",target));
+  pencil(29,-3,1);
+  my(a=-2,A=x^2+a*x,B=a*(1+x),Q=A+a,R=(A^29+B^29-Q^29)/x^2);
+  if(newtonpoly(R,2)!=vector(54,i,1/2) || polsturm(R)!=2,error("two-adic parity test"));
+  alllocal29();
+  denominator_edge(29,2,1); denominator_edge(29,3,9); denominator_edge(11,7,2);
   diagonal(29,1,[[1,2],[54,1]]); diagonal(29,-1,[[1,2],[54,1]]);
   for(i=1,4,diagonal(29,[2,1/2,-2,5/7][i],[[56,1]]));
 };
