@@ -1,10 +1,10 @@
 # An explicit exceptional range for low-degree Fermat points
 
-Assume the two all-fields bounds in Alpöge's supplied relative $abc$ statement. The following proof draft gives a single explicit $P_*$ such that for every prime $p\ge P_*$, all closed points of degree at most $p-2$ on $X^p+Y^p+Z^p=0$ lie on $X+Y+Z=0$, and the non-torsion part of that line section is one simple closed point. Consequently the least non-torsion degree is $p-5$ for $p\equiv5\pmod6$ and $p-7$ for $p\equiv1\pmod6$. One may use the integer cutoff $2^{2^{655370}}$. The finite range $11\le p<P_*$ still requires an argument. This bound is much too large for enumeration. The global proof awaits independent review.
+Assume the two all-fields bounds in Alpöge's supplied relative $abc$ statement. The following proof draft gives a single explicit $P_*$ such that for every prime $p\ge P_*$, all closed points of degree at most $p-2$ on $X^p+Y^p+Z^p=0$ lie on $X+Y+Z=0$, and the non-torsion part of that line section is one simple closed point. Consequently the least non-torsion degree is $p-5$ for $p\equiv5\pmod6$ and $p-7$ for $p\equiv1\pmod6$. One may use the integer cutoff $2^{2^{393226}}$. The finite range $11\le p<P_*$ still requires an argument. This bound is much too large for enumeration. The global proof awaits independent review.
 
-Use the slope-one constants at $t=8$ and slope-two constants at $t=9999$. With natural logarithms, define
+The new cutoff improves the original $2^{2^{655370}}$. It uses a single fixed radical slope $6/5$ and a single fixed discriminant slope $2.0001$. Use the slope-one constants at $t=4$ and slope-two constants at $t=9999$. With natural logarithms, define
 $$
- B=E_1=2^{81920},\quad C=2^{2^{655360}},\quad E_2=2^{60},
+ B=E_1=2^{49152},\quad C=2^{2^{393216}},\quad E_2=2^{60},
  \quad C_2=2^{(4096\cdot10000)^{864}},\quad s=2+1/10000.
 $$
 Set
@@ -12,7 +12,7 @@ $$
  E=E_1+E_2+100,\quad K=10^{14}(1+B+C+C_2)^2(10^7)^E,\qquad
  P_*=\left\lceil\exp(10^6 E^2+100\log K+100)\right\rceil.
 $$
-For $p\ge P_*$ we will use $U=K(1+\log p)^E\le p^{1/50}$. Indeed $\log(1+t)\le\sqrt t$ for $t\ge0$ (differentiate), so $E\log(1+\log p)\le(\log p)/1000$ and $\log K\le(\log p)/100$. To bound $P_*$ by the simpler integer above, set $Q_0=2^{655360}$. Then $C=2^{Q_0}$, $C_2<C$ since $40960000<2^{26}$ and $26\cdot864<655360$, and $E<2^{81921}$. Thus $\log_2 K<47+2(2+Q_0)+24E<3Q_0$, and $10^6 E^2<Q_0$. The exponent defining $P_*$ is less than $303Q_0$, and $\exp(303Q_0)<2^{606Q_0}<2^{2^{655370}}$.
+For $p\ge P_*$ we will use $U=K(1+\log p)^E\le p^{1/50}$. Indeed $\log(1+t)\le\sqrt t$ for $t\ge0$ (differentiate), so $E\log(1+\log p)\le(\log p)/1000$ and $\log K\le(\log p)/100$. To bound $P_*$ by the simpler integer above, set $Q_0=2^{393216}$. Then $C=2^{Q_0}$, $C_2<C$ since $40960000<2^{26}$ and $26\cdot864<393216$, and $E<2^{49153}$. Thus $\log_2 K<47+2(2+Q_0)+24E<3Q_0$, and $10^6 E^2<Q_0$. The exponent defining $P_*$ is less than $303Q_0$, and $\exp(303Q_0)<2^{606Q_0}<2^{2^{393226}}$.
 
 ## Reduction to degree at most four
 
@@ -69,9 +69,13 @@ The last bound follows by completing the square. When $z_i\ge1.06$ or $z_i\le2/3
 
 For $e=1,2$ and two orbits, the sum $\mathcal D$ of the log field discriminants over distinct non-torsion closed points satisfies
 $$
- \mathcal D/(p^2m)<0.57. \tag{3}
+ \mathcal D/(p^2m)<0.503. \tag{3}
 $$
-In fact summing (1), with multiplicities for an upper bound, gives $\sum z_i(z_i v_i)-\sum z_i^2/4$ plus at most $16\sum z_iv_i/p+4e/p+2e\log(4p+10)/(pm)<0.001$. Now both $z_i<1.06$, their sum is greater than 1.999 and the height budget is less than 1.00001. This proves (3).
+In fact summing (1), with multiplicities for an upper bound, gives $\sum z_i(z_i v_i)-\sum z_i^2/4$ plus at most $16\sum z_iv_i/p+4e/p+2e\log(4p+10)/(pm)<0.001$. Write $u_i=z_iv_i$. Each $u_i>0.4998$. Subtract this common floor before using $z_i<1.06$ on the excess. Since $1.999<\sum z_i\le2$ and $\sum u_i<1.00001$,
+$$
+\sum z_i u_i \le 0.4998\cdot2+1.06(1.00001-2\cdot0.4998).
+$$
+Also $\sum z_i^2\ge1.999^2/2$. Substitution with the preceding error gives (3). This use of the individual height budgets permits the coarser radical slope $6/5$ in both of the lower estimates.
 
 ## Good critical disks and the maximal order
 
@@ -81,7 +85,7 @@ Write $f=F(x,y,1)$, $n=p-1$, $A=f_x$, $B'=f_y$, $R=xA+yB'$, $r=A/B'$, $t=x/y$, $
 $$
  S=nRAB'-xy((B')^2 f_{xx}-2AB'f_{xy}+A^2 f_{yy}).
 $$
-Work where $xyAB'RS\ne0$. The geometric critical set $\mathcal C$ is cut out by $V=1$, hence has at most $2p$ points. The slice set $\mathcal B$ uses $y^M=1$, $M=17011$, discarding the bad fibers as in the [finite specialization estimate](README.md#one-sample-prime-for-the-fermat-argument). If $H$ is the maximum integral coefficient of $F$, then $H\le4e^m$, $|\mathcal B|\le2M$ and $\sum_{P\in\mathcal B}h(x_P)\ge Mm-122\log(13H)$. These upper bounds on degrees, discarded fibers and local coefficient norms also apply to linear $f$.
+Work where $xyAB'RS\ne0$. The geometric critical set $\mathcal C$ is cut out by $V=1$, hence has at most $2p$ points. The slice set $\mathcal B$ uses $y^M=1$, $M=100003$, discarding the bad fibers by the same [finite specialization estimate](README.md#one-sample-prime-for-the-fermat-argument). If $H$ is the maximum integral coefficient of $F$, then $H\le4e^m$, $|\mathcal B|\le2M$ and $\sum_{P\in\mathcal B}h(x_P)\ge Mm-122\log(13H)$. These upper bounds on degrees, discarded fibers and local coefficient norms also apply to linear $f$.
 
 At a point, discard primes over $6pM$ and those where any of $x,y,A,B',R,S$ is a nonunit. At a good geometric reduction of a critical point, its coordinates lift uniquely over the unramified extension of residue degree $b$ generated by the reduced coordinates. Indeed the implicit conic chart uses $B'$ a unit, and the tangential logarithmic derivative of $V$, with tangent $B'\partial_x-A\partial_y$, is $S/(xyAB')$, a unit. The critical lift is therefore étale over the prime, including when other branches of the model have bad reduction.
 
@@ -127,7 +131,7 @@ Run `gp -fq check_field_disks.gp` to reproduce the quadratic-residue Hensel lift
 
 ## A finite lower discriminant bound
 
-Write $a_0=9/10$, $b_0=4/5$, $L=\log(100H)$, $G=52L+3\log p+\log(6M)$, and put
+Write $a_0=5/6$, $b_0=2/3$, $L=\log(100H)$, $G=52L+3\log p+\log(6M)$, and put
 $$
  \Gamma_P=B(2L+\log(2M))+C(1+\log(2M))^{E_1},\quad
  \Gamma_Q=B(16L+\log(4p))+C(1+\log(2p))^{E_1}.
@@ -147,7 +151,7 @@ $$
  -2b_0 n A_P-\frac{2b_0pn\log2}{M}-2p A_Q. \tag{4}
 $$
 
-Since $m>1/4$, $L\le25m$, and $\log(13H)<17m$. Directly $A_P/m,A_Q/m\le U$: for instance $G/m\le1300+12\log p+4\log(6M)$, $\Gamma_P/m\le B(50+4\log(2M))+4C(1+\log(2M))^{E_1}$, and $\Gamma_Q/m\le B(400+4\log(4p))+4C(1+\log(2p))^{E_1}$. Thus $A_P,A_Q\le10^{-6}pm$. The height term in parentheses in (4) is at least $(1-122/1000)m$ since $M=17011>17000$. With $n/p\ge0.999999$, (4) gives $\mathcal D/(p^2m)>0.63$. This contradicts (3) whenever there are two non-torsion orbits counted with multiplicity. The degree-$e$ intersection therefore has a single simple non-torsion orbit in the cases at hand.
+Since $m>1/4$, $L\le25m$, and $\log(13H)<17m$. Directly $A_P/m,A_Q/m\le U$: for instance $G/m\le1300+12\log p+4\log(6M)$, $\Gamma_P/m\le B(50+4\log(2M))+4C(1+\log(2M))^{E_1}$, and $\Gamma_Q/m\le B(400+4\log(4p))+4C(1+\log(2p))^{E_1}$. Thus $A_P,A_Q\le10^{-6}pm$. The height term in parentheses in (4) is at least $(1-21/1000)m$ since $122\cdot17/100003<21/1000$. With $n/p\ge0.999999$, (4) gives $\mathcal D/(p^2m)>0.54$. This contradicts (3) whenever there are two non-torsion orbits counted with multiplicity. The degree-$e$ intersection therefore has a single simple non-torsion orbit in the cases at hand.
 
 For a conic this orbit has degree at least $2p-250>p$. For a rational line with all three homogeneous coefficients nonzero, distinct from the distinguished line, there is at most one of the three rational cusps, and its intersection is simple. The line contains neither point of the standard torsion pair: a rational line through the pair is the distinguished line. Thus its single residual orbit has degree at least $p-1$. This rules out the hypothetical off-line torus point. Rational cusps are on the distinguished line; the other cusps have degree $p-1$. Finally the distinguished line has three simple cusps and the two primitive-sixth-root points, each with multiplicity one for $p\equiv5\pmod6$ and two for $p\equiv1\pmod6$, by differentiating $X^p+(1-X)^p-1$. Subtracting these multiplicities gives the asserted minimum.
 

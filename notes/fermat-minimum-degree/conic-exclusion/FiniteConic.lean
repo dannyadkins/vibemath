@@ -1,3 +1,4 @@
+import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -104,4 +105,32 @@ theorem ramification_lower {n m D : ℝ}
 #print axioms large_orbit_cost
 #print axioms two_orbit_upper
 #print axioms ramification_lower
+/-- Retain the nearly equal minimal costs of both split factors. -/
+theorem budget_upper {x y u v D : ℝ}
+    (hx : x ≤ 53/50) (hy : y ≤ 53/50)
+    (hu : 4998/10000 ≤ u) (hv : 4998/10000 ≤ v)
+    (ht : u+v ≤ 100001/100000) (hs : 1999/1000 ≤ x+y) (hs' : x+y ≤ 2)
+    (hD : D ≤ x*u + y*v - (x^2+y^2)/4 + 1/1000) :
+    D < 503/1000 := by
+  have h1 := mul_le_mul_of_nonneg_right hx (sub_nonneg.mpr hu)
+  have h2 := mul_le_mul_of_nonneg_right hy (sub_nonneg.mpr hv)
+  have h3 : (1999/1000 : ℝ)^2 ≤ (x+y)^2 := sq_le_sq' (by linarith) hs
+  nlinarith [sq_nonneg (x-y)]
+
+/-- The two lower comparisons at abc radical slope 6/5 yield (5/6)(2/3). -/
+theorem coarse_lower {n m D : ℝ}
+    (hn : (999999/1000000 : ℝ) ≤ n) (hm : 1/4 ≤ m)
+    (hD : (5/9)*n^2*(1-21/1000) - (4/3)/(100003*m) - 4/1000000 ≤ D) :
+    54/100 < D := by
+  have hn2 : (999999/1000000 : ℝ)^2 ≤ n^2 := sq_le_sq' (by linarith) hn
+  have hfrac : (4/3 : ℝ)/(100003*m) ≤ (4/3)/(100003*(1/4)) := by
+    apply div_le_div_of_nonneg_left (by norm_num) (by norm_num)
+    linarith
+  linarith
+
+theorem sample_prime : Nat.Prime 100003 := by norm_num
+
+#print axioms budget_upper
+#print axioms coarse_lower
+#print axioms sample_prime
 end FiniteFermatConic
