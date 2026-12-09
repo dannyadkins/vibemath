@@ -130,6 +130,27 @@ theorem line_height_budget {n : ℕ} (hn : 0 < n) (a : Fin n → ℂ)
     mul_le_mul_of_nonneg_left lt₁ (by positivity : (0:ℝ) ≤ n+1),
     congrArg (fun x : ℝ => ((n:ℝ)+1)*x) rn]
 
+/-- The cost of including the complementary coordinate at one complex
+embedding of a Fermat point. -/
+theorem coordinate_log_bound (n : ℕ) (x : ℂ) (eqn : x^(n+1)+(1-x)^(n+1)=1) :
+    ((n:ℝ)+1)*Real.log (max 1 (max ‖x‖ ‖1-x‖)) ≤
+      Real.log 2 + ((n:ℝ)+1)*Real.log (max 1 ‖x‖) := by
+  have root : (1-x)^(n+1) = 1-x^(n+1) := by linear_combination eqn
+  have h := norm_sub_le (1:ℂ) ((x)^(n+1))
+  rw [← root,norm_pow,norm_one,norm_pow] at h
+  have m₁ : 1 ≤ (max 1 ‖x‖)^(n+1) := one_le_pow₀ (le_max_left ..)
+  have m₂ := pow_le_pow_left₀ (norm_nonneg (x)) (le_max_right 1 ‖x‖) (n+1)
+  have hpow : (max 1 (max ‖x‖ ‖1-x‖))^(n+1) ≤ 2*(max 1 ‖x‖)^(n+1) := by
+    rw [max_pow_of_nonneg (by norm_num) ((norm_nonneg _).trans (le_max_left ..)),
+      max_pow_of_nonneg (norm_nonneg _) (norm_nonneg _),one_pow]
+    exact max_le (by linarith) (max_le (by linarith) (by linarith))
+  have hbase : 0 < max 1 (max ‖x‖ ‖1-x‖) := lt_max_of_lt_left (by norm_num)
+  have hbase' : 0 < max 1 ‖x‖ := lt_max_of_lt_left (by norm_num)
+  have hlog := Real.log_le_log (pow_pos hbase _) hpow
+  rw [Real.log_mul (by norm_num) (pow_pos hbase' _).ne',Real.log_pow,Real.log_pow,
+    Nat.cast_succ] at hlog
+  exact hlog
+
 /-- A budget for both coordinates of every actual root. The error is
 O(n log n), uniformly in all possible factorizations of the section. -/
 theorem line_box_budget {n : ℕ} (hn : 0 < n) (a : Fin n → ℂ)
@@ -142,21 +163,7 @@ theorem line_box_budget {n : ℕ} (hn : 0 < n) (a : Fin n → ℂ)
       Real.log 2 + ((n:ℝ)+1)*Real.log (max 1 ‖a i‖) := by
     have z := section_eq (a i)
     rw [Finset.prod_eq_zero (Finset.mem_univ i) (sub_self _),mul_zero] at z
-    have root : (1-a i)^(n+1) = 1-(a i)^(n+1) := by linear_combination -z
-    have h := norm_sub_le (1:ℂ) ((a i)^(n+1))
-    rw [← root,norm_pow,norm_one,norm_pow] at h
-    have m₁ : 1 ≤ (max 1 ‖a i‖)^(n+1) := one_le_pow₀ (le_max_left ..)
-    have m₂ := pow_le_pow_left₀ (norm_nonneg (a i)) (le_max_right 1 ‖a i‖) (n+1)
-    have hpow : (max 1 (max ‖a i‖ ‖1-a i‖))^(n+1) ≤ 2*(max 1 ‖a i‖)^(n+1) := by
-      rw [max_pow_of_nonneg (by norm_num) ((norm_nonneg _).trans (le_max_left ..)),
-        max_pow_of_nonneg (norm_nonneg _) (norm_nonneg _),one_pow]
-      exact max_le (by linarith) (max_le (by linarith) (by linarith))
-    have hbase : 0 < max 1 (max ‖a i‖ ‖1-a i‖) := lt_max_of_lt_left (by norm_num)
-    have hbase' : 0 < max 1 ‖a i‖ := lt_max_of_lt_left (by norm_num)
-    have hlog := Real.log_le_log (pow_pos hbase _) hpow
-    rw [Real.log_mul (by norm_num) (pow_pos hbase' _).ne',Real.log_pow,Real.log_pow,
-      Nat.cast_succ] at hlog
-    exact hlog
+    exact coordinate_log_bound n (a i) (by linear_combination -z)
   have total := Finset.sum_le_sum (fun i (_ : i ∈ Finset.univ) => coord i)
   rw [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,
     ← Finset.mul_sum, ← Finset.mul_sum] at total

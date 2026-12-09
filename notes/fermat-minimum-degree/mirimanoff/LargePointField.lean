@@ -51,32 +51,34 @@ theorem normalized_section (n : ℕ) (hn : 1 < n) (hp : (n+1).Prime) :
   exact ⟨F,monic_of_natDegree_le_of_coeff_eq_one _ bound one,
     natDegree_eq_of_le_of_coeff_ne_zero bound (one ▸ one_ne_zero),fac⟩
 
-/-- A prime-exponent theorem with no supplied factorization. Some actual
-closed point of the line has root discriminant greater than exp(b*n), for
-every b below one sixth and all sufficiently large n = p-1. -/
-theorem exponential_root_discriminant (abc : AbcInequalityRelative.Statement)
-    (b : ℝ) (hb : 0 ≤ b) (hb' : b < 1/6) :
-    ∀ᶠ n : ℕ in atTop, (n+1).Prime →
-      ∃ (g : ℚ[X]) (_ir : Fact (Irreducible g)), g.Monic ∧
-        (AdjoinRoot.root g)^(n+1)+(1-AdjoinRoot.root g)^(n+1) = 1 ∧
-        b*n < Real.log ((discr (AdjoinRoot g)).natAbs : ℝ) / finrank ℚ (AdjoinRoot g) := by
+/-- Distinct monic factors, each indexing its own point field. -/
+noncomputable def factors (F : ℤ[X]) : Finset ℚ[X] :=
+  (normalizedFactors (F.map (algebraMap ℤ ℚ))).toFinset
+
+instance factor_irreducible {F : ℤ[X]} (i : factors F) : Fact (Irreducible i.val) :=
+  ⟨irreducible_of_normalized_factor _ (Multiset.mem_toFinset.mp i.property)⟩
+
+private theorem basis_with_root (g : ℚ[X]) (hg : Irreducible g) (A : Algebra ℚ (AdjoinRoot g)) :
+    ∃ b : @PowerBasis ℚ (AdjoinRoot g) _ _ A, b.gen = AdjoinRoot.root g := by
+  rw [Subsingleton.elim A (AdjoinRoot.instAlgebra g)]
+  exact ⟨AdjoinRoot.powerBasis hg.ne_zero,rfl⟩
+
+set_option maxHeartbeats 600000 in
+theorem factor_data (F : ℤ[X]) (monic : F.Monic) :
+    ∃ (α : ∀ i : factors F, 𝓞 (AdjoinRoot i.val)) (e : factors F → ℕ)
+      (b : ∀ i : factors F, PowerBasis ℚ (AdjoinRoot i.val)),
+      (∀ i, (α i : AdjoinRoot i.val) = AdjoinRoot.root i.val) ∧
+      (∀ i, (b i).gen = (α i : AdjoinRoot i.val)) ∧
+      (∀ i : factors F, aeval (AdjoinRoot.root i.val) F = 0) ∧ (∀ i, e i ≠ 0) ∧
+      F = (∏ i : factors F, (minpoly ℤ (α i))^(e i)) ∧
+      (∑ i : factors F, finrank ℚ (AdjoinRoot i.val)) ≤ F.natDegree := by
   classical
-  let c := (6*b+1)/2
-  have hc : c < 1 := by dsimp [c]; linarith
-  have gap : 6*b < c := by dsimp [c]; linarith
-  filter_upwards [FermatLineFieldDiscriminant.eventual_point_field_discriminants abc c hc,
-      eventually_gt_atTop 1] with n weight hn
-  intro hp
-  obtain ⟨F,monic,deg,fac⟩ := normalized_section n hn hp
   let f := F.map (algebraMap ℤ ℚ)
-  let T := (normalizedFactors f).toFinset
+  let T := factors F
   have fm : f.Monic := monic.map _
   have props (i : T) : Irreducible i.val ∧ i.val.Monic ∧ i.val ∣ f :=
     (Polynomial.mem_normalizedFactors_iff fm.ne_zero).mp (Multiset.mem_toFinset.mp i.property)
-  let ir (i : T) : Fact (Irreducible i.val) := ⟨(props i).1⟩
   let L (i : T) := AdjoinRoot i.val
-  let : ∀ i : T, Field (L i) := fun i => @AdjoinRoot.instField _ _ i.val (ir i)
-  let : ∀ i : T, NumberField (L i) := fun i => inferInstanceAs (NumberField (AdjoinRoot i.val))
   let a (i : T) := AdjoinRoot.root i.val
   have root (i : T) : aeval (a i) F = 0 := by
     rw [← aeval_map_algebraMap ℚ]
@@ -99,30 +101,62 @@ theorem exponential_root_discriminant (abc : AbcInequalityRelative.Statement)
     rw [Polynomial.map_prod]
     simp_rw [Polynomial.map_pow,minp]
     change f = ∏ i : T, i.val ^ (normalizedFactors f).count i.val
-    rw [Finset.prod_coe_sort T (fun g => g ^ (normalizedFactors f).count g), ← Finset.prod_multiset_count]
+    rw [Finset.prod_coe_sort T (fun g => g ^ (normalizedFactors f).count g)]
+    change f = ∏ i ∈ (normalizedFactors f).toFinset, i ^ (normalizedFactors f).count i
+    rw [← Finset.prod_multiset_count]
     simpa [fm.leadingCoeff] using (leadingCoeff_mul_prod_normalizedFactors f).symm
-  have cost := @weight T _ L _ _ α e he (fac.trans (congrArg _ prod))
-  have nz (i : T) (_ : i ∈ Finset.univ) : ((discr (L i)).natAbs : ℝ) ≠ 0 := by
-    exact_mod_cast Int.natAbs_ne_zero.mpr (discr_ne_zero (L i))
-  rw [Nat.cast_prod,Real.log_prod nz] at cost
-  have ds : ∑ i : T, finrank ℚ (L i) ≤ n := by
-    change ∑ i : T, finrank ℚ (AdjoinRoot i.val) ≤ n
+  have ds : ∑ i : T, finrank ℚ (L i) ≤ F.natDegree := by
+    change ∑ i : T, finrank ℚ (AdjoinRoot i.val) ≤ F.natDegree
     simp_rw [show ∀ i : T, finrank ℚ (AdjoinRoot i.val) = i.val.natDegree from
       fun _ => finrank_quotient_span_eq_natDegree]
-    rw [Finset.sum_coe_sort T natDegree, ← deg, ← monic.natDegree_map (algebraMap ℤ ℚ),
+    rw [Finset.sum_coe_sort T natDegree, ← monic.natDegree_map (algebraMap ℤ ℚ),
       ← sum_natDegree_normalizedFactors,Finset.sum_multiset_map_count]
     exact Finset.sum_le_sum fun g hg => by
       change g.natDegree ≤ (normalizedFactors f).count g * g.natDegree
       exact Nat.le_mul_of_pos_left _ (Multiset.count_pos.mpr (Multiset.mem_toFinset.mp hg))
+  choose b gen using fun i : T => basis_with_root i.val (props i).1 (inferInstance : Algebra ℚ (L i))
+  exact ⟨α,e,b,fun _ => rfl,gen,root,he,prod,ds⟩
+
+/-- A prime-exponent theorem with no supplied factorization. Some actual
+closed point of the line has root discriminant greater than exp(b*n), for
+every b below one sixth and all sufficiently large n = p-1. -/
+theorem exponential_root_discriminant (abc : AbcInequalityRelative.Statement)
+    (b : ℝ) (hb : 0 ≤ b) (hb' : b < 1/6) :
+    ∀ᶠ n : ℕ in atTop, (n+1).Prime →
+      ∃ (g : ℚ[X]) (_ir : Fact (Irreducible g)), g.Monic ∧
+        (AdjoinRoot.root g)^(n+1)+(1-AdjoinRoot.root g)^(n+1) = 1 ∧
+        b*n < Real.log ((discr (AdjoinRoot g)).natAbs : ℝ) / finrank ℚ (AdjoinRoot g) := by
+  classical
+  let c := (6*b+1)/2
+  have hc : c < 1 := by dsimp [c]; linarith
+  have gap : 6*b < c := by dsimp [c]; linarith
+  filter_upwards [FermatLineFieldDiscriminant.eventual_point_field_discriminants abc c hc,
+      eventually_gt_atTop 1] with n weight hn
+  intro hp
+  obtain ⟨F,monic,deg,fac⟩ := normalized_section n hn hp
+  let T := factors F
+  let L (i : T) := AdjoinRoot i.val
+  let : ∀ i : T, Field (L i) := fun i => inferInstanceAs (Field (AdjoinRoot i.val))
+  let : ∀ i : T, NumberField (L i) := fun i => inferInstanceAs (NumberField (AdjoinRoot i.val))
+  obtain ⟨α,e,_,_,_,root,he,prod,ds⟩ := factor_data F monic
+  rw [deg] at ds
+  let a (i : T) := AdjoinRoot.root i.val
+  have cost := @weight T _ L _ _ α e he (fac.trans (congrArg _ prod))
+  have nz (i : T) (_ : i ∈ Finset.univ) : ((discr (L i)).natAbs : ℝ) ≠ 0 := by
+    exact_mod_cast Int.natAbs_ne_zero.mpr (discr_ne_zero (L i))
+  rw [Nat.cast_prod,Real.log_prod nz] at cost
   by_contra! none
   have upper (i : T) : Real.log ((discr (L i)).natAbs:ℝ) ≤ b*n*(finrank ℚ (L i):ℝ) := by
+    have atRoot : aeval (a i) F = 0 := root i
     have eqn := congrArg (aeval (a i) : ℤ[X] →ₐ[ℤ] L i) fac
     have pteq : (a i)^(n+1)+(1-a i)^(n+1)=1 := by
-      simp only [sectionPoly,map_sub,map_add,map_pow,aeval_X,map_one,map_mul,root,mul_zero,
+      simp only [sectionPoly,map_sub,map_add,map_pow,aeval_X,map_one,map_mul,atRoot,mul_zero,
         sub_eq_zero] at eqn
       exact eqn
     exact (div_le_iff₀ (by exact_mod_cast (finrank_pos : 0 < finrank ℚ (L i)))).mp
-      (none i.val (ir i) (props i).2.1 pteq)
+      (none i.val (factor_irreducible i)
+        ((Polynomial.mem_normalizedFactors_iff (monic.map (algebraMap ℤ ℚ)).ne_zero).mp
+          (Multiset.mem_toFinset.mp i.property)).2.1 pteq)
   have u := (Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => upper i)
   rw [← Finset.mul_sum] at u
   have ds' : (∑ i : T, (finrank ℚ (L i):ℝ)) ≤ n := by exact_mod_cast ds

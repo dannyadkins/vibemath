@@ -68,7 +68,7 @@ private theorem vandermonde_bound {d : ℕ} (x : Fin d → ℂ) :
   simpa [mul_comm] using mul_le_mul_of_nonneg_left hdet
     (show 0 ≤ (∏ i : Fin d, max ‖x i‖ 1)^(d-1) by positivity)
 
-private theorem arch_le_height (x : K) :
+theorem arch_le_height (x : K) :
     (∏ σ : K →+* ℂ, max ‖σ x‖ 1) ≤ Height.mulHeight₁ x := by
   classical
   rw [NumberField.mulHeight₁_eq]

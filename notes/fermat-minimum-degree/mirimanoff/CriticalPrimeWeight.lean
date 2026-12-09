@@ -513,6 +513,11 @@ private theorem excluded_log {n : ℕ} (hn : 1 < n) :
     _ = Real.log 12+2*Real.log n := by rw [Real.log_mul (by norm_num) (by positivity), Real.log_pow]; norm_num
     _ ≤ _ := by linarith only [Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ)<12)]
 
+/-- Uniform absorption of a fixed polylogarithmic error in the exponent. -/
+theorem eventually_polylog_le (L : ℝ) (hL : 0 ≤ L) (E : ℕ) (δ : ℝ) (hδ : 0 < δ) :
+    ∀ᶠ n : ℕ in atTop, L*(1+Real.log (n:ℝ))^E ≤ δ*n :=
+  polylog_small L hL E δ hδ
+
 /-- The good-prime weight covers any fixed fraction below (2-A)/A of the
 circle height, uniformly in the cyclotomic realization and excluding 6n(n+1). -/
 theorem coverage_at_slope (A B : ℝ) (C E : ℕ) (hA : 0 < A) (hB : 0 ≤ B)

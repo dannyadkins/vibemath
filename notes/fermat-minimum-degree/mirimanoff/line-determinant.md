@@ -1,6 +1,6 @@
 # A determinant proof of the eventual Mirimanoff implication
 
-Let $R_p$ be the monic residual factor of $(X^p+(1-X)^p-1)/p$ after removing the cusps and the primitive sixth roots. For prime $p\ge 11$ its degree is $p-5$ if $p\equiv5\bmod 6$ and $p-7$ if $p\equiv1\bmod 6$. Mirimanoff asked whether $R_p$ is irreducible over $\mathbb Q$. This note gives a conditional proof draft for sufficiently large $p$ using two fixed evaluations of the supplied all-fields $abc$ bounds. The comparison concerns points on $X+Y=Z$. [Mirimanoff's question and earlier degree bounds](https://www.cambridge.org/core/journals/canadian-mathematical-bulletin/article/on-cauchyliouvillemirimanoff-polynomials/C6022F5429C8B766461520FE9A42F0C8)
+Let $R_p$ be the monic residual factor of $(X^p+(1-X)^p-1)/p$ after removing the cusps and the primitive sixth roots. For prime $p\ge 11$ its degree is $p-5$ if $p\equiv5\bmod 6$ and $p-7$ if $p\equiv1\bmod 6$. Mirimanoff asked whether $R_p$ is irreducible over $\mathbb Q$. For every sufficiently large prime, the supplied uniform relative $abc$ proposition implies that $R_p$ is irreducible and its degree is the least field degree of a non-torsion point on this line. Both conclusions are proved in [Lean](ResidualFactor.lean). The comparison concerns points on $X+Y=Z$. [Mirimanoff's question and earlier degree bounds](https://www.cambridge.org/core/journals/canadian-mathematical-bulletin/article/on-cauchyliouvillemirimanoff-polynomials/C6022F5429C8B766461520FE9A42F0C8)
 
 ## The determinant
 
@@ -98,31 +98,43 @@ $$
  D &\le 2(1-t)-2(1-2t)u-\big((1-t)^2+t^2\big)/2+1/20000 .
  \end{split}
 $$
-Lean proves that these are incompatible with $1/5\le t\le1/2$, $0\le u\le2$ and $D\ge19/20$. Thus the analytic part can be checked without evaluating a circle integral or extracting a convergent subsequence. To finish the line theorem in Lean, the comparisons must still be derived for the same proposed split, including the sum of the unit-height inequalities over its actual irreducible factors and the uniform error terms. [Finite contradiction](LineDeterminant.lean)
+Lean proves that these are incompatible with $1/5\le t\le1/2$, $0\le u\le2$ and $D\ge19/20$. Thus the analytic part can be checked without evaluating a circle integral or extracting a convergent subsequence. The proof below applies the comparison directly to individual orbit fields. [Finite contradiction](LineDeterminant.lean)
 
-### A route through individual fields
+### The proof using individual fields
 
-The [maximal-order lower bound](../conic-exclusion/contact-discriminant.md) permits a shorter proof strategy. Here $D$ denotes the log product of the *field* discriminants divided by $nH_n$. Work at radical slope $81/80$, so the limiting lower coefficient is $79/81>97/100$. Work at discriminant slope $9/4$ on the units. Every residual orbit eventually has degree at least $11n/50$, since $11/50<2/9$. Each orbit field has discriminant dividing the discriminant of its monic minimal polynomial. Apply (1) to those individual polynomials, put $t=d_{\max}/n$, and keep just the negative quadratic term from the largest orbit. Inequality (4) then gives
+For each distinct monic rational factor take its actual root field $K_i$. Write $t_i=[K_i:\mathbb Q]/n$, $u_i=L_i/H_n$ where $L_i$ is the sum of $\log\max(1,|x|,|1-x|)$ over its conjugates, and $D_i=\log|\operatorname{Disc}(K_i)|/(nH_n)$. Discriminants here are those of the maximal orders. The determinant and unit inequalities apply to the same $L_i$. The sampling estimate bounds the sum over distinct factors because each factor occurs at least once and all heights are nonnegative. [Orbit bounds](OrbitBounds.lean) · [Maximal-order lower bound](../conic-exclusion/contact-discriminant.md)
+
+Put $\delta=10^{-6}$. For all sufficiently large prime exponents the following bounds hold simultaneously:
 $$
- D\le 2t-t^2/2+o(1).
+\sum t_i\le1,\qquad \sum u_i\le1+\delta,\qquad \sum D_i\ge 0.99,
 $$
-Indeed $\sum_i d_i L_i\le d_{\max}\sum_i L_i$, the factorial errors sum to $O(n\log n)$ since $\sum_i d_i\le n$, and the standard fields cost $O(1)$. Three or more residual orbits would force $t\le14/25$. On that interval the upper coefficient is at most $602/625$, strictly below $97/100$. Lean checks this contradiction with additive upper error $1/20000$. Thus after deriving the estimates for individual orbit fields, only a pair of residual orbits would require the two-block argument. In the pair case the smaller block is itself one field, the two degrees add to $n-O(1)$, and the scalar contradiction above applies with these bounded discrepancies absorbed in the errors. Each index comparison takes place inside one number field. Resultants between different orbits drop out of the argument. The per-field comparison between conjugate sums, heights and discriminants and the uniform error estimates still need integration in Lean. [Field lower bound](LineFieldDiscriminant.lean) · [Scalar contradiction](LineDeterminant.lean)
+$$
+D_i+t_i^2/2\le2t_i u_i+\delta t_i,\qquad
+u_i\le(9/4)D_i+\delta t_i.
+$$
+The common threshold comes from $n/6\le H_n$ and the fixed polylogarithmic degree errors in the two evaluations of the supplied hypothesis. [Normalization and uniform errors](LineOrbitExclusion.lean)
+
+Two distinct factors cannot both have $t_i\ge1/5$. To see this, choose the smaller candidate $a$ and let $m$ maximize $t_i$ among the other factors. In the sum of the determinant estimates, bound every mixed term outside $a$ by $t_m u_i$. Keep the quadratic losses from both $a$ and $m$. If $u_a\ge1/2$, the upper bound already contradicts $\sum D_i\ge0.99$. Otherwise replacing $t_m$ by $1-t_a$ in the resulting bound can only increase it. The two-variable contradiction above now applies. The unit-degree theorem gives $t_i\ge1/5$ for every nonstandard factor at sufficiently large primes. This proves uniqueness on the actual Fermat section. [Finite comparison](OrbitConcentration.lean) · [Uniqueness theorem](EventualMirimanoff.lean)
+
+For completeness, if $z$ is a multiple root then differentiating gives $z^n=(1-z)^n$, and substitution into the section shows both powers are one. The two unit-circle conditions give $z^2-z+1=0$. Evaluating the first two derivatives at a primitive sixth root shows that its multiplicity is two for $6\mid n$ and one otherwise. The cusps are simple. The remaining factor has positive degree and all its irreducible factors are simple and nonstandard, so uniqueness gives irreducibility. A root generates a field of the stated degree, and the minimal polynomial of any non-torsion line coordinate must be the same factor. [Factorization, irreducibility and exact line minimum](ResidualFactor.lean)
 
 ## Verification and scope
 
-Lean proves the lower bound for the actual two integer polynomial discriminants from the supplied proposition, including the local-to-global sum. Lean also proves the finite upper bound for a complex polynomial with a given root list and the final scalar contradiction. The finite sampling proof supplies the global archimedean height budget, and its scalar contradiction allows explicit slack. The aggregation of unit heights and determinant estimates into the two inequalities for the same integer blocks remains manuscript mathematics. An end-to-end Lean theorem asserting eventual irreducibility of $R_p$ remains open. The method leaves a finite exceptional range and points off the line to the larger minimum-degree problem.
+The declarations `eventual_irreducible` and `eventual_line_minimum` take `AbcInequalityRelative.Statement` as an explicit hypothesis. The second theorem both constructs a number field attaining the degree and bounds every number field containing such a line point. The finite exceptional range and points off the line remain open in the full minimum-degree problem.
 
-From `notes/uniform-fermat/lean` in the repository run
+From `notes/uniform-fermat/lean` in the repository with the pinned mathlib dependency, run
 
 ```sh
-src=../../fermat-minimum-degree/mirimanoff
+m=../../fermat-minimum-degree/mirimanoff
+d=../../fermat-minimum-degree/conic-exclusion
+out=.lake/build/lib/lean
 lake build UniformFermat.Input Mathlib.NumberTheory.NumberField.Cyclotomic.Basic Mathlib.Tactic
-lake build Mathlib.LinearAlgebra.Vandermonde Mathlib.LinearAlgebra.Matrix.AbsoluteValue
-lake build Mathlib.RingTheory.Polynomial.Resultant.Basic Mathlib.Analysis.Normed.Unbundled.RingSeminorm
-lake env lean -R "$src" -o .lake/build/lib/lean/CriticalPrimeWeight.olean "$src/CriticalPrimeWeight.lean"
-lake env lean -R "$src" -o .lake/build/lib/lean/CriticalFactors.olean "$src/CriticalFactors.lean"
-lake env lean "$src/CriticalSpecialization.lean"
-lake env lean "$src/LineDeterminant.lean"
+lake build Mathlib.NumberTheory.NumberField.Discriminant.Different Mathlib.RingTheory.Polynomial.Resultant.Basic Mathlib.FieldTheory.Finite.Basic
+lake build Mathlib.LinearAlgebra.Vandermonde Mathlib.LinearAlgebra.Matrix.AbsoluteValue Mathlib.Analysis.Normed.Unbundled.RingSeminorm Mathlib.Data.Nat.Choose.Dvd Mathlib.RingTheory.Polynomial.Cyclotomic.Expand Mathlib.RingTheory.Polynomial.GaussLemma
+for name in ContactDiscriminant GeometricContact; do
+  lake env lean -R "$d" -o "$out/$name.olean" "$d/$name.lean" || exit 1
+done
+for name in CriticalPrimeWeight CriticalFactors CriticalSpecialization LineFieldDiscriminant LargePointField LineIndex UnitHeightGap LineUnitDegree LineDeterminant LineSampling OrbitBounds OrbitConcentration LineOrbitExclusion EventualMirimanoff ResidualFactor; do
+  lake env lean -R "$m" -o "$out/$name.olean" "$m/$name.lean" || exit 1
+done
 ```
-
-For the finite sampling argument, follow the [point-field build instructions](../conic-exclusion/contact-discriminant.md#reproduction), compiling `LargePointField.lean` with `-R "$src" -o .lake/build/lib/lean/LargePointField.olean`, then run `lake env lean "$src/LineSampling.lean"`.

@@ -9,7 +9,7 @@ open AbcInequalityRelative.Arithmetic.ConstantSlope
 
 variable {K : Type} [Field K] [NumberField K]
 
-private theorem unit_power_height (A B : ℝ) (C E p : ℕ) (abc : AllFieldsAt A B C E)
+theorem unit_power_height (A B : ℝ) (C E p : ℕ) (abc : AllFieldsAt A B C E)
     (u v : (𝓞 K)ˣ) (heq : ((u : 𝓞 K) : K)^p + ((v : 𝓞 K) : K)^p = 1) :
     p * absoluteLogHeight ((u : 𝓞 K) : K) ≤
       B * (Real.log |(discr K : ℝ)| / finrank ℚ K) + C * (1+Real.log (finrank ℚ K))^E := by
@@ -220,6 +220,14 @@ private theorem section_unit {S : Type*} [CommRing S] [IsDomain S] [CharZero S]
       Nat.cast_one, map_one]
   apply isUnit_of_dvd_unit _ (isUnit_one : IsUnit (1:S))
   simpa only [zero_sub, neg_neg, c₀, root, sub_zero] using sub_dvd_eval_sub 0 (-x) f
+
+/-- Every nonzero integral coordinate of an odd-prime Fermat point on the
+distinguished line is a unit. -/
+theorem unit_of_line {S : Type*} [CommRing S] [IsDomain S] [CharZero S]
+    {p : ℕ} (hp : p.Prime) (hp₃ : 3 ≤ p) (x : S) (hx : x ≠ 0)
+    (heq : x^p+(1-x)^p = 1) : IsUnit x := by
+  obtain ⟨n,rfl⟩ : ∃ n, p = n+2 := ⟨p-2,by omega⟩
+  exact section_unit x n hp (hp.odd_of_ne_two (by omega)) hx heq
 
 /-- The quarter bound on the actual Fermat line: the affine equation now
 supplies integrality and both units, and no degree cutoff is assumed. -/
