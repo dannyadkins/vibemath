@@ -9,7 +9,7 @@ Put $Y_p=F_p/S_3$. The following upper bounds on $\#Y_p(\mathbb Q)$ use neither 
 | Rational points over the rationals, at most | 12 | 10 | 16 | 16 | 18 | 20 |
 | Sextic closed points, at most | 10 | 8 | 14 | 14 | 16 | 18 |
 
-The subsequent [two-adic computation](../sextic-points/) sharpens the entry at 29 to at most seven rational points and, under the same class-number hypothesis, five sextic closed points.
+The subsequent [two-adic computation](../sextic-points/) sharpens the entry at 29 to at most seven rational points and, under the same class-number hypothesis, five sextic closed points. The [rank and residue calculation](../sextic-points/rank29.md) further improves these bounds to five rational quotient points and three sextic closed points.
 
 ## Keeping the rank bounds separate
 

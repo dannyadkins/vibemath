@@ -4,7 +4,7 @@
 
 The fields can be named explicitly. Using the order $p=11,13$, they are the splitting fields of $z^3+z-1$ and $z^3+2z-2$. In the chart $b=c$ the three coordinates are exactly the roots of these cubics, and scaling a projective triple by $b/c$ recovers this normalization over its field of definition. The first cubic is irreducible modulo two, the second Eisenstein at two. Their discriminants are $-31$ and $-140$, respectively, so both splitting fields have Galois group $S_3$. The six orderings give the six conjugate projective points in each case.
 
-At 29 the same interpolation argument gives $\#(F_{29}/S_3)(\mathbb Q)\le7$ unconditionally. Under the odd class-number hypothesis in the [degree-six descent](../twentynine/README.md), at most five sextic closed points occur. Their existence is open here.
+At 29 the same interpolation argument gives $\#(F_{29}/S_3)(\mathbb Q)\le7$ unconditionally. Under the odd class-number hypothesis in the [degree-six descent](../twentynine/README.md), at most five sextic closed points occur. The [rank obstruction](rank29.md) sharpens these bounds to five rational quotient points and three possible sextic closed points. The existence of a sextic remains open.
 
 ## The integral quotient at two
 
@@ -90,7 +90,7 @@ There are three residue disks. Eight rational points would give five within-disk
 
 ## The next rank calculation at 29
 
-The argument at thirteen suggests a specific target. For the cyclic factor with weights $(1,3,25)$ at 29, Shu gives rank at most five. Gross–Rohrlich give an explicit rational point of infinite order on this factor from the standard quadratic Fermat pair. Proving that the rank is exactly one would supply its full rational logarithm direction without computing the index of that point in the global Mordell–Weil group. Its reduction at two and a comparison with the three quotient disks could then be tested by the same finite-ring method. A rank-one proof alone would still leave those local tests to perform. Gross–Rohrlich's infinite-order theorem applies to all four distinct-weight factors here, so none supplies a rank-zero shortcut. [Gross–Rohrlich, Theorem 2.1](https://doi.org/10.1007/BF01403161) · [Existing rank bounds and factors](../twentynine/block-counts.md)
+The [rank obstruction and symmetric-square calculation](rank29.md) show that a rank-one proof on any one of the four cyclic factors suffices to exclude both sextic and degree-twelve closed points, assuming the previously stated orbit classification. For example, on the factor with weights $(1,3,25)$, Shu gives rank at most five and Gross–Rohrlich give an explicit rational point of infinite order. The local tests required after a rank-one proof are now complete. Gross–Rohrlich's infinite-order theorem applies to all four distinct-weight factors. [Gross–Rohrlich, Theorem 2.1](https://doi.org/10.1007/BF01403161) · [Existing rank bounds and factors](../twentynine/block-counts.md)
 
 ## Reproduction and verification status
 
