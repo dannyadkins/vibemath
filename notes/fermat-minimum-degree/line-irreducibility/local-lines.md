@@ -42,3 +42,20 @@ python check_local_lines.py
 ~~~
 
 The implication for a search is specific. To exclude quadratic points on the whole curve one needs some constraint coupling the local data across places, a bound that makes the rational parameters exhaustible, or a proof that selects a successful auxiliary prime for each possible line. Knowing the right quadratic algebra at arbitrarily many preassigned places still permits all the examples above. [Exact arithmetic certificate](check_local_lines.py)
+
+## Lines through a rational cusp at the exponent prime
+
+Let $p$ be prime and consider $b(Y-Z)=aX$ for nonzero integers $a,b$. If $p\nmid a(a+b)$, the residual intersection after removing the cusp $[0:1:1]$ is one closed point of degree $p-1$. The coefficients may vary with $p$. In particular, on each fixed such line with $a+b\ne0$, only prime divisors of $a(a+b)$ escape this test. The statement is unconditional. [Lean proof](CuspPencil.lean)
+
+In the affine chart $Z=1$ put $T=Y-1$ and substitute $X=bT/a$. After removing the factor $T$, the remaining polynomial is
+$$
+ a^p\frac{(1+T)^p-1}{T}+b^pT^{p-1}.
+$$
+Its leading coefficient $a^p+b^p$ is congruent to $a+b$ modulo $p$, so the intersection has its full affine degree. Its constant coefficient is $pa^p$, and each intermediate coefficient is divisible by $p$. Eisenstein's criterion applies to the primitive part. The polynomial identity also proves the field-degree lower bound directly for every containing number field. For example, the line $Y=Z+X$ has a single residual orbit of degree $28$ at exponent $29$.
+
+From `notes/uniform-fermat/lean`, run
+
+```sh
+lake build Mathlib.RingTheory.Polynomial.Eisenstein.Basic Mathlib.RingTheory.Polynomial.GaussLemma Mathlib.NumberTheory.NumberField.Basic Mathlib.FieldTheory.Minpoly.Finite Mathlib.FieldTheory.Finite.Basic Mathlib.Data.Nat.Choose.Dvd Mathlib.Tactic
+lake env lean ../../fermat-minimum-degree/line-irreducibility/CuspPencil.lean
+```
