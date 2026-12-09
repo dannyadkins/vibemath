@@ -10,6 +10,8 @@ Conditional on Alpöge’s stated uniform number-field $abc$ inequalities, the d
 
 The [exponent-23 certificate](notes/fermat-minimum-degree/twentythree/) gives a computer-assisted proof draft of $D(23)=18$. For every prime $p\ge7$, the [CM-field calculation](notes/fermat-minimum-degree/#the-minimum-over-cm-fields) identifies $p-1$ as the least degree occurring for infinitely many non-torsion points with CM residue fields. That last assertion uses the published finiteness theorem of Debarre and Klassen and does not require $abc$.
 
+At exponent 29, the [new descent certificate](notes/fermat-minimum-degree/twentynine/) reduces degree six to rational points on an explicit quotient and excludes non-torsion points of degrees two through five and seven through eleven. At exponent 31 it excludes degrees two through four. Both exclusions use class-number computations conditional on GRH. Both curves admit a point of exact degree 24. A [rank bound for the permutation quotient](notes/fermat-minimum-degree/twentynine/permutation-quotient.md) applies across regular primes and gives at most 65 rational quotient points at exponent 29.
+
 **[The minimum degree of a non-torsion point on a Fermat curve](notes/uniform-fermat/)** · December 2026
 
 Assuming Alpöge’s uniform number-field $abc$ inequality, the least degree of a field containing a non-torsion solution of $x^p+y^p=1$ grows like $p$ up to a fixed power of $\log p$ as the prime $p$ varies. A solution of degree $p$ exists for every prime.
