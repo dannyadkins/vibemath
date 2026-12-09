@@ -13,11 +13,12 @@ private theorem two_values : ∀ i : Fin 2, i = 0 ∨ i = 1 := by decide
 variable {R : Type*} [CommRing R] [IsLocalRing R]
 
 /-- Divided differences at two congruent coordinate pairs reduce to partial derivatives. -/
-theorem divided_differences (u v : Fin 2 → R)
-    (he : ∀ i, residue R (v i) = residue R (u i)) (f : MvPolynomial (Fin 2) R) :
-    ∃ a b : R, eval v f - eval u f = (v 0-u 0)*a + (v 1-u 1)*b ∧
-      residue R a = residue R (eval u (pderiv 0 f)) ∧
-      residue R b = residue R (eval u (pderiv 1 f)) := by
+theorem divided_differences_of_map {A k : Type*} [CommRing A] [CommRing k]
+    (ρ : A →+* k) (u v : Fin 2 → A)
+    (he : ∀ i, ρ (v i) = ρ (u i)) (f : MvPolynomial (Fin 2) A) :
+    ∃ a b : A, eval v f - eval u f = (v 0-u 0)*a + (v 1-u 1)*b ∧
+      ρ a = ρ (eval u (pderiv 0 f)) ∧
+      ρ b = ρ (eval u (pderiv 1 f)) := by
   induction f using MvPolynomial.induction_on with
   | C c => exact ⟨0, 0, by simp, by simp, by simp⟩
   | add f g hf hg =>
@@ -39,6 +40,14 @@ theorem divided_differences (u v : Fin 2 → R)
         linear_combination (v 1) * hab
       · simp [ha, he, mul_comm]
       · simp [hb, he, mul_comm, add_comm]
+
+/-- Divided differences at two congruent coordinate pairs reduce to partial derivatives. -/
+theorem divided_differences (u v : Fin 2 → R)
+    (he : ∀ i, residue R (v i) = residue R (u i)) (f : MvPolynomial (Fin 2) R) :
+    ∃ a b : R, eval v f - eval u f = (v 0-u 0)*a + (v 1-u 1)*b ∧
+      residue R a = residue R (eval u (pderiv 0 f)) ∧
+      residue R b = residue R (eval u (pderiv 1 f)) :=
+  divided_differences_of_map (residue R) u v he f
 
 /-- Two solutions of a plane polynomial system with invertible Jacobian cannot
 have the same reduction. This remains valid over a ramified common overring. -/

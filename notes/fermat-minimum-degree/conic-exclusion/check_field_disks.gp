@@ -45,3 +45,23 @@ checkcontact(r,different) = {
 }
 checkcontact(3,4);
 checkcontact(7,26);
+
+\\ Two double residues of the same section have different maximal-order behavior.
+{
+  my(F=x^29+(x^2+30*x-26)^29-1, q=23, K, P, t, e2, places);
+  if(!polisirreducible(F),error("expected one degree-58 field"));
+  forstep(a=2,5,3,
+    if(subst(F,x,a)%q || subst(deriv(F),x,a)%q || subst(deriv(deriv(F)),x,a)%q==0,
+      error("expected an exactly double root")));
+  if((subst(F,x,2)/q)%q!=15 || (subst(F,x,5)/q)%q!=0,error("unexpected first digits"));
+  K=nfinit([F,[q]]);
+  if([valuation(poldisc(F),q),valuation(K.index,q),valuation(K.disc,q)]!=[3,1,1],
+    error("wrong local discriminant or index"));
+  P=idealprimedec(K,q);
+  places=vecsort(apply(v->[v.e,v.f],P));
+  if(places!=[[1,1],[1,2],[1,16],[1,37],[2,1]],error("wrong splitting",places));
+  e2=select(v->v.e==2,P)[1];
+  t=nfmodpr(K,Mod(x,F),e2);
+  if(t!=2,error("ramified place at wrong residue"));
+  print("At 23 on the degree-58 section, x = ",t," ramifies. Index and field valuations are both 1.");
+}

@@ -1,0 +1,51 @@
+# Critical reductions and the discriminants of Fermat point fields
+
+Let $n=p-1$ and let $F=(X^p+(1-X)^p-1)/p$ for an odd prime $p$. For each distinct monic rational irreducible factor $g$ of $F$, take the point field $K_g=\mathbb Q[X]/(g)$ and write $D=\prod_g |\mathrm{Disc}(K_g)|$. This counts once per closed point, even when a factor occurs twice. Write
+$$
+H_n=\sum_{\xi^n=1}\log^+|1+\xi|,\qquad \log^+0=0.
+$$
+
+Assuming the supplied relative $abc$ proposition, for every $c<1$ and all sufficiently large primes,
+$$
+                          \log D\ \ge\ c n H_n .
+$$
+For every $0\le b<1/6$ some point field has root discriminant greater than $\exp(bn)$ for all sufficiently large primes. Here the exponent threshold may depend on $b$. To see the second assertion, use $6H_n\ge n$ and choose $6b<c<1$. If every field had log root discriminant at most $bn$, then $\log D\le bn\sum_g \deg g\le bn^2$, a contradiction. The roots $0,1$ and the primitive sixth roots generate only $\mathbb Q$ and $\mathbb Q(\sqrt{-3})$, so for fixed positive $b$ the witness eventually lies in the residual section. The inequality leaves open the number of residual factors. [Lean proof of the field-discriminant sum](../mirimanoff/LineFieldDiscriminant.lean) · [Prime-exponent theorem constructing the witness field](../mirimanoff/LargePointField.lean)
+
+## Local arithmetic
+
+Let $A$ be a commutative ring, $J$ the ideal of section equations, and $A\to\mathcal O_{K_i}$ a finite family of maps killing $J$. Take distinct maximal ideals $m$ of $A$ with finite residue fields, each containing the common kernel. For each center choose a rational prime $q$ and a positive integer $r$. A certificate consists of an element $u\notin m$ with $qu\in m^r+J$. Then
+$$
+                  \prod_m |A/m|^{r-1}\mid \prod_i |\mathrm{Disc}(K_i)|.
+$$
+A center contains the kernel of at least one map by primality and finiteness. Integrality lifts it to a prime $P$ of the corresponding maximal order. There $q\in P^r$, so $P^{r-1}$ divides the different. Distinct centers assigned to one field give distinct primes. The residue field at $P$ contains $A/m$. Multiplication and the norm of the different give the assertion. The criterion works when the coordinate order has index divisible by $q$. [Lean proof](ContactDiscriminant.lean)
+
+For a monic polynomial over $\mathbb Z$ there is a test at a list of distinct geometric residue roots. Take a ring map $\psi:R\to k$ into a finite field of characteristic $q$, put $P=\ker\psi$, and choose lifts $a$ with distinct images. For every lift require $F(a)\in P\setminus P^2$ and $F'(a)\in P$. Then $q$ to the power of the number of chosen roots divides the product of the point-field discriminants. To prove this, group images by their minimal polynomial over $\mathbb F_q$. For each such polynomial $t$, its square divides the reduction of $F$. Lift the factorization to $F=T^2L+qU$. The first-order condition forces $U$ to survive at the center. Its residue degree accounts for all chosen roots with this minimal polynomial. The list need not be Frobenius-stable. Applying this test to the retained cyclotomic centers gives the unconditional bound $W_n\le\log D$ for the critical weight in the [line determinant proof](../mirimanoff/line-determinant.md). [Lean proof for finite residue fields](GeometricContact.lean)
+
+For two plane equations, let $w$ be a lift of the residue coordinates of $x$ and choose coefficients $l,m$ so that $l\nabla F(w)+m\nabla G(w)$ vanishes in the residue field. If $lF(w)+mG(w)=qU\bmod (\ker\psi)^2$ and $U$ survives, divided differences give the preceding certificate for $r=2$. A simple residue parameter can be lifted modulo the square of the center by a single Newton step inside the original ring. To use this for the whole Fermat curve one still needs a uniform lower bound on the total weight of such centers as the auxiliary plane equation varies, including the cost of omitting primes where a chosen affine chart fails. [Lean plane criterion and parameter lift](PlaneContact.lean)
+
+## A degree-58 test at a bad index prime
+
+Take $G=X^2+30X-26$ and $F=X^{29}+G^{29}-1$. The full polynomial is irreducible. Both 2 and 5 are double roots modulo 23. The first digits $F(2)/23$ and $F(5)/23$ modulo 23 are 15 and 0, respectively. In the degree-58 point field the prime above the first residue has ramification index 2. The second residue lifts to one unramified prime of residue degree 2. The valuations at 23 of the polynomial discriminant, power-basis index, and field discriminant are 3, 1, and 1. The double residue with zero first digit contributes no field discriminant here. [PARI/GP certificate](check_field_disks.gp)
+
+For every prime $p\equiv29\pmod{506}$ the same first digits occur. Indeed $506=\varphi(23^2)$ and $2,5,G(2)=38,G(5)=149$ are units modulo $23^2$. The derivatives at both centers also agree modulo 23 because $p$ is unchanged modulo both 23 and 22. The test at 2 therefore gives $23\mid\prod_g |\mathrm{Disc}(K_g)|$ for the section at every such exponent. This argument uses no height conjecture. The exact splitting and valuation above were calculated only at $p=29$.
+
+## Reproduction
+
+From `notes/uniform-fermat/lean` in the repository, with the pinned mathlib dependency, run
+
+```sh
+m=../../fermat-minimum-degree/mirimanoff
+d=../../fermat-minimum-degree/conic-exclusion
+out=.lake/build/lib/lean
+lake build UniformFermat.Input Mathlib.NumberTheory.NumberField.Cyclotomic.Basic Mathlib.Tactic
+lake build Mathlib.NumberTheory.NumberField.Discriminant.Different Mathlib.RingTheory.Polynomial.Resultant.Basic Mathlib.FieldTheory.Finite.Basic Mathlib.Algebra.MvPolynomial.PDeriv Mathlib.Algebra.Polynomial.Taylor
+for name in ContactDiscriminant GeometricContact CriticalResidues; do
+  lake env lean -R "$d" -o "$out/$name.olean" "$d/$name.lean" || exit 1
+done
+lake env lean "$d/PlaneContact.lean"
+for name in CriticalPrimeWeight CriticalFactors CriticalSpecialization LineFieldDiscriminant; do
+  lake env lean -R "$m" -o "$out/$name.olean" "$m/$name.lean" || exit 1
+done
+lake env lean "$m/LargePointField.lean"
+gp -q -s 200M "$d/check_field_disks.gp"
+```

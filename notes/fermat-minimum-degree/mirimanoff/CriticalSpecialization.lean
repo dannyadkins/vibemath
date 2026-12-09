@@ -206,18 +206,22 @@ private theorem retained {n : ℕ} {ζ : 𝓞 K} {v : Place K} {hM : 6*n*(n+1) �
   · intro h
     exact hnot (v.asIdeal.mul_mem_left _ h)
 
-/-- Direct comparison for the actual Fermat section and any two monic blocks
-over the ring of integers. The proof includes selection of distinct centers,
-assignment to the blocks, ideal orders and the global norm sum. -/
-theorem criticalWeight_le_block_discriminants (n : ℕ) (hn : 0 < n) (f g : (𝓞 K)[X])
-    (hf : f.Monic) (hg : g.Monic) (df : 0 < f.degree) (dg : 0 < g.degree)
-    (heq : sectionPoly n = C ((n:𝓞 K)+1)*(f*g)) (hd : f.discr*g.discr ≠ 0) :
-    totalWeightAt K n (6*n*(n+1)) (by positivity) ≤
-      logNorm (f.discr*g.discr) / finrank ℚ K := by
+/-- The exact set of roots retained at one prime of the auxiliary field. -/
+noncomputable def retainedRoots (n : ℕ) (hn : 0 < n) (v : Place K) : Finset (𝓞 K) := by
+  classical
+  exact (nthRootsFinset n (1:𝓞 K)).filter fun ζ =>
+    v ∈ criticalPlaces n (6*n*(n+1)) (by positivity) ζ
+
+/-- Geometric centers at one auxiliary prime are distinct, have first-order
+Fermat value and vanishing derivative, and avoid the section scalar. -/
+theorem retained_center_data (n : ℕ) (hn : 0 < n) (v : Place K) :
+    Set.InjOn (fun i => Ideal.Quotient.mk v.asIdeal (center n i)) (retainedRoots n hn v : Set (𝓞 K)) ∧
+    ∀ i ∈ retainedRoots n hn v,
+      (sectionPoly n).eval (center n i) ∈ v.asIdeal ∧
+      (sectionPoly n).eval (center n i) ∉ v.asIdeal^2 ∧
+      (sectionPoly n).derivative.eval (center n i) ∈ v.asIdeal ∧ ((n:𝓞 K)+1) ∉ v.asIdeal := by
   classical
   let hM : 6*n*(n+1) ≠ 0 := by positivity
-  apply totalWeightAt_le_logNorm_of_local_count _ _ _ _ hd
-  intro v
   let P := v.asIdeal
   let q := Ideal.Quotient.mk P
   let T := (nthRootsFinset n (1:𝓞 K)).filter fun ζ => v ∈ criticalPlaces n _ hM ζ
@@ -240,17 +244,34 @@ theorem criticalWeight_le_block_discriminants (n : ℕ) (hn : 0 < n) (f g : (�
     rw [same] at a
     change q i = q j
     linear_combination (1+q i)*b-(1+q j)*a
-  apply (mem_pow_iff_le_order hd v T.card).mp
-  apply product_at_nodes P f g hf hg df dg T (center n) inj
+  refine ⟨inj, ?_⟩
   intro i hi
   obtain ⟨hy,hy₂,_,hk⟩ := retained (tag i hi).2
   obtain ⟨sum,der,_⟩ := lift i hi
-  apply assign_block P _ _ hk f g (sectionPoly n) heq _ _ (down der)
+  refine ⟨?_, ?_, down der, hk⟩
   · simpa using P.sub_mem (down sum) hy
   · intro h
     apply hy₂
     simpa using (P^2).sub_mem sum h
 
+/-- Direct comparison for the actual Fermat section and any two monic blocks
+over the ring of integers. The proof includes selection of distinct centers,
+assignment to the blocks, ideal orders and the global norm sum. -/
+theorem criticalWeight_le_block_discriminants (n : ℕ) (hn : 0 < n) (f g : (𝓞 K)[X])
+    (hf : f.Monic) (hg : g.Monic) (df : 0 < f.degree) (dg : 0 < g.degree)
+    (heq : sectionPoly n = C ((n:𝓞 K)+1)*(f*g)) (hd : f.discr*g.discr ≠ 0) :
+    totalWeightAt K n (6*n*(n+1)) (by positivity) ≤
+      logNorm (f.discr*g.discr) / finrank ℚ K := by
+  classical
+  apply totalWeightAt_le_logNorm_of_local_count _ _ _ _ hd
+  intro v
+  let T := retainedRoots n hn v
+  obtain ⟨inj,localData⟩ := retained_center_data n hn v
+  apply (mem_pow_iff_le_order hd v T.card).mp
+  apply product_at_nodes v.asIdeal f g hf hg df dg T (center n) inj
+  intro i hi
+  obtain ⟨van,first,der,hk⟩ := localData i hi
+  exact assign_block v.asIdeal _ _ hk f g (sectionPoly n) heq van first der
 
 private theorem discr_map_monic {A B : Type*} [CommRing A] [CommRing B] [IsDomain B]
     (φ : A →+* B) (hi : Function.Injective φ) (f : A[X]) (hf : f.Monic) (df : 0 < f.degree) :
