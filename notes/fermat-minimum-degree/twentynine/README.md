@@ -1,5 +1,7 @@
 # Exponent 29
 
+One [quintic intersection is a single point of degree 145](quintic-local-fields.md). The exact field discriminant exponent at seven is 89. Two congruences on the quintic coefficients exclude the entire range of point degrees through 27 in that family. A third congruence forces irreducibility.
+
 The [simultaneous plane-equation calculation](plane-equations.md) gives exact least plane degrees in 21 degree-16 and 45 degree-18 binary disks, and determines all three-prime reductions compatible with a degree-16 cubic or degree-18 conic.
 
 Under the odd class-number hypothesis, [a degree-19 point would exclude degree six and allow at most one degree-twelve point](degree-nineteen-compatibility.md). The [cyclotomic character test](../cyclotomic-reduction/cusp-character.md) links reductions at 2, 29 and 59 in degrees sixteen and eighteen.

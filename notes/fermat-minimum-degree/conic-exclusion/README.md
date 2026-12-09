@@ -1,5 +1,7 @@
 # Eventual exact degree
 
+An [individual bound for the different of each critical field](plane-critical-different.md) controls wild ramification as well as tame ramification. It uses two integral coordinates and a Jacobian, with a [Lean proof of the different inclusion](PlaneBezoutian.lean).
+
 The [fixed symmetric conic](fixed-symmetric-conic.md) has an exact unconditional minimum for every prime exponent, with the [other members of its pencil](symmetric-pencil.md) controlled at the exponent prime. The [line-arrangement bound](line-arrangements.md) treats singular reductions, including repeated lines and nodes on the distinguished line.
 
 The [moving-parameter theorem](moving-symmetric-conics.md) rules out small points unconditionally on every symmetric conic with integer parameter of absolute value at most $p^{6/5}$ for all sufficiently large primes, including the exceptional congruence class.

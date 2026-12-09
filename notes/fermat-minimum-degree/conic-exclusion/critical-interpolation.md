@@ -64,6 +64,8 @@ $$
 $$
 In detail, the log root discriminant is at most $O_e(\log(2p)+p h(t)+h(y))$ by the discriminant tower formula. Use the bounds on $S_T$ and $h(y)$ above. [Silverman's relative inequality](https://doi.org/10.1215/S0012-7094-84-05118-4)
 
+The [two-coordinate Jacobian bound](plane-critical-different.md) also bounds each individual critical field by $O_e(\log(2pH))$ in the fixed-bidegree setup. Its local different estimate includes wild places and can be used before summing over the orbit fields.
+
 Put $\partial=f_y\partial_t-f_t\partial_y$ and $U=t^nB-A$. At each selected root the Jacobian minor is controlled by a fixed-degree polynomial:
 $$
  tB\,\partial U=J,\qquad J=nAB f_y+tA\partial B-tB\partial A .

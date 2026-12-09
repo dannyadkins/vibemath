@@ -65,44 +65,67 @@ private theorem local_norm_le {x : K} (hx : x ≠ 0) (v : PrimeOf K)
     linarith [mul_le_mul_of_nonneg_right hn hlog, le_max_right (0:ℝ) ((m:ℝ)*log v.asIdeal.absNorm),
       le_max_left (0:ℝ) (-((m:ℝ)*log v.asIdeal.absNorm))]
 
-/-- The logarithmic radical of the powered point is paid for by the two unpowered heights. -/
-theorem radical_le {x y : K} {p : ℕ} (hx : x ≠ 0) (hy : y ≠ 0)
+/-- A unit first coordinate forces the second to have no pole. At all
+other primes the two finite weights of the first coordinate already
+cover the support. -/
+theorem radical_three_heights {x y : K} {p : ℕ} (hx : x ≠ 0) (hy : y ≠ 0)
     (eqn : x^p + y^p = 1) :
-    logarithmicRadical (x^p) ≤ 2*(absoluteLogHeight x + absoluteLogHeight y) := by
+    logarithmicRadical (x^p) ≤ 2*absoluteLogHeight x + absoluteLogHeight y := by
   classical
+  have hp : p ≠ 0 := by rintro rfl; norm_num at eqn
   let f := fun v : PrimeOf K => if v.valuation K (x^p) ≠ 1 ∨ v.valuation K (x^p-1) ≠ 1
     then log (v.asIdeal.absNorm : ℝ) else 0
   let e := @FinitePlace.equivHeightOneSpectrum K _ _
   have he : ∀ w : FinitePlace K, FinitePlace.mk (e w) = w := FinitePlace.mk_maximalIdeal
-  have upper (w : FinitePlace K) : f (e w) ≤ mass x w + mass y w := by
+  have upper (w : FinitePlace K) : f (e w) ≤ mass x w + weight y⁻¹ w := by
     have mx : 0 ≤ mass x w := add_nonneg posLog_nonneg posLog_nonneg
-    have my : 0 ≤ mass y w := add_nonneg posLog_nonneg posLog_nonneg
+    have my : 0 ≤ weight y⁻¹ w := posLog_nonneg
     dsimp only [f]
     split_ifs with hv
-    · have ey : x^p-1 = -(y^p) := by linear_combination eqn
-      rcases hv with h | h
-      · have hu : (e w).valuation K x ≠ 1 := fun hu => h (by simp [map_pow, hu])
-        have hh := local_norm_le hx (e w) hu
-        rw [he] at hh
+    · by_cases hu : (e w).valuation K x = 1
+      · have ey : y^p = 1-x^p := by linear_combination eqn
+        have ey' : x^p-1 = -(y^p) := by linear_combination eqn
+        have ny : (e w).valuation K y ≠ 1 := by
+          intro hyu
+          simp [ey', map_pow, hu, hyu] at hv
+        have bound : (e w).valuation K y ^ p ≤ 1 := by
+          rw [← map_pow, ey]
+          apply Valuation.map_sub_le <;> simp [hu]
+        have vy : (e w).valuation K y ≤ 1 :=
+          le_of_not_gt (fun gt => (not_lt_of_ge bound) (one_lt_pow₀ gt hp))
+        have wy : w y ≤ 1 := by
+          rw [← he w, FinitePlace.mk_apply, FinitePlace.norm_embedding']
+          exact_mod_cast (WithZeroMulInt.toNNReal_le_one_iff
+            (NumberField.HeightOneSpectrum.one_lt_absNorm_nnreal (e w))).mpr vy
+        have zero : weight y w = 0 := (Real.posLog_eq_zero_iff _).mpr (by
+          rwa [abs_of_nonneg (apply_nonneg w y)])
+        have hh := local_norm_le hy (e w) ny
+        rw [he, mass, zero, zero_add] at hh
         linarith
-      · have hu : (e w).valuation K y ≠ 1 := fun hu => h (by simp [ey, map_pow, hu])
-        have hh := local_norm_le hy (e w) hu
+      · have hh := local_norm_le hx (e w) hu
         rw [he] at hh
         linarith
     · positivity
-  have sumBound : ∑ᶠ v, f v ≤ (∑ᶠ w, mass x w) + ∑ᶠ w, mass y w := by
-    rw [← finsum_comp_equiv e, ← finsum_add_distrib (finite_mass hx) (finite_mass hy)]
+  have sumBound : ∑ᶠ v, f v ≤ (∑ᶠ w, mass x w) + ∑ᶠ w, weight y⁻¹ w := by
+    rw [← finsum_comp_equiv e, ← finsum_add_distrib (finite_mass hx) (finite_weight (inv_ne_zero hy))]
     by_cases hf : HasFiniteSupport (fun w => f (e w))
-    · exact finsum_le_finsum hf (Function.HasFiniteSupport.add (finite_mass hx) (finite_mass hy)) upper
+    · exact finsum_le_finsum hf (Function.HasFiniteSupport.add
+        (finite_mass hx) (finite_weight (inv_ne_zero hy))) upper
     · rw [finsum_of_not_hasFiniteSupport hf]
-      exact finsum_nonneg fun _ => add_nonneg (add_nonneg posLog_nonneg posLog_nonneg)
-        (add_nonneg posLog_nonneg posLog_nonneg)
-  have bound : ∑ᶠ v, f v ≤ 2*(logHeight₁ x + logHeight₁ y) := by
-    linarith [sum_mass hx, sum_mass hy]
+      exact finsum_nonneg fun _ => add_nonneg (add_nonneg posLog_nonneg posLog_nonneg) posLog_nonneg
+  have bound : ∑ᶠ v, f v ≤ 2*logHeight₁ x + logHeight₁ y := by
+    linarith [sum_mass hx, sum_weight y⁻¹, Height.logHeight₁_inv y]
   unfold logarithmicRadical absoluteLogHeight
   simp only [finsum_eq_if]
   change (∑ᶠ v, f v) / _ ≤ _
-  rw [← add_div, ← mul_div_assoc]
+  rw [← mul_div_assoc, ← add_div]
   exact div_le_div_of_nonneg_right bound (Nat.cast_nonneg _)
+
+/-- The logarithmic radical of the powered point is paid for by the two unpowered heights. -/
+theorem radical_le {x y : K} {p : ℕ} (hx : x ≠ 0) (hy : y ≠ 0)
+    (eqn : x^p + y^p = 1) :
+    logarithmicRadical (x^p) ≤ 2*(absoluteLogHeight x + absoluteLogHeight y) := by
+  have hy' : 0 ≤ absoluteLogHeight y := div_nonneg (Height.zero_le_logHeight₁ _) (Nat.cast_nonneg _)
+  linarith [radical_three_heights hx hy eqn]
 
 end UniformFermat
