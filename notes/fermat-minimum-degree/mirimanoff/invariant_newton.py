@@ -1,5 +1,7 @@
 """Compare the predicted Newton polygons with the invariant recurrence over Z."""
 
+from math import factorial
+
 from check_factor_degrees import invariant_coefficients
 from flint import fmpz, fmpz_poly
 
@@ -11,6 +13,23 @@ def valuation(n, q):
         n //= q
         order += 1
     return order
+
+
+def contact_index(q, exponent):
+    if q == 2:
+        return 2 ** (exponent + 1) // 3
+    if q == 3:
+        return (3**exponent - 1) // 2
+    return q**exponent // 3
+
+
+def admissible_constant(b, degree):
+    D = factorial(3 * degree + 2) // (2 * factorial(2 * degree) * factorial(degree))
+    for prime, a in fmpz(b).factor():
+        q = int(prime)
+        if q != 2 and contact_index(q, a) == degree and (D - b) % q ** (a + 1):
+            return False
+    return True
 
 
 def lower_hull(points):
@@ -44,18 +63,20 @@ def check():
                 )
                 nodes = [(0, h)]
                 for i in range(1, h + 1):
-                    if q == 2:
-                        j = 2 ** (i + 1) // 3
-                    elif q == 3:
-                        j = (3**i - 1) // 2
-                    else:
-                        j = q**i // 3
+                    j = contact_index(q, i)
                     nodes.append((j, h - i))
                 if nodes[-1][0] < r - 1:
                     nodes.append((r - 1, 0))
                 assert actual == lower_hull(nodes), (p, q, actual, nodes)
                 checks += 1
         f, g, k = g, k, f + c2 * g + c1 * k
+    for d, limit, count in ((2, 420, 14), (3, 4620, 27), (4, 180180, 65)):
+        assert (
+            sum(
+                admissible_constant(b, d) for b in range(1, limit + 1) if limit % b == 0
+            )
+            == count
+        )
     print(f"Checked {checks} Newton polygons at {len(primes)} prime exponents.")
 
 

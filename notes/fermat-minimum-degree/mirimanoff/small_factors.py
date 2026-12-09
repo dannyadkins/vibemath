@@ -7,6 +7,8 @@ from math import gcd
 
 from check_factor_degrees import invariant_coefficients
 from flint import fmpz, fmpz_mod_poly_ctx, fmpz_poly
+from invariant_newton import admissible_constant, contact_index, valuation
+from quartic_cluster import exclude_3465
 
 BOUND = 10**22
 DEPTH = 55
@@ -138,7 +140,10 @@ def initial_classes(d, b, offset):
     x = Z.gen()
     states = []
     exceptional = {3}
+    full_contact = offset == 1 and b % 3 == 0 and contact_index(3, valuation(b, 3)) == d
     for a in product(range(3), repeat=d - 1):
+        if full_contact and any(a):
+            continue
         coefficients = (b % 3, *a, 1)
         M = period(coefficients)
         exceptional.update(int(q) for q, _ in fmpz(M).factor())
@@ -200,6 +205,9 @@ def lifts(a, r, M, e, b, offset, digits):
 
 
 def candidate_primes(d, b, offset):
+    if (offset, d, b) == (1, 4, 3465):
+        exclude_3465(BOUND)
+        return set()
     states, candidates = initial_classes(d, b, offset)
     digits = list(product(range(3), repeat=d - 1))
     for e in range(1, DEPTH):
@@ -219,13 +227,7 @@ def candidate_primes(d, b, offset):
     return {p for p in candidates if p >= 11 and p % 6 == offset and fmpz(p).is_prime()}
 
 
-def check(offset, d):
-    # The constant-term bound follows from the Newton polygon in the manuscript.
-    limit = 1 if offset == 5 else {2: 420, 3: 4620}[d]
-    candidates = set()
-    for b in range(1, limit + 1):
-        if limit % b == 0:
-            candidates.update(candidate_primes(d, b, offset))
+def exact_exponents(candidates, d):
     actual = set()
     for p in sorted(candidates):
         T = fmpz_poly(invariant_coefficients(p))
@@ -237,7 +239,25 @@ def check(offset, d):
             if f.degree() == d:
                 actual.add(p)
         assert check_product == T
-    expected = {(5, 2): {17}, (5, 3): {23}, (5, 4): {29}, (1, 2): {19}, (1, 3): set()}
+    return actual
+
+
+def check(offset, d):
+    # The constant-term bound follows from the Newton polygon in the manuscript.
+    limit = 1 if offset == 5 else {2: 420, 3: 4620, 4: 180180}[d]
+    candidates = set()
+    for b in range(1, limit + 1):
+        if limit % b == 0 and admissible_constant(b, d):
+            candidates.update(candidate_primes(d, b, offset))
+    actual = exact_exponents(candidates, d)
+    expected = {
+        (5, 2): {17},
+        (5, 3): {23},
+        (5, 4): {29},
+        (1, 2): {19},
+        (1, 3): set(),
+        (1, 4): {31},
+    }
     assert actual == expected[offset, d], (offset, d, actual)
     print(f"p = {offset} mod 6, invariant degree {d}: {sorted(actual)}", flush=True)
 
@@ -249,6 +269,4 @@ if __name__ == "__main__":
     parser.add_argument("offset", type=int, choices=[1, 5])
     parser.add_argument("degree", type=int, choices=[2, 3, 4])
     args = parser.parse_args()
-    if args.offset == 1 and args.degree == 4:
-        parser.error("For offset one the certified degrees are two and three.")
     check(args.offset, args.degree)

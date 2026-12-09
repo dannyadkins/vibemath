@@ -170,3 +170,35 @@ In fact in the notation of McCallum and Tzermias take $(a,b,c)=(r,1,-r-1)$. The 
 
 
 **The even-sign factor.** The coefficient-field computation at 59 applies to $r=2$ as well. Its local Fermat quotient is $15\ne0\bmod29$, so it too has the finite supercuspidal place just checked. In particular the form has a Shimura-curve quotient over $F$ with the required Euler factors by Nekovář's Proposition 2.10.2, whether or not the central value vanishes. It is isogenous to $A_{2,F}$ by the same argument. If $L_2(1)$ were nonzero, Nekovář's rank-zero Theorem B′ would make the rational points on this quotient over $F$ finite. The computed rational point $G$ has infinite order already over $\mathbb Q$. Hence $L_2(1)=0$, and the positive functional-equation sign gives analytic order at least two. The bound $3.627$ gives order exactly two under this factor's GRH. The [isogeny decomposition of the permutation quotient](../twentynine/permutation-quotient.md) therefore gives analytic order **at least five unconditionally** for $\operatorname{Jac}(Y)/\mathbb Q$, and exactly five under the four Jacobi-sum GRH assumptions. [Nekovář, Theorem B′ and Proposition 2.10.2](https://doi.org/10.4153/CJM-2011-077-6)
+
+
+## Computing individual large prime coefficients
+
+For a split prime $q=29m+1>3136$ the Frobenius trace $a_q(r)$ can be recovered from one binomial sum modulo $q$. This gives a way to compute prime coefficients for a direct central-derivative calculation. A separate, conservative tail estimate follows below.
+
+For $1\le i\le28$ put $b_i=ri\bmod29\in\{1,\dots,28\}$. Then
+$$
+ a_q(r)\equiv\sum_{i:\,b_i\ge29-i}
+   \binom{mb_i}{m(29-i)}\pmod q .
+$$
+For $t\ne0,1$, the number of $29$th roots of $t(1-t)^r$ reduces in $\mathbb F_q$ to $\sum_{i=0}^{28}t^{mi}(1-t)^{m b_i}$, with the index-zero term equal to one. The three branch points of the smooth curve each have one point above them. Thus the trace modulo $q$ is minus the sum of the 28 positive-index terms over all $t$. Expand the second factor. The only power of $t$ whose sum can be nonzero is $q-1$ since the degrees are positive and below $2(q-1)$. Its sum is $-1$. The binomial sign is positive since $m$ is even. This proves the formula. The Weil bound $|a_q(r)|\le28\sqrt q<q/2$ recovers the integer uniquely.
+
+The [prime-trace calculator](jacobi_trace29.py) evaluates the 29 required factorials together. It takes a block of size $h=\lfloor\sqrt{28m}\rfloor$, builds $P(X)=\prod_{i=1}^h(X+i)$ by a product tree, and evaluates it at $0,h,2h,\ldots$ by fast multipoint evaluation. A prefix product and a tail of fewer than $h$ small factors recover each factorial. This costs $\widetilde O(\sqrt q)$ field operations for all 27 quotients at a prime. Direct enumeration on the four target factors agrees at $q=3191,100109$. At $q=1{,}000{,}000{,}447$ their traces in order $r=2,3,4,8$ are $167329,-225476,1304,-34511$.
+
+~~~sh
+python jacobi_trace29.py 1000000447
+~~~
+
+
+For a quantitative baseline put $Q=29^{29/2}/(2\pi)^{14}<1.08\cdot10^{10}$. The conductor is exactly $29^{29}$ by the local exponent-two computation. Write $L_r(s)=\sum c_n n^{-s}$ and let $X_1,\ldots,X_{14}$ be independent exponential random variables of mean one. With $W(u)=\mathbb E[\log^+(X_1\cdots X_{14}/u)]$, the odd-sign functional equation gives
+$$
+ L_r'(1)=2\sum_{n\ge1}\frac{c_n}{n}W(n/Q).
+$$
+Indeed integrate $Q^z\Gamma(1+z)^{14}L_r(1+z)/z^2$ on a vertical line to the right of $1/2$, then shift to its reflection. The sole pole crossed is at zero since the completed $L$-function is entire. Oddness of the completion makes the two integrals negatives; the residue is $L_r'(1)$ since $L_r(1)=0$. Mellin inversion of $y^z/z^2$ gives $\log^+ y$, and $\mathbb E[X_i^z]=\Gamma(1+z)$ gives the kernel.
+
+If $h_K(n)$ counts the integral ideals of norm $n$, the Hecke series gives $|c_n|\le\sqrt n\,h_K(n)$. For $y>0$ we have $\log^+y\le y^8/(8e)$. Hence the contribution of $n>B$ in absolute value is at most
+$$
+ \frac{2(8!)^{14}Q^8}{8e\,B^7}\,\zeta_K(3/2)
+ \ <\ \frac{(8!)^{14}(1.08\cdot10^{10})^8 3^{28}}{8B^7}.
+$$
+Here $n^{-17/2}\le B^{-7}n^{-3/2}$ and $\zeta_K(3/2)\le\zeta(3/2)^{28}<3^{28}$. At $B=10^{23}$ this crude upper bound is below $0.00016$. This is a sufficient cutoff for that error; it is neither an estimate of the necessary work nor a nonvanishing certificate. A practical derivative calculation still needs a substantially sharper bound or a different way of evaluating the sum.

@@ -9,11 +9,11 @@ Let $p\ge11$ be prime. On $X^p+Y^p+Z^p=0$ intersect the line $X+Y+Z=0$ and remov
 | 6 | 11, 13 | All |
 | 12 | 17, 19 | All |
 | 18 | 23 | All |
-| 24 | 29 | $p\equiv5\bmod6$ |
+| 24 | 29, 31 | All |
 
-In particular, at every prime $p\ge29$ each residual point **on the line** has degree at least 24. At $p\equiv5\bmod6$, $p>29$, the lower bound is 30. The results require no uniform $abc$ hypothesis. They give no lower bound for a point off the line. Irreducibility of $R_p$ for every $p$, and the minimum for the full Fermat curve, remain open in this work.
+In particular, at every prime $p\ge29$ each residual point **on the line** has degree at least 24. At every prime $p\ge37$ it is at least 30. The results require no uniform $abc$ hypothesis. They give no lower bound for a point off the line. Irreducibility of $R_p$ for every $p$, and the minimum for the full Fermat curve, remain open in this work.
 
-Helou's invariant $J=(u^2+u+1)^3/(u^2+u)^2$, using the triple $(u,1,-1-u)$, gives a monic invariant polynomial $T_p$ with simple negative real roots. Each rational irreducible factor of degree $d$ corresponds to one rational irreducible factor of degree $6d$ on the line: the six-element fibers are free permutation orbits and the two polynomials have equal numbers of rational factors. The degree-six row is the earlier linear-factor classification. The new tests treat invariant degrees two, three and, in one congruence class, four. [Tzermias, §2](https://doi.org/10.4153/CMB-2007-030-7) · [Prior linear-factor proof](fermat-line.pdf)
+Helou's invariant $J=(u^2+u+1)^3/(u^2+u)^2$, using the triple $(u,1,-1-u)$, gives a monic invariant polynomial $T_p$ with simple negative real roots. Each rational irreducible factor of degree $d$ corresponds to one rational irreducible factor of degree $6d$ on the line: the six-element fibers are free permutation orbits and the two polynomials have equal numbers of rational factors. The degree-six row is the earlier linear-factor classification. The new tests treat invariant degrees two, three and four for both congruence classes. [Tzermias, §2](https://doi.org/10.4153/CMB-2007-030-7) · [Prior linear-factor proof](fermat-line.pdf)
 
 ## An absolute bound on the exponent in this calculation
 
@@ -48,7 +48,7 @@ $$
 $$
 These seeds agree with the invariant polynomial at the first three prime indices in each class, by a single shift in the first row. The recurrence at subsequent indices is Tzermias's. [Lemma 2.1](https://doi.org/10.4153/CMB-2007-030-7) · [Seed identities in Lean](ModularRecurrence.lean)
 
-A rational factor of $T_p$ is monic integral. Write it as $g=J^d+a_{d-1}J^{d-1}+\cdots+a_1J+b$. Its constant term is positive. When $s=5$ we have $b=1$ since $T_p(0)=1$. When $s=1$ we have $b\mid r$ and the [Newton polygon](invariant-newton.md) gives $b\mid420$ in degree two and $b\mid4620$ in degree three. With $b$ fixed, the remaining $d-1$ coefficients and the index $r$ must solve the $d$ equations $U_r\bmod g=0$.
+A rational factor of $T_p$ is monic integral. Write it as $g=J^d+a_{d-1}J^{d-1}+\cdots+a_1J+b$. Its constant term is positive. When $s=5$ we have $b=1$ since $T_p(0)=1$. When $s=1$ we have $b\mid r$ and the [Newton polygon](invariant-newton.md) gives $b\mid420$ in degree two, $b\mid4620$ in degree three and $b\mid180180$ in degree four. The unit-part congruence in the same note can reduce the lists further. At a ternary contact $d=m_a$, all roots of the factor have positive valuation and its reduction is $J^d$. With $b$ fixed, the remaining $d-1$ coefficients and the index $r$ must solve the $d$ equations $U_r\bmod g=0$.
 
 For each coefficient tuple modulo three, let $S$ be the shift in the recurrence over $\mathbb F_3[J]/g$. The program computes its period $M_0$ by iterating the shift variable $Y$ in the free cubic algebra with characteristic polynomial
 $$
@@ -70,6 +70,23 @@ This follows from the binomial theorem and $\ell(v)=0$. The coefficients $3^{j-1
 
 In code take the positive representative $m'$ of this residue class in $[1,3^{e-1}]$. Test whether $U_{Bm'}$ on the block vanishes modulo $3^{e+v_3(m')}$. To extract the block without explicitly lifting its polynomial, compute the idempotent which is one on that primary block and zero on the others modulo three. In precision $3^k$ its lift is given by taking any representative to the power $3^{k-1}$: in the first component it is $1\bmod3$ and in every other component it is $0\bmod3$. Multiplying by this lifted idempotent detects precisely vanishing on the stated block. All powers are computed in monic polynomial quotients, including at repeated residue factors.
 
+## The quartic with constant term 3465
+
+For $b=3465=9\cdot385$ the [quartic verifier](quartic_cluster.py) eliminates every positive compatible exponent index. Here $9\mid r$. The first two edges at three have total width four and drop two, so this rational quartic, if it exists, must consist of precisely their four roots. Its coefficients below degree four are divisible by three.
+
+Take $\pi^4=3$ and set $U=J/\pi$. For any positive integer $r$ in question write $F(U)=3T_{6r+1}(\pi U)/r$. Its coefficient of $U^m$, after removing $\pi^{m\bmod4}$, is
+$$
+ A_m(r)=\frac{3^{1+\lfloor m/4\rfloor}}{D_m}
+          \binom{2r-1}{2m}\binom{2r+m}{m}.
+$$
+At $r=0$ use the generalized binomial $\binom{-1}{2m}=1$ for the residue calculation. For genuine positive $r$, the expression vanishes for $m\ge r$. Write $v_m=1+\lfloor m/4\rfloor-v_3(D_m)$. We have $v_m\ge0$ and $v_m-\lfloor\log_3(2m)\rfloor\ge-2$ for $m\ge1$. Below 64 these are direct integer checks. From 64 onward both $\lfloor\log_3(2m)\rfloor$ and $v_3(D_m)\le\lfloor\log_3(3m+2)\rfloor$ are at most $\lfloor m/8\rfloor$: check $3^{\lfloor m/8\rfloor}\ge3m+2$ on $64\le m<72$ and increase by blocks of eight. Thus terms $m\ge8(k+15)$ vanish at precision $3^k$. For $m$ divisible by four the only possible unit coefficient is $A_4$, again by the finite check and the same tail estimate. It is a unit because $9\mid r$, $v_3(D_4)=2$ and the two binomials multiply to one modulo three. Therefore $F\bmod\pi=cU^4$ for $c=A_4\bmod\pi$.
+
+The coefficients $A_m(r)\bmod3^k$ depend only on $r\bmod3^{k+2}$. Indeed changing an integer argument to a binomial of order $j$ by a multiple of $3^e$ changes that binomial by a multiple of $3^{e-\lfloor\log_3 j\rfloor}$ whenever the exponent is positive. This follows from Vandermonde's identity and $i\binom{h}{i}=h\binom{h-1}{i-1}$. It applies at negative arguments as an identity of integer-valued polynomials. Combine it with the lower bound for $v_m$.
+
+The putative monic factor becomes $G=U^4+\sum_{i<4}\pi^i z_iU^i$ after dividing $g(\pi U)$ by three. In particular $z_0=1155$, and $G\bmod\pi=U^4$ since $9\mid b$. For a genuine index its cofactor in $F$ is integral by monic division and is $c\bmod\pi$. Starting with an approximation $G_0$, update by adding $c^{-1}(F\bmod G_0)$ to $G_0$ with any unit lift of $c$. If its coefficient error has valuation at least $j\ge1$ in the uniformizer $\pi$, this gains at least one power of $\pi$. Indeed modulo $G_0$ the remainder is $(G-G_0)$ times the cofactor, which is $c\bmod\pi$; division by the monic $G_0$ preserves the error ideal. This also proves uniqueness at every precision. Congruence modulo $\pi^{4k}$ determines each $z_i\bmod 3^k$ because $0\le i<4$. The code keeps one integer per coefficient after removing the indicated residue power of $\pi$; multiplying two such coefficients carries a factor of three on crossing degree four. It checks the actual remainder at every successful lift.
+
+Start with $r=0\bmod9$ and lift the exponent by its three digits at each stage. Keep a class only if its quartic has constant $z_0=1155\bmod3^k$ and the least positive lift divisible by 385 is within the exponent bound. At $k=42$ the list is empty. Thus the constant 3465 contributes no prime. For the other 143 divisor choices of 180180, the recurrence and primary-block checks above together leave the candidate primes $13,31,73,757$. Their invariant polynomials have irreducible degrees $1,4,11,125$ respectively. In particular $T_{31}=J^4+26J^3+99J^2+66J+5$.
+
 ## Fast evaluation and the final finite check
 
 For reproducibility the verifier accelerates exponentiation in the rank-$3d$ algebra with a scalar polynomial annihilator. In the variable $J$ the cubic equation of $Y$ is $uJ^2+vJ+w$, where $u=Y$, $v=-2Y^2-6Y$ and $w=(Y-1)^3$. Use the resultant with $g=\sum c_iJ^i$. Writing $s_0=2$, $s_1=-v$, $s_n=-vs_{n-1}-uws_{n-2}$ gives
@@ -89,6 +106,7 @@ python small_factors.py 5 2
 python small_factors.py 1 3
 python small_factors.py 5 3
 python small_factors.py 5 4
+python small_factors.py 1 4
 python invariant_newton.py
 ~~~
 
