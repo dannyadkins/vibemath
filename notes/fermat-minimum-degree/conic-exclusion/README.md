@@ -2,6 +2,8 @@
 
 The manuscript assumes the two all-fields inequalities in the supplied relative abc statement. Its starting discriminant bound uses the companion [asymptotic minimum](../asymptotic/fermat-asymptotic.pdf) and [line-irreducibility](../line-irreducibility/fermat-lines.pdf) arguments. The [finite-threshold proof](finite-threshold.md) gives the conditional formula for every prime $p\ge2^{2^{393226}}$. It includes an exact local ramification criterion, a finite discriminant comparison, and an explicit reduction to curves of degree at most four. Values at the other primes remain to be classified.
 
+The [interpolation proof](critical-interpolation.md) supplies the uniform critical-height estimate for arbitrary bounded-degree auxiliary curves with nonconstant coordinate functions and ratio. Its finite check includes two distinct critical points with the same ratio contributing to the same field discriminant. Two direct calculations cover [diagonal powers and reciprocals](diagonal-critical-heights.md) and [sections given by a rational function](ratio-sampling.md).
+
 The original argument transfers divisibility at a root-of-unity slice to a critical point of the Fermat power sum and then forces tame quadratic ramification in a field of definition of a Fermat point. The [critical-height theorem](critical-height.md) now supplies the first height estimate unconditionally. The [revised threshold](critical-cutoff.md) uses the resulting stronger discriminant bound and gives $2^{2^{327690}}$ under the two supplied inequalities.
 
 From this directory, the example calculations run with Python and SymPy.

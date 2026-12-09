@@ -37,7 +37,7 @@ $$
 $$
 If $m_q$ centers have distinct geometric residues at $q$, then $\prod_q q^{m_q}$ divides the product of the absolute discriminants of the distinct point fields. In fact the derivative condition $F'(a)\in P$ already suffices, including at primes dividing $p$. For arbitrary integral $F$ of degree $d>0$, set $l=\operatorname{lc}(F)$ and $N(T)=l^{d-1}F(T/l)$. The new polynomial is integral and monic. At $q\nmid l$, sending a center $a$ to $la$ preserves distinct residues and the first nonzero digit. The original coordinate $T/l$ generates the same rational field. Lean proves the divisibility with canonical root fields. [Formal proof](NonmonicContact.lean)
 
-For $G=51X^2+6X+10$, $D=2$ and $p=11$ there is one point field of degree 22. The first-order weights at $7,11,251$ are $2,2,1$. The valuations of the actual field discriminant are $2,22,1$. At 11 the derivative vanishes identically after reduction and the general derivative criterion applies. Counting enough such centers uniformly as the coefficients vary remains the missing global estimate. [PARI/GP certificate](check_tangent_contacts.gp)
+For $G=51X^2+6X+10$, $D=2$ and $p=11$ there is one point field of degree 22. The first-order weights at $7,11,251$ are $2,2,1$. The valuations of the actual field discriminant are $2,22,1$. At 11 the derivative vanishes identically after reduction and the general derivative criterion applies. The [interpolation proof draft](critical-interpolation.md) supplies a uniform count by critical heights on moving curves of bounded degree. [PARI/GP certificate](check_tangent_contacts.gp)
 
 ## Counting primes of the actual critical fields
 

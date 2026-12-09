@@ -2,6 +2,8 @@
 
 An [unconditional conic obstruction](../conic-exclusion/conic-degree-gap.md) excludes degrees 11 through 26 on every plane conic with smooth reduction at 29. A degree-six point on such a conic would require the unique reduction $(X+Y+Z)^2=6(XY+YZ+ZX)$. The result also treats pairs of reduced lines whose node is off the distinguished line and which avoid the cusp tangents and the distinguished line as components.
 
+A [primitive power decomposition](sextic-power-descent.md) factors the common denominator of a rational point on the permutation quotient into two coprime parts. At exponent 29 the existing local restrictions force the denominator in the cube-root disk to exceed $10^{388}$. The existence of a nonstandard rational point there remains open.
+
 Working on the [Fermat disks themselves](../conic-exclusion/standard-contact.md) also treats singular conic reductions. Under the descent assumption below, a degree-12 point would lie on a unique cubic with one of three explicit reductions, and the least plane-equation degree for a degree-19 point is five.
 
 Assume the class number of $L=\mathbb Q(2^{1/29})$ is odd. Stoll's computation gives class number one under GRH. The argument below uses no uniform $abc$ inequality. It is a computer-assisted proof draft, pending independent review.
