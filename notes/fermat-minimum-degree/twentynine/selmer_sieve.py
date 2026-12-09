@@ -131,14 +131,16 @@ def divisors(d):
 
 
 @cache
-def offset(point, displacement=0):
+def offset(point, displacement=0, *, modulus_bits=None):
     n, xyz = point
     if n <= 2 or (P == 31 and n in (5, 10)):
         assert displacement == 0
         return 0
     # Work in the unramified ring modulo 8 in its polynomial basis.
     variable = nmod_poly([0, 1], 8)
-    modulus = nmod_poly([(MODULI[n] >> i) & 1 for i in range(n + 1)], 8)
+    if modulus_bits is None:
+        modulus_bits = MODULI[n]
+    modulus = nmod_poly([(modulus_bits >> i) & 1 for i in range(n + 1)], 8)
     x = nmod_poly(
         [((xyz[0] >> i) & 1) + 2 * ((displacement >> i) & 1) for i in range(n)], 8
     )
@@ -172,11 +174,12 @@ def offset(point, displacement=0):
 
 
 @cache
-def simple_columns(point, shallow):
+def simple_columns(point, shallow, *, residue_field=None):
     """Constant and linear coefficients of a pullback at a single point."""
     n, xyz = point
     a, b, _ = chart(xyz)
-    f = field(n)
+    f = field(n) if residue_field is None else residue_field
+    trace = f.traces.__getitem__ if residue_field is None else f.trace
     x, y = xyz[a], xyz[b]
     y_prime = f.power(f.product(x, f.power(y, -1)), P - 1)
     cols = [0] * n
@@ -192,7 +195,7 @@ def simple_columns(point, shallow):
                     slope ^= f.product(f.product(constant, f.power(y, -1)), y_prime)
                 value ^= f.power(slope, 1 << (n - 1))
             for h in range(n):
-                cols[h] |= f.traces[f.product(1 << h, value)] << (k * G + i - 1)
+                cols[h] |= trace(f.product(1 << h, value)) << (k * G + i - 1)
     return tuple(cols)
 
 

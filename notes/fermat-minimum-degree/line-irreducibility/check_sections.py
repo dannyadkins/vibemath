@@ -10,6 +10,7 @@ from flint import fmpz_poly, nmod_poly
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "twentynine"))
+from large_orbit import distinguished_reduction
 import selmer_sieve as sieve
 from unit_sieve import hilbert_projection
 
@@ -62,13 +63,41 @@ def distinguished_section(prime):
     return residual.degree()
 
 
+def axis_projection(prime, project):
+    """Test the hyperelliptic image of every possible small axis sub-divisor."""
+    g = prime // 2
+    t = nmod_poly([0, 1], 2)
+    degrees = sorted(
+        h.degree() for h, m in (t**prime + 1).factor()[1] for _ in range(m)
+    )
+    expected = {41: [1, 20, 20], 43: [1, 14, 14, 14], 47: [1, 23, 23]}
+    assert degrees == expected[prime]
+    if prime == 41:
+        assert len(sieve.basis([project(i) for i in (1, 2, 8)])) == 3
+        H = {pow(2, i, 41) for i in range(20)}
+        assert 3 not in H and 40 in H
+        # Product of the two Gaussian periods, by additive convolution.
+        pairs = [(a, b) for a in H for b in range(1, 41) if b not in H]
+        assert [sum((a + b) % 41 == j for a, b in pairs) for j in range(41)] == [0] + [
+            10
+        ] * 40
+        return
+    for d in (14, 15) if prime == 43 else (23,):
+        infinity = prime == 47
+        pt = (1, -1, 0) if infinity else (1, 0, 0)
+        dimension = d // 2 if infinity else 0
+        for shallow in (True, False):
+            cols = sieve.quotient_columns(pt, d, shallow)
+            assert len(sieve.basis([project(v) for v in cols])) == d - dimension
+
+
 def verify(prime):
     if not __debug__:
         raise RuntimeError("Run with assertions enabled.")
     print(
         "Distinguished line residual degree", distinguished_section(prime), flush=True
     )
-    if prime not in (31, 37, 53):
+    if prime not in (31, 37, 41, 43, 47, 53, 59):
         return
     sieve.P = prime
     sieve.G = prime // 2
@@ -79,9 +108,15 @@ def verify(prime):
     else:
         units = json.loads((sieve.HERE / "virtual_units.json").read_text())
         project = hilbert_projection(prime, units[str(prime)])
-    first = 14 if prime == 31 else 16
+    first = 14 if prime in (31, 43) else 16
     t = fmpz_poly([0, 1])
     for line in ((1, 0, 0), (1, 1, 0), (1, 1, 1)):
+        if line == (1, 0, 0) and prime in (41, 43, 47):
+            axis_projection(prime, project)
+            continue
+        if prime == 59 and line == (1, 1, 1):
+            distinguished_reduction(sieve, project)
+            continue
         section = residue_section(prime, line)
         counts = fmpz_poly([1])
         for (n, pt), m in section:
@@ -105,5 +140,7 @@ def verify(prime):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("prime", type=int, choices=(11, 13, 17, 19, 23, 29, 31, 37, 53))
+    parser.add_argument(
+        "prime", type=int, choices=(11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59)
+    )
     verify(parser.parse_args().prime)

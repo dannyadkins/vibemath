@@ -124,10 +124,11 @@ if __name__ == "__main__":
     assert pow(2, p - 1, p * p) != 1
     sieve.P, sieve.G = p, (p - 1) // 2
     project = hilbert_projection(p, data[str(p)])
-    verified = {37: 15, 41: 15, 43: 13, 47: 15, 53: 15, 59: 15}[p]
+    verified = {37: 15, 41: 15, 43: 13, 47: 15, 53: 15, 59: 17}[p]
     for d in args.degrees or range(2, verified + 1):
-        if not 1 <= d <= 15 or any(pow(2, n, p) == 1 for n in range(1, d + 1)):
-            parser.error("Requires degree at most 15 and less than ord_p(2)")
+        limit = 17 if p == 59 else 15
+        if not 1 <= d <= limit or any(pow(2, n, p) == 1 for n in range(1, d + 1)):
+            parser.error(f"Requires degree at most {limit} and less than ord_p(2)")
         out = sieve.check(d, project=project)
         if d <= verified:
             assert not out

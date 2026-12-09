@@ -4,7 +4,8 @@ Assume the class number of $L_p=\mathbb Q(2^{1/p})$ is odd for the exponent in q
 
 | $p$ | Consequence for non-torsion closed points on $F_p$ |
 |---:|---|
-| 37, 41, 47, 53, 59 | Through degree 15 only degrees 6 and 12 are possible, and both must be full permutation fibers over points of degree 1 and 2 respectively. |
+| 59 | The same full-fiber classification holds through degree 17. |
+| 37, 41, 47, 53 | Through degree 15 only degrees 6 and 12 are possible, and both must be full permutation fibers over points of degree 1 and 2 respectively. |
 | 43 | The same classification holds through degree 13. |
 
 Together with the earlier exponents, these results exclude non-torsion points of every degree from two through five for every prime exponent from 11 through 59, conditional on the indicated class-number computations. For all eight primes from 29 through 59 they give an affirmative answer to Tzermias’s Question 1.1 about Galois orbits in degrees at most six. The existence of an actual non-torsion sextic fiber at these exponents remains undecided here. [Tzermias, Question 1.1](https://www.impan.pl/shop/en/publication/transaction/download/product/83103)
@@ -43,3 +44,5 @@ do
   python unit_sieve.py --prime "$p"
 done
 ```
+
+At exponent 59 the additional square-ideal test used for [line sections](../line-irreducibility/fixed-primes.md) also closes the full symmetric powers in degrees 16 and 17. The verifier visits 131,071 and 262,143 residue divisors respectively, and leaves zero unresolved disks. Replay these two degrees with `python unit_sieve.py --prime 59 16 17`.
