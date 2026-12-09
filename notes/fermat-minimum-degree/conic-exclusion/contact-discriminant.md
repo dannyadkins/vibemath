@@ -66,7 +66,28 @@ $$
 $$
 The terms on the right only charge the prime support of a high power in $w_i$ once. The proof takes the exponent-one prime divisors of $z_i$ outside the support of $\operatorname{lc}(F)H'(b_i)$. Twice the prime support of $z_i$ is bounded by the sum of the log norm of $z_i$, those exponent-one weights and the discarded support. Moreover $\log |N(z_i)|\le d_i(h(w_i)+\log 2)$. The critical-place theorem now turns the sum of these weights into the bound $\log D_F$. [Lean proof](CriticalValueBound.lean)
 
-This finite inequality applies to integral critical generators and the indicated integral values. For a general rational plane section one still needs uniform height estimates with the original denominators, enough critical height, and an upper bound for the discriminants a split section could have. Simply clearing denominators in $w_i$ can change its height by an amount comparable to the proposed main term.
+## Fractional critical coordinates and values
+
+Let $s$ be a common integer scale, $x_i=b_i/s$, and $F_s(T)=s^{\deg F}F(T/s)$. Suppose $F'(x_i)=0$ and $w_i-1=F_s(b_i)/c_i$, with $c_i$ a nonzero algebraic integer and $w_i\ne0,1$. Write $m(S)=\sum_{P\in S}\log NP$. Choose $J_i$ containing the primes dividing $c_i$, $s$, the leading coefficient of $F$, or $H'(b_i)$. Let $S(w)$ be the finite places where $w$ is a nonunit, including poles. Under the same field and generator conditions as above,
+$$
+ (2-A)\sum_i d_i h(w_i) \le A\log D_F+
+ \sum_i \left[A\{2m(J_i)+2m(S(w_i))+d_i\log2\}+2d_i E_i\right].
+$$
+Indeed away from $c_i$, the sum of the orders of the numerator weighted by $\log NP$ is bounded by $d_i h(w_i-1)$. Locally, an inverse of $s$ modulo $P$ lifts to an inverse modulo $P^2$ using $u(2-su)$. The first-order digit then tests the original polynomial at a lift of $b_i/s$. This preserves the full residue norm and the field discriminants of the original section. [Fractional height bound](FractionalCriticalValue.lean) · [Integral lifts at each place](FractionalPlace.lean)
+
+For any graph $y=G(x)/D$ of degree $g\ge2$, put $p=n+1$, $F=G^p+D^p(X^p-1)$, and $U=G^nG'+D^p X^n$. At each selected root $x$ of $U$ set
+$$
+ y=G(x)/D,\quad v=(G(x)-xG'(x))/D,\quad w=x^p+y^p=y^n v,\qquad
+ J=nG'(XG'-G)+XGG''.
+$$
+Lean constructs the fields from the distinct rational factors of the integral normalization of $U$. Keep any set of these critical orbits with $xG(x)J(x)v\ne0$ and $w\ne1$. In the error inside the braces above one may use
+$$
+ 2d_i\log|Dg\operatorname{lc}G|+
+ 4d_i\{h(x)+h(G(x))+h(J(x))+h(y)+h(v)\}+d_i\log 2 .
+$$
+Here $h$ is absolute logarithmic height. This follows from $XG U'-nG U=G^nJ$, $\operatorname{lc}U=g(\operatorname{lc}G)^p$, and $m(S(f))\le2d_i h(f)$. In particular, the coefficient denominator enters the first term only once. Comparing the aggregate critical height and the field-discriminant errors uniformly remains a separate global estimate. [Canonical graph theorem](FractionalGraph.lean)
+
+For $p=29$ take $y=1-x+m(x-1/2)^2$. At $x=1/2$ the critical value $w$ equals $2^{-28}$ for every $m$. Taking $D=4$ as above, the floor of $\log_2|1+F_s(b)|$ is 3479 for $m=1$ and 5161 for $m=2$, with $s=\operatorname{lc}U$. Each section has an irreducible factor of degree 58. The maximal-order discriminant valuations at $5,43,113,127$ are exactly one for both fields. These are four simple primes of $w-1$ retained at both critical points. [PARI certificate](check_conic_pencils.gp)
 
 ## Reproduction
 
@@ -87,9 +108,10 @@ for name in CriticalPrimeWeight CriticalFactors CriticalSpecialization LineField
 done
 lake env lean -R "$m" -o "$out/LargePointField.olean" "$m/LargePointField.lean"
 lake build Mathlib.RingTheory.Polynomial.IntegralNormalization Mathlib.RingTheory.DedekindDomain.AdicValuation.Ramification Mathlib.RingTheory.RamificationInertia.Basic Mathlib.Data.Nat.Factorization.Basic Mathlib.Algebra.GCDMonoid.Finset Mathlib.RingTheory.Polynomial.UniqueFactorization
-for name in CuspTangentPower TangentSection NonmonicContact CriticalPlace CriticalValueBound; do
+for name in CuspTangentPower TangentSection NonmonicContact CriticalPlace CriticalValueBound FractionalPlace FractionalCriticalValue FractionalGraph; do
   lake env lean -R "$d" -o "$out/$name.olean" "$d/$name.lean" || exit 1
 done
 gp -fq -s 200M "$d/check_tangent_contacts.gp"
 gp -q -s 200M "$d/check_field_disks.gp"
+gp -fq -s 100M "$d/check_conic_pencils.gp"
 ```

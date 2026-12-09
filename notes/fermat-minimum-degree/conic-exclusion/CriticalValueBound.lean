@@ -46,6 +46,25 @@ private theorem value_bound (A B : ℝ) (C E : ℕ) (pos : 0 ≤ A) (abc : AllFi
   change (2-A)*_ * absoluteLogHeight (w:K) - A*(_ + 2*mass (primes w nw)+_) - _ ≤ _
   linarith only [ar,input]
 
+/-- Full prime norms dividing a product of field discriminants bound the sum of prime weights. -/
+theorem mass_le_discriminant {ι : Type} [Fintype ι] (K : ι → Type) [∀ i, Field (K i)]
+    [∀ i, NumberField (K i)] (S : ∀ i, Finset (Place (K i))) (F : ℤ[X])
+    (cert : (∏ i, ∏ P ∈ S i, Ideal.absNorm P.asIdeal) ∣
+      ∏ j : FermatNonmonicContact.orbits F, (discr (AdjoinRoot j.val)).natAbs) :
+    ∑ i, mass (S i) ≤ Real.log ((∏ j : FermatNonmonicContact.orbits F,
+      (discr (AdjoinRoot j.val)).natAbs : ℕ):ℝ) := by
+  classical
+  let D := ∏ j : FermatNonmonicContact.orbits F, (discr (AdjoinRoot j.val)).natAbs
+  have dp : 0<D := Nat.pos_of_ne_zero (Finset.prod_ne_zero_iff.mpr fun j _ =>
+    Int.natAbs_ne_zero.mpr (discr_ne_zero (AdjoinRoot j.val)))
+  have np (i) (P : Place (K i)) : 0<(Ideal.absNorm P.asIdeal:ℝ) := by
+    exact_mod_cast Nat.pos_of_ne_zero (Ideal.absNorm_eq_zero_iff.not.mpr P.ne_bot)
+  have le := Nat.le_of_dvd dp cert
+  have hh := Real.log_le_log (Finset.prod_pos (fun i _ => Finset.prod_pos (fun P _ => np i P)))
+      (show (∏ i, ∏ P ∈ S i, (Ideal.absNorm P.asIdeal:ℝ)) ≤ D by exact_mod_cast le)
+  rw [Real.log_prod (fun i _ => (Finset.prod_pos (fun P _ => np i P)).ne')] at hh
+  simpa only [Real.log_prod (fun P _ => (np _ P).ne'),mass,weight] using hh
+
 /-- A finite conditional global bound for a moving section. The critical
 field errors, the support of the critical values and the discarded primes
 are explicit. All other first-order prime ideals contribute with full norm. -/
@@ -78,17 +97,7 @@ theorem critical_value_bound {ι : Type} [Fintype ι] (K : ι → Type) [∀ i, 
       intro hin
       have val := (mem_pow_iff_le_order (nz i) P 2).mp hin
       rw [(info i P h).2.2] at val; omega)
-  let D := ∏ j : FermatNonmonicContact.orbits F, (discr (AdjoinRoot j.val)).natAbs
-  have dp : 0<D := Nat.pos_of_ne_zero (Finset.prod_ne_zero_iff.mpr fun j _ =>
-    Int.natAbs_ne_zero.mpr (discr_ne_zero (AdjoinRoot j.val)))
-  have np (i) (P : Place (K i)) : 0<(Ideal.absNorm P.asIdeal:ℝ) := by
-    exact_mod_cast Nat.pos_of_ne_zero (Ideal.absNorm_eq_zero_iff.not.mpr P.ne_bot)
-  have upper : ∑ i, mass (S i) ≤ Real.log (D:ℝ) := by
-    have le := Nat.le_of_dvd dp cert
-    have hh := Real.log_le_log (Finset.prod_pos (fun i _ => Finset.prod_pos (fun P _ => np i P)))
-      (show (∏ i, ∏ P ∈ S i, (Ideal.absNorm P.asIdeal:ℝ)) ≤ D by exact_mod_cast le)
-    rw [Real.log_prod (fun i _ => (Finset.prod_pos (fun P _ => np i P)).ne')] at hh
-    simpa only [Real.log_prod (fun P _ => (np _ P).ne'),mass,weight] using hh
+  have upper := mass_le_discriminant K S F cert
   refine (Finset.sum_le_sum (fun i _ => value_bound A B C E pos abc _ (nz i) (nw i) (bad i))).trans ?_
   rw [← Finset.mul_sum]
   exact mul_le_mul_of_nonneg_left upper pos

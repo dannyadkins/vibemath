@@ -10,12 +10,12 @@ integral normalization. The change of affine coordinate rescales by the
 nonzero leading coefficient of the original polynomial. -/
 noncomputable abbrev orbits (F : ℤ[X]) := FermatLargePointField.factors F.integralNormalization
 
-private theorem scale_eval {R : Type*} [CommRing R] (F : ℤ[X]) (hd : 0 < F.natDegree) (a : R) :
+theorem scale_eval {R : Type*} [CommRing R] (F : ℤ[X]) (hd : 0 < F.natDegree) (a : R) :
     aeval ((F.leadingCoeff:R)*a) F.integralNormalization =
       (F.leadingCoeff:R)^(F.natDegree-1)*aeval a F :=
   integralNormalization_eval₂_leadingCoeff_mul hd _ _
 
-private theorem scale_deriv {R : Type*} [CommRing R] (F : ℤ[X]) (hd : 0 < F.natDegree) (a : R) :
+theorem scale_deriv {R : Type*} [CommRing R] (F : ℤ[X]) (hd : 0 < F.natDegree) (a : R) :
     (F.leadingCoeff:R) * aeval ((F.leadingCoeff:R)*a) F.integralNormalization.derivative =
       (F.leadingCoeff:R)^(F.natDegree-1)*aeval a F.derivative := by
   have e := integralNormalization_eval₂_leadingCoeff_mul hd (C : ℤ →+* ℤ[X]) X
@@ -130,7 +130,7 @@ noncomputable def graph (n : ℕ) (D : ℤ) (G : ℤ[X]) :=
 noncomputable def critical (n : ℕ) (D : ℤ) (G : ℤ[X]) :=
   G^n*G.derivative+C (D^(n+1))*X^n
 
-private theorem graph_derivative (n : ℕ) (D : ℤ) (G : ℤ[X]) :
+theorem graph_derivative (n : ℕ) (D : ℤ) (G : ℤ[X]) :
     (graph n D G).derivative=((n:ℤ[X])+1)*critical n D G := by
   simp only [graph,critical,derivative_add,derivative_sub,derivative_C,derivative_C_mul,
     derivative_pow_succ,derivative_X,mul_one,sub_zero,C_add,C_1,C_eq_natCast]

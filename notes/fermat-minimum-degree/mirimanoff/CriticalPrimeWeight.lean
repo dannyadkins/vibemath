@@ -24,7 +24,7 @@ noncomputable def primes (x : 𝓞 K) (hx : x ≠ 0) : Finset (Place K) :=
 
 noncomputable def weight (v : Place K) : ℝ := Real.log (Ideal.absNorm v.asIdeal)
 
-private theorem weight_nonneg (v : Place K) : 0 ≤ weight v := by
+theorem weight_nonneg (v : Place K) : 0 ≤ weight v := by
   apply Real.log_nonneg
   exact_mod_cast Nat.succ_le_of_lt (Nat.pos_of_ne_zero (Ideal.absNorm_eq_zero_iff.not.mpr v.ne_bot))
 
@@ -46,7 +46,7 @@ theorem mem_pow_iff_le_order {x : 𝓞 K} (hx : x ≠ 0) (v : Place K) (r : ℕ)
   exact Associates.prime_pow_dvd_iff_le (Associates.mk_ne_zero.mpr (span_ne_zero hx))
     v.associates_irreducible
 
-private theorem order_ne_zero {x : 𝓞 K} (hx : x ≠ 0) (v : Place K) :
+theorem order_ne_zero {x : 𝓞 K} (hx : x ≠ 0) (v : Place K) :
     order x v ≠ 0 ↔ v ∈ primes x hx := by
   classical
   rw [mem_primes, ← Ideal.dvd_span_singleton]
@@ -123,7 +123,7 @@ theorem double_mass_le {x : 𝓞 K} (hx : x ≠ 0) (S : Finset (Place K)) :
   exact total.trans (add_le_add_right upper _)
 
 open scoped Classical in
-private theorem mass_union_le (s t : Finset (Place K)) :
+theorem mass_union_le (s t : Finset (Place K)) :
     mass (s ∪ t) ≤ mass s + mass t := by
   classical
   unfold mass
@@ -223,7 +223,7 @@ private theorem cyclotomic_root_discr (n : ℕ) [NeZero n] [IsCyclotomicExtensio
   rw [Real.log_pow] at h
   exact (div_le_iff₀ hd).mpr (by linarith)
 
-private theorem mass_integer (M : ℕ) (hM : M ≠ 0) :
+theorem mass_integer (M : ℕ) (hM : M ≠ 0) :
     mass (primes (M : 𝓞 K) (by exact_mod_cast hM)) / finrank ℚ K ≤ Real.log M := by
   have hd : (0:ℝ) < finrank ℚ K := by exact_mod_cast (finrank_pos : 0 < finrank ℚ K)
   apply (div_le_iff₀ hd).mpr

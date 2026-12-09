@@ -130,6 +130,66 @@ private theorem scaled_onto (z : 𝓞 K) (v : HeightOneSpectrum (𝓞 K)) (s : �
     simp [centerMap,a]
   rw [cv,← mul_assoc,← mul_pow,inv,one_pow,one_mul]
 
+/-- Use representatives in the distinct residue fields of polynomial
+centers. A representative can be chosen separately at every prime. -/
+theorem lifted_places_dvd {C : Type} [Fintype C] (M : C → Type) [∀ c, Field (M c)] [∀ c, NumberField (M c)]
+    (z : ∀ c, 𝓞 (M c)) (P : ∀ c, HeightOneSpectrum (𝓞 (M c)))
+    (onto : ∀ c, Function.Surjective (centerMap (z c) (P c).asIdeal))
+    (inj : Function.Injective (fun c => RingHom.ker (centerMap (z c) (P c).asIdeal)))
+    (F : ℤ[X]) (hd : 0<F.natDegree) (lc : ∀ c, (F.leadingCoeff:𝓞 (M c)) ∉ (P c).asIdeal)
+    (digit : ∀ c, aeval (z c) F ∈ (P c).asIdeal ∧ aeval (z c) F ∉ (P c).asIdeal^2 ∧
+      aeval (z c) F.derivative ∈ (P c).asIdeal) :
+    (∏ c, Ideal.absNorm (P c).asIdeal) ∣
+      ∏ j : FermatNonmonicContact.orbits F, (discr (AdjoinRoot j.val)).natAbs := by
+  classical
+  let k (c : C) := 𝓞 (M c) ⧸ (P c).asIdeal
+  let _ : ∀ c : C, Field (k c) := fun c => Ideal.Quotient.field (P c).asIdeal
+  let _ : ∀ c : C, Finite (k c) := fun c => Ring.HasFiniteQuotients.finiteQuotient (P c).ne_bot
+  let q (c : C) := ringChar (k c)
+  let prime (c : C) : (q c).Prime := CharP.char_is_prime (k c) (q c)
+  let a (c : C) := (F.leadingCoeff:𝓞 (M c))*z c
+  let ρ (c : C) := centerMap (a c) (P c).asIdeal
+  have ld (c : C) : Ideal.Quotient.mk (P c).asIdeal (F.leadingCoeff:𝓞 (M c)) ≠ 0 :=
+    fun e => lc c (Ideal.Quotient.eq_zero_iff_mem.mp e)
+  have sep : Function.Injective (fun c : C => RingHom.ker (ρ c)) := by
+    intro c v he
+    change RingHom.ker (ρ c)=RingHom.ker (ρ v) at he
+    apply inj
+    ext f
+    have member (u : C) : f.scaleRoots F.leadingCoeff ∈ RingHom.ker (ρ u) ↔
+        f ∈ RingHom.ker (centerMap (z u) (P u).asIdeal) := by
+      change centerMap ((F.leadingCoeff:𝓞 (M u))*z u) _ _=0 ↔ _=0
+      rw [scaled_eval]
+      exact mul_eq_zero_iff_left (pow_ne_zero _ (ld u))
+    rw [← member c,he,member v]
+  have data (c : C) : ∃ t Z U : ℤ[X], F.integralNormalization=t^2*Z+((q c:ℕ):ℤ[X])*U ∧ ρ c t=0 ∧ ρ c U≠0 := by
+    let : Fact (q c).Prime := ⟨prime c⟩
+    let _ : Algebra (ZMod (q c)) (k c) := ZMod.algebra _ _
+    let J := (P c).asIdeal
+    let ψ : 𝓞 (M c) →+* k c := Ideal.Quotient.mk J
+    let y := a c
+    obtain ⟨v,d,w⟩ := digit c
+    obtain ⟨hv,hs,hw⟩ := FermatNonmonicContact.scaled_node ψ F hd (ld c) (z c)
+      (Ideal.Quotient.eq_zero_iff_mem.mpr v) (by rwa [show RingHom.ker ψ=J from Ideal.mk_ker])
+      (Ideal.Quotient.eq_zero_iff_mem.mpr w)
+    obtain ⟨t,Z,U,red,e,unit⟩ := FermatGeometricContact.closed_witness (q c) ψ y F.integralNormalization hv hs hw
+    refine ⟨t,Z,U,e,?_,?_⟩
+    · change ψ (aeval y t)=0
+      rw [← FermatGeometricContact.eval_reduction (q := q c),red,minpoly.aeval]
+    · change ψ (aeval y U)≠0
+      rw [← FermatGeometricContact.eval_reduction (q := q c)]
+      exact fun h => unit (minpoly.dvd (ZMod (q c)) (ψ y) h)
+  choose t Z U expansion zero unit using data
+  have nf : F ≠ 0 := fun h => by simp [h] at hd
+  obtain ⟨α,m,_,_,_,_,pos,fac,_⟩ := FermatLargePointField.factor_data F.integralNormalization (monic_integralNormalization nf)
+  have h := FermatContactDiscriminant.polynomial_contacts
+    (fun j : FermatNonmonicContact.orbits F => AdjoinRoot j.val) α m pos F.integralNormalization fac k ρ
+    (fun c => scaled_onto _ (P c) _ (lc c) (onto c)) sep
+    (fun c => (q c:ℤ)) (fun _ => 2) (fun c => Nat.prime_iff_prime_int.mp (prime c))
+    (fun c => by rw [Int.cast_natCast]; exact CharP.cast_eq_zero (k c) (q c))
+    (fun _ => by decide) t Z U (by simpa using expansion) zero unit
+  simpa only [Nat.reduceSub,pow_one,← Ideal.absNorm_eq_natCard,k] using h
+
 /-- The full norms of the good primes of the actual critical fields divide
 the product of the actual section-field discriminants. No common splitting
 field, power-basis index hypothesis or supplied list of geometric lifts is needed. -/
@@ -145,70 +205,20 @@ theorem critical_places_dvd [Fintype ι] (gen : ∀ i, Algebra.adjoin ℚ {(b i:
       ∏ j : FermatNonmonicContact.orbits F, (discr (AdjoinRoot j.val)).natAbs := by
   classical
   let C := Σ i, S i
-  let k (c : C) := 𝓞 (L c.1) ⧸ c.2.val.asIdeal
-  let _ : ∀ c : C, Field (k c) := fun c => Ideal.Quotient.field c.2.val.asIdeal
-  let _ : ∀ c : C, Finite (k c) := fun c => Ring.HasFiniteQuotients.finiteQuotient c.2.val.ne_bot
-  let q (c : C) := ringChar (k c)
-  let prime (c : C) : (q c).Prime := CharP.char_is_prime (k c) (q c)
-  let a (i : ι) := (F.leadingCoeff:𝓞 (L i))*b i
-  let ρ (c : C) := centerMap (a c.1) c.2.val.asIdeal
-  have ld (c : C) : Ideal.Quotient.mk c.2.val.asIdeal (F.leadingCoeff:𝓞 (L c.1)) ≠ 0 :=
-    fun e => lc _ _ c.2.property (Ideal.Quotient.eq_zero_iff_mem.mp e)
-  have sep : Function.Injective (fun c : C => RingHom.ker (ρ c)) := by
-    intro c v he
-    change RingHom.ker (ρ c)=RingHom.ker (ρ v) at he
-    apply centers_injective b H gen root distinct S simple
-    ext f
-    have member (u : C) : f.scaleRoots F.leadingCoeff ∈ RingHom.ker (ρ u) ↔
-        f ∈ RingHom.ker (centerMap (b u.1) u.2.val.asIdeal) := by
-      change centerMap ((F.leadingCoeff:𝓞 (L u.1))*b u.1) _ _=0 ↔ _=0
-      rw [scaled_eval]
-      exact mul_eq_zero_iff_left (pow_ne_zero _ (ld u))
-    rw [← member c,he,member v]
-  have data (c : C) : ∃ t Z U : ℤ[X], F.integralNormalization=t^2*Z+((q c:ℕ):ℤ[X])*U ∧ ρ c t=0 ∧ ρ c U≠0 := by
-    let : Fact (q c).Prime := ⟨prime c⟩
-    let _ : Algebra (ZMod (q c)) (k c) := ZMod.algebra _ _
-    let P := c.2.val.asIdeal
-    let ψ : 𝓞 (L c.1) →+* k c := Ideal.Quotient.mk P
-    let z := a c.1
-    obtain ⟨v,d,w⟩ := digit c.1 c.2.val c.2.property
-    obtain ⟨hv,hs,hw⟩ := FermatNonmonicContact.scaled_node ψ F hd (ld c) (b c.1)
-      (Ideal.Quotient.eq_zero_iff_mem.mpr v) (by rwa [show RingHom.ker ψ=P from Ideal.mk_ker])
-      (Ideal.Quotient.eq_zero_iff_mem.mpr w)
-    obtain ⟨t,Z,U,red,e,unit⟩ := FermatGeometricContact.closed_witness (q c) ψ z F.integralNormalization hv hs hw
-    refine ⟨t,Z,U,e,?_,?_⟩
-    · change ψ (aeval z t)=0
-      rw [← FermatGeometricContact.eval_reduction (q := q c),red,minpoly.aeval]
-    · change ψ (aeval z U)≠0
-      rw [← FermatGeometricContact.eval_reduction (q := q c)]
-      exact fun h => unit (minpoly.dvd (ZMod (q c)) (ψ z) h)
-  choose t Z U expansion zero unit using data
-  have nf : F ≠ 0 := fun h => by simp [h] at hd
-  obtain ⟨α,m,_,_,_,_,pos,fac,_⟩ := FermatLargePointField.factor_data F.integralNormalization (monic_integralNormalization nf)
-  have h := FermatContactDiscriminant.polynomial_contacts
-    (fun j : FermatNonmonicContact.orbits F => AdjoinRoot j.val) α m pos F.integralNormalization fac k ρ
-    (fun c => scaled_onto _ c.2.val _ (lc _ _ c.2.property)
-      (center_onto _ (gen c.1) H (root c.1) _ (simple _ _ c.2.property))) sep
-    (fun c => (q c:ℤ)) (fun _ => 2) (fun c => Nat.prime_iff_prime_int.mp (prime c))
-    (fun c => by rw [Int.cast_natCast]; exact CharP.cast_eq_zero (k c) (q c))
-    (fun _ => by decide) t Z U (by simpa using expansion) zero unit
+  have h := lifted_places_dvd (fun c : C => L c.1) (fun c => b c.1) (fun c => c.2.val)
+    (fun c => center_onto _ (gen c.1) H (root c.1) _ (simple _ _ c.2.property))
+    (centers_injective b H gen root distinct S simple) F hd (fun c => lc _ _ c.2.property)
+    (fun c => digit _ _ c.2.property)
   have prod (i : ι) : (∏ P : S i, Ideal.absNorm P.val.asIdeal)=∏ P ∈ S i, Ideal.absNorm P.asIdeal :=
     Finset.prod_coe_sort (S i) (fun P => Ideal.absNorm P.asIdeal)
-  simpa only [Nat.reduceSub,pow_one,← Ideal.absNorm_eq_natCard,Fintype.prod_sigma,
-    prod,k,C] using h
+  simpa only [C,Fintype.prod_sigma,prod] using h
 
-/-- Construct the critical integers, their generating fields and the distinct
-minimal polynomials directly from a monic polynomial H. -/
-theorem canonical_places (H : ℤ[X]) (hm : H.Monic) (F : ℤ[X]) (hd : 0<F.natDegree) :
+/-- Integral generators for the distinct rational factors of a monic polynomial. -/
+theorem canonical_generators (H : ℤ[X]) (hm : H.Monic) :
     ∃ b : ∀ i : FermatLargePointField.factors H, 𝓞 (AdjoinRoot i.val),
       (∀ i, (b i : AdjoinRoot i.val) = AdjoinRoot.root i.val) ∧
-      ∀ (S : ∀ i, Finset (HeightOneSpectrum (𝓞 (AdjoinRoot i.val)))),
-        (∀ i, ∀ P ∈ S i, aeval (b i) H.derivative ∉ P.asIdeal) →
-        (∀ i, ∀ P ∈ S i, (F.leadingCoeff:𝓞 (AdjoinRoot i.val)) ∉ P.asIdeal) →
-        (∀ i, ∀ P ∈ S i, aeval (b i) F ∈ P.asIdeal ∧ aeval (b i) F ∉ P.asIdeal^2 ∧
-          aeval (b i) F.derivative ∈ P.asIdeal) →
-        (∏ i, ∏ P ∈ S i, Ideal.absNorm P.asIdeal) ∣
-          ∏ j : FermatNonmonicContact.orbits F, (discr (AdjoinRoot j.val)).natAbs := by
+      (∀ i, Algebra.adjoin ℚ {(b i : AdjoinRoot i.val)}=⊤) ∧
+      (∀ i, aeval (b i) H=0) ∧ Function.Injective (fun i => minpoly ℤ (b i)) := by
   classical
   let I := FermatLargePointField.factors H
   obtain ⟨b,m,B,hb,hB,root,_,_,_⟩ := FermatLargePointField.factor_data H hm
@@ -229,11 +239,26 @@ theorem canonical_places (H : ℤ[X]) (hm : H.Monic) (F : ℤ[X]) (hd : 0<F.natD
     rw [props.2.1.leadingCoeff,inv_one,Polynomial.C_1,mul_one] at e
     convert e using 2
     apply Subsingleton.elim
-  refine ⟨b,hb,fun S s u c => critical_places_dvd b H gen zero ?_ S s F hd u c⟩
+  refine ⟨b,hb,gen,zero,?_⟩
   intro i j eq
   apply Subtype.ext
   rw [← form i,← form j]
   exact congrArg (Polynomial.map (algebraMap ℤ ℚ)) eq
+
+/-- Construct the critical integers, their generating fields and the distinct
+minimal polynomials directly from a monic polynomial H. -/
+theorem canonical_places (H : ℤ[X]) (hm : H.Monic) (F : ℤ[X]) (hd : 0<F.natDegree) :
+    ∃ b : ∀ i : FermatLargePointField.factors H, 𝓞 (AdjoinRoot i.val),
+      (∀ i, (b i : AdjoinRoot i.val) = AdjoinRoot.root i.val) ∧
+      ∀ (S : ∀ i, Finset (HeightOneSpectrum (𝓞 (AdjoinRoot i.val)))),
+        (∀ i, ∀ P ∈ S i, aeval (b i) H.derivative ∉ P.asIdeal) →
+        (∀ i, ∀ P ∈ S i, (F.leadingCoeff:𝓞 (AdjoinRoot i.val)) ∉ P.asIdeal) →
+        (∀ i, ∀ P ∈ S i, aeval (b i) F ∈ P.asIdeal ∧ aeval (b i) F ∉ P.asIdeal^2 ∧
+          aeval (b i) F.derivative ∈ P.asIdeal) →
+        (∏ i, ∏ P ∈ S i, Ideal.absNorm P.asIdeal) ∣
+          ∏ j : FermatNonmonicContact.orbits F, (discr (AdjoinRoot j.val)).natAbs := by
+  obtain ⟨b,hb,gen,root,distinct⟩ := canonical_generators H hm
+  exact ⟨b,hb,fun S s u c => critical_places_dvd b H gen root distinct S s F hd u c⟩
 
 #print axioms canonical_places
 #print axioms critical_places_dvd
