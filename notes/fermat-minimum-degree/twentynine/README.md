@@ -1,5 +1,7 @@
 # Exponent 29
 
+The [good-prime depth calculation](../sextic-points/good-prime-depth.md) locates all four standard rational classes at depth four. At 173 a rational quotient point must reduce to a cusp or the cube-root point. A mixed quadratic point must split at 1741 and be unramified at 173.
+
 One [quintic intersection is a single point of degree 145](quintic-local-fields.md). The exact field discriminant exponent at seven is 89. Two congruences on the quintic coefficients exclude the entire range of point degrees through 27 in that family. A third congruence forces irreducibility.
 
 The [simultaneous plane-equation calculation](plane-equations.md) gives exact least plane degrees in 21 degree-16 and 45 degree-18 binary disks, and determines all three-prime reductions compatible with a degree-16 cubic or degree-18 conic.

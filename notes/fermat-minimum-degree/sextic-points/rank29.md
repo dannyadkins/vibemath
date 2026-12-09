@@ -116,6 +116,8 @@ His uniformizer differs from $\lambda$ by a unit. The known class $G$ has positi
 
 A separate [cyclotomic divisibility test](../twentynine/cyclotomic-depth.md) applies at 29 without determining these ranks. For each regular exponent it also identifies the dimension of the local closure of the rational Mordell–Weil group at the exponent prime.
 
+The [good-prime calculation](good-prime-depth.md) locates the primitive standard class in character 24 at all four factors. For $r=3,4,8$ the four remaining character lines to rule out of the Mordell–Weil image have indices 16, 18, 20 and 22.
+
 ## A conditional analytic rank certificate
 
 For each $r=3,4,8$, assume the generalized Riemann hypothesis for the Jacobi-sum Hecke $L$-function of $A_r$. Then its analytic order at the center is exactly one. For $r=2$ the order is at least two unconditionally, and the corresponding GRH gives order exactly two by the rank-zero theorem below. The supplied ERH statement concerns Dedekind zeta functions. The functions here have nontrivial infinity type, so the GRH assumptions in this paragraph are additional. The [rank transfer below](#from-one-nonzero-derivative-to-rational-rank-one) shows that any one of the three odd-sign GRH hypotheses gives rational rank one for that factor. It then gives $16\le D(29)\le24$ with the separate odd class-number hypothesis. The transfer itself only requires a nonzero derivative at the center.

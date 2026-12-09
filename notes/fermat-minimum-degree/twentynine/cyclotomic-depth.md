@@ -1,5 +1,7 @@
 # A local divisibility test for global classes at 29
 
+The [good-prime computation](../sextic-points/good-prime-depth.md) determines the exact depth of each standard class and gives stronger divisibilities for differences of actual divisors from their centers.
+
 Put $K=\mathbb Q(\zeta_{29})$, let $w$ be its unique place above 29, and set $\lambda=1-\zeta_{29}$. Write $A_r$ for the Jacobian of $v^{29}=t(1-t)^r$. For a non-torsion $E\in A_r(\mathbb Q)$, let $j$ be the largest integer such that its image in $A_r(K_w)$ is divisible by $\lambda^j$ after quotienting by the local $\lambda$-primary torsion. The following necessary conditions use the untwisted Selmer group at the regular prime 29. They require no hypothesis on the Mordell–Weil ranks or on the class number of $\mathbb Q(2^{1/29})$.
 
 | $r$ | Possible $j$ modulo $28$ |
