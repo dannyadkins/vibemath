@@ -55,6 +55,8 @@ $$
 $$
 Together with the upper bound this gives $\limsup (1-d_*/p)\le\sqrt{2\epsilon/(1+\epsilon)}$ at each supplied slope. Sending $\epsilon$ to zero *after* taking the prime limit proves the first assertion. For example, even the single slope $101/100$ gives $\liminf d_*/p\ge1-\sqrt{2/101}$ with only these cyclotomic inputs.
 
+The [linear discriminant budget](../conic-exclusion/odd-critical-values.md#a-linear-bound-in-the-largest-orbit) sharpens this to $\liminf d_*/p\ge(1-\epsilon)/(1+\epsilon)$, or $99/101$ at slope $101/100$, using the positive height margin from the sixfold symmetry.
+
 The [three-adic factor calculation](small-factors.md) gives unconditional classifications of the low-degree factors across all prime exponents. It uses the [Newton polygon at prime powers](invariant-newton.md) to control norms.
 
 ## Excluding a complementary factor
