@@ -70,6 +70,7 @@ run() = {
 
   my(Hp=2*(1+x)^29-(2+x)^29,Bp=polresultant(y^2-x,subst(Hp,x,y),y),branch=-x*Bp);
   if(poldegree(Bp)!=29 || !polisirreducible(Bp) || poldegree(gcd(branch,deriv(branch)))!=0,error("branch polynomial"));
+  if(vecmax(abs(Vec(branch)))!=33426584539521941040,error("plane model height"));
   my(bound=10^7,points=hyperellratpoints(branch,[bound,bound]));
   if(points!=[[0,0]],error("unexpected genus-14 point",points));
   print("Affine points on the exponent-29 obstruction through parameter height ",bound,"  ",points);
