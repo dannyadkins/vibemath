@@ -431,36 +431,38 @@ def quotient_columns(pt, m, shallow):
     return tuple(columns)
 
 
+def quotient_fibers(D, k):
+    """Project the residue divisor and remove every full hyperelliptic fiber."""
+    mult = Counter()
+    source = {}
+    for pt, m in D:
+        q = quotient_residue(pt, k)
+        mult[q] += m * (pt[0] // q[0])
+        source[q] = pt
+    dim = 0
+    padding = {}
+    for q, m in mult.items():
+        n, t, v = q
+        if t == -1:
+            dim += m // 2
+            if m % 2:
+                padding[q] = 1
+            continue
+        opp = conjugacy(n, t, v ^ 1)
+        if opp == q:
+            dim += n * m // 2
+        elif q < opp:
+            dim += n * min(m, mult[opp])
+        if m > mult[opp]:
+            padding[q] = m - mult[opp]
+    return mult, dim, padding, source
+
+
 def quotient_test(D, W):
-    # A primitive quintic cusp collapses to a rational residue on H.
     for k in range(3):
-        mult = Counter()
-        source = {}
-        for pt, m in D:
-            q = quotient_residue(pt, k)
-            mult[q] += m * (pt[0] // q[0])
-            source[q] = pt
-        dim = 0
-        forces_cusp = False
-        anomalous = []
-        for q, m in mult.items():
-            n, t, v = q
-            if t == -1:
-                dim += m // 2
-                forces_cusp |= bool(m % 2)
-                continue
-            opp = conjugacy(n, t, v ^ 1)
-            if opp == q:
-                dim += n * m // 2
-            else:
-                if q < opp:
-                    dim += n * min(m, mult[opp])
-                excess = m - mult[opp]
-                if excess > 0:
-                    if t == 0:
-                        forces_cusp = True
-                    else:
-                        anomalous.append((source[q], excess))
+        mult, dim, padding, source = quotient_fibers(D, k)
+        forces_cusp = any(q[1] in (-1, 0) for q in padding)
+        anomalous = [(source[q], m) for q, m in padding.items() if q[1] > 0]
         if not forces_cusp and not anomalous:
             continue
         ranks = []
