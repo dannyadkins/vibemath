@@ -48,4 +48,60 @@ theorem only_factor_of_gap {ι : Type*} (s : Finset ι) (m : ι) (hm : m ∈ s)
   nlinarith [mul_nonneg (sub_nonneg.mpr le) (by linarith : 0 ≤ p - d m + δ)]
 
 #print axioms only_factor_of_gap
+
+/-- Each field has nonnegative log discriminant. Keeping this sign before
+summing the individual determinant bounds charges the total degree away from
+a largest orbit linearly. All quantities are normalized to total degree one.
+The input error is in the individual brackets, after division by orbit share. -/
+theorem complementary_degree_budget {ι : Type*} (s : Finset ι) (m : ι)
+    (hm : m ∈ s) (x t D err : ι → ℝ) (τ : ℝ)
+    (hx : ∀ i ∈ s, 0 < x i) (hmax : ∀ i ∈ s, x i ≤ x m)
+    (hD : ∀ i ∈ s, 0 ≤ D i)
+    (det : ∀ i ∈ s, D i ≤ x i * (2 * t i - x i + err i))
+    (mass : ∑ i ∈ s, x i ≤ 1)
+    (budget : 2 * (∑ i ∈ s, t i) + (∑ i ∈ s, err i) ≤ 2 + τ) :
+    (∑ i ∈ s, D i) + ((∑ i ∈ s, x i) - x m) ≤ 1 + x m * τ := by
+  have hxm := (hx m hm).le
+  have hxm1 : x m ≤ 1 :=
+    (Finset.single_le_sum (fun i hi => (hx i hi).le) hm).trans mass
+  have term (i : ι) (hi : i ∈ s) :
+      D i ≤ x m * (2 * t i - x i + err i) := by
+    have nonneg := nonneg_of_mul_nonneg_right ((hD i hi).trans (det i hi)) (hx i hi)
+    exact (det i hi).trans (mul_le_mul_of_nonneg_right (hmax i hi) nonneg)
+  have total := Finset.sum_le_sum term
+  rw [← Finset.mul_sum, Finset.sum_add_distrib, Finset.sum_sub_distrib,
+    ← Finset.mul_sum] at total
+  have brackets : 2 * (∑ i ∈ s, t i) - (∑ i ∈ s, x i) + (∑ i ∈ s, err i)
+      ≤ 2 + τ - (∑ i ∈ s, x i) := by linarith only [budget]
+  have bound := total.trans (mul_le_mul_of_nonneg_left brackets hxm)
+  nlinarith only [bound, mul_nonneg (sub_nonneg.mpr hxm1) (sub_nonneg.mpr mass)]
+
+#print axioms complementary_degree_budget
+
+/-- The determinant bound and a lower bound linear in the orbit's height
+force the orbit to consume at least that fraction of the height budget. -/
+theorem orbit_height_share {x t D a : ℝ} (ht : 0 < t)
+    (lower : a * t ≤ D) (upper : D ≤ x * (2 * t - x)) : a ≤ t := by
+  have h : a * t ≤ t * t := by nlinarith only [lower, upper, sq_nonneg (t - x)]
+  exact le_of_mul_le_mul_right h ht
+
+/-- Removing one orbit leaves at most the square of the remaining height
+budget as discriminant. The bound is attained by two shares a and 1-a. -/
+theorem split_discriminant_budget {ι : Type*} (s : Finset ι) (i : ι)
+    (hi : i ∈ s) (t D : ι → ℝ) (a : ℝ)
+    (hn : ∀ j ∈ s, 0 ≤ t j) (upper : ∀ j ∈ s, D j ≤ (t j)^2)
+    (total : ∑ j ∈ s, t j ≤ 1) (small : a ≤ t i) (other : t i ≤ 1 - a) :
+    (∑ j ∈ s, D j) ≤ (1-a)^2 + a^2 := by
+  classical
+  have rem_nonneg (j : ι) (hj : j ∈ s.erase i) := hn j (Finset.mem_of_mem_erase hj)
+  have ht := Finset.sum_erase_add s t hi
+  have hrem : ∑ j ∈ s.erase i, t j ≤ 1 - t i := by linarith only [ht, total]
+  have hsq := Finset.sum_sq_le_sq_sum_of_nonneg rem_nonneg
+  have hs := sq_le_sq' (by linarith [Finset.sum_nonneg rem_nonneg]) hrem
+  have hsep := Finset.sum_erase_add s (fun j => (t j)^2) hi
+  have hcross := mul_nonneg (sub_nonneg.mpr small) (sub_nonneg.mpr other)
+  exact (Finset.sum_le_sum upper).trans (by nlinarith only [hsq, hs, hsep, hcross])
+
+#print axioms orbit_height_share
+#print axioms split_discriminant_budget
 end FermatDominantFactor

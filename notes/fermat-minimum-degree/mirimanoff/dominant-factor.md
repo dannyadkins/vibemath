@@ -128,4 +128,49 @@ All remaining multiplicity has total degree $o(p)$, while every non-torsion orbi
 
 The two limits can also be organized using just two fixed evaluations of the supplied slope-one statement. Once the coarse slope gives $\kappa$ and an upper bound $e_0$ on the minimal equation degree, choose a second $\epsilon$ with $1-(1-\epsilon)/(1+\epsilon)^2<(\kappa/e_0)^2$. A second orbit costs at least this squared degree fraction in the upper bound. Taking $M$ sufficiently large and then $p$ sufficiently large preserves the strict gap. The [finite-set Lean lemma](DominantFactor.lean) checks that a gap smaller than the square of the minimum factor degree leaves exactly one factor.
 
+### A linear bound on the total degree outside the largest orbit
+
+Keeping the sign of each field discriminant improves the preceding squared-degree test. For each non-torsion orbit, counted with intersection multiplicity, put
+$$
+ x_i=\frac{d_i}{ep},\qquad t_i=\frac{d_i\eta_i}{pm},\qquad
+ D_i=\frac{\log|\operatorname{disc}(K_i)|}{p^2m}.
+$$
+Let $x_*=\max_i x_i$ and $S=\sum_i x_i\le1$. The [individual determinant estimate](../asymptotic/fermat-asymptotic.tex) gives $0\le D_i\le x_i(2t_i-x_i+u_i)$, with $u_i=O_e((\eta_i+m+\log(2d_i))/(pm))$. For fixed $e$, the coarse degree bound $d_i\ge\kappa p$ and the height budget imply $\eta_i=O_e(m)$ and bound the number of summands. Since $m$ is bounded away from zero, $\sum_i|u_i|=o_e(1)$ uniformly even when the coefficients of the auxiliary curve vary. Also $\sum_i t_i\le1+o_e(1)$.
+
+Each bracket is nonnegative because $D_i\ge0$ and $x_i>0$. Thus $\sum_iD_i\le x_*(2-S)+o_e(1)$. The identity
+$$
+      x_*(2-S)+(S-x_*)=1-(1-x_*)(1-S)
+$$
+gives the bound
+$$
+    \frac{\mathcal D}{p^2m}+\sum_{i\ne *}\frac{d_i}{ep}\le1+o_e(1).
+$$
+Here one occurrence of a largest orbit is removed, and $\mathcal D$ counts distinct orbits, so its value can only decrease when repetitions are dropped. The [finite inequality in Lean](DominantFactor.lean) retains an explicit aggregate error. The coefficient of the complementary degree is sharp for these numerical hypotheses alone. For $0<a\le1/2$, take shares $(1-a,a)$, heights $(t_1,t_2)=(1-a/2,a/2)$, and discriminant contributions $(1-a,0)$.
+
+Consequently a critical-field lower bound $\mathcal D/(p^2m)\ge 1-\delta-o_e(1)$ leaves at most $(\delta+o_e(1))ep$ non-torsion degree outside a single orbit. In the slope-one argument it now suffices that
+$$
+  1-\frac{1-\epsilon}{(1+\epsilon)^2}<\frac{\kappa}{e_0}.
+$$
+This uses the manuscript's critical-field lower bound and coarse degree bound. The improvement is in the discriminant accuracy sufficient to exclude a second orbit. A uniform lower bound on actual ramification and a treatment of the remaining finite primes are still needed for the all-prime classification.
+
+### A sufficient discriminant bound independent of the auxiliary degree
+
+Keep one fixed all-fields height inequality whose coefficient of the log root discriminant is $B>0$. The pointwise bound $p\eta_i\le B\Delta_{K_i}+4s\eta_i+O((1+\log d_i)^E)$ above gives $D_i\ge t_i/B-o_e(1)$ after multiplying by $d_i/(p^2m)$. Pass to a subsequence with fixed number of orbits, counting multiplicities, and take limits of the normalized quantities. The preceding bounds ensure compactness. Every limiting $x_i$ is positive by the coarse degree estimate. Nonnegativity of the determinant bracket gives $t_i\ge x_i/2>0$. The pointwise inequalities then give
+$$
+  t_i/B\ \le\ D_i\ \le\ x_i(2t_i-x_i)
+        =t_i^2-(t_i-x_i)^2\ \le\ t_i^2.
+$$
+Thus **every non-torsion orbit consumes at least $1/B$ of the total height budget** in the limit, independently of $e$. If $B<2$ this alone excludes a split. If $B\ge2$ and there are at least two orbits, set $a=1/B$. Each orbit's share $t_i$ lies in $[a,1-a]$. Isolating any one gives
+$$
+ \sum_j D_j\le t_i^2+\Big(\sum_{j\ne i}t_j\Big)^2
+        \le t_i^2+(1-t_i)^2\le (1-a)^2+a^2 .
+$$
+This last bound is sharp for the limiting numerical inequalities, as shown by $x_i=t_i\in\{a,1-a\}$ at two indices and $D_i=t_i^2$. In particular it suffices to certify a critical-field lower coefficient *strictly greater than* $1-2/B+2/B^2$ for each fixed auxiliary degree in the reduction. Its required precision is independent of that degree. For $B=2$ it recovers the half-discriminant obstruction in the [bounded-degree proof](../spectrum/fermat-spectrum.tex). For arbitrary $B\ge2$ the same criterion uses only a fixed coarse inequality and one sufficiently accurate lower estimate. The hypotheses on the arithmetic lower estimate are unchanged. The [Lean file](DominantFactor.lean) proves the two finite inequalities `orbit_height_share` and `split_discriminant_budget`.
+
+There is also a finite test once numerical error bounds are available. Suppose $t_i\ge t_0>0$, $\sum_i t_i\le T$, and $a t_i-l_i\le D_i\le t_i^2+v_i$, with $l_i,v_i\ge0$. Set $a'=a-\max_i(l_i+v_i)/t_0$. Then $t_i(a-t_i)\le l_i+v_i$ implies $t_i\ge a'$. If $a'>0$, a split requires $2a'\le T$ and
+$$
+   \sum_iD_i\le (T-a')^2+(a')^2+\sum_i v_i .
+$$
+Indeed each $t_i$ then belongs to $[a',T-a']$, and the same argument applies after scaling by $T$. To use this at a particular exponent one must bound the errors and produce a larger lower bound in the same normalization. A formal limiting coefficient alone does not certify that exponent.
+
 The [integral critical quotient](critical-quotient.md) identifies factorwise corrections at the primes dividing $p-1$ and extends the simple-valuation lower divisibility to all primes, including the exponent. Run `gp -fq < check_critical_discriminant.gp` for the checks through 61 against polynomial discriminants and through 43 against field discriminants. For example at $p=11$, the three centers modulo 31 are $a=2,16,30$. Lifting $\zeta$ to a tenth root modulo $31^2$ gives $F(a)/31\equiv4,29,4\pmod{31}$ respectively. These three centers contribute $31^3$ to the product of the factor discriminants. In the pinned environment in `../thirteen/lean`, run `lake env lean ../../mirimanoff/DominantFactor.lean`, `lake env lean ../../mirimanoff/CriticalFactors.lean` and `lake env lean ../../mirimanoff/UnitHeightGap.lean`.
