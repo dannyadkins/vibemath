@@ -51,30 +51,15 @@ def critical_digit(n, p, q, phi):
         precision *= 2
 
 
-def local_profile(p, q):
-    if (
-        p < 11
-        or not fmpz(p).is_prime()
-        or q < 5
-        or not fmpz(q).is_prime()
-        or (p - 1) % q == 0
-    ):
-        raise ValueError("Expected p prime >= 11, q prime >= 5, q not dividing p-1.")
+def critical_disks(p, q):
+    """Yield the residue polynomial, normalized depth and type at each double root."""
     ring = fmpz_mod_poly_ctx(q)
     x = ring.gen()
-    f = ring(residual(p).coeffs())
-    simple_degrees = []
-    double_degrees = []
-    for h, e in f.factor()[1]:
-        assert e in (1, 2)
-        (simple_degrees if e == 1 else double_degrees).append(h.degree())
     n = p - 1
     # Use critical ratio z=x/(1-x). Exclude exact standard contacts.
     roots = x**n - 1
     candidates = (pow(x + 1, n, roots) - 1).gcd(roots)
     candidates //= candidates.gcd(x * x + x + 1)
-    disks = []
-    local = list(simple_degrees)
     for phi, multiplicity in candidates.factor()[1]:
         assert multiplicity == 1
         a, unit = critical_digit(n, p, q, phi)
@@ -86,7 +71,28 @@ def local_profile(p, q):
             kind = "ramified"
         else:
             kind = "split" if pow(unit, (q**b - 1) // 2, phi) == 1 else "inert"
-        disks.append((b, a, kind))
+        yield phi, a, kind
+
+
+def local_profile(p, q):
+    if (
+        p < 11
+        or not fmpz(p).is_prime()
+        or q < 5
+        or not fmpz(q).is_prime()
+        or (p - 1) % q == 0
+    ):
+        raise ValueError("Expected p prime >= 11, q prime >= 5, q not dividing p-1.")
+    ring = fmpz_mod_poly_ctx(q)
+    f = ring(residual(p).coeffs())
+    simple_degrees = []
+    double_degrees = []
+    for h, e in f.factor()[1]:
+        assert e in (1, 2)
+        (simple_degrees if e == 1 else double_degrees).append(h.degree())
+    disks = [(phi.degree(), a, kind) for phi, a, kind in critical_disks(p, q)]
+    local = list(simple_degrees)
+    for b, _, kind in disks:
         local.extend([b, b] if kind == "split" else [2 * b])
     assert sorted(double_degrees) == sorted(b for b, _, _ in disks)
     assert sum(local) == f.degree()
