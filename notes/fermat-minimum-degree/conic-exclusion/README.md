@@ -1,5 +1,9 @@
 # Eventual exact degree
 
+The [fixed symmetric conic](fixed-symmetric-conic.md) has an exact unconditional minimum for every prime exponent, with the [other members of its pencil](symmetric-pencil.md) controlled at the exponent prime. The [line-arrangement bound](line-arrangements.md) treats singular reductions, including repeated lines and nodes on the distinguished line.
+
+The [moving-parameter theorem](moving-symmetric-conics.md) rules out small points unconditionally on every symmetric conic with integer parameter of absolute value at most $p^{6/5}$ for all sufficiently large primes, including the exceptional congruence class.
+
 The manuscript assumes the two all-fields inequalities in the supplied relative abc statement. Its starting discriminant bound uses the companion [asymptotic minimum](../asymptotic/fermat-asymptotic.pdf) and [line-irreducibility](../line-irreducibility/fermat-lines.pdf) arguments. The [finite-threshold proof](finite-threshold.md) gives the conditional formula for every prime $p\ge2^{2^{393226}}$. It includes an exact local ramification criterion, a finite discriminant comparison, and an explicit reduction to curves of degree at most four. Values at the other primes remain to be classified.
 
 The [interpolation proof](critical-interpolation.md) supplies the uniform critical-height estimate for arbitrary bounded-degree auxiliary curves with nonconstant coordinate functions and ratio. Its finite check includes two distinct critical points with the same ratio contributing to the same field discriminant. Two direct calculations cover [diagonal powers and reciprocals](diagonal-critical-heights.md) and [sections given by a rational function](ratio-sampling.md).

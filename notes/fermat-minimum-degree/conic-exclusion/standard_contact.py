@@ -61,7 +61,12 @@ def torus_powers(q, precision, degree):
 
 
 def evaluation_rank(q, cusp_order, pair_order, degree):
-    multiply, x_powers, y_powers = torus_powers(q, pair_order, degree)
+    return ordered_rank(q, (cusp_order,) * 3, pair_order, degree)
+
+
+def ordered_rank(q, cusp_orders, pair_order, degree):
+    if pair_order:
+        multiply, x_powers, y_powers = torus_powers(q, max(2, pair_order), degree)
     rows = []
     for i in range(degree + 1):
         for j in range(degree + 1 - i):
@@ -70,14 +75,15 @@ def evaluation_rank(q, cusp_order, pair_order, degree):
             entries = [
                 (-1) ** exponents[(h + 2) % 3] if exponents[h] == n else 0
                 for h in range(3)
-                for n in range(cusp_order)
+                for n in range(cusp_orders[h])
             ]
-            pair = multiply(x_powers[i], y_powers[j])
-            entries.extend(
-                (-1) ** exponents[2] * int(poly[n])
-                for poly in pair
-                for n in range(pair_order)
-            )
+            if pair_order:
+                pair = multiply(x_powers[i], y_powers[j])
+                entries.extend(
+                    (-1) ** exponents[2] * int(poly[n])
+                    for poly in pair
+                    for n in range(pair_order)
+                )
             rows.append(entries)
     return nmod_mat(rows, q).rank()
 
