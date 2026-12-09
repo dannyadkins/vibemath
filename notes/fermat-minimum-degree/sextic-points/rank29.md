@@ -113,3 +113,5 @@ $$
 =\begin{cases}6&r=2,\\5&r=3,4,8.\end{cases}
 $$
 His uniformizer differs from $\lambda$ by a unit. The known class $G$ has positive rank by its computed logarithm, so four classes suffice when the right side is five. The four residues $B\bmod29$ in Corollary 4.18 are $28,8,15,2$ respectively. They give functional-equation signs $+,-,-,-$ by Theorem 1.1. These signs select the three factors for which analytic rank one is possible. Establishing the four independent classes is open here. A higher descent would have to distinguish locally soluble covering classes from classes coming from global points. [Shu, Theorem 1.1 and Corollary 4.18](https://arxiv.org/pdf/1809.09285)
+
+A separate [cyclotomic divisibility test](../twentynine/cyclotomic-depth.md) applies at 29 without determining these ranks. For each regular exponent it also identifies the dimension of the local closure of the rational Mordell–Weil group at the exponent prime.
