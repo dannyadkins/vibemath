@@ -14,7 +14,7 @@ def lucas_polynomial():
     return current
 
 
-def local_shapes(lucas):
+def local_shapes(lucas, degree=8):
     coeffs = [int(c) for c in (lucas - 1).coeffs()]
     assert all(c % 29 == 0 for c in coeffs)
     reduction = nmod_poly([c // 29 for c in coeffs], 29)
@@ -26,11 +26,15 @@ def local_shapes(lucas):
     assert linear == nmod_poly([0, 1], 29) and second == nmod_poly([-1, 1], 29)
     assert quartic == nmod_poly([17, 11, 10, 18, 1], 29)
     assert octic == nmod_poly([12, 12, 4, 23, 8, 11, 9, 6, 1], 29)
-    shapes = [octic]
-    for c in range(3):
-        for a in range(9 - 4 * c):
-            shapes.append(linear**a * second ** (8 - 4 * c - a) * quartic**c)
-    assert len({tuple(int(f[i]) for i in range(9)) for f in shapes}) == 16
+    shapes = []
+    for e in range(degree // 8 + 1):
+        for c in range((degree - 8 * e) // 4 + 1):
+            remaining = degree - 8 * e - 4 * c
+            for a in range(remaining + 1):
+                shapes.append(
+                    linear**a * second ** (remaining - a) * quartic**c * octic**e
+                )
+    assert len({tuple(f.coeffs()) for f in shapes}) == len(shapes)
     return shapes
 
 

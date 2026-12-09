@@ -2,7 +2,7 @@
 
 Let $F_p:X^p+Y^p+Z^p=0$ with $p\ge11$ prime. Fix an embedding of $\overline{\mathbb Q}$ into $\overline{\mathbb Q}_p$. Reduce every conjugate of a closed torus point after local projective scaling and keep multiplicities. The resulting divisor lies on the line $X+Y+Z=0$ in characteristic $p$.
 
-* For a regular prime and a point of degree $d$ with $2(d+1)<p$, the part of this reduced divisor away from the three cusps is invariant under every coordinate permutation. The assertion also holds for rational effective divisors of torus points in the same degree range.
+* For a regular prime the [full-range argument](exponent-orbits.md) proves invariance of the noncuspidal part of the reduced divisor under every coordinate permutation for $d\le p-1$, including rational effective divisors. The shorter argument below gives the earlier range $2(d+1)<p$.
 * For a quadratic point, assume at least two of $B_{p-3},B_{p-5},B_{p-7}$ have numerator prime to $p$, where $B_n$ is the Bernoulli number. Then either both conjugates reduce to cusps, or their reductions are exactly $(\omega:\omega^2:1)$ and $(\omega^2:\omega:1)$, where $\omega$ has order three. In the latter case $p$ is unramified in the quadratic field and splits there exactly when $p\equiv1\bmod3$. This covers every prime exponent below $2^{31}$ by the calculation below.
 
 These are necessary conditions on characteristic-zero points. In particular, a non-torsion point could still reduce to a torsion point. The argument is independent of the uniform $abc$ assumptions.

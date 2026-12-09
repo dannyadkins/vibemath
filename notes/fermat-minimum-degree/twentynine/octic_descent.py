@@ -42,21 +42,21 @@ def conjugates(q, root):
     return s
 
 
-def split_reductions(s, unit_values, constant):
-    """All degree-at-most-eight S with given constant and admissible evaluations."""
+def split_reductions(s, unit_values, constant, degree=8):
+    """All polynomials up to the degree bound with given constant and admissible evaluations."""
     q = Q
     points = np.array(s, dtype=np.int64)
-    # An invertible Vandermonde system recovers the eight unknown coefficients.
-    eval_rows = np.array([[pow(x, k, q) for k in range(1, 9)] for x in s])
-    basis = nmod_mat(eval_rows[:8].tolist(), q)
+    # An invertible Vandermonde system recovers the nonconstant coefficients.
+    eval_rows = np.array([[pow(x, k, q) for k in range(1, degree + 1)] for x in s])
+    basis = nmod_mat(eval_rows[:degree].tolist(), q)
     inverse = np.array(basis.inv().tolist(), dtype=np.int64)
     permitted = np.array(unit_values, dtype=np.int64)
-    first = np.array(list(product((-1, 0, 1), repeat=8)), dtype=np.int64)
-    tail = ((first * permitted[:8] - constant) @ inverse.T) % q
-    values = (tail @ eval_rows[8:].T + constant) % q
-    ratios = values * np.array([pow(int(a), -1, q) for a in permitted[8:]]) % q
+    first = np.array(list(product((-1, 0, 1), repeat=degree)), dtype=np.int64)
+    tail = ((first * permitted[:degree] - constant) @ inverse.T) % q
+    values = (tail @ eval_rows[degree:].T + constant) % q
+    ratios = values * np.array([pow(int(a), -1, q) for a in permitted[degree:]]) % q
     tail = tail[np.all((ratios == 0) | (ratios == 1) | (ratios == q - 1), axis=1)]
-    # Check the six untouched evaluations by the original 29th-power criterion.
+    # Check the untouched evaluations by the original 29th-power criterion.
     for row in tail:
         y = np.full(14, constant, dtype=np.int64)
         for k, coefficient in enumerate(row, 1):
@@ -68,7 +68,7 @@ def split_reductions(s, unit_values, constant):
     return [tuple(map(int, row)) for row in tail]
 
 
-def residue_classes():
+def residue_classes(degree=8):
     lucas = lucas_polynomial()
     units = circular_units()
     s = conjugates(Q, 4)
@@ -85,12 +85,12 @@ def residue_classes():
     assert int(matrix.det()) == 27
     inverse = matrix.inv()
     reductions = []
-    for poles in range(9):
-        # Padding by U^poles embeds all finite shapes in the degree-eight list.
-        for shape in local_shapes(lucas):
+    for poles in range(degree + 1):
+        # Padding by U^poles embeds all finite shapes in the full list.
+        for shape in local_shapes(lucas, degree):
             if any(shape[i] for i in range(poles)):
                 continue
-            coefficients = [int(shape[i]) for i in range(8, poles - 1, -1)]
+            coefficients = [int(shape[i]) for i in range(degree, poles - 1, -1)]
             coordinates = nmod_mat([unit_log(coefficients)], P) * inverse
             exponents = [int(c) for c in coordinates.tolist()[0]]
             values = [
@@ -103,40 +103,59 @@ def residue_classes():
                 for x in s
             ]
             constant = pow(P, -2 * poles, Q)
-            normalized = split_reductions(s, values, constant)
-            zero_constant = [v for v in split_reductions(s, values, 0) if any(v)]
+            normalized = split_reductions(s, values, constant, degree)
+            zero_constant = [
+                v for v in split_reductions(s, values, 0, degree) if any(v)
+            ]
             reductions.append(
                 (poles, tuple(coefficients[1:]), normalized, zero_constant)
             )
     return reductions
 
 
-def check_classes():
+def passes_field_power(reversed_coefficients, lucas):
+    """Test L(u) at every finite closed residue root before taking its norm."""
+    h = nmod_poly(list(reversed(reversed_coefficients)), Q)
+    for factor, _ in h.factor()[1]:
+        residue = lucas % factor
+        if residue and pow(residue, (Q ** factor.degree() - 1) // P, factor) != 1:
+            return False
+    return True
+
+
+def check_classes(degree=8):
+    if degree not in (8, 9):
+        raise ValueError("The certified degrees are eight and nine.")
     t = fmpz_poly([0, 1])
-    classes = residue_classes()
-    kept = 0
+    lucas = nmod_poly([int(c) % Q for c in lucas_polynomial()], Q)
+    classes = residue_classes(degree)
+    kept = discarded = 0
     for poles, shape, normalized, zero in classes:
+        constant = pow(P, -2 * poles, Q)
+        candidates = {(constant, *v) for v in normalized} | {(0, *v) for v in zero}
+        survivors = {row for row in candidates if passes_field_power(row, lucas)}
+        discarded += len(candidates - survivors)
         expected = {
-            tuple(int(((1 - t) ** b)[k]) % P for k in range(1, 9 - poles)): b
-            for b in range(9 - poles)
+            tuple(int(((1 - t) ** b)[k]) % P for k in range(1, degree + 1 - poles)): b
+            for b in range(degree + 1 - poles)
         }
         if shape not in expected:
-            assert not normalized and not zero
+            assert not survivors
             continue
         b = expected[shape]
         reduced = t**poles * (1 - t) ** b
-        positive = tuple(int(reduced[k]) % Q for k in range(1, 9))
+        positive = tuple(int(reduced[k]) % Q for k in range(degree + 1))
         negative = tuple(-a % Q for a in positive)
-        if poles:
-            assert not normalized and set(zero) == {positive, negative}
-        else:
-            assert normalized == [positive] and not zero
+        assert survivors == ({positive, negative} if poles else {positive})
         kept += 1
-    assert kept == 45 and len(classes) == 62
+    assert (kept, len(classes), discarded) == (
+        (45, 62, 0) if degree == 8 else (55, 82, 2)
+    )
     return kept
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled.")
-    print(check_classes(), "cusp and unit patterns survive the two local tests")
+    for degree in (8, 9):
+        print(degree, check_classes(degree), "cusp and unit patterns survive")
