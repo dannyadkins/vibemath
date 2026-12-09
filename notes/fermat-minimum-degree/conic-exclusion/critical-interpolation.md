@@ -82,6 +82,34 @@ $$
 $$
 Here $W\ne0$ on the selected chart and $W=1$ contributes zero height. Let $p\to\infty$ at fixed slope and then take the supplied slopes down to one. This proves the uniform lower coefficient one for every fixed auxiliary degree with the chart hypotheses.
 
+### Exact parity and quadratic fields at the critical values
+
+At the retained places the individual contributions above can be computed exactly. In the integral $t$-chart, differentiation along $f$ gives
+$$
+       \frac{d}{dt}\big(y^p(1+t^p)-1\big)=p y^{p-1}U/f_y .
+$$
+The derivative of $U$ along the curve is $\partial U/f_y$, a unit at the retained critical point because $J,t,B,f_y$ are units. At odd residue characteristic away from $p$, the quadratic Taylor coefficient of the section at that lift is therefore a unit $c$. The section in its formal parameter has the form $W-1+cT^2(1+T b(T))$, with $b(T)$ integral. Replacing $T$ by $T\sqrt{1+T b(T)}$ gives an invertible integral change of parameter, since two is a unit. If $k=v(W-1)>0$ is finite, the disk contributes exactly $f_v(k\bmod2)$ to the exponent of the product of the actual point-field discriminants, where $f_v$ is the residue degree. Indeed the roots are obtained by taking a square root of $-(W-1)/c$ over the unramified base; they recover this base by the residue pair. If $W=1$ the characteristic-zero double point contributes zero. This determines the contribution of these disks for every fixed auxiliary degree. Other disks can contribute additional ramification.
+
+For example on $y=2u-x+(x-u)^2$ at exponent 11 the critical value at $(u,u)$ is $2u^{11}$. For $u=2,37,282,625,15031,115873$ the valuations of $2u^{11}-1$ at seven are respectively $1,2,3,4,5,6$. The reduced parabola has just one double intersection in every case. The [maximal-order computation](check_quadratic_disks.gp) gives field-discriminant exponents $1,0,1,0,1,0$ on these six actual conic sections.
+
+This gives another lower estimate from an all-fields height inequality. For each critical orbit with $W\ne1$, form $E=K(\sqrt{1-W})$; $W$ is nonzero in the chart. At every retained prime the relative discriminant of $E/K$ contributes precisely the parity just computed. Twisting by the unit $c$ does not affect ramification at an odd prime. The norm of the relative discriminant lost at the discarded odd primes costs at most the product of their norms, since a quadratic extension is tame there. At two its local discriminant exponent is at most $2v(2)+1$: choose a square-class representative of valuation zero or one and bound the maximal-order discriminant by its quadratic polynomial discriminant. Thus, using the discarded-support estimate above,
+$$
+   \sum_{\rm orbits}\log N_{K/\mathbb Q}\mathfrak D_{E/K}
+          \le \log D_{\rm nt}+O_e(p\log(2pH)).
+$$
+Put $z=(1+\sqrt{1-W})/2$. Then $z(1-z)=W/4$, so $h(W)\le 2h(z)+O(1)$. Away from two and the support of $W$, both $z$ and $1-z$ are units: they are roots of the monic integral polynomial $Z^2-Z+W/4$ with unit constant. Use any fixed uniform inequality $h(z)\le s\,r_E(z)+B\Delta_E+C(1+\log[E:\mathbb Q])^a$, with $\Delta_E$ the log root discriminant, $r_E$ the normalized finite support of the triple and $B>0$. The normalized support stays bounded by the normalized support downstairs, since the sum of residue degrees above a place is at most the relative degree. The tower formula gives
+$$
+   2[K:\mathbb Q]\Delta_E
+       = 2\log|\operatorname{Disc}(K)|
+          +\frac{2}{[E:K]}\log N_{K/\mathbb Q}\mathfrak D_{E/K}.
+$$
+The coefficient $2/[E:K]$ equals one for a quadratic extension, and the relative discriminant term vanishes for a trivial extension. Sum over the critical orbits, then use (2), the bound for the discriminants of $K$, and the support bound for $W$. This gives
+$$
+ \log D_{\rm nt}\ge \frac{pnM}{B}
+  -O_{e,s,B,C,a}\!\left(p^{3/2}[M+\log(2pH)]+p(1+\log p)^a\right).
+$$
+This estimate works even for a large fixed radical coefficient $s$. Together the two constructions give the larger of $1/B$ and $2/s-1$ as a leading lower coefficient at fixed slopes. For $B$ tending to two from above the quadratic estimate approaches one half. The [split-orbit inequality](../mirimanoff/dominant-factor.md#a-sufficient-discriminant-bound-independent-of-the-auxiliary-degree) requires a strict improvement over that limiting value to exclude two balanced orbits by this comparison.
+
 ## Consequence and remaining scope
 
 In the [whole-curve reduction](../mirimanoff/dominant-factor.md#consequence-for-the-whole-fermat-curve), a hypothetical sequence of non-torsion points of degree at most $p-2$ has minimal auxiliary degree bounded independently of $p$, degree at least $\kappa p$, and positive auxiliary Mahler measure. Those reductions use the supplied height input and the multiplicative-independence height lower bound. The coordinate-vertex line components are disposed of there by the prime-exponent binomial argument. For every remaining fixed degree $e$, the plane determinant upper estimate is $1-(1-d_*/(ep))^2+o(1)$ on the same normalized discriminant sum, with $d_*$ the largest non-torsion orbit degree. The preceding lower estimate forces $d_*/(ep)\to1$. The remaining $o(p)$ degrees cannot contain another non-torsion orbit or another copy of the largest orbit. For $e\ge2$ that orbit is too large. For $e=1$ the line calculation leaves only $X+Y=Z$. The [conditional Lean theorem on this line](../mirimanoff/ResidualFactor.lean) gives $D(p)=p-5$ for $p\equiv5\pmod6$ and $D(p)=p-7$ for $p\equiv1\pmod6$ **for all sufficiently large primes**. This determinant proof neither identifies the exceptional range nor supplies an all-prime conclusion. Its global algebraic geometry and number-field argument are manuscript mathematics.
@@ -94,3 +122,5 @@ The [Lean file](CriticalInterpolation.lean) addresses the separated coefficient 
 The certificate also takes 25 rational samples on the cuspidal cubic $(y-t)^2=t^3$, including the cusp. The $6$ by $5$ monomial box has nine integral relations. Selecting 21 independent rows, it verifies the complementary Gram determinant identity exactly over $\mathbb Q$, using a kernel minor of determinant one.
 
 A different smooth conic, $x^2+xy+y^2-75(x+y)+1827=0$, has two critical points with the **same** ratio $t=1$, namely $(21,21)$ and $(29,29)$. Each critical value minus one has valuation one at 3191, and the two Jacobian minors are units. The section has one orbit with residue field of degree 58; PARI verifies that 3191 has discriminant valuation exactly two. This example requires keeping both residue pairs. From the pinned environment run `lake env lean ../../conic-exclusion/CriticalInterpolation.lean` and `gp -fq -s 120M ../../conic-exclusion/check_critical_interpolation.gp`.
+
+The [exact local discriminant on an arbitrary rational line](../line-irreducibility/line-ramification.md) treats simultaneous residues, including several different valuations above one prime. A [separate bound for actual tangencies](torus-contacts.md) limits repeated torus intersections of large residue degree for moving auxiliary curves and excludes certain simple factors unconditionally.
