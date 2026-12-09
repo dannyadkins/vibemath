@@ -6,7 +6,7 @@ Let $p\ge 5$ be prime, and use the affine chart $x^p+y^p=1$ with $xy\ne0$. A poi
 
 At $p=29$ the minimum bitangent degree is 29 and the minimum contact degree is 58. A bitangent of least degree is defined over $\mathbb Q(\sqrt[29]{2})$. The original Fermat curve already has a non-torsion point of degree 24. Its unrestricted minimum remains open. The proof below also shows that the unrestricted minimum is exactly the smooth non-torsion minimum on the dual curve.
 
-**Full spectrum.** For $p\ge11$, run through divisors $h\ge4$ of $p-1$. Write $f=\varphi(h)$ and $\psi(h)=h\prod_{q\mid h}(1+1/q)$, the product over primes. Each divisor contributes exactly the following closed non-torsion bitangents, with counts added when degrees coincide.
+**Full bitangent spectrum.** For every prime $p\ge5$, run through divisors $h\ge4$ of $p-1$. Write $f=\varphi(h)$ and $\psi(h)=h\prod_{q\mid h}(1+1/q)$, the product over primes. Each divisor contributes exactly the following closed non-torsion bitangents, with counts added when degrees coincide.
 
 | Degree of the bitangent | Number contributed by $h$ |
 |---:|---:|
@@ -14,7 +14,7 @@ At $p=29$ the minimum bitangent degree is 29 and the minimum contact degree is 5
 | $p(p-1)f/2$ | $3$ |
 | $p^2 f/2$ | $\psi(h)-6$ |
 
-Doubling each degree with the same multiplicity gives the corresponding closed contact points. The identical formula counts the torus nodes on **every** coprime power image $C_{p,m}$ below when $h$ runs over the divisors of $m$. For $3\mid m$ there are additional torsion nodes, one of degree one and $p+1$ of degree $p-1$.
+Doubling each degree with the same multiplicity gives the corresponding closed contact points. For $p\ge11$ the identical formula counts the torus nodes on **every** coprime power image $C_{p,m}$ below when $h$ runs over the divisors of $m$. For $3\mid m$ there are additional torsion nodes, one of degree one and $p+1$ of degree $p-1$.
 
 ## Translations by roots of unity
 
@@ -35,6 +35,33 @@ $$
                  \mathbb Q(x^m,y^m)=\mathbb Q(x,y).
 $$
 Indeed over $\mathbb Q(u)$ the norm argument descends both roots, and $L$ cannot contain a nontrivial $p$th root of unity in this degree. Thus $L=\mathbb Q(u)$. Any embedding fixing $x^m,y^m$ multiplies $x,y$ by roots of unity, hence fixes $u$ by the restriction just proved. If $\gcd(m,p)=1$, the same restriction shows that the entire geometric power-map fiber of a non-torsion point of degree prime to $p$ consists of that point alone.
+
+More generally, for any non-torsion point with $p\nmid[L:\mathbb Q]$, put $K=\mathbb Q(u)$. For every positive $m$ the exact powered-coordinate field is
+$$
+ \mathbb Q(x^m,y^m)=
+ \begin{cases}L,&p\nmid m,\\ K,&p\mid m.\end{cases}
+$$
+An embedding fixing the two powers extends to an embedding of $L$; the translation restriction forces it to fix $u$. If $p\nmid m$, Bézout recovers each original coordinate from its $m$th and $p$th powers. If $p\mid m$, both powers already belong to $K$. Norm descent gives $p$th roots $x_0,y_0$ of $u,v$ in $K$. Thus $L$ equals either $K$ or $K(\mu_p)$, with the second field forced whenever $x$ or $y$ differs from its root in $K$ by a $p$th root of unity outside $K$.
+
+In particular if a Galois orbit of degree $d<p-1$ is proposed for the minimum, **all** of its translates by roots of unity that stay on the Fermat curve are accounted for. The original orbit supplies one degree-$d$ point. Each other closed translate has field isomorphic to $K(\mu_p)$ and degree $dg$, where $g=[K(\mu_p):K]$ and $K=\mathbb Q(x,y)$. There are exactly $(p^2-1)/g$ such closed points. To count, fix $(u,v)$ over $K$. The original lifts lie in $K$, and the Galois group acts on the two exponents of their $p$th-root-of-unity translations by a scalar subgroup of order $g$. It acts freely on every nonzero vector. Conjugating the base point accounts for the factor $d$ in each absolute degree. All these other fields contain $\mu_p$, so only the original closed point in its class has degree below $p-1$.
+
+The translation restriction extends to moving diagonal equations $a x^p+b y^p=c$ with nonzero rational coefficients. A sufficient explicit condition is
+$$
+             p>\frac{8(\log 2+\max(h(c/a),h(c/b)))}{\log(27/4)}.
+$$
+Indeed take $u=ax^p/c$ and $v=by^p/c$ in the rotation argument. At a collision outside the $p$th-root translations we still have $M=\mathbb Q(u)$ and $h(u),h(v)\le\log2$. Coprime-degree norm descent would give roots $x_0,y_0\in M$ of $(c/a)u,(c/b)v$. The rational scalars preserve the root-of-unity property of their conjugate ratios. The displayed inequality forces both root heights below the gap, hence both original coordinates are torsion. This proves the same field-preservation and translate count for low-degree non-torsion points on all such diagonal curves. For coprime coordinate power maps, every non-torsion collision then has normalization-point degree divisible by $p$. This conclusion is independent of the supplied height conjectures.
+
+### How many translates of a point on the distinguished line?
+
+For every closed non-torsion point of $x+y=1$ let $K$ be its residue field and $d$ its degree. Then
+$$
+ [K\cap\mathbb Q(\mu_p):\mathbb Q]\le2.
+$$
+In fact the sum of the degrees of **all** such points with nontrivial intersection is $O(p^{2/3})$, unconditionally. For the others $g=p-1$, so each supplies exactly $p+1$ further closed translates of degree $(p-1)d$. In particular this count applies to any orbit with degree bounded below by a fixed positive proportion of $p$ for all sufficiently large exponents.
+
+To prove the estimate put $G=(T^p+(1-T)^p-1)/p\in\mathbb Z[T]$. It is monic of degree $p-1$. Its reduction is the negative of the finite logarithm $\sum_{j=1}^{p-1}T^j/j$ over $\mathbb F_p$. The reduction of its derivative is $T^{p-1}-(1-T)^{p-1}$; its roots are exactly $a\in\mathbb F_p\setminus\{0,1\}$. They are simple since $G''(a)=-1/(a(1-a))$ in that field. Thus all multiple residue roots of $G$ are double and rational. A simple residue factor gives an unramified field by Hensel, and a double rational residue root supplies a local factor of degree at most two by Hensel factorization. Consequently every ramification index of $K$ at $p$ is at most two. The whole cyclotomic field is totally ramified at $p$, as is any of its subfields. A nontrivial intersection forces every prime of $K$ above $p$ to ramify. In particular its defining irreducible factor of $G$ has reduction supported entirely on the double rational roots. The total degree of all such factors is at most twice the number of rational zeros of the finite logarithm. Mit'kin and Heath-Brown's bound for that number is $O(p^{2/3})$. [Heath-Brown, Lemma 4](https://ora.ox.ac.uk/objects/uuid%3A455db511-6d3c-433c-b391-7b7dc22b723c/files/m73afbaf3523093bee3f76580d0c32d24)
+
+At $p=29$ the irreducible residual degree-24 polynomial reduces to three distinct irreducible octics at 29. Its field is unramified there, so $g=28$. Exactly **thirty** other closed non-torsion translates of this point occur, all of degree **672**. Thus translating the known degree-24 orbit by arbitrary roots of unity produces no other low-degree candidate. The [PARI/GP certificate](check_deck_orbits.gp) also checks the derivative and finite-logarithm identities through exponent 251.
 
 ## The node and its two branches
 
@@ -95,5 +122,7 @@ All conjugates of $r$ have real part at most $-1/2$. A primitive conjugate with 
 Write $A=\zeta_h^i$, $B=\zeta_h^j$. The three coordinate moduli are proportional to the lengths of the chords with indices $i,j,i-j$. Two chord lengths agree exactly when their indices agree up to sign. Conversely equal moduli for a coordinate ratio imply it is torsion: its quotient with its conjugate is torsion and its conjugate is its inverse. For $h\ge4$ the three possibilities are therefore $j=-i$, $i=2j$ or $j=2i$ modulo $h$. In each case one index generates $\mathbb Z/h$, so it gives exactly one phase orbit. The three are disjoint because an overlap forces $h\mid3$ or a prohibited zero index.
 
 There are $h^2\prod_{q\mid h}(1-q^{-2})$ ordered pairs generating $\mathbb Z/h$ by inclusion-exclusion. Remove the three disjoint sets $i=0$, $j=0$, $i=j$ of size $\varphi(h)$, then divide by the free action of $(\mathbb Z/h)^\times$. This leaves $\psi(h)-3$ orbits. Exactly three have rank one and the remaining $\psi(h)-6$ have rank two. Substituting into the Kummer table proves the full spectrum.
+
+For the two smaller bitangent cases $m=p-1$, the same full spectrum follows directly. At five the only conductor is four, and its three phase orbits are the permutations of the rank-one example. At seven the allowed conductors are three and six. The order-three orbit has rank zero. The three rank-one examples at conductor six have a single non-torsion generator which is not a seventh power by the height gap, and the six other orbits have the independent norm valuations at two and three computed above. Thus no short-vector estimate is needed at either exponent. A smooth cubic or conic admits no bitangent at two distinct points by the intersection degree.
 
 At 29 the exhaustive list of pairs (bitangent degree, number of closed points) is $(29,3),(87,6),(174,3),(812,3),(2436,6),(2523,20),(4872,3),(5046,42)$. There are 86 closed points and 295191 geometric torus nodes. The [PARI/GP certificate](bitangent_degrees.gp) treats all prime exponents from 5 through 61, checking the geometric sum against $p^2(p-2)(p-3)/2$. The classes are tested by reduction at split primes. A surviving one-dimensional relation is verified in the cyclotomic field. Run `gp -fq -s 120M bitangent_degrees.gp` in this directory. The [Lean identities](PowerImage.lean) verify the two-distance bound, reconstruction from rotations and descent of powers. The field and orbit classification is a manuscript proof.
