@@ -2,7 +2,7 @@
 
 The manuscript assumes the two all-fields inequalities in the supplied relative abc statement. Its starting discriminant bound uses the companion [asymptotic minimum](../asymptotic/fermat-asymptotic.pdf) and [line-irreducibility](../line-irreducibility/fermat-lines.pdf) arguments. The [finite-threshold proof](finite-threshold.md) gives the conditional formula for every prime $p\ge2^{2^{393226}}$. It includes an exact local ramification criterion, a finite discriminant comparison, and an explicit reduction to curves of degree at most four. Values at the other primes remain to be classified.
 
-The new argument uses two reductions. The first transfers divisibility at a root-of-unity slice to a critical point of the Fermat power sum on the conic. The second forces tame quadratic ramification in a field of definition of a Fermat point. The specialization estimate in the manuscript controls the heights needed by the two abc applications.
+The original argument transfers divisibility at a root-of-unity slice to a critical point of the Fermat power sum and then forces tame quadratic ramification in a field of definition of a Fermat point. The [critical-height theorem](critical-height.md) now supplies the first height estimate unconditionally. The [revised threshold](critical-cutoff.md) uses the resulting stronger discriminant bound and gives $2^{2^{327690}}$ under the two supplied inequalities.
 
 From this directory, the example calculations run with Python and SymPy.
 

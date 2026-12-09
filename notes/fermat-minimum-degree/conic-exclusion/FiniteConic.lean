@@ -130,7 +130,16 @@ theorem coarse_lower {n m D : ℝ}
 
 theorem sample_prime : Nat.Prime 100003 := by norm_num
 
+/-- The unconditional critical-height estimate leaves only the simple-valuation
+coefficient 3/5 from the radical slope 5/4. Here t=(p-1)/p. -/
+theorem critical_height_lower {t D : ℝ} (ht : (999999/1000000 : ℝ) ≤ t)
+    (hD : (3/5)*t*(t-1/1000000)-2/1000000 ≤ D) : 59/100 < D := by
+  have hs := mul_nonneg (sub_nonneg.mpr ht)
+    (show 0 ≤ t + 999998/1000000 by linarith)
+  nlinarith
+
 #print axioms budget_upper
 #print axioms coarse_lower
 #print axioms sample_prime
+#print axioms critical_height_lower
 end FiniteFermatConic

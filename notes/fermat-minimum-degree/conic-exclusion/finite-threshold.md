@@ -1,5 +1,7 @@
 # An explicit exceptional range for low-degree Fermat points
 
+The [critical-height proof](critical-cutoff.md) improves the cutoff in this argument to $2^{2^{327690}}$ using the same two supplied hypotheses.
+
 Assume the two all-fields bounds in Alpöge's supplied relative $abc$ statement. The following proof draft gives a single explicit $P_*$ such that for every prime $p\ge P_*$, all closed points of degree at most $p-2$ on $X^p+Y^p+Z^p=0$ lie on $X+Y+Z=0$, and the non-torsion part of that line section is one simple closed point. Consequently the least non-torsion degree is $p-5$ for $p\equiv5\pmod6$ and $p-7$ for $p\equiv1\pmod6$. One may use the integer cutoff $2^{2^{393226}}$. The finite range $11\le p<P_*$ still requires an argument. This bound is much too large for enumeration. The global proof awaits independent review.
 
 The new cutoff improves the original $2^{2^{655370}}$. It uses a single fixed radical slope $6/5$ and a single fixed discriminant slope $2.0001$. Use the slope-one constants at $t=4$ and slope-two constants at $t=9999$. With natural logarithms, define

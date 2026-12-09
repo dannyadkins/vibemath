@@ -69,6 +69,8 @@ The full conjecture still asks for every prime. A uniform exclusion of the remai
 
 ## Consequence for the whole Fermat curve
 
+The [critical-height theorem](../conic-exclusion/critical-height.md) gives a second proof of the critical-height step below using no $abc$ input at the horizontal slices. At fixed radical slope $1+\epsilon$ it improves the lower discriminant coefficient to $(1-\epsilon)/(1+\epsilon)$.
+
 **Conditional theorem, proof draft.** Assume the all-fields radical-slope-one assertion with its degree errors, allowing the coefficient of the log root discriminant to be any finite $B_\epsilon$ at each fixed slope. For every sufficiently large prime $p$, all closed points on $F_p$ of degree at most $p-2$ lie on the distinguished line. The minimum non-torsion degree is $p-5$ for $p\equiv5\bmod6$ and $p-7$ for $p\equiv1\bmod6$. The proof here uses the bounded-degree critical-point and determinant estimates from the companion manuscripts. It supplies an asymptotic conclusion under a weaker hypothesis than the [explicit-cutoff argument](../conic-exclusion/finite-threshold.md).
 
 First fix just one radical slope $s$ and its coefficient $B>0$. For a non-torsion point with $d=[\mathbb Q(x,y):\mathbb Q]\le ap$ for fixed $a$, the Fermat equation gives
