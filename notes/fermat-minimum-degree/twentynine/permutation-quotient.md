@@ -6,7 +6,9 @@ $$
 $$
 In particular, for $p\ne31$ the number of rational points on $Y_p$ is at most $6+g+\lfloor g/3\rfloor$. For $p=31$ it is at most $8+g+\lfloor g/5\rfloor$. These bounds use published descent and Chabauty theorems, independently of the uniform $abc$ and class-number hypotheses in the other drafts. They count the rational unordered triples. Covering all sextic points on $F_p$ also requires proving the orbit condition in Tzermias's Question 1.1 for that exponent. [Tzermias](https://www.impan.pl/shop/en/publication/transaction/download/product/83103)
 
-At $p=29$ we obtain $\#Y_{29}(\mathbb Q)\le65$. Combined with the [degree-six descent](README.md) under its odd class-number assumption, **at most 63 closed points of degree six** can occur on the Fermat curve. This is a cardinality bound. Identifying which rational points occur remains an arithmetic problem.
+A [calculation using the cyclic quotients separately](block-counts.md) improves the bound at 29 to 12 rational quotient points and, under the odd class-number assumption, ten sextic closed points. It also covers 31, 41, 43, 47 and 53.
+
+Using the aggregate rank alone at $p=29$ we obtain $\#Y_{29}(\mathbb Q)\le65$. Combined with the [degree-six descent](README.md) under its odd class-number assumption, **at most 63 closed points of degree six** can occur on the Fermat curve. This is a cardinality bound. Identifying which rational points occur remains an arithmetic problem.
 
 ## The quotient and its differentials
 

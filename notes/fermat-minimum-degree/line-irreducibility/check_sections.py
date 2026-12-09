@@ -1,0 +1,109 @@
+"""Replay the rational-line extension of the symmetric-power sieve, one exponent per run."""
+
+import argparse
+from itertools import product
+import json
+from pathlib import Path
+import sys
+
+from flint import fmpz_poly, nmod_poly
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "twentynine"))
+import selmer_sieve as sieve
+from unit_sieve import hilbert_projection
+
+
+def residue_section(prime, line):
+    """Frobenius orbits on the line section over F_2, with multiplicities."""
+    pivot = line.index(1)
+    a, b = [i for i in range(3) if i != pivot]
+    t = nmod_poly([0, 1], 2)
+    equation = t**prime + 1 + (line[a] * t + line[b]) ** prime
+    places = []
+    factors = equation.factor()[1]
+    assert sum(h.degree() * m for h, m in factors) == equation.degree()
+    if equation.degree() < prime:
+        coords = [0] * 3
+        coords[a], coords[pivot] = 1, line[a]
+        places.append(((1, tuple(coords)), prime - equation.degree()))
+    for h, multiplicity in factors:
+        n = h.degree()
+        if n > prime // 2:
+            continue
+        field = sieve.field(n)
+
+        def evaluate(u):
+            value = 0
+            for coefficient in reversed(h.coeffs()):
+                value = field.product(value, u) ^ int(coefficient)
+            return value
+
+        x = next(u for u in range(1 << n) if evaluate(u) == 0)
+        coords = [0] * 3
+        coords[a], coords[b], coords[pivot] = x, 1, (line[a] * x) ^ line[b]
+        inverse = field.power(next(z for z in reversed(coords) if z), -1)
+        coords = tuple(field.product(z, inverse) for z in coords)
+        orbit = {tuple(field.power(z, 2**i) for z in coords) for i in range(n)}
+        assert len(orbit) == n
+        places.append(((n, min(orbit)), multiplicity))
+    assert len({pt for pt, m in places}) == len(places)
+    return sorted(places)
+
+
+def distinguished_section(prime):
+    t = fmpz_poly([0, 1])
+    power = 2 if prime % 6 == 1 else 1
+    known = prime * t * (t - 1) * (t * t - t + 1) ** power
+    residual, rem = divmod(t**prime + (1 - t) ** prime - 1, known)
+    assert rem == 0 and residual.degree() == prime - 3 - 2 * power
+    factors = residual.factor()[1]
+    assert len(factors) == 1 and factors[0][1] == 1
+    return residual.degree()
+
+
+def verify(prime):
+    if not __debug__:
+        raise RuntimeError("Run with assertions enabled.")
+    print(
+        "Distinguished line residual degree", distinguished_section(prime), flush=True
+    )
+    if prime not in (31, 37, 53):
+        return
+    sieve.P = prime
+    sieve.G = prime // 2
+    direction = sieve.selmer_line() if prime == 31 else None
+    if prime == 31:
+        assert direction == 30766
+        project = None
+    else:
+        units = json.loads((sieve.HERE / "virtual_units.json").read_text())
+        project = hilbert_projection(prime, units[str(prime)])
+    first = 14 if prime == 31 else 16
+    t = fmpz_poly([0, 1])
+    for line in ((1, 0, 0), (1, 1, 0), (1, 1, 1)):
+        section = residue_section(prime, line)
+        counts = fmpz_poly([1])
+        for (n, pt), m in section:
+            counts *= sum(t ** (n * j) for j in range(m + 1))
+        print("Reduced line", line, flush=True)
+        # Ignore factors of degree larger than g and excess multiplicities.
+        choices = [range(min(m, sieve.G // n) + 1) for (n, pt), m in section]
+        disks = {d: [] for d in range(first, sieve.G + 1)}
+        for mult in product(*choices):
+            d = sum(j * pt[0] for j, (pt, _) in zip(mult, section))
+            if d in disks:
+                disks[d].append(
+                    tuple((pt, j) for j, (pt, _) in zip(mult, section) if j)
+                )
+        for d, residues in disks.items():
+            assert len(residues) == len(set(residues))
+            assert not sieve.classify_disks(
+                d, residues, int(counts[d]), direction, project=project
+            )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("prime", type=int, choices=(11, 13, 17, 19, 23, 29, 31, 37, 53))
+    verify(parser.parse_args().prime)

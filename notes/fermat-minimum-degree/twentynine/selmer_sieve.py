@@ -476,14 +476,18 @@ def quotient_test(D, W):
 
 
 def check(d, W=None, *, project=None):
-    """Classify disks with either one allowed line or explicit annihilators."""
+    return classify_disks(d, divisors(d), effective_count(d), W, project=project)
+
+
+def classify_disks(d, residues, expected_count, W=None, *, project=None):
+    """Classify the supplied degree-d disks and check their count."""
     if project is None:
         assert W is not None
         project = int
     planes = [] if W is None else [W << (G * k) for k in range(3)]
     counts = Counter()
     survivors = []
-    for D in divisors(d):
+    for D in residues:
         unusual = [(pt, m) for pt, m in D if pt[0] > 2]
         target = 0
         for pt, m in unusual:
@@ -527,7 +531,7 @@ def check(d, W=None, *, project=None):
                 continue
         survivors.append(D)
     counts["unresolved"] = len(survivors)
-    assert sum(counts.values()) == effective_count(d)
+    assert sum(counts.values()) == expected_count
     print(d, dict(counts), flush=True)
     return survivors
 
