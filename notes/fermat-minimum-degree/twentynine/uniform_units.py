@@ -78,11 +78,12 @@ def ranks(p):
 
 def audit(p):
     """Independently check the symbols by reciprocity and the ranks by local jets."""
-    from flint import fmpz_poly
-    import selmer_sieve as sieve
-    from unit_sieve import hilbert_projection
     from contextlib import redirect_stdout
     from io import StringIO
+
+    import selmer_sieve as sieve
+    from flint import fmpz_poly
+    from unit_sieve import hilbert_projection
 
     sieve.P = p
     sieve.G = g = p // 2
@@ -126,6 +127,15 @@ def audit(p):
     for j in range(1, g + 1):
         vector = (1 << (j - 1)) ^ ((1 << (2 * j - 1)) if 2 * j <= g else 0)
         assert project(vector) == expected_digit(j), (p, j)
+    for divisor in sieve.divisors(2):
+        columns = [
+            project(column)
+            for point, multiplicity in divisor
+            for column in sieve.columns(point, multiplicity, True)
+        ]
+        torus = any(point[0] == 2 for point, _ in divisor)
+        expected_rank = 0 if torus and p % 120 in (1, 49) else 2
+        assert len(sieve.basis(columns)) == expected_rank, (p, divisor)
     with redirect_stdout(StringIO()):
         survivors = sieve.check(2, project=project)
     types = [

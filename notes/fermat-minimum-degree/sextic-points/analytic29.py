@@ -78,6 +78,20 @@ def check():
     for r, trace in quadratic_counts(173):
         assert trace == -28 * 173
         add(173, 173**2, r, trace)
+    # Shu's conductor criterion uses the Fermat quotient of this rational unit.
+    for r, expected in ((2, 15), (3, 8), (4, 6), (8, 15)):
+        t = 28 - r
+        unit = pow(r, r, 29**2) * pow(t - 29, t, 29**2)
+        assert pow(unit, 28, 29**2) == 1 + 29 * expected
+    for r, bins in split_counts(59):
+        # Conjugates of j + conjugate(j) agree exactly when the coefficient
+        # vectors differ by a multiple of the all-ones cyclotomic relation.
+        coeffs = [-bins[i] - bins[-i] for i in range(29)]
+        traces = {
+            tuple(coeffs[a * j % 29] - coeffs[0] for j in range(1, 29))
+            for a in range(1, 29)
+        }
+        assert len(traces) == 14, r
     common = (
         29 * arb(29).log()
         - 28 * ((2 * arb.pi()).log() + arb.const_euler())
