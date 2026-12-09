@@ -1,0 +1,107 @@
+# A dominant factor on the Fermat line
+
+For a prime $p\ge11$, let $R_p$ be the monic polynomial obtained from
+$$
+P_p(X)=\frac{X^p+(1-X)^p-1}{p}
+$$
+by removing $X(X-1)$ and $(X^2-X+1)^b$, with $b=1$ for $p\equiv5\bmod6$ and $b=2$ for $p\equiv1\bmod6$. Its degree is $p-5$ or $p-7$. Divisibility of the intermediate binomial coefficients by $p$ gives integrality. Differentiation gives the stated multiplicities and shows that all other roots are simple. Indeed at a multiple root $x$, the ratio $\zeta=x/(1-x)$ satisfies $\zeta^{p-1}=1$ and $(1+\zeta)^{p-1}=1$. Thus both $\zeta$ and $1+\zeta$ have modulus one, which forces $\zeta$ to be a primitive cube root. The irreducibility of this residual polynomial over $\mathbb Q$ at every prime in this range is Mirimanoff's question. [Nanninga, §1](https://doi.org/10.1017/S1446788712000195)
+
+**Conditional theorem, proof draft.** Write $d_*(p)$ for the largest degree of a rational irreducible factor of $R_p$.
+
+1. Assume the supplied radical-slope-one bounds just for the values $(1+\zeta)^{p-1}$ in $\mathbb Q(\mu_{p-1})$, omitting values zero and one. Then $d_*(p)/p\longrightarrow1$.
+2. In addition assume a fixed bound $h(u)\le B\Delta_K+C(1+\log[K:\mathbb Q])^E$, with $B>0$, whenever $u,1-u$ are global units in a number field $K$. Then $R_p$ is irreducible for every sufficiently large prime. This unit bound need only hold at $u=x^p$ and $(1-x)^p$ for roots $x$ of $R_p$ in $K=\mathbb Q(x)$.
+
+Both hypotheses follow from the supplied slope-one statement by restriction. In the second one the radical is zero. This gives an eventual form of Mirimanoff's conjecture using a single part of the supplied relative $abc$ input. The threshold remains asymptotic in this argument. The deductions below do not require the classification of points away from the line. [Supplied formulation and two-slope argument](../line-irreducibility/fermat-lines.pdf)
+
+## An upper bound that detects an unbalanced factorization
+
+Use logarithmic absolute heights, write $\eta(x)=h([1:x:1-x])$, and put
+$$
+A=m(X+Y-1)=\frac1{2\pi}\int_0^{2\pi}\log^+|1-e^{i\theta}|\,d\theta>0.
+$$
+The equality is Jensen's formula in $Y$. A root $x$ of a monic factor $f$ of $R_p$ and $1-x$ are algebraic integers. The Fermat equation gives $\eta(x)\le h(x)+(\log2)/p$. On the unit circle $|P_p(X)|\le(3/p)\max(1,|1-X|)^p$. Jensen's formula for the monic factors, with $d_i=\deg f_i$ and one root $x_i$ per factor, gives
+$$
+\sum_i d_i\eta(x_i)\le pA+\log 6.
+$$
+
+Here is a direct determinant estimate, including the term needed to detect a small complementary factor. For a degree-$d$ monic factor $f$ evaluate the $N=d(d+1)/2$ monomials $X^aY^b$ of degree at most $d-1$ at $(x,1-x)$ under all $d$ embeddings. The integral relations are exactly the $N-d$ monomial multiples of $X+Y-1$ through this degree. Substitution $Y=1-X$ identifies the quotient with the free lattice on $1,X,\ldots,X^{d-1}$, since the minimal polynomial of $x$ has degree $d$. Completing the relations by those monomials is therefore unimodular. The corresponding $d$-row minor is the Vandermonde on the conjugates, whose squared absolute determinant is $|\operatorname{disc} f|$.
+
+The covolume of the relation lattice is at least $\exp((N-d)A)$. In lexicographic order each Gram–Schmidt residual is $(X+Y-1)Q$ with leading coefficient one in $Q$. Iterated Jensen gives $m(Q)\ge0$ for a polynomial with lex-leading coefficient one. Parseval and Jensen bound the coefficient Euclidean norm below by the exponential of the logarithmic Mahler measure. If $V$ is the full evaluation matrix, the Gram determinant $\det(VV^*)$ is $|\operatorname{disc} f|$ times the squared relation covolume, by the unimodular completion. Each row has squared norm at most $N\max(1,|x|,|1-x|)^{2(d-1)}$. Hadamard gives the finite inequality
+$$
+\log|\operatorname{disc} f|
+\le 2d(d-1)\eta(x)-d(d-1)A+d\log N.
+$$
+This proof also covers $d=1$ with an empty relation lattice. [Gram determinant identity in Lean](../conic-exclusion/EmbeddingGram.lean)
+
+Put $\mathcal D=\sum_i\log|\operatorname{disc} f_i|$. Using $d_i\le d_*$ in the positive height terms, keeping the largest term of $\sum_i d_i^2$, and using $\sum_i d_i\le p$, we get
+$$
+\frac{\mathcal D}{p^2A}\le 1-\left(1-\frac{d_*}{p}\right)^2
+       +O\!\left(\frac{\log p}{p}\right).
+$$
+The constant is absolute. In particular this upper bound applies to a factorization with any number of factors of very different sizes. [Finite inequality in Lean](DominantFactor.lean)
+
+## A lower bound from cyclotomic critical values
+
+Set $n=p-1$ and $K=\mathbb Q(\mu_n)$. Discard the rational primes dividing $6pn$. For $\zeta\in\mu_n$ let $J_\zeta$ count the remaining places with valuation exactly one on $w-1$, where $w=(1+\zeta)^n$, using weight $\log N\mathfrak q/[K:\mathbb Q]$. Set $J_\zeta=0$ if $w=0,1$. Then $\mathcal D\ge\sum_\zeta J_\zeta$. Indeed the critical argument $x_0=\zeta/(1+\zeta)$ has Fermat value $x_0^p+(1-x_0)^p-1=w^{-1}-1$. At a counted place $x_0$ is integral and the derivative has a simple zero modulo the residue characteristic, as $x/(1-x)$ is a local parameter and $q\nmid pn$. The section has order two modulo $q$ and constant coefficient of valuation one at $x_0$. Its two nearby roots belong to one Eisenstein quadratic over the unramified disk base, hence to the same global factor, and contribute one to the valuation of its polynomial discriminant. Distinct $\zeta$ give distinct reductions since $q\nmid n$ and the coordinate map is injective. Removed torsion factors have roots unramified at these primes. Monicity makes every other difference of roots integral. Summing over the primes of the cyclotomic field with the indicated weights counts these geometric pairs once. [Detailed local argument](../line-irreducibility/fermat-lines.pdf)
+
+At any fixed slope $1+\epsilon$ furnished by the input, let $B_\epsilon,C_\epsilon,E_\epsilon$ be its constants. The cyclotomic field has degree at most $n$ and log root discriminant at most $\log n$. The support of $1+\zeta$ has normalized weight at most $2\log2$ when it is nonzero, and the discarded rational primes have weight $O(\log p)$. The radical bound applied to $w$ shows that the good weight $R$ of positive valuations of $w-1$ is at least $h(w)/(1+\epsilon)-O_\epsilon((1+\log p)^{\max(1,E_\epsilon)})$. The multiplicity-weighted total is at most $h(w)+\log 2$ by the product formula. Counting single valuations by twice $R$ minus this total gives
+$$
+J_\zeta\ \ge\ \left(\frac{2}{1+\epsilon}-1\right)n h(1+\zeta)
+                -O_\epsilon((1+\log p)^{\max(1,E_\epsilon)}).
+$$
+For $1+\zeta=0$ use $h(0)=0$; for $w=1$ the height is also zero. Galois permutes $\mu_n$, so $\sum_\zeta h(1+\zeta)$ is the sum of $\log^+|1+\zeta|$ on that set. Dividing by $n$ gives a Riemann sum tending to $A$. Consequently
+$$
+\liminf_{p\to\infty}\frac{\mathcal D}{p^2 A}\ \ge\ \frac{2}{1+\epsilon}-1.
+$$
+Together with the upper bound this gives $\limsup (1-d_*/p)\le\sqrt{2\epsilon/(1+\epsilon)}$ at each supplied slope. Sending $\epsilon$ to zero *after* taking the prime limit proves the first assertion. For example, even the single slope $101/100$ gives $\liminf d_*/p\ge1-\sqrt{2/101}$ with only these cyclotomic inputs.
+
+## Excluding a complementary factor
+
+Every residual root $x$ and its complement $1-x$ are units. Indeed $P_p'(0)=-1$, $P_p'(1)=1$, and the removed quadratic evaluates to one at both endpoints, so $|R_p(0)|=|R_p(1)|=1$. Zagier's height gap gives $h(x)+h(1-x)\ge c>0$ at every residual root. Choose $z$ from $x,1-x$ with $h(z)\ge c/2$. Both generate the same field $L$ of degree $d$. The field discriminant divides that of the monic minimal polynomial. Applying Hadamard to $1,z,\ldots,z^{d-1}$ gives
+$$
+\Delta_L=\frac{\log|\operatorname{Disc}L|}{d}\le2(d-1)h(z)+\log d .
+$$
+Apply the fixed unit bound to $z^p$, using $1-z^p=(1-z)^p$. Uniformly over all residual factors, since $d\le p$, we obtain $p\le2B(d-1)+O((1+\log p)^{\max(1,E)})$. In particular $\liminf d/p\ge1/(2B)$ along every sequence of factors with $p\to\infty$. A complementary factor to $d_*(p)=p-o(p)$ would have degree $o(p)$, a contradiction. This proves eventual irreducibility. [Zagier's uniform height bound, Theorem 1](https://people.mpim-bonn.mpg.de/zagier/files/doi/10.2307/2152970/fulltext.pdf)
+
+The full conjecture still asks for every prime. A uniform exclusion of the remaining exponents, or a factor at a specific exception, would go beyond this asymptotic argument. The determinant budget and its algebraic identity have separate Lean checks. The height inequalities, the critical-point sum and their application to $R_p$ in this proof are manuscript arguments.
+
+## Consequence for the whole Fermat curve
+
+**Conditional theorem, proof draft.** Assume the all-fields radical-slope-one assertion with its degree errors, allowing the coefficient of the log root discriminant to be any finite $B_\epsilon$ at each fixed slope. For every sufficiently large prime $p$, all closed points on $F_p$ of degree at most $p-2$ lie on the distinguished line. The minimum non-torsion degree is $p-5$ for $p\equiv5\bmod6$ and $p-7$ for $p\equiv1\bmod6$. The proof here uses the bounded-degree critical-point and determinant estimates from the companion manuscripts. It supplies an asymptotic conclusion under a weaker hypothesis than the [explicit-cutoff argument](../conic-exclusion/finite-threshold.md).
+
+First fix just one radical slope $s$ and its coefficient $B>0$. For a non-torsion point with $d=[\mathbb Q(x,y):\mathbb Q]\le ap$ for fixed $a$, the Fermat equation gives
+$$
+p\eta\le B\Delta+4s\eta+O((1+\log d)^E),\qquad \eta=h([1:x:y]).
+$$
+For multiplicatively independent coordinates the Amoroso–Viada lower bound is $\eta\gg d^{-1/2}(\log(3d))^{-18}$, so the polylogarithmic errors divided by $\eta$ are uniformly $o(p)$. If monomials of degree at most $J$ span the point field, the embedding determinant gives $\Delta\le2J\eta+\log d$. Taking $J=d-1$ proves $d\ge\kappa p$ for all sufficiently large $p$ with a fixed $\kappa>0$ (one may take $\min(1/2,1/(4B))$). For dependent coordinates use $p\mid d$. If the point has $d<p$, it is independent. For its minimal rational plane equation of degree $e$, the complete-intersection argument gives $e=O(\sqrt d)$ and $J\le d/e+2e$. Thus $p\le 2B d/e+o(p)$, which bounds $e$ by a constant independent of the point and $p$. Both determinant bounds and the multiplicative-dependence argument apply without either $abc$ hypothesis. [Degree reductions](../degree-reductions.pdf) · [Monomial spans](../conic-exclusion/finite-threshold.md#reduction-to-degree-at-most-four) · [Amoroso–Viada](https://doi.org/10.4171/CMH/256)
+
+Suppose there were off-line points of degree $d\le p-2$ for arbitrarily large $p$. Discard the known cusps and standard torsion points, and pass to a subsequence with fixed minimal equation degree $e$. Write $F$ for the varying primitive equation and $m=m(F(X,Y,1))$. Arithmetic Bézout gives $pm+e\log3\ge d\eta\gg \sqrt p/(\log p)^{18}$ at the chosen point, so $m>0$. For fixed $e$ all positive such $m$ are bounded away from zero by the coefficient–Mahler bound and finiteness of bounded integer coefficient vectors. If a component of $F$ is a line through a coordinate vertex, all its conjugates pass through that vertex. A coordinate then has degree at most $e$ after permutation and scaling. As $d<p$, the remaining prime-exponent binomial is reducible and has a root in the smaller field. This gives a non-torsion point of degree at most $e$, contrary to the coarse lower bound. We may therefore use the bounded-degree critical-point estimates.
+
+Index the non-torsion orbits by $i$, repeating an orbit according to intersection multiplicity. Put $d_*=\max_i d_i$, $\eta_i=h(P_i)$, and let $\mathcal D$ sum log field discriminants over the **distinct** such orbits. The determinant bound and height budget give
+$$
+\begin{aligned}
+\mathcal D
+ &\le \frac{2}{e}\sum_i d_i(d_i\eta_i)-
+             \frac{m}{e^2}\sum_i d_i^2+O_e(p(1+m+\log p)),\\
+\sum_i d_i\eta_i&\le pm+e\log3,\qquad \sum_i d_i\le ep .
+\end{aligned}
+$$
+Indeed the determinant errors before summation are $O_e(d_i(\eta_i+m+\log(2d_i)))$, and repeating a discriminant can only increase the upper bound. Each $d_i\le ep$ and the coarse bound applies with $a=e$. The same largest-degree estimate as on the line now gives
+$$
+\frac{\mathcal D}{p^2m}\le
+1-\left(1-\frac{d_*}{ep}\right)^2+o_e(1)
+$$
+uniformly in the coefficients of $F$. [Determinant and arithmetic Bézout bounds](../asymptotic/fermat-asymptotic.pdf)
+
+For clarity, the complementary lower bound approaches one. Apply the two successive reductions of the [bounded-degree proof](../spectrum/fermat-spectrum.pdf) at an arbitrary fixed radical slope $1+\epsilon$. Its first coefficient $9/10$ becomes $1/(1+\epsilon)$ by applying the height bound to $U=(x/y)^{p-1}f_y/f_x$ on each good slice. Its second coefficient $4/5$ becomes $2/(1+\epsilon)-1$ by counting valuation-one places of $x^p+y^p-1$ at the critical lifts. Neither calculation uses a bound on the discriminant coefficient as $\epsilon$ varies. For fixed $e,M,\epsilon$, the critical fields have degree $O_e(p)$ and log root discriminant $O_e(1+m+\log p)$, while the slice fields have degree at most $eM$ and log root discriminant $O_{e,M}(1+m)$. Their errors after normalization are $o(1)$ as $p\to\infty$, apart from the product-formula loss $O_e(1/(Mm))$ from the critical set. The specialization sum divided by $Mm$ is at least $1-O_e(1/M)$, by the fixed-bidegree estimate and removal of $O_e(1)$ fibers of height $O_e(1+m)$. Thus, taking the $p$ limit, then $M$ through primes, gives
+$$
+\liminf\frac{\mathcal D}{p^2m}\ \ge\
+   \frac{1}{1+\epsilon}\left(\frac{2}{1+\epsilon}-1\right).
+$$
+Here $M$ is fixed in each $p$ limit and $\inf m>0$. Sending $\epsilon$ to zero last proves $d_*/(ep)\to1$. The closed-center discriminant contribution is justified in the [local ring and discriminant argument](../conic-exclusion/finite-threshold.md#the-local-ring-of-the-point-itself). [Uniform specialization at fixed bidegree](../conic-exclusion/README.md#curves-of-any-fixed-bidegree)
+
+All remaining multiplicity has total degree $o(p)$, while every non-torsion orbit has degree at least $\kappa p$. Thus the non-torsion part is just its largest orbit with multiplicity one. For $e\ge2$ its degree exceeds $p$, contradicting the original point. For $e=1$ a rational line distinct from the distinguished line carries at most one rational cusp, with contact one unless the line is its tangent and meets only that cusp. A nonrational cusp spans a coordinate line with its conjugates. The standard quadratic torsion pair spans the distinguished line, and any other torus torsion point has degree at least $2(p-1)$. Hence the non-torsion orbit on the putative line has degree at least $p-1$, again a contradiction. On the distinguished line the preceding irreducibility proof gives the claimed minimum. The finite exceptional primes still require separate arguments.
+
+The two limits can also be organized using just two fixed evaluations of the supplied slope-one statement. Once the coarse slope gives $\kappa$ and an upper bound $e_0$ on the minimal equation degree, choose a second $\epsilon$ with $1-(1-\epsilon)/(1+\epsilon)^2<(\kappa/e_0)^2$. A second orbit costs at least this squared degree fraction in the upper bound. Taking $M$ sufficiently large and then $p$ sufficiently large preserves the strict gap. The [finite-set Lean lemma](DominantFactor.lean) checks that a gap smaller than the square of the minimum factor degree leaves exactly one factor.
+
+Run the [PARI verifier](check_critical_discriminant.gp) with `gp -fq check_critical_discriminant.gp`. It computes the cyclotomic valuation product and independently verifies divisibility of the product of the residual factor discriminants at the eight primes from 11 through 37. For example at $p=11$ the contribution is $31^3$, counting three geometric pairs at the same prime. In the pinned environment in `../thirteen/lean`, run `lake env lean ../../mirimanoff/DominantFactor.lean`.
