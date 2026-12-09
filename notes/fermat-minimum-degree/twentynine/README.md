@@ -2,6 +2,8 @@
 
 An [unconditional conic obstruction](../conic-exclusion/conic-degree-gap.md) excludes degrees 11 through 26 on every plane conic with smooth reduction at 29. A degree-six point on such a conic would require the unique reduction $(X+Y+Z)^2=6(XY+YZ+ZX)$. The result also treats pairs of reduced lines whose node is off the distinguished line and which avoid the cusp tangents and the distinguished line as components.
 
+Working on the [Fermat disks themselves](../conic-exclusion/standard-contact.md) also treats singular conic reductions. Under the descent assumption below, a degree-12 point would lie on a unique cubic with one of three explicit reductions, and the least plane-equation degree for a degree-19 point is five.
+
 Assume the class number of $L=\mathbb Q(2^{1/29})$ is odd. Stoll's computation gives class number one under GRH. The argument below uses no uniform $abc$ inequality. It is a computer-assisted proof draft, pending independent review.
 
 **Every rational effective divisor of degree at most fifteen on the exponent-29 Fermat curve is a sum of rational cusps, copies of the quadratic torsion orbit and the pullback of a rational effective divisor of degree at most two on the permutation quotient.** Consequently
