@@ -17,6 +17,8 @@ For the second identity the highest ordinary degree $m$ in $N_p$ can have only $
 
 Now $p(b-c)L_p=d^m$. A prime dividing both $b-c$ and $L_p$ would divide $d$ and hence divide $b$ by the second identity, contradicting primitivity. Thus $b-c,L_p$ are coprime and have the same sign. Every prime dividing $d$ occurs in one of them, including $p$, since $m\ge2$ and its valuation on the right is a multiple of $m$. Group $p$ with its divisible factor; each of the two resulting coprime positive factors is an $m$th power. For $q\mid v$, reduction of $L_p$ modulo $q$ forces $q\mid b$. [Lean coprime-power extraction](SexticPowerDescent.lean) · [Symbolic certificates](check_sextic_powers.gp)
 
+The [modular denominator calculation](integral-modular-fibers.md#an-exact-denominator-formula-at-rational-unordered-points) uses the same two coprime factors to recover the exact leading coefficient of the ordered ratio polynomial.
+
 ## A denominator gap at 29
 
 In the cube-root disk at 29, every such rational point has $d>10^{388}$. Moreover the product of the full denominator prime powers **outside** the cube-root reductions is greater than $10^{57}$. This is a manuscript consequence of the prior [cuspidal descent and its finite certificates](cuspidal-descent.md). It applies to the quotient itself. The result is separate from the existing projective-height lower bound.
