@@ -5,6 +5,7 @@ from collections import Counter
 from functools import cache
 from itertools import permutations
 import json
+from math import comb
 from pathlib import Path
 import sys
 
@@ -12,7 +13,7 @@ from flint import fmpz_mat, fmpz_poly, nmod_poly
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "nineteen" / "minimum"))
-from hermitian import JetRing, chart, field
+from hermitian import JetRing, MODULI, chart, field
 from verify17 import basis, remainder
 
 P = 29
@@ -84,6 +85,24 @@ def places(n):
     if n == 1:
         return tuple((1, pt) for pt in ((0, 1, 1), (1, 0, 1), (1, 1, 0)))
     f = field(n)
+    if P == 31 and n in (5, 10):
+        roots = {}
+        for x in range(f.order + 1):
+            roots.setdefault(f.power(x, P), []).append(x)
+        points = {
+            (x, y, 1)
+            for x in range(f.order + 1)
+            for y in roots.get(1 ^ f.power(x, P), [])
+        }
+        points.update((x, 1, 0) for x in roots[1])
+        result = []
+        while points:
+            point = next(iter(points))
+            orbit = {tuple(f.power(c, 2**j) for c in point) for j in range(n)}
+            points.difference_update(orbit)
+            if len(orbit) == n:
+                result.append((n, min(orbit)))
+        return tuple(sorted(result))
     inverse = pow(P, -1, f.order)
     result = []
     for x in range(2, 1 << n):
@@ -114,25 +133,35 @@ def divisors(d):
 @cache
 def offset(point, displacement=0):
     n, xyz = point
-    if n <= 2:
+    if n <= 2 or (P == 31 and n in (5, 10)):
         assert displacement == 0
         return 0
-    ring = JetRing(n, 8, 1)
-    delta = ring.const(displacement)
-    x = ring.add(ring.const(xyz[0]), delta, delta)
-    y = ring.pow(ring.neg(ring.add(ring.one, ring.pow(x, P))), pow(P, -1, ring.exp))
-    assert ring.at(y, 0) == xyz[1]
-    coords = [x, y, ring.one]
+    # Work in the unramified ring modulo 8 in its polynomial basis.
+    variable = nmod_poly([0, 1], 8)
+    modulus = nmod_poly([(MODULI[n] >> i) & 1 for i in range(n + 1)], 8)
+    x = nmod_poly(
+        [((xyz[0] >> i) & 1) + 2 * ((displacement >> i) & 1) for i in range(n)], 8
+    )
+    exponent = 8 * ((1 << n) - 1)
+    y = pow(-1 - pow(x, P, modulus), pow(P, -1, exponent), modulus)
+    assert sum((int(y[i]) % 2) << i for i in range(n)) == xyz[1]
+    coords = [x, y, nmod_poly([1], 8)]
     out = 0
     for k in range(3):
-        t = ring.neg(
-            ring.mul(
-                ring.mul(coords[(k + 1) % 3], coords[(k + 2) % 3]),
-                ring.pow(coords[k], (-2) % ring.exp),
+        t = (
+            -(
+                coords[(k + 1) % 3]
+                * coords[(k + 2) % 3]
+                * pow(coords[k], exponent - 2, modulus)
             )
+            % modulus
         )
-        cols = [ring.mul(t, ring.const(1 << i)) for i in range(n)]
-        M = fmpz_mat([[int(col[j][0]) for col in cols] for j in range(n)])
+        column = t
+        cols = []
+        for _ in range(n):
+            cols.append([int(column[j]) for j in range(n)])
+            column = (column * variable) % modulus
+        M = fmpz_mat(cols).transpose()
         poly = M.charpoly()
         # det(1 + lambda² M) from the characteristic polynomial of M.
         coefficients = [0] * (2 * n + 1)
@@ -143,13 +172,46 @@ def offset(point, displacement=0):
 
 
 @cache
+def simple_columns(point, shallow):
+    """Constant and linear coefficients of a pullback at a single point."""
+    n, xyz = point
+    a, b, _ = chart(xyz)
+    f = field(n)
+    x, y = xyz[a], xyz[b]
+    y_prime = f.power(f.product(x, f.power(y, -1)), P - 1)
+    cols = [0] * n
+    for k in range(3):
+        for i in range(1, G + 1):
+            ex = (P - 2 * i if a == k else i) - 1
+            ey = (P - 2 * i if b == k else i) - P
+            constant = f.product(f.power(x, ex), f.power(y, ey))
+            value = constant
+            if shallow:
+                slope = f.product(f.power(x, ex - 1), f.power(y, ey)) if ex % 2 else 0
+                if ey % 2:
+                    slope ^= f.product(f.product(constant, f.power(y, -1)), y_prime)
+                value ^= f.power(slope, 1 << (n - 1))
+            for h in range(n):
+                cols[h] |= f.traces[f.product(1 << h, value)] << (k * G + i - 1)
+    return tuple(cols)
+
+
+@cache
 def columns(point, m, shallow):
+    if m == 1:
+        return simple_columns(point, shallow)
     n, xyz = point
     a, b, _ = chart(xyz)
     f = field(n)
     r = JetRing(n, 2, (2 if shallow else 1) * m)
     x = r.add(r.const(xyz[a]), r.t) if r.L > 1 else r.const(xyz[a])
-    y = r.pow(r.add(r.one, r.pow(x, P)), pow(P, -1, r.exp))
+    # Lift the chosen residue root on the principal units. This also works
+    # when the residue field contains nontrivial P-th roots of unity.
+    rhs = r.add(r.one, r.pow(x, P))
+    constant = r.at(rhs, 0)
+    principal = r.mul(rhs, r.const(f.power(constant, -1)))
+    exponent = 1 << r.L.bit_length()
+    y = r.mul(r.const(xyz[b]), r.pow(principal, pow(P, -1, exponent)))
     assert r.at(y, 0) == xyz[b]
     cols = [0] * (n * m)
     for k in range(3):
@@ -256,29 +318,169 @@ def controls():
                 assert offset(point, 1 << h) ^ offset(point) == col
 
 
-def orbit_fibers():
-    # The five degree-six nonstandard or nonisolated residue configurations
-    # include the three full S3-orbit divisors listed here.
-    return (
-        {pt: 2 for pt in places(1)},
-        {places(2)[0]: 3},
-        {pt: 1 for pt in places(3)},
+@cache
+def permutation_orbit(place):
+    """Frobenius places in a permutation orbit and the geometric stabilizer."""
+    n, xyz = place
+    f = field(n)
+    points = set()
+    for ordered in permutations(xyz):
+        pivot = next(value for value in reversed(ordered) if value)
+        points.add(tuple(f.product(value, f.power(pivot, -1)) for value in ordered))
+    conjugacy_classes = frozenset(
+        (n, min(tuple(f.power(c, 2**j) for c in pt) for j in range(n))) for pt in points
     )
+    return conjugacy_classes, 6 // len(points)
 
 
-def contains_padded_fiber(D, fibers):
-    multiplicities = dict(D)
-    for fiber in fibers:
-        if any(multiplicities.get(pt, 0) < m for pt, m in fiber.items()):
+def remove_permutation_fibers(divisor):
+    padding = dict(divisor)
+    used = set()
+    dimension = 0
+    for place, _ in divisor:
+        if place in used:
             continue
-        if all(pt[0] <= 2 or m == fiber.get(pt, 0) for pt, m in D):
-            return True
-    return False
+        orbit, stabilizer = permutation_orbit(place)
+        used.update(orbit)
+        copies = min(padding.get(pt, 0) for pt in orbit) // stabilizer
+        if copies:
+            for pt in orbit:
+                padding[pt] -= copies * stabilizer
+            degree = len(orbit) * place[0] * copies * stabilizer
+            assert degree % 6 == 0
+            dimension += degree // 6
+    return dimension, [(pt, m) for pt, m in padding.items() if m]
 
 
-def check(d, W):
-    planes = [W << (G * k) for k in range(3)]
-    fibers = orbit_fibers()
+def next_padding_digit(unusual):
+    """First possibly nonzero log digit of a multiply occurring reference."""
+    power = min(m & -m for _, m in unusual)
+    digit = 0
+    for pt, m in unusual:
+        if (m // power) % 2:
+            digit ^= offset(pt)
+    return power, digit
+
+
+@cache
+def effective_count(degree):
+    if degree == 0:
+        return 1
+
+    def point_count(n):
+        if P == 31 and n == 5:
+            return 3 * 31
+        if P == 31 and n == 10:
+            return 3 * 31 + 2 * 31**2
+        return 2**n + 1
+
+    total = sum(
+        point_count(n) * effective_count(degree - n) for n in range(1, degree + 1)
+    )
+    assert total % degree == 0
+    return total // degree
+
+
+def conjugacy(n, t, v):
+    f = field(n)
+    return (n, *min((f.power(t, 2**j), f.power(v, 2**j)) for j in range(n)))
+
+
+@cache
+def quotient_residue(pt, k):
+    n, xyz = pt
+    if not xyz[k]:
+        return (1, -1, 0)
+    if 0 in xyz:
+        return (1, 0, int(bool(xyz[(k + 1) % 3])))
+    f = field(n)
+    x = f.product(xyz[(k + 1) % 3], f.power(xyz[k], -1))
+    y = f.product(xyz[(k + 2) % 3], f.power(xyz[k], -1))
+    t, v = f.product(x, y), f.power(x, P)
+    if P == 31 and n == 10 and t == 1:
+        return conjugacy(2, 1, 2)
+    return conjugacy(n, t, v)
+
+
+@cache
+def quotient_columns(pt, m, shallow):
+    n, t, _ = pt
+    f = field(n)
+    columns = [0] * (n * m)
+    for i in range(1, G + 1):
+
+        def coefficient(l):
+            if t == -1:
+                assert l < 2 * P
+                order = 2 * (G - i)
+                return int(l == order or ((i - 1) % 2 and l == order + P))
+            if l > i - 1 or comb(i - 1, l) % 2 == 0:
+                return 0
+            return f.power(t, i - 1 - l)
+
+        for j in range(1, m + 1):
+            first = coefficient(j - 1)
+            square = coefficient(2 * j - 1) if shallow else 0
+            for h in range(n):
+                u = 1 << h
+                val = f.product(first, u) ^ f.product(square, f.power(u, 2))
+                columns[(j - 1) * n + h] |= f.traces[val] << (i - 1)
+    return tuple(columns)
+
+
+def quotient_test(D, W):
+    # A primitive quintic cusp collapses to a rational residue on H.
+    for k in range(3):
+        mult = Counter()
+        source = {}
+        for pt, m in D:
+            q = quotient_residue(pt, k)
+            mult[q] += m * (pt[0] // q[0])
+            source[q] = pt
+        dim = 0
+        forces_cusp = False
+        anomalous = []
+        for q, m in mult.items():
+            n, t, v = q
+            if t == -1:
+                dim += m // 2
+                forces_cusp |= bool(m % 2)
+                continue
+            opp = conjugacy(n, t, v ^ 1)
+            if opp == q:
+                dim += n * m // 2
+            else:
+                if q < opp:
+                    dim += n * min(m, mult[opp])
+                excess = m - mult[opp]
+                if excess > 0:
+                    if t == 0:
+                        forces_cusp = True
+                    else:
+                        anomalous.append((source[q], excess))
+        if not forces_cusp and not anomalous:
+            continue
+        ranks = []
+        for shallow in (True, False):
+            cols = sum((quotient_columns(pt, m, shallow) for pt, m in mult.items()), ())
+            span = basis([W, *cols])
+            ranks.append(len(cols) + 1 - len(span))
+        if ranks != [dim, dim]:
+            continue
+        if not anomalous:
+            return "quotient forces a cusp"
+        factor, digit = next_padding_digit(anomalous)
+        if factor > 1 and remainder((digit >> (k * G)) % (1 << G), span):
+            return "excluded by quotient reference digit"
+    return None
+
+
+def check(d, W=None, *, project=None):
+    """Classify disks with either one allowed line or explicit annihilators."""
+    if project is None:
+        assert W is not None
+        project = int
+    planes = [] if W is None else [W << (G * k) for k in range(3)]
     counts = Counter()
     survivors = []
     for D in divisors(d):
@@ -288,30 +490,44 @@ def check(d, W):
             if m % 2:
                 target ^= offset(pt)
         shallow = sum((columns(pt, m, True) for pt, m in D), ())
-        B = basis(planes + list(shallow))
-        if remainder(target, B):
+        B = basis(planes + [project(v) for v in shallow])
+        if remainder(project(target), B):
             counts["excluded at first digit"] += 1
             continue
         deep = sum((columns(pt, m, False) for pt, m in D), ())
-        H = basis(planes + list(deep))
-        k1, k2 = d + 3 - len(B), d + 3 - len(H)
+        H = basis(planes + [project(v) for v in deep])
+        k1, k2 = d + len(planes) - len(B), d + len(planes) - len(H)
         if not unusual and (k1, k2) == (0, 0):
             counts["isolated reference"] += 1
             continue
-        if unusual and not k1 and all(m % 2 == 0 for pt, m in unusual):
-            doubled = 0
-            for pt, m in unusual:
-                if (m // 2) % 2:
-                    doubled ^= offset(pt)
-            if remainder(doubled, H):
-                counts["excluded at second digit"] += 1
+        dimension, padding = remove_permutation_fibers(D)
+        if k1 == k2 == dimension:
+            exceptional = [(pt, m) for pt, m in padding if pt[0] > 2]
+            if not exceptional:
+                counts[
+                    f"permutation pullback of degree {6 * dimension} with standard padding"
+                ] += 1
                 continue
-        if (k1, k2) == (1, 1) and contains_padded_fiber(D, fibers):
-            counts["S3 fiber with standard padding"] += 1
+            power, digit = next_padding_digit(exceptional)
+            if power > 1 and remainder(project(digit), H):
+                counts[f"excluded at digit {power.bit_length()}"] += 1
+                continue
+        if (
+            P == 31
+            and unusual
+            and all(pt[0] in (5, 10) for pt, m in unusual)
+            and k1 == k2 == 0
+        ):
+            counts["isolated nonrational torsion reference"] += 1
             continue
+        if W is not None:
+            reason = quotient_test(D, W)
+            if reason:
+                counts[reason] += 1
+                continue
         survivors.append(D)
     counts["unresolved"] = len(survivors)
-    assert sum(counts.values()) == (1 << (d + 1)) - 1
+    assert sum(counts.values()) == effective_count(d)
     print(d, dict(counts), flush=True)
     return survivors
 
@@ -328,13 +544,14 @@ if __name__ == "__main__":
     W = selmer_line()
     assert W == (8790 if P == 29 else 30766)
     controls()
-    for d in args.degrees or range(2, 12 if P == 29 else 5):
-        if not 1 <= d <= (17 if P == 29 else 4):
+    verified = 15 if P == 29 else 13
+    for d in args.degrees or range(2, verified + 1):
+        if not 1 <= d <= (17 if P == 29 else 14):
             parser.error(
-                "supported degrees are 1–17 for exponent 29 and 1–4 for exponent 31"
+                "supported degrees are 1–17 for exponent 29 and 1–14 for exponent 31"
             )
         out = check(d, W)
-        if d <= 11:
+        if d <= verified:
             assert not out
         if out:
             print("First unresolved disks:", out[:4], flush=True)
