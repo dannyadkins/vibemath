@@ -47,7 +47,7 @@ Consequently if the primitive integral minimal polynomial has leading coefficien
 
 The [octic search](octic_equation.py) checks all primitive integral octics with positive leading coefficient and coefficient absolute values at most 28. The sixteen shapes leave 28,613 polynomials after removing zero constant terms and imprimitive coefficient vectors. None passes the rational norm power test, using $\operatorname{Res}(h,L_{29})/a_8^{14}$ for nonmonic $h$ with leading coefficient $a_8$. The subsequent [two-prime descent and trace enumeration](octic-descent.md) increases this bound to $3^{29}$ and restricts the reductions at 29 and 59 at every height.
 
-Under the class-number hypothesis, the [earlier degree bounds](higher-divisors.md) now give $D(29)\in\{6,12,16,18,19,20,21,22,23,24\}$. A point of degree 24 is already known. Degree 16 and the remaining candidate degrees below 24 are open in this argument.
+Under the class-number hypothesis, the [earlier degree bounds](higher-divisors.md) now give $D(29)\in\{6,12,16,18,19,20,21,22,23,24\}$. A point of degree 24 is already known. Degree 16 and the remaining candidate degrees below 24 are open in this argument. The [degree-18 and degree-19 census](degree-nineteen.md) gives a nonic criterion in degree 18 and a four-factor rank obstruction in degree 19.
 
 Run the [certificate](closed_disks.py) with Python, NumPy and python-flint from this directory. It enumerates the full census and prints the numeric inputs to the Lean representative.
 
