@@ -6,6 +6,10 @@ checkdisk(b,c,expected) = {
   a = Mod((1+O(7^5))*t,t^2-t-1);
   for(j=1,3, a-=subst(d,x,a)/subst(deriv(d),x,a));
   if(valuation(lift(subst(d,x,a)),7)<5, error("critical lift"));
+  \\ Every lift through this critical residue gives the same first test modulo 49.
+  for(j=0,6, for(k=0,6,
+    my(z=Mod(t+7*(j+k*t),t^2-t-1));
+    if(valuation(lift(subst(F,x,z)-subst(F,x,a)),7)<2, error("test lift changed digit"))));
   taylor=valuation(lift(subst(F,x,a)),7);
   result=[taylor,valuation(poldisc(F),7),valuation(nfdisc([F,[7]]),7)];
   if(result!=expected, error("local discriminants",result));
@@ -28,3 +32,16 @@ checkdisk(80,285,[3,6,2]);
   if(valuation(nfdisc([F,[5]]),5) != 11, error("wrong field discriminant at five"));
   print("At five, (e,f) = ",places,", field-discriminant valuation 11");
 }
+
+\\ Higher contact at a quadratic residue, including wild ramification.
+checkcontact(r,different) = {
+  my(F = (x^2-x-1)^r-7, K, prim);
+  if(!polisirreducible(F), error("expected a single point"));
+  K = nfinit([F,[7]]);
+  prim = idealprimedec(K,7);
+  if(#prim != 1 || prim[1].e != r || prim[1].f != 2, error("wrong contact index"));
+  if(valuation(nfdisc([F,[7]]),7) != different, error("wrong discriminant valuation"));
+  print("At seven, contact ", r, " has (e,f) = ", [r,2], " and discriminant valuation ", different);
+}
+checkcontact(3,4);
+checkcontact(7,26);
