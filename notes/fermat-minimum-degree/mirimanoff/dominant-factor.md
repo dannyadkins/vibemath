@@ -77,6 +77,12 @@ $$
 $$
 Apply the fixed unit bound to $z^p$, using $1-z^p=(1-z)^p$. Uniformly over all residual factors, since $d\le p$, we obtain $p\le2B(d-1)+O((1+\log p)^{\max(1,E)})$. In particular $\liminf d/p\ge1/(2B)$ along every sequence of factors with $p\to\infty$. A complementary factor to $d_*(p)=p-o(p)$ would have degree $o(p)$, a contradiction. This proves the conditional eventual irreducibility in the manuscript argument.
 
+The [uniform unit degree theorem in Lean](LineUnitDegree.lean) combines the height gap with the actual supplied all-fields proposition. Write $d=[K:\mathbb Q]$ and assume $K=\mathbb Q(x)$ for an integral unit $x$ on the line with $1-x$ a unit and $x^2-x+1\ne0$. For every fixed slope instance $(A,B,C,E)$ with $B\ge0$, Lean gives
+$$
+ (p-2B(d-1))\log(3/2)\le72\big(2B\log d+C(1+\log d)^E\big).
+$$
+Indeed both powers have zero radical. Bound the discriminant using $x$ as generator and apply the height inequality to whichever of $x,1-x$ has larger height. This avoids changing the power basis. The formal theorem also takes the limit uniformly over fields and generators with $d\le p$. At a fixed $B>0$ every such sequence has $\liminf d/p\ge1/(2B)$. The final theorem is stated directly for every number field $K$ and every solution $x^p+(1-x)^p=1$ outside $0,1$ and the primitive sixth roots. For any fixed $c<1/4$, the supplied relative $abc$ statement gives $[K:\mathbb Q]\ge 1+cp$ for all sufficiently large prime $p$, using only its slope-two part. Lean derives integrality and unit status from the binomial equation. The polynomial $((1+T)^p-1-T^p)/(pT)$ is monic with constant term one and vanishes at $-x$ and $-(1-x)$. The proof applies the estimate in $\mathbb Q(x)$ and uses $[\mathbb Q(x):\mathbb Q]\le[K:\mathbb Q]$. These bounds exclude all complementary factors of degree $o(p)$ once an independent argument has supplied the dominant factor.
+
 The full conjecture still asks for every prime. A uniform exclusion of the remaining exponents, or a factor at a specific exception, would go beyond this asymptotic argument. Lean checks the determinant budget, the integral-generator discriminant bound, the height gap and the unit-factor degree budget. The cyclotomic height sum, its global comparison with factor discriminants, and the complete implication for $R_p$ are manuscript arguments.
 
 ## Consequence for the whole Fermat curve
