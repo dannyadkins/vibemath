@@ -1,5 +1,7 @@
 # Exponent 29
 
+Under the odd class-number hypothesis, [a degree-19 point would exclude degree six and allow at most one degree-twelve point](degree-nineteen-compatibility.md). The [cyclotomic character test](../cyclotomic-reduction/cusp-character.md) links reductions at 2, 29 and 59 in degrees sixteen and eighteen.
+
 A sharper target for the remaining degrees is available without a rank assumption. **If $16\le D(29)\le23$, a point attaining it lies on no rational line.** More generally a minimum in $(p/2,p-2]$ lying on any rational line must lie on $X+Y=Z$. Indeed its complementary intersection divisor has degree at least two and strictly less than the minimum. The only torsion or cusp points of degree below $p-1$ are the three rational cusps and the standard conjugate pair. All five are on $X+Y=Z$. A different rational line can contain at most one rational cusp and cannot contain the conjugate pair. Its intersection at that cusp is simple unless it is the cusp tangent, which uses the entire degree $p$ there. This contradicts the complementary degree. At 29 the distinguished line's sole non-torsion point has degree 24, by rational irreducibility of its residual polynomial. Equivalently, finding a point of degree $16$ through $23$ on a different rational line would itself force a non-torsion point of degree at most $29-d$ somewhere on that line. The [local classification at 29](../line-irreducibility/line-ramification.md#the-exponent-prime-in-the-ordinary-and-distinguished-reductions) and the [calculation of the 30 other closed torsion translates](../line-irreducibility/bitangent-degrees.md#how-many-translates-of-a-point-on-the-distinguished-line) give separate restrictions.
 
 For such a hypothetical minimum the least degree $e$ of a rational auxiliary equation is between two and five when $16\le d\le20$, and between two and six when $21\le d\le23$. Indeed the $\binom{e+2}{2}$ affine monomials of total degree at most $e$ take values in a $d$-dimensional rational vector space. A least-degree equation is rationally irreducible, and its Newton polygon must be two-dimensional by the [all-prime gap for collinear support](../conic-exclusion/torus-contacts.md#a-degree-gap-for-every-curve-with-collinear-support). Thus the remaining simple intersections are a specific target even if one assumes the lower bound 16.
@@ -14,9 +16,9 @@ Working on the [Fermat disks themselves](../conic-exclusion/standard-contact.md)
 
 Assume the class number of $L=\mathbb Q(2^{1/29})$ is odd. Stoll's computation gives class number one under GRH. The argument below uses no uniform $abc$ inequality. It is a computer-assisted proof draft, pending independent review.
 
-**Every rational effective divisor of degree at most fifteen on the exponent-29 Fermat curve is a sum of rational cusps, copies of the quadratic torsion orbit and the pullback of a rational effective divisor of degree at most two on the permutation quotient.** Consequently
+**Every rational effective divisor of degree at most fifteen on the exponent-29 Fermat curve is a sum of rational cusps, copies of the quadratic torsion orbit and the pullback of a rational effective divisor of degree at most two on the permutation quotient.** Together with the [exclusion of degree seventeen](closed-disks.md), this gives
 $$
-D(29)\in\{6,12\}\cup[16,24].
+D(29)\in\{6,12,16,18,19,20,21,22,23,24\}.
 $$
 There are no closed points of degrees seven through eleven or thirteen through fifteen. A non-torsion point of degree six would have an $S_3$-Galois residue field, and its six conjugates would be exactly the six orderings of its homogeneous coordinates. [Stoll, §7 and Corollary 7.7](https://arxiv.org/abs/1506.04286)
 

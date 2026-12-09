@@ -5,6 +5,8 @@ Assume $\mathbb Q(2^{1/29})$ has odd class number, the hypothesis of the [binary
 * Every degree-18 closed point of $F_{29}$ is preserved setwise by a transposition of its coordinates. Its existence is equivalent to the nonic power equation below.
 * A degree-19 closed point forces rational rank one on the Jacobian of $H:s^2+s=t^{29}$, and rational rank at least four on each $A_r=\operatorname{Jac}(v^{29}=t(1-t)^r)$ for $r=2,3,4,8$. In particular it forces rank at least 99 on the full Fermat Jacobian.
 
+The [four possible rational logarithm spaces](degree-nineteen-compatibility.md) also show that a degree-19 point excludes degree six and permits at most one degree-twelve point.
+
 The [ordered specialization theorem](ordered-specialization.md) restricts this degree-19 point to three possible reductions, identical at 29 and 59. In degree 18 the nonic parameter must have primitive coefficient height greater than $3^{29}$.
 
 ## Lifting with two projected logarithms
