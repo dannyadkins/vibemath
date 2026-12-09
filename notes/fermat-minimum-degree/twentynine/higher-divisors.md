@@ -4,7 +4,7 @@ Write $F_p$ for the Fermat curve, $Y_p=F_p/S_3$, and $\pi:F_p\to Y_p$. Call a ra
 
 | Exponent | Degrees $d$ in which every rational effective divisor has the form $A+\pi^*E$ |
 |---:|---:|
-| 29, 37, 41, 47, 53 | $1\le d\le15$ |
+| 29, 37, 41, 47, 53, 59 | $1\le d\le15$ |
 | 31, 43 | $1\le d\le13$ |
 
 Here $A$ is standard and $E$ is an effective rational divisor on $Y_p$, possibly zero. In particular the only possible degrees of non-torsion closed points in these ranges are 6 and 12. If the whole divisor is a single closed point, its conjugates give one or two geometric permutation orbits respectively. A degree-12 closed point maps to a quadratic point of $Y_p$. At 29 and 31 there is also a point of exact degree 24, by the [distinguished-line certificate](README.md). Deciding whether the quotient fibers of degree six or twelve actually contain a closed point of those degrees remains open here.

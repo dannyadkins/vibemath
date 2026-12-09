@@ -4,11 +4,10 @@ Assume the class number of $L_p=\mathbb Q(2^{1/p})$ is odd for the exponent in q
 
 | $p$ | Consequence for non-torsion closed points on $F_p$ |
 |---:|---|
-| 37, 41, 47, 53 | Through degree 15 only degrees 6 and 12 are possible, and both must be full permutation fibers over points of degree 1 and 2 respectively. |
+| 37, 41, 47, 53, 59 | Through degree 15 only degrees 6 and 12 are possible, and both must be full permutation fibers over points of degree 1 and 2 respectively. |
 | 43 | The same classification holds through degree 13. |
-| 59 | There are no non-torsion points through degree 3. |
 
-In particular, together with the earlier exponents, the project gives a conditional exclusion of both quadratic and cubic non-torsion points for every prime exponent from 11 through 59. The assertion for 37 includes a potentially surviving family in degree six.
+Together with the earlier exponents, these results exclude non-torsion points of every degree from two through five for every prime exponent from 11 through 59, conditional on the indicated class-number computations. For all eight primes from 29 through 59 they give an affirmative answer to Tzermias’s Question 1.1 about Galois orbits in degrees at most six. The existence of an actual non-torsion sextic fiber at these exponents remains undecided here. [Tzermias, Question 1.1](https://www.impan.pl/shop/en/publication/transaction/download/product/83103)
 
 ## Producing enough global linear constraints
 
