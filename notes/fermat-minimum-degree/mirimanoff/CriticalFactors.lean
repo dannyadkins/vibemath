@@ -22,42 +22,45 @@ theorem critical_in_factor {R : Type*} [CommRing R] {π x : R} (hπ : Prime π)
   rw [derivative_mul, eval_add, eval_mul, eval_mul] at hc
   exact (hπ.dvd_or_dvd ((dvd_add_left (hf.mul_right _)).mp hc)).resolve_right hg
 
-/-- Independent integral row operations expose a factor of the uniformizer
-from each selected row, even when all rows belong to one rational factor. -/
+/-- Each evaluation row can have a different divisor, including a different power
+of the same uniformizer. -/
+theorem weights_dvd_det_of_rows {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
+    (w : ι → R) (M B : Matrix ι ι R) (hB : IsUnit B.det)
+    (h : ∀ i j, w i ∣ (B * M) i j) : (∏ i, w i) ∣ M.det := by
+  choose A hA using h
+  have he : B * M = Matrix.of (fun i j => w i * (Matrix.of A) i j) := by
+    ext i j
+    exact hA i j
+  have hdvd : (∏ i, w i) ∣ (B * M).det := by
+    rw [he, Matrix.det_mul_column w (Matrix.of A)]
+    exact dvd_mul_right _ _
+  rwa [Matrix.det_mul, hB.dvd_mul_left] at hdvd
+
 theorem pow_dvd_det_of_rows {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
     (π : R) (M B : Matrix ι ι R) (hB : IsUnit B.det) (s : Finset ι)
     (h : ∀ i ∈ s, ∀ j, π ∣ (B * M) i j) :
     π ^ s.card ∣ M.det := by
-  let w (i : ι) := if i ∈ s then π else 1
-  have hd (i j : ι) : w i ∣ (B * M) i j := by
+  classical
+  let w i := if i ∈ s then π else 1
+  have hd (i j : ι) : w i ∣ (B*M) i j := by
     by_cases hi : i ∈ s
     · simpa [w, hi] using h i hi j
     · simp [w, hi]
-  choose A hA using hd
-  have he : B * M = Matrix.of (fun i j => w i * (Matrix.of A) i j) := by
-    ext i j
-    exact hA i j
-  have hpow : (∏ i, w i) = π ^ s.card := by simp [w]
-  have hdvd : π ^ s.card ∣ (B * M).det := by
-    rw [he, Matrix.det_mul_column w (Matrix.of A), hpow]
-    exact dvd_mul_right _ _
-  rwa [Matrix.det_mul, hB.dvd_mul_left] at hdvd
+  simpa [w] using weights_dvd_det_of_rows w M B hB hd
 
-/-- Every distinct common residue root contributes once to the resultant.
-The nodes extend the selected roots to a full interpolation basis. -/
-theorem common_nodes_dvd_resultant {R : Type*} [CommRing R] {m n : ℕ}
-    (π : R) (f g : R[X]) (hf : f.natDegree ≤ m) (hg : g.natDegree ≤ n)
+/-- The full sum of contact depths at distinct residue nodes counts in the resultant. -/
+theorem weighted_nodes_dvd_resultant {R : Type*} [CommRing R] {m n : ℕ}
+    (w : Fin (m + n) → R) (f g : R[X]) (hf : f.natDegree ≤ m) (hg : g.natDegree ≤ n)
     (v : Fin (m + n) → R) (hv : ∀ i j, i < j → IsUnit (v j - v i))
-    (s : Finset (Fin (m + n)))
-    (h : ∀ i ∈ s, π ∣ f.eval (v i) ∧ π ∣ g.eval (v i)) :
-    π ^ s.card ∣ f.resultant g m n := by
+    (h : ∀ i, w i ∣ f.eval (v i) ∧ w i ∣ g.eval (v i)) :
+    (∏ i, w i) ∣ f.resultant g m n := by
   classical
   have hu : IsUnit (Matrix.vandermonde v).det := by
     rw [Matrix.det_vandermonde]
     exact IsUnit.prod_univ_iff.mpr fun i =>
       IsUnit.prod_iff.mpr fun j hj => hv i j (Finset.mem_Ioi.mp hj)
-  apply pow_dvd_det_of_rows π (f.sylvester g m n) (Matrix.vandermonde v) hu s
-  intro i hi j
+  apply weights_dvd_det_of_rows w (f.sylvester g m n) (Matrix.vandermonde v) hu
+  intro i j
   let b := ((degreeLT.basis R m).prod (degreeLT.basis R n)).reindex finSumFinEquiv
   let u := sylvesterMap f g hf hg (b j)
   have hdeg : (u : R[X]).natDegree < m + n := by
@@ -72,9 +75,23 @@ theorem common_nodes_dvd_resultant {R : Type*} [CommRing R] {m n : ℕ}
     simp only [Matrix.vandermonde_apply, LinearMap.toMatrix_apply, degreeLT.basis_repr]
     exact mul_comm _ _
   rw [ev]
-  change π ∣ (f * ((b j).2 : R[X]) + g * ((b j).1 : R[X])).eval (v i)
+  change w i ∣ (f * ((b j).2 : R[X]) + g * ((b j).1 : R[X])).eval (v i)
   simpa only [eval_add, eval_mul] using
-    dvd_add ((h i hi).1.mul_right _) ((h i hi).2.mul_right _)
+    dvd_add ((h i).1.mul_right _) ((h i).2.mul_right _)
+
+theorem common_nodes_dvd_resultant {R : Type*} [CommRing R] {m n : ℕ}
+    (π : R) (f g : R[X]) (hf : f.natDegree ≤ m) (hg : g.natDegree ≤ n)
+    (v : Fin (m + n) → R) (hv : ∀ i j, i < j → IsUnit (v j - v i))
+    (s : Finset (Fin (m + n)))
+    (h : ∀ i ∈ s, π ∣ f.eval (v i) ∧ π ∣ g.eval (v i)) :
+    π ^ s.card ∣ f.resultant g m n := by
+  classical
+  let w i := if i ∈ s then π else 1
+  have hw i : w i ∣ f.eval (v i) ∧ w i ∣ g.eval (v i) := by
+    by_cases hi : i ∈ s
+    · simpa [w, hi] using h i hi
+    · simp [w, hi]
+  simpa [w] using weighted_nodes_dvd_resultant w f g hf hg v hv hw
 
 /-- For a monic polynomial, distinct nodes at which both the polynomial
 and its derivative vanish modulo π give divisibility of its discriminant. -/
@@ -88,6 +105,7 @@ theorem common_nodes_dvd_discr {R : Type*} [CommRing R]
     (natDegree_derivative_le f) v hv s h
   rwa [resultant_deriv hd, hf.leadingCoeff, mul_one, (isUnit_neg_one.pow _).dvd_mul_left] at hr
 
+#print axioms weighted_nodes_dvd_resultant
 #print axioms common_nodes_dvd_discr
 #print axioms common_nodes_dvd_resultant
 #print axioms critical_in_factor

@@ -3,6 +3,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 namespace FermatConic
@@ -29,6 +30,31 @@ theorem critical_power_sum {K : Type*} [Field K] (n : ℕ) (x y r : K)
   rw [pow_succ, pow_succ, hu]
   ring
 
+/-- At a critical point the open-locus numerator detects the determinant
+of the polynomial system consisting of the curve and critical equation.
+Here x*L and y*M stand for x^n and y^n. -/
+theorem critical_jacobian {R : Type*} [CommRing R]
+    (n x y A B H I J L M : R) (h : x*L*B = y*M*A) :
+    x*y*A*B*(B*(n*L*B+x*L*I-y*M*H) - A*(x*L*J-n*M*A-y*M*I)) =
+      x*L*B*(n*(x*A+y*B)*A*B-x*y*(B^2*H-2*A*B*I+A^2*J)) := by
+  linear_combination -(B*x*(A^2*n+A*I*y-B*H*y))*h
+
+/-- The second coefficient of the Fermat section in the smooth chart is
+nonzero whenever the critical-system Jacobian is a unit (away from 2p).
+The linear and quadratic chart coefficients are l and v. -/
+theorem chart_second_coefficient {K : Type*} [Field K]
+    (n L M X Y A B H I J l v : K) (hb : B ≠ 0)
+    (hc : X*B = Y*A) (hl : A+B*l = 0) (hv : 2*B*v+H+2*I*l+J*l^2=0) :
+    B^2*(n*(L+M*l^2)+2*Y*v) =
+      B*(n*L*B+X*I-Y*H) - A*(X*J-n*M*A-Y*I) := by
+  have ha : A = -B*l := by linear_combination hl
+  have hx : X = -Y*l := by
+    apply mul_right_cancel₀ hb
+    linear_combination hc + Y*hl
+  have hh : H = -2*B*v-2*I*l-J*l^2 := by linear_combination hv
+  rw [ha, hx, hh]
+  ring
+
 /-- Weight of simple primes from the distinct and multiplicity-weighted counts.
 The finite set consists of the good primes with positive valuation. -/
 theorem simple_prime_weight {ι : Type*} (primes : Finset ι) (weight : ι → ℚ)
@@ -53,6 +79,8 @@ theorem mass_gap :
 #print axioms logarithmic_derivative
 #print axioms power_sum_derivative
 #print axioms critical_power_sum
+#print axioms critical_jacobian
+#print axioms chart_second_coefficient
 #print axioms simple_prime_weight
 #print axioms mass_gap
 
