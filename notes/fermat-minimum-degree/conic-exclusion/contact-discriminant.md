@@ -29,6 +29,16 @@ Take $G=X^2+30X-26$ and $F=X^{29}+G^{29}-1$. The full polynomial is irreducible.
 
 For every prime $p\equiv29\pmod{506}$ the same first digits occur. Indeed $506=\varphi(23^2)$ and $2,5,G(2)=38,G(5)=149$ are units modulo $23^2$. The derivatives at both centers also agree modulo 23 because $p$ is unchanged modulo both 23 and 22. The test at 2 therefore gives $23\mid\prod_g |\mathrm{Disc}(K_g)|$ for the section at every such exponent. This argument uses no height conjecture. The exact splitting and valuation above were calculated only at $p=29$.
 
+## Rational polynomial graphs
+
+Put $y=G(x)/D$ with $G\in\mathbb Z[X]$, $\deg G\ge2$ and $D\in\mathbb Z\setminus\{0\}$. The point fields are the root fields of $F=G^p+D^p(X^p-1)$. At a finite set of primes $q$ avoiding the leading coefficient of $G$, pick centers as above at which
+$$
+ F(a)\in P\setminus P^2,\qquad G(a)^{p-1}G'(a)+D^pa^{p-1}\in P.
+$$
+If $m_q$ centers have distinct geometric residues at $q$, then $\prod_q q^{m_q}$ divides the product of the absolute discriminants of the distinct point fields. In fact the derivative condition $F'(a)\in P$ already suffices, including at primes dividing $p$. For arbitrary integral $F$ of degree $d>0$, set $l=\operatorname{lc}(F)$ and $N(T)=l^{d-1}F(T/l)$. The new polynomial is integral and monic. At $q\nmid l$, sending a center $a$ to $la$ preserves distinct residues and the first nonzero digit. The original coordinate $T/l$ generates the same rational field. Lean proves the divisibility with canonical root fields. [Formal proof](NonmonicContact.lean)
+
+For $G=51X^2+6X+10$, $D=2$ and $p=11$ there is one point field of degree 22. The first-order weights at $7,11,251$ are $2,2,1$. The valuations of the actual field discriminant are $2,22,1$. At 11 the derivative vanishes identically after reduction and the general derivative criterion applies. Counting enough such centers uniformly as the coefficients vary remains the missing global estimate. [PARI/GP certificate](check_tangent_contacts.gp)
+
 ## Reproduction
 
 From `notes/uniform-fermat/lean` in the repository, with the pinned mathlib dependency, run
@@ -46,6 +56,11 @@ lake env lean "$d/PlaneContact.lean"
 for name in CriticalPrimeWeight CriticalFactors CriticalSpecialization LineFieldDiscriminant; do
   lake env lean -R "$m" -o "$out/$name.olean" "$m/$name.lean" || exit 1
 done
-lake env lean "$m/LargePointField.lean"
+lake env lean -R "$m" -o "$out/LargePointField.olean" "$m/LargePointField.lean"
+lake build Mathlib.RingTheory.Polynomial.IntegralNormalization Mathlib.RingTheory.DedekindDomain.AdicValuation.Ramification Mathlib.RingTheory.RamificationInertia.Basic Mathlib.Data.Nat.Factorization.Basic Mathlib.Algebra.GCDMonoid.Finset Mathlib.RingTheory.Polynomial.UniqueFactorization
+for name in CuspTangentPower TangentSection NonmonicContact; do
+  lake env lean -R "$d" -o "$out/$name.olean" "$d/$name.lean" || exit 1
+done
+gp -fq -s 200M "$d/check_tangent_contacts.gp"
 gp -q -s 200M "$d/check_field_disks.gp"
 ```
