@@ -80,7 +80,7 @@ private theorem mass_le_norm {x : 𝓞 K} (hx : x ≠ 0) :
   exact le_mul_of_one_le_left (weight_nonneg v)
     (by exact_mod_cast Nat.succ_le_of_lt (Nat.pos_of_ne_zero ((order_ne_zero hx v).mpr hv)))
 
-private theorem logNorm_le_height {x : 𝓞 K} (hx : x ≠ 0) :
+theorem logNorm_le_height {x : 𝓞 K} (hx : x ≠ 0) :
     logNorm x ≤ logHeight₁ (x : K) := by
   have harch : (Ideal.absNorm (Ideal.span {x}) : ℝ) =
       ∏ v : InfinitePlace K, v (x:K) ^ v.mult := by

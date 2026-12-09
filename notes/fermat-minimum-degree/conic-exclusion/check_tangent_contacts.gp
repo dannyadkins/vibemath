@@ -31,4 +31,17 @@ graphcontacts() = {
   if(Vec(data)!=[[7,2,2],[11,2,22],[251,1,1]],error("wrong field discriminants",data));
   print("First-order weights and maximal-order valuations  ",Vec(data));
 };
-iferr(tangent(29,1,0,[58]);tangent(29,2,0,[29,29]);tangent(29,1,1,[19,38]);tangent(29,1,2,[56]);tangent(2,1,1,[57]);twoprimes();graphcontacts(),E,print(E);quit(1));
+criticalplaces(p,D,G,q,want) = {
+  my(F=G^p+D^p*(x^p-1),U=G^(p-1)*deriv(G)+D^p*x^(p-1),h=pollead(U),l=pollead(F));
+  my(V=h^(poldegree(U)-1)*subst(U,x,x/h),N=l^(poldegree(F)-1)*subst(F,x,x/l));
+  if(!polisirreducible(V) || !polisirreducible(N),error("expected two irreducible polynomials"));
+  my(K=nfinit([V,[q]]),b=Mod(x,V)/h,good=List(),v=subst(F,x,b),du=subst(deriv(U),x,b));
+  my(places=idealprimedec(K,q));
+  for(i=1,#places,
+    my(P=places[i]);
+    if(idealval(K,v,P)==1 && idealval(K,du,P)==0,listput(good,[P.e,P.f,idealnorm(K,P)])));
+  my(result=[valuation(K.index,q),Vec(good),valuation(nfdisc([N,[q]]),q)]);
+  if(result!=want,error("wrong critical-place norms",result));
+  print("Critical order index valuation, eligible primes and target discriminant at ",q,"  ",result);
+};
+iferr(tangent(29,1,0,[58]);tangent(29,2,0,[29,29]);tangent(29,1,1,[19,38]);tangent(29,1,2,[56]);tangent(2,1,1,[57]);twoprimes();graphcontacts();criticalplaces(11,2,51*x^2+6*x+10,7,[0,[[1,2,49]],2]);criticalplaces(11,1,-x^2+3*x+7,7,[45,[[1,1,7]],1]),E,print(E);quit(1));

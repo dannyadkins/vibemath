@@ -47,6 +47,19 @@ private theorem first_digit {R k : Type*} [CommRing R] [Field k] [Finite k] (ψ 
   have eq : x=(1-b*z)*x+b*(z*x) := by ring
   exact eq ▸ ((RingHom.ker ψ)^2).add_mem h (((RingHom.ker ψ)^2).mul_mem_left _ bad)
 
+/-- Transport a single first-order contact through integral normalization. -/
+theorem scaled_node {R k : Type} [CommRing R] [Field k] [Finite k] (ψ : R →+* k)
+    (F : ℤ[X]) (hd : 0<F.natDegree) (unit : ψ (F.leadingCoeff:R) ≠ 0) (x : R)
+    (z : ψ (aeval x F)=0) (d : aeval x F ∉ (RingHom.ker ψ)^2) (zd : ψ (aeval x F.derivative)=0) :
+    ψ (aeval ((F.leadingCoeff:R)*x) F.integralNormalization)=0 ∧
+    aeval ((F.leadingCoeff:R)*x) F.integralNormalization ∉ (RingHom.ker ψ)^2 ∧
+    ψ (aeval ((F.leadingCoeff:R)*x) F.integralNormalization.derivative)=0 := by
+  rw [scale_eval F hd]
+  refine ⟨by rw [map_mul,z,mul_zero],first_digit ψ (by rw [map_pow]; exact pow_ne_zero _ unit) z d,?_⟩
+  have eqn := congrArg ψ (scale_deriv F hd x)
+  simp only [map_mul,zd,mul_zero] at eqn
+  exact (mul_eq_zero.mp eqn).resolve_left unit
+
 /-- A true discriminant divisibility for the distinct root fields of an
 arbitrary positive-degree integral polynomial. Only the leading coefficient
 has to survive at the selected residual characteristic. -/
@@ -73,11 +86,7 @@ theorem nonmonic_nodes {R k : Type} [CommRing R] [Field k] [Finite k] (q : ℕ) 
       ψ (aeval a F.integralNormalization.derivative)=0 := by
     obtain ⟨x,hx,rfl⟩ := Finset.mem_image.mp ha
     obtain ⟨z,d,zd⟩ := contacts x hx
-    rw [show c*x=(F.leadingCoeff:R)*x from rfl,scale_eval F hd]
-    refine ⟨by rw [map_mul,z,mul_zero],first_digit ψ (by rw [map_pow]; exact pow_ne_zero _ unit) z d,?_⟩
-    have eqn := congrArg ψ (scale_deriv F hd x)
-    simp only [map_mul,zd,mul_zero] at eqn
-    exact (mul_eq_zero.mp eqn).resolve_left unit
+    exact scaled_node ψ F hd unit x z d zd
   have nz : F ≠ 0 := fun e => by simp [e] at hd
   obtain ⟨α,e,b,coord,gen,root,he,fac,ds⟩ := factor_data F.integralNormalization (monic_integralNormalization nz)
   have h := FermatGeometricContact.geometric_nodes q ψ U ji

@@ -16,6 +16,8 @@ A [factorization criterion on the Fermat line](notes/fermat-minimum-degree/mirim
 
 An [unconditional local proof draft](notes/fermat-minimum-degree/conic-exclusion/conic-degree-gap.md) excludes degrees 11 through 26 on every rational conic with smooth reduction at exponent 29. Its quadratic-center calculation identifies the same exceptional conic across prime exponents. The next global test is the eventual form of the conjectures of Klassen–Tzermias and Mirimanoff.
 
+A [Lean bound from critical values](notes/fermat-minimum-degree/conic-exclusion/contact-discriminant.md#a-finite-bound-from-the-supplied-relative-inequality) converts the supplied height inequality at integral critical points into a lower bound for the discriminants of the actual point fields. A degree-22 example detects ramification at seven even though the critical power-order index has valuation 45 there.
+
 For [deformations of a cusp tangent](notes/fermat-minimum-degree/conic-exclusion/tangent-powers.md), the prime factors of the deformation coefficient constrain every point-field degree. Lean proves a rational irreducibility criterion for entire sections of degree $hp$. At $p=29$ the criterion gives a degree-58 example that splits at both coefficient primes.
 
 A [uniform quadratic-graph proof](notes/fermat-minimum-degree/conic-exclusion/quadratic-graphs.md) derives the exact non-torsion orbit on every rational parabola for sufficiently large prime exponents under the stated height inequality. An [unconditional tangency classification](notes/fermat-minimum-degree/conic-exclusion/graph-tangencies.md) covers both unit leading coefficients, every rational pair of remaining coefficients, and every prime exponent from eleven onward.

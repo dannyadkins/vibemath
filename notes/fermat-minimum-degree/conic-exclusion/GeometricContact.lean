@@ -59,7 +59,7 @@ private theorem divisible_of_reduction {q : ℕ} (F : ℤ[X])
   apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp
   simpa using congrArg (fun p : (ZMod q)[X] => p.coeff i) h
 
-private theorem eval_reduction {R k : Type*} [CommRing R] [Field k] {q : ℕ}
+theorem eval_reduction {R k : Type*} [CommRing R] [Field k] {q : ℕ}
     [Algebra (ZMod q) k] (ψ : R →+* k) (a : R) (f : ℤ[X]) :
     aeval (ψ a) (f.map (Int.castRingHom (ZMod q))) = ψ (aeval a f) := by
   rw [aeval_def, aeval_def, eval₂_map, hom_eval₂]
@@ -80,6 +80,45 @@ private theorem square_factor {q : ℕ} [Fact q.Prime] {k : Type*} [Field k] [Fi
   have hg' := minpoly.dvd (ZMod q) a ((mul_eq_zero.mp hd).resolve_left hsep)
   rw [hg,pow_two]
   exact mul_dvd_mul_left _ hg'
+
+/-- A first-order node in any residue ring supplies a closed polynomial
+certificate over the prime field. Each node may use its own lift ring. -/
+theorem closed_witness {R k : Type} [CommRing R] [Field k] [Finite k] (q : ℕ) [Fact q.Prime]
+    [CharP k q] [Algebra (ZMod q) k] (ψ : R →+* k) (a : R) (F : ℤ[X])
+    (hv : ψ (aeval a F)=0) (hs : aeval a F ∉ (RingHom.ker ψ)^2)
+    (hd : ψ (aeval a F.derivative)=0) :
+    ∃ t L U : ℤ[X], t.map (Int.castRingHom (ZMod q)) = minpoly (ZMod q) (ψ a) ∧
+      F=t^2*L+(q:ℤ[X])*U ∧ ¬minpoly (ZMod q) (ψ a) ∣ U.map (Int.castRingHom (ZMod q)) := by
+  let π := Int.castRingHom (ZMod q)
+  have hred := (eval_reduction (q := q) ψ a F).trans hv
+  have hdred : aeval (ψ a) (F.map π).derivative = 0 := by
+    rw [derivative_map]
+    exact (eval_reduction (q := q) ψ a F.derivative).trans hd
+  obtain ⟨L₀,e⟩ := square_factor (ψ a) (F.map π) hred hdred
+  have surj := Polynomial.map_surjective π (ZMod.intCast_surjective (n := q))
+  obtain ⟨t,ht⟩ := surj (minpoly (ZMod q) (ψ a))
+  obtain ⟨L,hL⟩ := surj L₀
+  have hz : (F-t^2*L).map π = 0 := by
+    simp only [Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_pow, ht, hL]
+    exact sub_eq_zero.mpr e
+  obtain ⟨U,hU⟩ := divisible_of_reduction _ hz
+  have eqn : F = t^2*L+(q:ℤ[X])*U := by linear_combination hU
+  refine ⟨t,L,U,ht,eqn,?_⟩
+  intro bad
+  have tzero : aeval a t ∈ RingHom.ker ψ := by
+    change ψ (aeval a t) = 0
+    rw [← eval_reduction (q := q), ht]
+    exact minpoly.aeval _ _
+  have uzero : aeval a U ∈ RingHom.ker ψ := by
+    change ψ (aeval a U) = 0
+    rw [← eval_reduction (q := q)]
+    exact aeval_eq_zero_of_dvd_aeval_eq_zero bad (minpoly.aeval _ _)
+  apply hs
+  rw [eqn,map_add,map_mul,map_pow,map_mul,map_natCast]
+  let P := RingHom.ker ψ
+  apply (P^2).add_mem ((P^2).mul_mem_right _ (Ideal.pow_mem_pow tzero 2))
+  rw [pow_two]
+  exact Ideal.mul_mem_mul (show (q:R) ∈ P by change ψ (q:R) = 0; simp) uzero
 
 /-- Count geometric centers at any prime in an auxiliary ring or field of
 definition. The result counts rational prime divisors of the genuine point
@@ -127,35 +166,7 @@ theorem geometric_nodes {I R k : Type} [Fintype I] [CommRing R] [Field k] [Finit
   intro t ht
   obtain ⟨a,ha,rfl⟩ := rep ht
   obtain ⟨hv,hs,hd⟩ := h a ha
-  have hred := (eval_reduction (q := q) ψ a F).trans hv
-  have hdred : aeval (ψ a) (F.map π).derivative = 0 := by
-    rw [derivative_map]
-    exact (eval_reduction (q := q) ψ a F.derivative).trans hd
-  obtain ⟨L₀,e⟩ := square_factor (ψ a) (F.map π) hred hdred
-  have surj := Polynomial.map_surjective π (ZMod.intCast_surjective (n := q))
-  obtain ⟨t,ht⟩ := surj (label a)
-  obtain ⟨L,hL⟩ := surj L₀
-  have hz : (F-t^2*L).map π = 0 := by
-    simp only [Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_pow, ht, hL]
-    exact sub_eq_zero.mpr e
-  obtain ⟨U,hU⟩ := divisible_of_reduction _ hz
-  have eqn : F = t^2*L+(q:ℤ[X])*U := by linear_combination hU
-  refine ⟨t,L,U,ht,eqn,?_⟩
-  intro bad
-  have tzero : aeval a t ∈ RingHom.ker ψ := by
-    change ψ (aeval a t) = 0
-    rw [← eval_reduction (q := q), ht]
-    exact minpoly.aeval _ _
-  have uzero : aeval a U ∈ RingHom.ker ψ := by
-    change ψ (aeval a U) = 0
-    rw [← eval_reduction (q := q)]
-    exact aeval_eq_zero_of_dvd_aeval_eq_zero bad (minpoly.aeval _ _)
-  apply hs
-  rw [eqn,map_add,map_mul,map_pow,map_mul,map_natCast]
-  let P := RingHom.ker ψ
-  apply (P^2).add_mem ((P^2).mul_mem_right _ (Ideal.pow_mem_pow tzero 2))
-  rw [pow_two]
-  exact Ideal.mul_mem_mul (show (q:R) ∈ P by change ψ (q:R) = 0; simp) uzero
+  exact closed_witness q ψ a F hv hs hd
 
 #print axioms closed_factors
 #print axioms geometric_nodes
