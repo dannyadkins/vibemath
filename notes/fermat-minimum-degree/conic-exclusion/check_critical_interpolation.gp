@@ -35,7 +35,23 @@ lift_checks() = {
     if(computed!=subst(g,x,-sign*a),error("split branch norm",[l,a,sign])))));
   print("Confluent determinants and both branch norms on the moving split conic checked");
 };
+independent_rows() = {
+  my(I=5,J=4,N=25,b=(I+1)*(J+1),L=(I-2)*(J-1),m=b-L);
+  my(E=matrix(N,b,h,c,my(k=h-1); (k^2)^((c-1)\(J+1))*(k^2+k^3)^((c-1)%(J+1))));
+  my(K=matrix(b,L),lead=List(),col=0);
+  for(i=0,I-3,for(j=0,J-2,
+    col++;listput(lead,1+(J+1)*i+j+2);
+    K[1+(J+1)*i+j+2,col]=1;
+    K[1+(J+1)*(i+1)+j+1,col]=-2;
+    K[1+(J+1)*(i+2)+j,col]=1;
+    K[1+(J+1)*(i+3)+j,col]=-1));
+  my(S=Set(Vec(lead)),C=setminus([1..b],S),A=E[1..m,],minor=matdet(matrix(m,m,h,c,A[h,C[c]])));
+  if(E*K!=matrix(N,L) || abs(matdet(matrix(L,L,h,c,K[S[h],c])))!=1 || minor==0,error("selected rows or lattice basis"));
+  if(matdet(A*A~)!=minor^2*matdet(K~*K),error("complementary Gram determinants"));
+  print("Selected ",m," of ",N," geometric rows including a cusp, with exact complementary Gram identity");
+};
 run() = {
+  independent_rows();
   lift_checks();
   two_centers();
   my(z=sample(29,1));for(i=1,3,if(sample([31,101,1009][i])!=z,error("moving exponent coefficient sum")));
