@@ -55,6 +55,8 @@ $$
 $$
 Together with the upper bound this gives $\limsup (1-d_*/p)\le\sqrt{2\epsilon/(1+\epsilon)}$ at each supplied slope. Sending $\epsilon$ to zero *after* taking the prime limit proves the first assertion. For example, even the single slope $101/100$ gives $\liminf d_*/p\ge1-\sqrt{2/101}$ with only these cyclotomic inputs.
 
+The [three-adic factor calculation](small-factors.md) gives unconditional classifications of the low-degree factors across all prime exponents. It uses the [Newton polygon at prime powers](invariant-newton.md) to control norms.
+
 ## Excluding a complementary factor
 
 Every residual root $x$ and its complement $1-x$ are units. Indeed $P_p'(0)=-1$, $P_p'(1)=1$, and the removed quadratic evaluates to one at both endpoints, so $|R_p(0)|=|R_p(1)|=1$. Zagier's height gap gives $h(x)+h(1-x)\ge c>0$ at every residual root. Choose $z$ from $x,1-x$ with $h(z)\ge c/2$. Both generate the same field $L$ of degree $d$. The field discriminant divides that of the monic minimal polynomial. Applying Hadamard to $1,z,\ldots,z^{d-1}$ gives

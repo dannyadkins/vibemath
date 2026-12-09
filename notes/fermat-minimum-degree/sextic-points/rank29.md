@@ -115,3 +115,34 @@ $$
 His uniformizer differs from $\lambda$ by a unit. The known class $G$ has positive rank by its computed logarithm, so four classes suffice when the right side is five. The four residues $B\bmod29$ in Corollary 4.18 are $28,8,15,2$ respectively. They give functional-equation signs $+,-,-,-$ by Theorem 1.1. These signs select the three factors for which analytic rank one is possible. Establishing the four independent classes is open here. A higher descent would have to distinguish locally soluble covering classes from classes coming from global points. [Shu, Theorem 1.1 and Corollary 4.18](https://arxiv.org/pdf/1809.09285)
 
 A separate [cyclotomic divisibility test](../twentynine/cyclotomic-depth.md) applies at 29 without determining these ranks. For each regular exponent it also identifies the dimension of the local closure of the rational Mordell–Weil group at the exponent prime.
+
+## A conditional analytic rank certificate
+
+For each $r=3,4,8$, assume the generalized Riemann hypothesis for the Jacobi-sum Hecke $L$-function of $A_r$. Then its analytic order at the center is exactly one. For $r=2$ the corresponding hypothesis gives order zero or two. The supplied ERH statement concerns Dedekind zeta functions. The functions here have nontrivial infinity type, so the GRH assumptions in this paragraph are additional. If the rank part of BSD also holds for just one of the three odd-sign factors, its rational rank is one under that factor's GRH. The preceding symmetric-square argument then gives $16\le D(29)\le24$ with the separate odd class-number hypothesis. An unconditional algebraic rank-one proof is still needed.
+
+Put $R=16\log2$, $g(u)=\max(1-|u|/R,0)$ and let $\widehat g(t)=\int g(u)e^{itu}\,du$. Under the specified GRH the sum of $\widehat g$ over zero ordinates bounds the central order times $R$, because $\widehat g(t)=R(\sin(Rt/2)/(Rt/2))^2\ge0$ on the real axis. The gamma factor in the original weight-one normalization is $\Gamma_{\mathbb C}(s)^{14}$, with center $s=1$. The conductor $N$ is at most $29^{29}$: the Hecke character over $\mathbb Q(\zeta_{29})$ has conductor dividing the square of its prime above 29, and the field discriminant has absolute value $29^{27}$. The character ramifies at 29, so the local Euler factor there is one. The root numbers are those above. [Shu, §§2–3, in particular Lemma 3.10](https://arxiv.org/pdf/1809.09285)
+
+Write $a_{q^j}$ for the trace of the $j$th power of arithmetic point-counting Frobenius, so $a_q=q+1-\#H_r(\mathbb F_q)$ at good primes. The explicit formula in unitary normalization, divided by $R$, gives the following upper bound on the analytic order:
+$$
+\frac1R\left[
+29\log29-28(\log(2\pi)+\gamma)+\frac{28\pi^2}{6R}
+ -2\sum_{q^j\le 65536,\ q\ne29}
+  \left(1-\frac{j\log q}{R}\right)\frac{a_{q^j}\log q}{q^j}
+\right].
+$$
+Indeed the digamma expression contributes $28\int_0^\infty(1-g(u))/(e^u-1)\,du$ besides the displayed constant. Bound $1-g(u)$ by $u/R$ and use $\int_0^\infty u/(e^u-1)\,du=\pi^2/6$. This uses the compactly supported triangle in the prime sum, with the square-sinc test on zeros. [Bober's explicit-formula method](https://arxiv.org/abs/1112.1503)
+
+The [certificate](analytic29.py) obtains the following strict upper bounds with ball arithmetic.
+
+| $r$ | Upper bound | Root number |
+|---:|---:|---:|
+| 2 | 3.627 | $+1$ |
+| 3 | 2.837 | $-1$ |
+| 4 | 2.849 | $-1$ |
+| 8 | 2.801 | $-1$ |
+
+For split $q$ choose a generator and form the histogram $h_i$ of the discrete logarithms of $t(1-t)^r$ modulo 29 for $t\ne0,1$. The Frobenius eigenvalues are the conjugates of $-\sum h_i\zeta^i$. Thus powering the histogram polynomial modulo $X^{29}-1$ and taking the cyclotomic trace gives every required prime-power coefficient. At nonsplit $q$ the trace vanishes unless $29\mid q^j-1$: the 29th-power map is bijective on the field otherwise, giving $q^j+1$ points on the smooth cyclic curve with its unique point at infinity. Only $173^2$ remains within the cutoff, and direct enumeration in that quadratic field gives trace $-28\cdot173$ for each $r$. The certified strict inequalities and root-number parity give the asserted analytic orders. This calculation does not identify the Mordell–Weil rank with the analytic order. [Frobenius eigenvalues of the cyclic quotients](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/1D332AE4B40CD23A866D796D8390F15F/S0008439500007888a.pdf/fermat-jacobians-of-prime-degree-over-finite-fields.pdf)
+
+~~~sh
+python analytic29.py
+~~~
