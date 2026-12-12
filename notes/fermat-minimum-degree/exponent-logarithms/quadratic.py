@@ -1,16 +1,17 @@
 """Extra real symbols and the tame correction in character (p+1)/2."""
 
-from math import factorial
-from flint import nmod_poly as N, nmod_mat as M
-from ninth import inv, reg, Epoly
-from irregular_four import exceptional
-from math import isqrt
+from math import factorial, isqrt
+
 from flint import fmpz
+from flint import nmod_mat as M
+from flint import nmod_poly as N
+
+from irregular_four import exceptional
+from ninth import Epoly, inv, reg
 
 
 def correction(p, q, h, A, B):
     """v_q(A+B*tau)=h at tau=-A/B, tau^2=-p."""
-    P = p - 1
     g = p // 2
     m = g + 1
     assert (
@@ -118,7 +119,7 @@ def find(p, q):
 
 
 def verify(p):
-    from lifted import families, equations
+    from lifted import equations, families
 
     g = p // 2
     P = p - 1
@@ -139,7 +140,7 @@ def verify(p):
         return [(X[a] * Y[b] - X[b] * Y[a]) % p for a, b in cols] + [(R + add) % p]
 
     W = [row(*s) for s in syms]
-    Z, k = M(W, p).nullspace()
+    _, k = M(W, p).nullspace()
     assert k == 1 + (p in CASES), (p, k)
     z = variable(p)
     additions = []

@@ -1,10 +1,14 @@
 """Fermat moment equations in the global cyclotomic basis, including irregular indices."""
 
 from math import comb, factorial
-from flint import fmpz, nmod_mat as M, nmod_poly as N
-from irregular_four import setup, exceptional
-from ninth import inputs, reg, inv
-from moments import table, entry, bern
+
+from flint import fmpz
+from flint import nmod_mat as M
+from flint import nmod_poly as N
+
+from irregular_four import exceptional, setup
+from moments import bern, entry, table
+from ninth import inputs, inv, reg
 
 
 def families(p, depths):
@@ -25,7 +29,7 @@ def families(p, depths):
     return syms, q
 
 
-def equations(p, n, syms, cup, extra=()):
+def equations(p, n, syms, cup, extra=(), direct=()):
     P = p - 1
     m = P + 2 - n
     cols = [(a, (m - a) % P) for a in range(0, P, 2) if a < (m - a) % P]
@@ -38,6 +42,7 @@ def equations(p, n, syms, cup, extra=()):
             R = reg(p, n - 4, L, T, False)[1] + X[0] * T[t] * (inv(t, p) - inv(j, p))
             W.append((R + sum(add)) % p)
         rows.append(W)
+    rows.extend(direct)
     B = M(rows, p)
     if cup:
         Z, k = B.nullspace()
@@ -132,7 +137,7 @@ def check(p, complete=False):
         else:
             B.append([a * s * inv(bern(p, s), p) % p for a in L] + [0] * len(missing))
     Z = M((U * M(B, p)).tolist() + E, p)
-    X, d = Z.nullspace()
+    _, d = Z.nullspace()
     assert d == 1 and U.rank() == len(rows)
     h = T.degree()
     t = N([0, 1], p)
