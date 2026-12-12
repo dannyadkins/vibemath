@@ -2,7 +2,7 @@
 
 **Current status.** The proof drafts give the predicted minimum $D(p)=p-5$ for $p\equiv5\pmod6$ and $D(p)=p-7$ for $p\equiv1\pmod6$ at **all 164 primes from 11 through 997**. The [latest 49 cases](exponent-logarithms/thousand.md) use the fourth or eighth kernel. The [sixth and eighth descent](exponent-logarithms/higher.md#finite-results) previously added 26 cases. At 311 a fourth congruence rules out the last possible pattern of specialization multiplicities. [Lean verifies the finite bounds](exponent-logarithms/HigherCertificates.lean) given the reduced matrices. The arithmetic geometry, the weight calculations and the rank tests require independent verification. The general minimum remains open.
 
-The [rational function argument](exponent-logarithms/poles.md) removes the standard-disk rank hypotheses at every regular $p\equiv1\bmod6$. At regular $p\equiv5\bmod6$ the [binomial moment equations](exponent-logarithms/bernoulli.md) give this conclusion when each sixth-root cluster has at most nine points. These results address the standard disks only.
+The [rational function argument](exponent-logarithms/poles.md) removes the standard-disk rank hypotheses at every regular $p\equiv1\bmod6$. At regular $p\equiv5\bmod6$ the [two-end calculation](exponent-logarithms/edges.md) gives this conclusion when each sixth-root cluster has at most **18 points**, and under a separate degree inequality for larger clusters. These results address the standard disks only.
 
 The remaining 89 primes comprise the following groups.
 
