@@ -118,7 +118,7 @@ if __name__ == "__main__":
         raise RuntimeError("Enable assertions")
     a = argparse.ArgumentParser()
     a.add_argument("--start", type=int, default=1001)
-    a.add_argument("--stop", type=int, default=5000)
+    a.add_argument("--stop", type=int, default=10000)
     a.add_argument("--parts", type=int, default=1)
     a.add_argument("--part", type=int, default=0)
     args = a.parse_args()
@@ -129,7 +129,7 @@ if __name__ == "__main__":
         primes = [p for p in range(args.start, args.stop + 1) if fmpz(p).is_prime()]
         table = Path(__file__).with_suffix(".txt").read_text().splitlines()
         assert [int(row.split()[0]) for row in table] == [
-            p for p in range(1001, 5001) if fmpz(p).is_prime()
+            p for p in range(1001, 10001) if fmpz(p).is_prime()
         ]
         ref = {int(row.split()[0]): row for row in table}
         for p in primes[args.part :: args.parts]:

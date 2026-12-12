@@ -1,12 +1,12 @@
-# Arithmetic orbit ranks at the 501 primes between 1000 and 5000
+# Arithmetic orbit ranks at the 1,061 primes between 1000 and 10000
 
 **Computer-assisted proof draft.** At each of these primes, a rational effective divisor on the Fermat curve of degree at most $p-2$ has either no nonstandard reductions at $p$ or the entire nonstandard part of the distinguished line, counting its multiplicities. Also the first three binomial equations are available at all parameters for a divisor differing from the standard centers as in [the disk calculation](README.md#at-a-sixth-root-point).
 
-In particular for **all 250 primes $1000<p<5000$ with $p\equiv1\bmod6$**, including 89 irregular primes, the proposed minimum is
+In particular for **all 531 primes $1000<p<10000$ with $p\equiv1\bmod6$**, including 208 irregular primes, the proposed minimum is
 $$
                                   D(p)=p-7.
 $$
-This includes the [70 previous cases](cauchy.md#finite-results). For the other 251 primes the remaining issue in this argument is to exclude a non-torsion point of degree at most $p-6$ specializing only to the three cusps and two sixth roots. The calculations use no height inequality. The arithmetic and geometric proofs need independent review.
+This includes the [70 previous cases](cauchy.md#finite-results). The [nested calculation](nested.md) deals with the other 251 primes below 5000. For the remaining 279 primes congruent to five modulo six above 5000 this argument still needs to exclude a non-torsion point of degree at most $p-6$ specializing only to the three cusps and two sixth roots. The calculations use no height inequality. The arithmetic and geometric proofs need independent review.
 
 ## Reducing to a matrix with few rows
 
@@ -17,13 +17,13 @@ $$
 $$
 This is the nonvanishing test for $C_i$ itself by the projector. At all other indices the local logarithm already detects it. The Bernoulli values here are computed from the series $T/(\exp(T)-1)$ through degree $p-2$ in characteristic $p$. The [symmetry test](irregular-table.md) is recomputed with these same indices, so only the plus class group assertion is taken from the large table calculation.
 
-Remove any actual cusps. Use the permutation and Frobenius orbits of the nonstandard reductions, with one column per distinct irreducible factor of $T_p$. The number of columns $k$ is at most 15 in these computations. In forming moments, subtract half the total noncuspidal mass at each member of the standard sixth-root pair. This eliminates the pair from the list of unknowns, since its two multiplicities agree. It preserves all the linear equations by the control $G$. With zero total mass use [the Cauchy numerator](cauchy.md#the-arithmetic-blocks) to evaluate any linear form in the $A_j$ on the $k$ columns.
+Remove any actual cusps. Use the permutation and Frobenius orbits of the nonstandard reductions, with one column per distinct irreducible factor of $T_p$. The number of columns $k$ is at most 17 in these computations. In forming moments, subtract half the total noncuspidal mass at each member of the standard sixth-root pair. This eliminates the pair from the list of unknowns, since its two multiplicities agree. It preserves all the linear equations by the control $G$. With zero total mass use [the Cauchy numerator](cauchy.md#the-arithmetic-blocks) to evaluate any linear form in the $A_j$ on the $k$ columns.
 
 Whenever $s=p-j$ is missing, i.e. $p\mid B_s$, impose $A_j=0$ and retain a separate variable $Y_j$. Otherwise substitute $Y_j=s A_j/B_s$ from (95). Use equations (96) with $8\le n<2k+14$ and $p\nmid B_n$ for which the [weighted system](weighted.md) gives all exterior coefficients. No cup nonvanishing theorem is required. Stop as soon as the matrix $A$ and its submatrix $D$ on just the separate variables satisfy
 $$
                        \operatorname{rank} A-\operatorname{rank} D=k-1.       \tag{104}
 $$
-This holds in all 501 cases. The script checks the two original controls for each equation and the line in the new variables. In fact the line has total noncuspidal mass $p-3=2(g-1)$, hence its separate coordinates are those of $L-(g-1)G$.
+This holds in all 1,061 cases. The script checks the two original controls for each equation and the line in the new variables. In fact the line has total noncuspidal mass $p-3=2(g-1)$, hence its separate coordinates are those of $L-(g-1)G$.
 
 By rank-nullity the projection of the kernel to the $k$ multiplicities has dimension one: the projection kernel is exactly the kernel of $D$ embedded with zero multiplicities. The actual nonstandard multiplicities therefore agree modulo $p$ with a scalar times the line multiplicities. At least one simple block of degree at least six occurs on the line. At this block the scalar is represented by an integer $a$ with $6a<p$. The [integer argument](lifted.md#why-reduction-modulo-p-suffices-for-the-degree) applies at every block, so the degree contributed by nonstandard roots is $6a\deg T_p$. Twice $6\deg T_p$ exceeds $p-2$ throughout the range. This gives precisely the two alternatives asserted above.
 
@@ -33,7 +33,7 @@ For regular primes use [the three equations](poles.md#all-quotient-parameters-at
 $$
                J=\{P-i: p\mid B_i,\ 2\le i<P,\ i\text{ even}\}.
 $$
-Specifically every $h\in J$ is between $8$ and $P-8$, and $p\nmid B_{h+4}$ for $h\in J\cup\{2,4,6\}$. This is (14), since $P-h-3=j+1$ with $j=P-i$ is equivalent to $i=h+4$. At $n=h+4$ the required exterior vector is $e_{P-h}\wedge e_{P-2}$. Its value is the negative of the first entry in the solution of (102), by orientation. Each of the 256 values is nonzero. The prime $q$ above also detects the character $P-2$ and the mixed cubic coefficient of the Jacobi sum. Indeed the script tests $\sum_{v\ne0,1}\ell_q(v)^2\ell_q(1-v)\ne0$ and the vanishing of the pure cubic sum. Swapping $v,1-v$ handles the other terms, giving nonvanishing for every $r\ne0,-1$ by the factor $r(1+r)$.
+Specifically every $h\in J$ is between $8$ and $P-8$, and $p\nmid B_{h+4}$ for $h\in J\cup\{2,4,6\}$. This is (14), since $P-h-3=j+1$ with $j=P-i$ is equivalent to $i=h+4$. At $n=h+4$ the required exterior vector is $e_{P-h}\wedge e_{P-2}$. Its value is the negative of the first entry in the solution of (102), by orientation. Each of the 550 values is nonzero. The prime $q$ above also detects the character $P-2$ and the mixed cubic coefficient of the Jacobi sum. Indeed the script tests $\sum_{v\ne0,1}\ell_q(v)^2\ell_q(1-v)\ne0$ and the vanishing of the pure cubic sum. Swapping $v,1-v$ handles the other terms, giving nonvanishing for every $r\ne0,-1$ by the factor $r(1+r)$.
 
 For clarity the depth argument applies also to the parameters omitted in the original wild sample. The [local image in Shu, Theorem 4.8 and proof of Theorem 4.11](https://arxiv.org/pdf/1809.09285#page=32) excludes both the valuation and the root-of-unity generator also in the case $B\equiv0$ there. The third kernel is rational over $K$ and the fourth action is nontrivial by the cubic test just given. Its class is a nonzero multiple of $e_{P-2}$ by the unit hypothesis and the vanishing of the even class group. It remains nonzero locally as $2\notin J$. Thus the local and global torsion used in the depth argument agree. The [fourth evaluation](irregular-four.md#the-bound-on-the-increase-of-depth) on a primitive global class at an invisible character uses only the extension class and the globally nonzero but locally invisible unit. It requires no choice of analytic graph on the quotient. Hence in the extra case too every possible increase in depth starts at a residue in $J$ and is at most three. The residues $-1,0,1$ stay excluded. For the leading local classes at those indices take [the graph with a critical-point lift](poles.md#all-quotient-parameters-at-regular-primes) in the extra case. This gives the three equations (21) for all $u\ne0,1$.
 
@@ -45,7 +45,7 @@ Run `python arithmetic.py` with python-flint, assertions enabled and a C++17 com
 
 | Residue modulo six | Primes | Irregular primes | Exceptional depths | Rows from (96) | Largest $n$ for (104) |
 |---:|---:|---:|---:|---:|---:|
-| 1 | 250 | 89 | 112 | 1,323 | 32 |
-| 5 | 251 | 108 | 144 | 1,345 | 32 |
+| 1 | 531 | 208 | 258 | 2,915 | 36 |
+| 5 | 530 | 225 | 292 | 3,042 | 36 |
 
 The projected kernel implication (104) is [checked in Lean](Weighted.lean) for an arbitrary matrix and its designated auxiliary columns. [Lifted.lean](Lifted.lean) checks the integer lifting step. The conversion from an exponent to the matrix, its numerical rank and the arithmetic arguments are outside Lean. The finite checks of (104) do not prove this rank at a general prime.

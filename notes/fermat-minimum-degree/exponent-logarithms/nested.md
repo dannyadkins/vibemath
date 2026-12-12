@@ -85,14 +85,14 @@ Use a C++17 compiler with 64-bit GMP and assertions enabled, and python-flint fo
 ```sh
 c++ -O3 -std=c++17 nested.cpp -lgmp -o /tmp/fermat-nested
 python nested.py compare /tmp/fermat-nested
-python nested.py /tmp/fermat-nested 29 3000 > /tmp/fermat-ranks.txt
-python nested.py audit /tmp/fermat-ranks.txt 3000
+python nested.py /tmp/fermat-nested 29 5000 > /tmp/fermat-ranks.txt
+python nested.py audit /tmp/fermat-ranks.txt 5000
 ```
 
 The direct comparison reconstructs every uncorrected column from (105) at each allowed argument and checks against the original binomial sums in the geometric power basis (24), allowing a single nonzero scalar per column. It compares 458,127 entries over the eleven nonsplit primes from 29 through 113. The [Lean file](Nested.lean) checks the two residue groups for the sixth-root columns, the two-sign implication, the degree bound for the differences and independence for every prefix given the pivot properties. Run `lake env lean ../../fermat-minimum-degree/exponent-logarithms/Nested.lean` from `notes/uniform-fermat/lean`. The arithmetic, transformations and actual ranks are outside Lean.
 
 ## Results
 
-For every prime $29\le p<3000$ with $p\equiv5\bmod6$, the three ordinary matrices have full column rank, and the pivot condition holds for both signs. The [217 records](nested.txt) give $p$, three ordinary ranks in order $0,1,2$ and, for each of the signs $+,-$, the number of columns checked and the minimum difference between column cost and pivot level. This covers 307,476 prefix tests. The full computation of a record includes each individual pivot check. The audit alone checks prime coverage and the totals in each record.
+For every prime $29\le p<5000$ with $p\equiv5\bmod6$, the three ordinary matrices have full column rank, and the pivot condition holds for both signs. The [333 records](nested.txt) give $p$, three ordinary ranks in order $0,1,2$ and, for each of the signs $+,-$, the number of columns checked and the minimum difference between column cost and pivot level. This covers 771,792 prefix tests. The full computation of a record includes each individual pivot check. The audit alone checks prime coverage and the totals in each record.
 
-At the **135 primes** in this set above 1000, combine this calculation with [the orbit and depth tests](arithmetic.md). A non-torsion point of degree below $p-5$ would have only standard reductions and then be supported on the centers already, which is impossible. The distinguished line gives the matching upper bound. With the [earlier proof drafts](thousand.md) and the [split cases](arithmetic.md), this gives the predicted minimum at **every prime from 11 through 2999**. This is a finite calculation. Neither full rank of these systems nor the global arithmetic hypotheses have been proved for unbounded primes.
+At the **251 primes** in this set above 1000, combine this calculation with [the orbit and depth tests](arithmetic.md). A non-torsion point of degree below $p-5$ would have only standard reductions and then be supported on the centers already, which is impossible. The distinguished line gives the matching upper bound. With the [earlier proof drafts](thousand.md) and the [split cases](arithmetic.md), this gives the predicted minimum at **every prime from 11 through 4999**. This is a finite calculation. Neither full rank of these systems nor the global arithmetic hypotheses have been proved for unbounded primes.
