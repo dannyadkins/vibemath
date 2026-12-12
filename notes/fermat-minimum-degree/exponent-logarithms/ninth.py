@@ -28,7 +28,7 @@ def Epoly(p):
 
 
 @lru_cache(1)
-def inputs(p):
+def inputs(p, negative_ratio=False):
     g = p // 2
     T = P([0, 1], p)
     # E(new T) gives the cyclotomic polynomial with top term removed, divided by p.
@@ -70,6 +70,14 @@ def inputs(p):
             int(l[i - 1]) * inv(i, p) % p for i in range(1, p)
         ]
 
+    if negative_ratio:
+        a, b = 2 + T * 0, 2 + z
+        v = b.inverse_series_trunc(p)
+        for n in range(2, g + 1):
+            a, b = b, trunc((2 + z) * b) - a
+            x = -trunc(b * v)
+            data.append((logs(x, -1), logs(1 - x, 2)))
+        return data
     for n in range(2, g + 1):
         a, b = b, trunc((2 + z) * b) - a + 2
         data.append((logs(b, n * n), logs(1 - b, 1 - n * n)))
@@ -162,8 +170,12 @@ def weighted(p):
     assert all(int(fmpq.bernoulli(i).numerator) % p for i in range(2, p - 1, 2))
     blocks = orbit_blocks(p)
     r = next(r for r in range(2, p - 2) if wild(p, r) and adjusted(p, r))
-    D, A = adjusted(p, r)
     cf = coefficients(p, r)
+    return r, cf, block_weights(p, r, blocks, cf[-1])
+
+
+def block_weights(p, r, blocks, coef):
+    D, A = adjusted(p, r)
     rows, old = digit_rows(p, r, [h for h, m in blocks])
 
     def evaluate(col):
@@ -171,7 +183,7 @@ def weighted(p):
         t = [(a - b * v[3]) % p for a, b in zip(v, D)]
         z = [(a - b * t[5]) % p for a, b in zip(t, A)]
         assert not any(z[:7])
-        return (z[8] - A[6] * z[7]) % p, (z[10] - A[6] * z[9] - cf[-1] * z[7]) % p
+        return (z[8] - A[6] * z[7]) % p, (z[10] - A[6] * z[9] - coef * z[7]) % p
 
     sig = [evaluate(v) for v in zip(*rows)]
     assert sig[0] == (0, 0)
@@ -183,7 +195,7 @@ def weighted(p):
     assert all(
         sum(m * s[j] for (h, m), s in zip(blocks, sig[1:])) % p == 0 for j in [0, 1]
     )
-    return r, cf, moves
+    return moves
 
 
 def patterns(p, moves):

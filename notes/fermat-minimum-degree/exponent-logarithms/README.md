@@ -1,5 +1,7 @@
 # Three logarithm coordinates at the exponent prime
 
+The [irregular extension](irregular-four.md) uses a second family of cyclotomic units to control localization and gives 17 more minimum-degree drafts.
+
 A [fourth descent](ninth.md) proposes a seventh equation, comparing a cyclic dilogarithm with the Coleman dilogarithm. Together with the sixth equation it gives [26 numerical certificates](NinthCertificates.lean), including 25 additional minima in the proof drafts.
 
 The [weighted congruence](residue-test.md) combines the six logarithm equations below and in the subsequent notes. It gives a direct test for the proposed minimum at 38 primes through 991, including 83 and 337 where the residual polynomial has repeated roots modulo the exponent. [Lean certificates](OrbitCertificates.lean) verify the resulting bounds given the block sizes and weights.

@@ -277,4 +277,66 @@ theorem bound_599 : Bound 599 99 [(2, 489, 512), (2, 328, 592), (7, 317, 484), (
 
 #print axioms bound_599
 
+/- Irregular exponents, see irregular_four.py -/
+
+theorem bound_59 : Bound 59 9 [(1, 24, 2), (1, 45, 19), (1, 17, 4), (4, 50, 28)] := by
+  apply certificate (r := (23, 48)) (s := (10, 57))
+  decide +kernel
+
+#print axioms bound_59
+
+theorem bound_101 : Bound 101 16 [(1, 18, 94), (1, 81, 88), (3, 55, 95), (5, 53, 34), (6, 96, 93)] := by
+  apply certificate (r := (24, 33)) (s := (57, 60))
+  decide +kernel
+
+#print axioms bound_101
+
+theorem bound_103 : Bound 103 16 [(2, 39, 81), (3, 76, 48), (5, 69, 73), (6, 22, 4)] := by
+  apply certificate (r := (43, 95)) (s := (24, 80))
+  decide +kernel
+
+#print axioms bound_103
+
+theorem bound_233 : Bound 233 38 [(1, 1, 13), (1, 60, 109), (1, 45, 174), (35, 127, 170)] := by
+  apply certificate (r := (71, 102)) (s := (92, 208))
+  decide +kernel
+
+#print axioms bound_233
+
+theorem bound_257 : Bound 257 42 [(2, 113, 190), (3, 188, 137), (3, 7, 55), (5, 221, 44), (5, 228, 238), (24, 14, 107)] := by
+  apply certificate (r := (34, 19)) (s := (11, 195))
+  decide +kernel
+
+#print axioms bound_257
+
+theorem bound_263 : Bound 263 43 [(1, 209, 222), (2, 250, 235), (2, 9, 215), (6, 262, 163), (6, 53, 232), (7, 121, 99), (19, 148, 149)] := by
+  apply certificate (r := (241, 29)) (s := (51, 183))
+  decide +kernel
+
+#print axioms bound_263
+
+theorem bound_283 : Bound 283 46 [(9, 146, 106), (10, 235, 58), (13, 92, 80), (14, 93, 39)] := by
+  apply certificate (r := (184, 123)) (s := (259, 268))
+  decide +kernel
+
+#print axioms bound_283
+
+theorem bound_307 : Bound 307 50 [(1, 68, 226), (10, 243, 207), (12, 173, 247), (27, 130, 241)] := by
+  apply certificate (r := (270, 257)) (s := (119, 62))
+  decide +kernel
+
+#print axioms bound_307
+
+theorem bound_347 : Bound 347 57 [(2, 246, 5), (3, 151, 14), (4, 129, 250), (5, 199, 47), (6, 77, 273), (37, 239, 105)] := by
+  apply certificate (r := (56, 90)) (s := (327, 290))
+  decide +kernel
+
+#print axioms bound_347
+
+theorem bound_353 : Bound 353 58 [(1, 341, 218), (1, 105, 119), (13, 284, 257), (43, 329, 112)] := by
+  apply certificate (r := (6, 57)) (s := (78, 299))
+  decide +kernel
+
+#print axioms bound_353
+
 end FermatNinth
