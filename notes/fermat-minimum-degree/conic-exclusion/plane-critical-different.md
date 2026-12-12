@@ -43,6 +43,8 @@ $$
 $$
 All four values are nonzero. Sum $v_{\mathfrak p}(J_{ij})\log N\mathfrak p$ over finite places using an integral chart at each, and divide by $[K:\mathbb Q]$. This gives the archimedean mean of $\log|J_{00}|$ plus $3s$ and $3r-2$ times the finite parts of $h(t),h(y)$ respectively, by the product formula. At each archimedean place choose the chart with $|u|,|v|\le1$. There $|J_{ij}|\le(nr+4sr)L$, since each differentiation in a variable costs at most its degree in the coefficient sum. The same transition formula bounds $\log|J_{00}|$ there by $\log((nr+4sr)L)+3s\log^+|t|+(3r-2)\log^+|y|$. This proves (1).
 
+[The number-field proof in Lean](PlaneTrace.lean) derives membership in the actual different for a pair of integral generators by trace interpolation. The changes of chart for poles and the height estimate here remain manuscript arguments.
+
 [Lean proofs of the separator, trace interpolation and Jacobian identity](PlaneBezoutian.lean) · [An exponent-29 section with a compulsory index at seven](../twentynine/quintic-local-fields.md)
 
 ## A field using all four charts

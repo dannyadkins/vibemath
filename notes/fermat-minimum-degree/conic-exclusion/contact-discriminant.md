@@ -1,5 +1,7 @@
 # Critical reductions and the discriminants of Fermat point fields
 
+A [local refinement](critical-clusters.md) counts coincident reductions and wild ramification. For monic integral sections it includes every place of critical value valuation one in the field discriminant bound.
+
 Let $n=p-1$ and let $F=(X^p+(1-X)^p-1)/p$ for an odd prime $p$. For each distinct monic rational irreducible factor $g$ of $F$, take the point field $K_g=\mathbb Q[X]/(g)$ and write $D=\prod_g |\mathrm{Disc}(K_g)|$. This counts once per closed point, even when a factor occurs twice. Write
 $$
 H_n=\sum_{\xi^n=1}\log^+|1+\xi|,\qquad \log^+0=0.
