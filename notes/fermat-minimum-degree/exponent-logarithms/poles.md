@@ -7,7 +7,7 @@ Suppose a rational effective divisor on $X^p+Y^p+Z^p=0$ of degree at most $d$ sp
 * $p\equiv 1\bmod6$.
 * $p\equiv 5\bmod6$ and $h\le4$.
 
-The proof assumes the depth and disk arguments of [the first calculation](README.md), which require independent review. It uses no numerical rank hypotheses. The same conclusion holds whenever the three equations are available for all quotients and the two sixth-root multiplicities agree. At regular primes equality of these multiplicities follows from [specialization symmetry](../cyclotomic-reduction/exponent-orbits.md).
+The [next two equations](bernoulli.md#more-nonsplit-clusters) extend the second case through $h=9$. The proof assumes the depth and disk arguments of [the first calculation](README.md), which require independent review. It uses no numerical rank hypotheses. The same conclusion holds whenever the three equations are available for all quotients and the two sixth-root multiplicities agree. At regular primes equality of these multiplicities follows from [specialization symmetry](../cyclotomic-reduction/exponent-orbits.md).
 
 ## All quotient parameters at regular primes
 
