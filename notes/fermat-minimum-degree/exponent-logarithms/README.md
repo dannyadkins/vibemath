@@ -1,5 +1,7 @@
 # Three logarithm coordinates at the exponent prime
 
+The [rational function argument](poles.md) gives a uniform proof draft for the five standard disks at every regular $p\equiv1\bmod6$. At regular $p\equiv5\bmod6$ it applies when each sixth-root cluster has at most four points. The [additional quotient parameters](poles.md#all-quotient-parameters-at-regular-primes) are also available in finite rank computations via `fast_rank.cpp` with `--all`.
+
 The [sixth and eighth descent](higher.md) gives [26 more proof drafts](higher.md#finite-results), bringing the total to **115 primes**, including all primes from 11 through 601. [Lean checks](HigherCertificates.lean) the resulting degree bounds given the reduced weight matrices. The descent and the matrix calculations require independent review.
 
 The [irregular extension](irregular-four.md) uses a second family of cyclotomic units to control localization and gives 17 more minimum-degree drafts.

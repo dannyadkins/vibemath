@@ -74,12 +74,12 @@ int num;
 void add(Vec& v,int j,int t){
     v[j]=U((v[j]+mod(t))%p);
 }
-void build(){
+void build(bool all){
     int pp=p*p;
     for(int r=1;r<=p-2;r++){
         int a=power(r,r*(p-1),pp);
         int b=power(r+1,(r+1)*(p-1),pp);
-        if(a!=b)wild.push_back(r);
+        if(all || a!=b)wild.push_back(r);
     }
     num=3*int(wild.size());
     X.assign(d+1,Vec(num));
@@ -182,8 +182,9 @@ int main(int argc,char**argv){
     for(int j=2;j*j<=p;j++)assert(p%j);
     g=(p-1)/2;
     d=p-(p%6==5?6:8);
-    build();
-    if(argc==3){
+    bool all=argc==3 && string(argv[2])=="--all";
+    build(all);
+    if(argc==3 && !all){
         assert(string(argv[2])=="--matrix");
         for(int i=0;i<num;i++){
             for(auto *a:{&X,&Y,&Z})for(int k=1;k<int(a->size());k++)cout<<(*a)[k][i]<<" ";
