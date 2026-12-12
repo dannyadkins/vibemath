@@ -1,5 +1,7 @@
 # Low-degree points on Fermat curves
 
+The [permutation and power-residue argument](exponent-logarithms/permutation-descent.md) gives computer-assisted proof drafts of **$D(31)=24$, $D(41)=36$, $D(43)=36$, $D(53)=48$ and $D(89)=84$**. At these exponents, some proper subsets of the distinguished-line roots are stable under Frobenius and permutations modulo $p$. The second-prime tests exclude every such specialization in degrees below the proposed minima. Independent review of the argument remains important.
+
 The [exponent-prime logarithm calculation](exponent-logarithms/) gives a computer-assisted proof draft of **$D(29)=24$, $D(139)=132$ and $D(181)=174$**. It uses simultaneous constraints from the cyclic quotients at the exponent prime. It also excludes nonstandard lifts of the five standard points in the indicated degree range at eleven other primes. These arguments require independent review. The finite rank checks and selected Lean lemmas have separate replay instructions.
 
 A [uniform division-field argument](sextic-points/good-prime-depth.md#a-common-division-field-at-every-regular-exponent) gives simultaneous threefold divisibility on all cyclic factors at primes of even residue degree for regular exponents $p\ge11$. At 29 two Hermitian-prime computations locate the known rational classes at depth four.

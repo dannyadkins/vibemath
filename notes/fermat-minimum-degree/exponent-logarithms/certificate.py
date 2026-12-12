@@ -18,7 +18,7 @@ def regular(p):
     return all(bernoulli[2::2])
 
 
-def orbits(p):
+def orbit_polynomials(p):
     t = nmod_poly([0, 1], p)
     section = nmod_poly([0] + [(-1)**j * (comb(p, j) // p) for j in range(1, p)], p)
     standard = t * (t - 1) * (t*t - t + 1)**(1 if p % 6 == 5 else 2)
@@ -42,9 +42,16 @@ def orbits(p):
                     pending.append(other)
         assert orbit <= factors
         factors -= orbit
-        result.append(len(orbit) * (len(key) - 1))
-    assert sum(result) == residual.degree()
-    return sorted(result)
+        h = nmod_poly([1], p)
+        for k in orbit:
+            h *= nmod_poly(list(k), p)
+        result.append(h)
+    assert sum(h.degree() for h in result) == residual.degree()
+    return sorted(result, key=lambda h: (h.degree(), tuple(map(int, h.coeffs()))))
+
+
+def orbits(p):
+    return [h.degree() for h in orbit_polynomials(p)]
 
 
 def wild(p, r):

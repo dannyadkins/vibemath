@@ -1,5 +1,7 @@
 # Three logarithm coordinates at the exponent prime
 
+The [second-prime argument](permutation-descent.md) uses the same logarithm constraints on differences of divisors. It treats five further exponents where there are several nonstandard residue orbits.
+
 **Computer-assisted proof draft.** For the least field degree of a non-torsion point on $F_p:X^p+Y^p+Z^p=0$ this argument gives
 $$
  D(29)=24,\qquad D(139)=132,\qquad D(181)=174.
