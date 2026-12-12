@@ -1,5 +1,7 @@
 # Three logarithm coordinates at the exponent prime
 
+The [global unit matrix](lifted.md) extends the coordinate calculation to irregular primes under explicit hypotheses, using a cup product at each missing index. It leaves precisely the line on the nonstandard orbits at all 14 irregular primes through 293. The [simple-root argument](lifted.md#why-reduction-modulo-p-suffices-for-the-degree) removes a separate hypothesis on lifting the line of multiplicities to integers at all primes.
+
 The [two calibrated equations](cauchy.md) give computer-assisted proof drafts for 70 more primes between 1000 and 5000, all congruent to one modulo six. At 14 of them the first equation suffices. Two calculations reproduce the inputs to the [Lean bounds](NinthCertificates.lean).
 
 The [49 cases above 601 through 997](thousand.md) give computer-assisted proof drafts covering **all 164 primes from 11 through 997**. The [coverage audit](thousand.py) checks the tables against the prime list. The geometric and arithmetic arguments require independent review.
