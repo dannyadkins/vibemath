@@ -57,6 +57,12 @@ $$
 
 Here $M_A$ is the Mumford–Tate group. The target varies with $A$. The statement includes CM surfaces, products and arbitrary polarization types. For geometric endomorphism ring $\mathbb Z$, the field is already $K$ and the large-prime image contains the symplectic group.
 
+## An application in every dimension
+
+[Corollary 12 of Paper III](surfaces/surfaces.pdf#page=18) concerns all abelian varieties of dimension $g$ over number fields of degree at most $d$. Suppose that in a single basis the entire image on $A[N]$ consists of scalar multiples of $m$th symmetric powers of $s$ by $s$ matrices, where $m,s\ge2$ and $\binom{s+m-1}{m}=2g$. Then $N$ divides a single positive integer depending only on $g,d$. For threefolds this covers both fifth symmetric powers in rank two and symmetric squares in rank three. This statement does not assume weak Bombieri–Lang or (D).
+
+The proof uses a [criterion for tensor stabilizers](surfaces/surfaces.pdf#page=17). At a fixed prime, [Theorem 9](surfaces/surfaces.pdf#page=15) transfers polynomial congruences on a Galois image to the Hodge–Tate cocharacter with a bounded loss of precision. [Corollary 10](surfaces/surfaces.pdf#page=16) treats the rank-two case separately with an explicit polynomial in the characteristic coefficients.
+
 ## Evidence and dependencies
 
 [External theorems and proof checks](CHECKS.md) · [Lean scope and replay instructions](verification/README.md) · [Geometric inputs to the Lean proof](verification/GEOMETRY.md)

@@ -19,10 +19,10 @@ def tests():
     for name in ["frey_mazur/review/adversarial.py", "frey_mazur/review/collision_example.py",
                  "frey_mazur/formal/exact_tests.py", "decision/example.py",
                  "decision/diagrams.py",
-                 "kisin/casimir.py", "kisin/powers.py", "interpolation/example.py"]:
+                 "kisin/casimir.py", "kisin/powers.py", "kisin/orbit.py", "interpolation/example.py"]:
         print(name, flush=True)
         run(sys.executable,"-B",name)
-    print("All eight calculations passed.")
+    print("All nine calculations passed.")
 
 def lean(which):
     os.environ.setdefault("LEAN_NUM_THREADS","2")
@@ -44,7 +44,8 @@ def lean(which):
                      "decision.Constants","decision.Diagrams",
                      "kisin.Specialization","kisin.Contraction","kisin.Filtered",
                      "kisin.Weights","kisin.Cycle","kisin.Surface","kisin.Symmetric","kisin.Cube",
-                     "interpolation.Projection", "interpolation.Span"]
+                     "interpolation.Projection", "interpolation.Span",
+                     "kisin.Orbit", "kisin.Progression"]
         else:
             recipe=Path("frey_mazur/formal/replay.sh").read_text()
             order=next(x.split()[3:] for x in recipe.splitlines() if x.startswith("for mod in "))

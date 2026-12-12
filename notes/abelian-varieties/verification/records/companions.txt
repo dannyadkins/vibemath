@@ -120,3 +120,14 @@ Checking interpolation/Span.lean
 'GaloisSpan.index_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying interpolation.Span
 Kernel replay passed for interpolation.Span
+Checking kisin/Orbit.lean
+'LocalWeights.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalWeights.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying kisin.Orbit
+Kernel replay passed for kisin.Orbit
+Checking kisin/Progression.lean
+'LocalWeights.permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalWeights.progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalWeights.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying kisin.Progression
+Kernel replay passed for kisin.Progression

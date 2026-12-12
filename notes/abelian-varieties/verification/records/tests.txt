@@ -36,9 +36,13 @@ All 3650 proper nonzero subspaces fail in dimension 4 over F_7.
 All 8 lines pass in dimension 2 over F_7.
 No nonzero square-zero element among 12312 triples in six models.
 The pairing excludes both extreme blocks at (g,e,p)=(3,4,13).
+kisin/orbit.py
+Cut polynomial checked on 100 progressions and four two-valued spectra.
+Checked 11538 symmetric cubes modulo 4, 5, 8 and 9, including singular inputs.
+The largest projector denominator is attained in 36 interpolation examples.
 interpolation/example.py
 n=2, 15 stable subgroups, 116 fits, 80 with nonequivariant input
 n=3, 36 stable subgroups, 900 fits, 756 with nonequivariant input
 n=4, 159 stable subgroups, 8784 fits, 8000 with nonequivariant input
 Possible scalars on the diagonal at level 4: [0, 2]
-All eight calculations passed.
+All nine calculations passed.
