@@ -24,7 +24,7 @@ The [ramified slope argument](slope-moments.md) strengthens the triple-root test
 
 **Classification through degree $p-2$.** The [lifting argument](rigidity.md) and [enlarged matrix tests](rigidity.md#using-the-degree-p--1-tests) give a proof draft for all 1,225 primes from 11 through 9973. The only closed points in this range are the three rational cusps, the pair of sixth roots and one further closed point on $X+Y+Z=0$, of degree $p-5$ or $p-7$ according as $p$ is five or one modulo six. The [arithmetic tests](arithmetic.md) alone give irreducibility of that residual intersection at all 1,225 primes from 11 through 9973. The geometric and arithmetic arguments and the computations need independent review. The general case remains open.
 
-The [two-index recurrence](two-indices.md) proves permutation symmetry through degree $p-1$ for every prime with exactly two missing odd characters when the smaller index is at most 511. There is no restriction on the larger index.
+The [dilation and multiplicativity argument](two-dilations.md), together with the [short-index recurrence](two-indices.md), gives a proof draft of permutation symmetry of the noncuspidal reductions through degree $p-1$ for **every prime of irregularity two**. This removes the restriction on the smaller index. A separate bound in the same argument limits the number of cusp reductions in a potential failure of symmetry for any number of irregular indices.
 
 The [interval of roots argument](sparse-interval.md) gives permutation symmetry when all missing indices lie far enough above the midpoint. With two missing indices a gap greater than $\sqrt p$ suffices. For any fixed number of indices the required gap is sublinear in $p$.
 

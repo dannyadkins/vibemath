@@ -28,7 +28,7 @@ The [ramified slope argument](exponent-logarithms/slope-moments.md) strengthens 
 
 The [weighted regulator calculation](exponent-logarithms/weighted.md) gives a smaller system for each moment equation. At all 1,061 primes between 1000 and 10000 the nonstandard reductions of any point of degree at most $p-2$ are either empty or the full nonstandard part of the distinguished line.
 
-The [two-index recurrence](exponent-logarithms/two-indices.md) proves permutation symmetry through degree $p-1$ for every prime with exactly two missing odd characters when the smaller index is at most 511. There is no restriction on the larger index.
+The [dilation and multiplicativity argument](exponent-logarithms/two-dilations.md), together with the [short-index recurrence](exponent-logarithms/two-indices.md), gives a proof draft of permutation symmetry of the noncuspidal reductions through degree $p-1$ for **every prime of irregularity two**. This removes the restriction on the smaller index. A separate bound in the same argument limits the number of cusp reductions in a potential failure of symmetry for any number of irregular indices.
 
 The [interval of roots argument](exponent-logarithms/sparse-interval.md) gives permutation symmetry when all missing indices lie far enough above the midpoint. With two missing indices a gap greater than $\sqrt p$ suffices. For any fixed number of indices the required gap is sublinear in $p$.
 
