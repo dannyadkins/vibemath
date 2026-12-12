@@ -1,5 +1,7 @@
 # Three logarithm coordinates at the exponent prime
 
+The [interval of roots argument](sparse-interval.md) gives permutation symmetry when all missing indices lie far enough above the midpoint. With two missing indices a gap greater than $\sqrt p$ suffices. For any fixed number of indices the required gap is sublinear in $p$.
+
 The [harmonic sum argument](period-shift.md) gives permutation symmetry through degree $p-1$ when every missing odd character index $a$ satisfies $a\le J$ or $p-1-a\le B$ with $2B+3J(J+1)\le(p-1)/2$. This permits a growing number of missing indices.
 
 The [integer matrices from residues](residual.md) exclude standard-disk configurations at every regular nonsplit prime when the second largest cusp count is at most 170 and the count at each sixth root is at most 85. Each size uses a matrix independent of the prime.
