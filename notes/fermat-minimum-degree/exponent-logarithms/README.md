@@ -2,6 +2,8 @@
 
 The [latest 49 cases](thousand.md) give computer-assisted proof drafts covering **all 164 primes from 11 through 997**. The [coverage audit](thousand.py) checks the tables against the prime list. The geometric and arithmetic arguments require independent review.
 
+The [homogeneous equations](homogeneous.md) remove the additive term of the higher plane relations by one more division. In the absence of cusp terms, the first surviving sixth-root index in each residue class modulo three must be even. The least index also forces the coefficient in (82).
+
 The [two-end calculation](edges.md) covers standard reductions at every regular prime congruent to 5 modulo 6 when each sixth-root cluster has size at most **18**, with arbitrary allowed cusp counts. It also gives a second degree inequality allowing unbounded cluster size.
 
 The [mixed cusp calculation](mixed.md) adds distributions where the two largest cusp counts sum to at most 46 to the following sixth-root test. It uses integer matrices to eliminate the cusp terms first.
