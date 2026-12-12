@@ -6,7 +6,7 @@ In particular for **all 610 primes $11\le p<10000$ with $p\equiv1\bmod6$**, incl
 $$
                                   D(p)=p-7.
 $$
-The same rank test now covers the 164 primes through 997, independently of the [cup product rows](lifted.md). The [enlarged matrices](rigidity.md) handle all 615 nonsplit primes in the range, giving $D(p)=p-5$ there and [classification through degree $p-2$](ten-thousand.md) in both cases. The calculations use no height inequality. The arithmetic and geometric proofs need independent review.
+The same rank test now covers the 164 primes through 997, independently of the [cup product rows](lifted.md). The [enlarged matrices](rigidity.md) handle all 615 nonsplit primes in the range, giving $D(p)=p-5$ there and [classification through degree $p-2$](ten-thousand.md) in both cases. A [second calculation](two-operators.md) recovers all the arithmetic rows and exceptional values from two explicit Steinberg symbols. The calculations use no height inequality. The arithmetic and geometric proofs need independent review.
 
 ## Reducing to a matrix with few rows
 
