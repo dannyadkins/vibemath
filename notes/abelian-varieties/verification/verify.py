@@ -47,19 +47,22 @@ def reports(s):
 def proof_checks():
     main=sorted(formal.rglob("*.lean"))
     extras=sorted(p for name in ("descent","decision","kisin","interpolation") for p in (here/name).glob("*.lean"))
-    assert len(main)==143 and len(extras)==16
+    assert len(main)==169 and len(extras)==16
     for p in main+extras:
         assert not re.search(r"\b(sorry|admit|axiom|unsafe|native_decide|run_tac|implemented_by)\b",p.read_text()),p
     combined=(logs/"coleman.txt").read_text()
     a=reports(combined)
-    assert len(a)==776==sum(len(re.findall(r"^#print axioms ",p.read_text(),re.M)) for p in main)
-    assert "Combined 143 sources" in combined
+    assert len(a)==874==sum(len(re.findall(r"^#print axioms ",p.read_text(),re.M)) for p in main)
+    assert "Combined 169 sources" in combined
     assert combined.endswith("replaying ColemanVerification\nKernel replay passed for ColemanVerification\n")
     for key in ["Coleman.Siegel.coleman","Coleman.Siegel.tate","Coleman.Charts.FixedCount.ofCount",
                 "Coleman.Siegel.colemanOfCount","Coleman.Siegel.tateOfCount",
                 "Coleman.Criterion.coleman","Coleman.Criterion.tate",
                 "Coleman.Chow.dimension","Coleman.Chow.algebraic",
-                "Coleman.Chow.coleman","Coleman.Chow.tate"]:
+                "Coleman.Chow.coleman","Coleman.Chow.tate",
+                "Coleman.Identities.Data.natural","Coleman.Identities.Data.data",
+                "Coleman.Automorphy.forms","Coleman.Cubical.realize",
+                "Coleman.Identities.coleman","Coleman.Identities.tate"]:
         assert key in dict(a)
     sides=(logs/"companions.txt").read_text()
     b=reports(sides)
@@ -82,8 +85,8 @@ def proof_checks():
         s=modular.read_text()
         modules(s,main)
         assert sorted(a)==sorted(reports(s))
-        print("The separate 143-module replay agrees with the combined proof.")
-    print("Recorded Lean checks cover 143 Coleman sources and sixteen companion modules.")
+        print("The separate 169-module replay agrees with the combined proof.")
+    print("Recorded Lean checks cover 169 Coleman sources and sixteen companion modules.")
     print(len(a)+len(b),"dependency reports use only the standard axiom allowlist.")
 
 def references(src, name):

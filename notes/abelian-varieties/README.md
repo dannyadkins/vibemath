@@ -14,7 +14,7 @@ A bound on endomorphism discriminants connects the torsion and adelic results. T
 
 ## I. From Bombieri–Lang to Coleman’s conjecture
 
-[Paper](coleman/coleman.pdf) · [LaTeX](coleman/coleman.tex) · [Lean statements](verification/frey_mazur/formal/Chow.lean#L32-L57)
+[Paper](coleman/coleman.pdf) · [LaTeX](coleman/coleman.tex) · [Lean statements](verification/frey_mazur/formal/Chow.lean#L32-L57) · [Construction from sections](verification/frey_mazur/formal/Identities.lean#L76-L102)
 
 Assume **weak Bombieri–Lang over number fields**. Fix bounds $g$ on the dimension and $d$ on the absolute degree of the ground field $K$. The bounds below work simultaneously for all such $K$ and all abelian varieties in these dimensions. No polarization or simplicity restriction is imposed.
 

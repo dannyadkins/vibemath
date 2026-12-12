@@ -2,7 +2,7 @@
 
 [Paper I](../coleman/coleman.pdf) · [Lean statements](frey_mazur/formal/Chow.lean#L32-L57) · [Verification guide](README.md)
 
-The two arguments of [Chow.coleman](frey_mazur/formal/Chow.lean#L47-L51) are a counting principle for fixed charts and the geometric data in [Chow.Inputs](frey_mazur/formal/Chow.lean#L32-L38). The geometric data consist of Riemann forms with a common Galois action on their pairing values, and charts for principal forms with the required general-type property. Sections 1–3 describe these inputs. Section 4 gives the deduction of the point bound from weak Bombieri–Lang. These constructions remain outside Lean. Section 5 describes the algebraicity argument checked in Lean.
+The two arguments of [Chow.coleman](frey_mazur/formal/Chow.lean#L47-L51) are a counting principle for fixed charts and the geometric data in [Chow.Inputs](frey_mazur/formal/Chow.lean#L32-L38). The geometric data consist of Riemann forms with a common Galois action on their pairing values, and charts for principal forms with the required general-type property. Sections 1–3 describe these inputs. Section 4 gives the deduction of the point bound from weak Bombieri–Lang. These constructions remain outside Lean. Section 5 describes the algebraicity argument checked in Lean. Section 6 gives a second route to the forms. The formal proof there starts from normalized sections and their addition identities.
 
 ## 1. The period lattice
 
@@ -69,3 +69,27 @@ A classical proof of the bound starts with the graph of $f$, which is closed ana
 * [Coefficients.descend](frey_mazur/formal/Coefficients.lean) applies a linear functional over the ground field that is nonzero on one coefficient. This preserves the relation on algebraic points. [Vanish.on_hull](frey_mazur/formal/Vanish.lean) extends vanishing to their Zariski closure. [BoundedDim.closed](frey_mazur/formal/BoundedDim.lean) deduces the dimension bound from dependence on each affine open.
 
 Applied to the graph, [Realization.algebraic](frey_mazur/formal/Realization.lean#L39-L44) and [Zariski.algebraic](frey_mazur/formal/Zariski.lean) recover a geometric homomorphism with the prescribed action on periods. [Chow.algebraic](frey_mazur/formal/Chow.lean#L20-L21) packages the resulting statement.
+
+## 6. Constructing the forms from algebraic sections
+
+[Identities.Inputs](frey_mazur/formal/Identities.lean#L76-L83) replaces the forms of §1 by explicit data on each abelian variety. This section verifies the existence of those data on paper. The marked charts in §3 are still needed for the resulting system. They work for arbitrary principal forms.
+
+**Even coordinates.** Fix an abelian variety $A/K$ and a very ample bundle $N$ over $K$. Set $L=N\otimes[-1]^*N$. The sections
+$$
+q_s=s\otimes[-1]^*s,\qquad s\in H^0(A,N),
+$$
+are invariant under the symmetry interchanging the two factors. Take a basis $(q_i)$ of their $K$-linear span from among these sections, starting with a section nonzero at the origin. They have no common zero. For any complex point $x$, a section of $N$ over $K$ can be chosen nonzero at $x$ and $-x$, by avoiding the union of two proper linear subspaces over the infinite field $K$. If $x\ne0$ the same holds inside the space of sections vanishing at $0$, by very ampleness and scalar extension. Thus the coordinates separate $0$ from every other point. This also covers dimension zero, where separation is vacuous.
+
+**Normalization.** For each $x$, use the first nonvanishing index $\nu(x)$ and the frame $e_x=q_{\nu(x)}(x)$ of $L_x$. Write $X_i(x)=q_i(x)/e_x$. Index $W$ by all $K$-sections $w$ of $L^{\otimes2}$ and put $W_w(x)=w(x)/e_x^2$. The frames at $x$ and $-x$ correspond under symmetry. Thus $X(-x)=X(x)$ and the index depends only on the support. The nonvanishing loci $D_i$ are defined over $K$. On $D_i$ the ratios $X_j/X_i$ and $W_w/X_i^2$ are the regular functions $q_j/q_i$ and $w/q_i^2$. Restricting to affine opens of $D_i$ gives [Ground.Regular](frey_mazur/formal/Ground.lean#L20-L22). These are exactly the conditions on [Kummer.Coordinates](frey_mazur/formal/Kummer.lean#L13-L28). Individual normalized coordinates need not be continuous at a change of index.
+
+**Addition.** Write $m(x,y)=x+y$, $d(x,y)=x-y$ and $p_i$ for projection to factor $i$. Apply [the theorem of the cube in the form of Milne, Corollary 5.3](https://www.jmilne.org/math/CourseNotes/AV.pdf#page=28) to $p_1,p_2,-p_2$. Symmetry of $L$ gives an isomorphism over $K$
+$$
+m^*L\otimes d^*L \simeq p_1^*L^{\otimes 2}\otimes p_2^*L^{\otimes 2}.
+$$
+Define $b(x,y)$ as the scalar by which this isomorphism takes $e_{x+y}\otimes e_{x-y}$ to $e_x^2\otimes e_y^2$. It is nonzero. Scale the isomorphism by a constant in $K^\times$ so that $b(0,0)=1$. The section $m^*q_i\otimes d^*q_j$ then has an expansion in a finite sum of exterior products of $K$-sections of $L^{\otimes2}$ by the degree-zero Künneth formula. In the chosen frames this says
+$$
+b(x,y) X_i(x+y) X_j(x-y)=\sum_k W_{f_k}(x) W_{g_k}(y).
+$$
+The indexing of $W$ absorbs the coefficients. This supplies [Addition.Formula](frey_mazur/formal/Addition.lean#L10-L14) without any choice of theta structure.
+
+**Formal consequence.** [Identities.Data.natural](frey_mazur/formal/Identities.lean#L23-L48) derives algebraicity and Galois equivariance of the scalar on algebraic points. [Cubical.realize](frey_mazur/formal/Cubical.lean) and [Automorphy.forms](frey_mazur/formal/Automorphy.lean) give integral positive forms with a common action on pairing values. The final [Coleman and Tate statements](frey_mazur/formal/Identities.lean#L92-L102) use this construction, the charts and the qualitative count. Existence of the sections and the line bundle isomorphism above remains external to Lean.
