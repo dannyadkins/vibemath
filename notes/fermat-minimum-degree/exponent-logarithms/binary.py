@@ -115,7 +115,7 @@ def solve2(p, q, limit):
     counts = [0]
     assert (
         limit == ((p - 1) // 6 - 1 - (p % 6 == 1))
-        and len(T) == {31: 11, 47: 57, 73: 150, 89: 60}[p]
+        and len(T) == {31: 11, 47: 57, 73: 150, 89: 60, 127: 1331}[p]
     )
     for j in range(1, limit + 1):
         points = line if gcd(q ** (6 * j) - 1, p) == 1 else hard
@@ -157,18 +157,35 @@ def solve2(p, q, limit):
         not partial
         if p == 31
         else (
-            len(partial) == 4 and all(j == f and v.count(None) == 1 for j, v in partial)
+            len(partial) == (9 if p == 127 else 4)
+            and all(j == f and v.count(None) == 1 for j, v in partial)
         )
     )
-    assert all(j * 2 > limit for j, _ in partial)
-    for j, par in partial:
-        for k, v in T.items():
-            if k[-1] < j:
-                continue
-            for x in G[k[-1] - j]:
-                assert not all(
-                    a is None or (a + b - c) % p == 0 for a, b, c in zip(par, x, v)
+    # A zero digit can only come from a nonstandard cusp triple,
+    # hence a place of degree f. Repeat to include multiple copies.
+    assert 3 * f > limit
+    groups = partial[:]
+    if 2 * f <= limit:
+        for j, u in partial:
+            for k, v in partial:
+                groups.append(
+                    (
+                        j + k,
+                        tuple(
+                            None if a is None or b is None else (a + b) % p
+                            for a, b in zip(u, v)
+                        ),
+                    )
                 )
+    for j, par in groups:
+        keep = [i for i, a in enumerate(par) if a is not None]
+        for k in range(j, limit + 1):
+            allowed = {tuple(x[i] for i in keep) for x in G[k - j]}
+            assert all(
+                tuple((v[i] - par[i]) % p for i in keep) not in allowed
+                for tag, v in T.items()
+                if tag[-1] == k
+            )
     print(
         p,
         len(T),
@@ -184,3 +201,4 @@ if __name__ == "__main__":
     solve2(31, 2, 3)
     solve2(73, 2, 10)
     solve2(89, 2, 13)
+    solve2(127, 2, 19)

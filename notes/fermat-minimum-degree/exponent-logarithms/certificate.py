@@ -7,7 +7,7 @@ from fourth import constraints
 from math import comb, isqrt
 from flint import nmod_mat, nmod_poly
 
-EXAMPLES = (11, 13, 17, 19, 23, 29, 31, 41, 43, 47, 53, 61, 71, 73, 89, 107, 139, 181)
+EXAMPLES = (11, 13, 17, 19, 23, 29, 31, 41, 43, 47, 53, 61, 71, 73, 89, 97, 107, 109, 113, 127, 139, 181)
 
 
 def regular(p):
@@ -60,7 +60,7 @@ def wild(p, r):
     return pow(u, p - 1, p*p) != 1
 
 
-def block(p, r, caps, h, extra=False):
+def block(p, r, caps, h, width=3):
     # Residue algebra F_p[w]/(w^2-w+1) in the basis 1,w, including the split case.
     sixth = [(1, 0), (0, 1), (-1, 1), (-1, 0), (0, -1), (1, -1)]
     g = (p - 1)//2
@@ -87,7 +87,7 @@ def block(p, r, caps, h, extra=False):
         rows.append([j*pow(scale, -1, p) % p for j in row])
     # Columns of W are the two conjugate power sums after an invertible
     # change of basis, equivalently traces against 1 and w.
-    return constraints(p, r, (vand.inv()*nmod_mat(rows, p)).tolist(), extra)
+    return constraints(p, r, (vand.inv()*nmod_mat(rows, p)).tolist(), width)
 
 
 def matrix(p, d):
@@ -96,7 +96,7 @@ def matrix(p, d):
             for row in block(p, r, caps, d//2)]
 
 
-def high_cusp(p, d, rows, lo, hi):
+def high_cusp(p, d, rows, lo, hi, rlist=None):
     """Separate all first-cusp indices in [lo, hi] from the other columns.
 
     m is the largest index attaining the minimum coefficient valuation in
@@ -105,7 +105,9 @@ def high_cusp(p, d, rows, lo, hi):
     """
     if lo > hi:
         return []
-    rlist = [r for r in range(1, p-1) if wild(p, r)]
+    if rlist is None:
+        rlist = [r for r in range(1, p-1) if wild(p, r)]
+    assert len(rows) == 3*len(rlist)
     start_z = d + d//2
     start_w = start_z + d//3
     remaining = d-lo
@@ -127,7 +129,7 @@ def high_cusp(p, d, rows, lo, hi):
         return [(lo, hi, mat.ncols(), rank, rank_without)]
     assert lo < hi, (p, lo, hi, mat.ncols(), rank, rank_without)
     mid = (lo+hi)//2
-    return high_cusp(p, d, rows, lo, mid) + high_cusp(p, d, rows, mid+1, hi)
+    return high_cusp(p, d, rows, lo, mid, rlist) + high_cusp(p, d, rows, mid+1, hi, rlist)
 
 
 def check(p):

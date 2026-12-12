@@ -1,6 +1,6 @@
 # Three logarithm coordinates at the exponent prime
 
-The [second-prime argument](permutation-descent.md) uses the same logarithm constraints on differences of divisors. It treats six further exponents where there are several nonstandard residue orbits. The [powered ratio calculation](forty-seven.md) also treats 47. The [fourth logarithm constraint](fourth.md) and [degree-ten search](seventy-one.md) treat 71.
+The [second-prime argument](permutation-descent.md) uses the same logarithm constraints on differences of divisors. It treats six further exponents where there are several nonstandard residue orbits. The [powered ratio calculation](forty-seven.md) also treats 47. The [fourth logarithm constraint](fourth.md) and [degree-ten search](seventy-one.md) treat 71. A [two-step descent](six.md) gives two more equations and a draft of the minimum at 127. A [depth bound at 37](thirty-seven.md) handles the first irregular exponent separately.
 
 **Computer-assisted proof draft.** For the least field degree of a non-torsion point on $F_p:X^p+Y^p+Z^p=0$ this argument gives
 $$
@@ -172,7 +172,11 @@ Take an $I_r$-indexed vector for each cusp column, with the one entry at the ind
 | 71 | 6, 12, 24, 24 | 207 | 182 | 50, 58, 65 |
 | 73 | 18, 24, 24 | 207 | 182 | 51, 65 |
 | 89 | 36, 48 | 261 | 233 | 64, 74, 83 |
+| 97 | 6, 6, 6, 30, 42 | 279 | 250 | 69, 79, 89 |
 | 107 | 12, 12, 78 | 315 | 284 | 77, 89, 101 |
+| 109 | 6, 18, 78 | 315 | 284 | 78, 90, 101 |
+| 113 | 6, 48, 54 | 333 | 301 | 82, 95, 107 |
+| 127 | 6, 114 | 369 | 335 | 91, 105, 119 |
 | 139 | 132 | 405 | 369 | 100, 116, 124, 131 |
 | 181 | 174 | 531 | 488 | 132, 153, 163, 173 |
 

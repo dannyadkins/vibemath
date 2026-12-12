@@ -7,7 +7,7 @@ from itertools import product
 from functools import lru_cache
 
 
-FOURTH = {71, 107}
+WIDTH = {71: 4, 97: 5, 107: 4, 109: 6, 113: 6, 127: 6}
 
 
 @lru_cache(None)
@@ -16,7 +16,7 @@ def base(p, d):
         list(map(int, row))
         for r in range(1, p - 1)
         if wild(p, r)
-        for row in block(p, r, [d, d, d], d // 2, p in FOURTH)
+        for row in block(p, r, [d, d, d], d // 2, WIDTH.get(p, 3))
     ]
 
 
@@ -41,7 +41,7 @@ def tblock(p, r, h, cap):
             row += [int(v[z]) for z in range(h.degree())]
             v = (v * (i - 1 + j * alpha - l) * pow(l + 1, -1, p)) % h
         rows.append(row)
-    return constraints(p, r, (V.inv() * nmod_mat(rows, p)).tolist(), p in FOURTH)
+    return constraints(p, r, (V.inv() * nmod_mat(rows, p)).tolist(), WIDTH.get(p, 3))
 
 
 def check(p):
@@ -56,6 +56,7 @@ def check(p):
         cap = d // h.degree()
         T.append([list(map(int, row)) for r in wilds for row in tblock(p, r, h, cap)])
     tests = 0
+    joint = []
     for mult in product(*(range(1 + d // h.degree()) for h in blocks)):
         ns = [m * h.degree() for m, h in zip(mult, blocks)]
         n = sum(ns)
@@ -101,7 +102,7 @@ def check(p):
                 x = lambda i: row[i - 1]
                 y = lambda i: row[d + i - 1]
                 z = lambda i: row[2 * d + i - 1]
-                r = wilds[k // (4 if p in FOURTH else 3)]
+                r = wilds[k // (WIDTH.get(p, 3))]
                 # Y cyclic order (b,c,i) where i=current first exponent. c/b=-(1+r)/r.
                 rp = (-1 - pow(r, -1, p)) % p
                 sys.append(
@@ -113,16 +114,42 @@ def check(p):
                         for i, j in ext
                     ]
                 )
-            mat = nmod_mat(sys, p)
-            assert (
-                mat.rank() == 1 + nmod_mat([v[: m - 1] + v[m:] for v in sys], p).rank()
-            ), (p, mult, c, m)
+
+            def passes(b):
+                return (
+                    nmod_mat(b, p).rank()
+                    == 1 + nmod_mat([v[: m - 1] + v[m:] for v in b], p).rank()
+                )
+
+            if not passes(sys):
+                # Add the comparison with the transposition fixing X.
+                # Share the X digits above u, and all their corrections.
+                u = c - m
+                h = u // 2
+                pad = 3 * u + n + 2 * h
+                stacked = [v + [0] * pad for v in sys]
+                for k, row in enumerate(A):
+                    r = wilds[k // WIDTH.get(p, 3)]
+                    stacked.append(
+                        [row[a - 1] * (1 - (-1) ** a) % p for a in range(1, m + 1)]
+                        + [0] * (u + n + 2 * h)
+                        + [
+                            row[a - 1]
+                            * (pow(r * a, j, p) - (-1) ** a * pow((-1 - r) * a, j, p))
+                            % p
+                            for a, j in ext
+                        ]
+                        + sum([row[l * d : l * d + u] for l in range(3)], [])
+                        + tor(k, h)
+                    )
+                assert passes(stacked), (p, m, mult, u)
+                joint.append((mult, m))
         tests += 1
-    print(p, "nonempty multiplicity patterns", tests, flush=True)
+    print(p, "nonempty multiplicity patterns", tests, "joint", joint, flush=True)
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled.")
-    for p in [17, 31, 41, 43, 47, 53, 61, 71, 73, 89, 107]:
+    for p in [17, 31, 41, 43, 47, 53, 61, 71, 73, 89, 97, 107, 109, 113, 127]:
         check(p)
