@@ -28,7 +28,7 @@ def Epoly(p):
 
 
 @lru_cache(1)
-def inputs(p, negative_ratio=False):
+def inputs(p, negative_ratio=False, extra=False):
     g = p // 2
     T = P([0, 1], p)
     # E(new T) gives the cyclotomic polynomial with top term removed, divided by p.
@@ -80,7 +80,11 @@ def inputs(p, negative_ratio=False):
         return data
     for n in range(2, g + 1):
         a, b = b, trunc((2 + z) * b) - a + 2
-        data.append((logs(b, n * n), logs(1 - b, 1 - n * n)))
+        if extra:
+            u0 = trunc((1 - b) * u * (3 + z).inverse_series_trunc(p))
+            data.append((logs(u0, (1 - n * n) * inv(3, p * p)), logs(1 - T * u0, 1)))
+        else:
+            data.append((logs(b, n * n), logs(1 - b, 1 - n * n)))
     return data
 
 
