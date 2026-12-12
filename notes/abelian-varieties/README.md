@@ -31,6 +31,18 @@ For $A,B$ over the same $K$, one positive integer $D=D(g,d)$ works for every $n\
 
 [Theorem 6](coleman/coleman.pdf#page=9) bounds the additive index of the span of Galois in the commutant of $\operatorname{End}_K A$ at every level and on the full Tate module. This comparison of algebras applies in arbitrary dimension. Paper III treats the separate question of the index of the Galois group.
 
+### Supplement to Paper I
+
+[Effective uniformity from non-density over $\mathbb Q$](uniformity/uniformity.pdf) · [LaTeX](uniformity/uniformity.tex) · [Hypotheses and proof checks](CHECKS.md#effective-uniformity)
+
+Assume an algorithm that computes a proper closed set containing all rational points of each smooth projective geometrically integral variety of positive dimension and general type over $\mathbb Q$.
+
+* [Theorem 1 and Corollary 2](uniformity/uniformity.pdf#page=1) give computable point bounds for families whose positive-dimensional geometric subvarieties in each fiber are all of general type. In particular the bound for curves takes only genus and field degree as inputs. For general-type fibers alone, the second part of Theorem 1 bounds the degree of a proper hypersurface section containing the points.
+* [Theorem 3](uniformity/uniformity.pdf#page=2) makes the multiplier in Paper I computable from dimension and field degree. No numerical Frey–Mazur threshold is given.
+* [Corollary 5](uniformity/uniformity.pdf#page=5) computes a proper closed set for an individual variety over any number field.
+
+The qualitative result in Paper I needs no algorithm. All point counts refer to one field at a time.
+
 ## II. Algebraic independence of 1-periods
 
 [Paper](periods/periods.pdf) · [LaTeX](periods/periods.tex) · [Example](verification/decision/example.py)
@@ -67,4 +79,4 @@ The proof uses a [criterion for tensor stabilizers](surfaces/surfaces.pdf#page=1
 
 [External theorems and proof checks](CHECKS.md) · [Lean scope and replay instructions](verification/README.md) · [Geometric inputs to the Lean proof](verification/GEOMETRY.md)
 
-The manuscripts and code were developed with OpenAI Codex. The results are conditional on the stated inputs and await independent mathematical review. The formal proofs cover implications and selected calculations. None of the three papers has an end-to-end Lean verification.
+The manuscripts and code were developed with OpenAI Codex. The results are conditional on the stated inputs and await independent mathematical review. The formal proofs cover implications and selected calculations. The three papers and supplement have no end-to-end Lean verification.

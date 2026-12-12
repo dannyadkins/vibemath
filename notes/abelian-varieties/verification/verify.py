@@ -13,7 +13,7 @@ here = Path("verification")
 logs = here/"records"
 formal = here/"frey_mazur"
 manifest = Path("SHA256SUMS")
-names = ("coleman","periods","surfaces")
+names = ("coleman","periods","surfaces","uniformity")
 ignored = {".git",".lake","__pycache__",".DS_Store",".venv"}
 
 def files():
@@ -46,8 +46,10 @@ def reports(s):
 
 def proof_checks():
     main=sorted(formal.rglob("*.lean"))
-    extras=sorted(p for name in ("descent","decision","kisin","interpolation") for p in (here/name).glob("*.lean"))
-    assert len(main)==169 and len(extras)==18
+    extras=sorted(p for name in ("descent","decision","kisin","interpolation","uniformity") for p in (here/name).glob("*.lean"))
+    assert len(main)==169 and len(extras)==20
+    submitted={Path(p) for p in files() if p.endswith(".lean")}
+    assert submitted==set(main+extras),submitted.symmetric_difference(main+extras)
     for p in main+extras:
         assert not re.search(r"\b(sorry|admit|axiom|unsafe|native_decide|run_tac|implemented_by)\b",p.read_text()),p
     combined=(logs/"coleman.txt").read_text()
@@ -66,12 +68,13 @@ def proof_checks():
         assert key in dict(a)
     sides=(logs/"companions.txt").read_text()
     b=reports(sides)
-    assert len(b)==78==sum(len(re.findall(r"^#print axioms ",p.read_text(),re.M)) for p in extras)
+    assert len(b)==82==sum(len(re.findall(r"^#print axioms ",p.read_text(),re.M)) for p in extras)
     def modules(body,paths):
         for p in paths:
             key=".".join(p.relative_to(here).with_suffix("").parts)
             assert "replaying "+key+"\nKernel replay passed for "+key+"\n" in body,p
     modules(sides,extras)
+    assert sides.count("Kernel replay passed for ")==len(extras)
     for key in ("PolarizationDescent.fixesHom","PeriodDecision.first_correct",
                 "PeriodDecision.first_independent","PeriodDecision.constants",
                 "PeriodDecision.Diagrams.fieldCriterion","Interpolation.interpolate",
@@ -79,15 +82,18 @@ def proof_checks():
                 "IntegralFrobenius.Filtered.excludeFiltered","IntegralFrobenius.Surface.exclusion",
                 "IntegralFrobenius.Symmetric.positiveSolution","IntegralFrobenius.Symmetric.traceObstruction",
                 "IntegralFrobenius.Cube.exclusion","LocalWeights.project","LocalWeights.transfer",
-                "LocalWeights.permute","LocalWeights.progression","LocalWeights.pairs"):
+                "LocalWeights.permute","LocalWeights.progression","LocalWeights.pairs",
+                "EffectiveUniformity.descendCut","EffectiveUniformity.certificate",
+                "EffectiveUniformity.excludes","EffectiveUniformity.finiteStage"):
         assert key in dict(b),key
     modular=logs/"modular.txt"
     if modular.exists():
         s=modular.read_text()
         modules(s,main)
+        assert s.count("Kernel replay passed for ")==len(main)
         assert sorted(a)==sorted(reports(s))
         print("The separate 169-module replay agrees with the combined proof.")
-    print("Recorded Lean checks cover 169 Coleman sources and eighteen companion modules.")
+    print("Recorded Lean checks cover 169 Coleman sources and twenty companion modules.")
     print(len(a)+len(b),"dependency reports use only the standard axiom allowlist.")
 
 def references(src, name):
@@ -106,20 +112,23 @@ def references(src, name):
 def documents():
     keys=0
     text=(logs/"papers.txt").read_text()
-    for n,k in zip(names,(11,13,19)):
+    for n,k in zip(names,(11,13,19,8)):
         t=Path(n)/(n+".tex")
         assert t.with_suffix(".pdf").read_bytes().startswith(b"%PDF-")
         src=t.read_text()
         keys += references(src,n)
         assert f"{n} {k} pages, extracted layout text matches" in text
     tests=(logs/"tests.txt").read_text()
-    assert tests.endswith("All nine calculations passed.\n")
+    assert tests.endswith("All eleven calculations passed.\n")
     assert "All 3650 proper nonzero subspaces fail in dimension 4 over F_7." in tests
     assert "All 8 lines pass in dimension 2 over F_7." in tests
     assert "The joint order is 144, of index 12." in tests
     assert "Tensor and shifted cone signs agree on 46422 differential terms." in tests
     assert "Checked 11538 symmetric cubes modulo 4, 5, 8 and 9" in tests
     assert "The largest projector denominator is attained in 36 interpolation examples." in tests
+    assert "Descended 2384 separating equations from Q(sqrt(2))." in tests
+    assert "Checked 1275 evaluation ranks on the conic" in tests
+    assert "degree 6 equations 8 Vandermonde terms 5040 certificate and 9 negative controls passed" in tests
     count=0
     for file in [Path("README.md"),Path("CHECKS.md"),here/"README.md",here/"GEOMETRY.md",formal/"formal/SCOPE.md"]:
         for target in re.findall(r"\]\(([^()\n]+)\)",file.read_text()):
@@ -130,8 +139,8 @@ def documents():
             if anchor.startswith("L"):
                 assert max(map(int,re.findall(r"\d+",anchor)))<=len(fp.read_text().splitlines()),target
             count+=1
-    print(keys,"distinct citation keys matched within the three manuscripts.")
-    print(count,"local links resolve. Three paper records and nine finite calculations present.")
+    print(keys,"citation keys matched in the three manuscripts and supplement.")
+    print(count,"local links resolve. Four paper records and eleven finite calculations present.")
 
 def original(p):
     data=p.read_bytes()

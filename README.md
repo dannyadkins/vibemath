@@ -2,13 +2,17 @@
 
 ## [Abelian varieties and 1-periods](notes/abelian-varieties/)
 
-**13 December 2026** · Three conditional papers for review
+**13 December 2026** · Three papers and a supplement for review
 
 | Paper | Result |
 |---|---|
 | [From Bombieri–Lang to Coleman’s conjecture](notes/abelian-varieties/coleman/coleman.pdf) | Assuming weak Bombieri–Lang, finiteness of endomorphism rings, uniform integral Tate maps at every finite level and generalized Frey–Mazur in arbitrary dimension. |
 | [Algebraic independence of 1-periods](notes/abelian-varieties/periods/periods.pdf) | An algorithm for the ideal of polynomial relations, assuming the stated monodromy equality and period lower bound. |
 | [Adelic uniformity for abelian surfaces](notes/abelian-varieties/surfaces/surfaces.pdf) | A uniform index bound over the field defining all geometric endomorphisms, using the discriminant bound of the first paper. |
+
+The [supplement to Paper I](notes/abelian-varieties/uniformity/uniformity.pdf) assumes effective non-density over $\mathbb Q$. It gives a computable bound on the number of rational points of a smooth projective geometrically integral curve of genus $g\ge 2$ in terms of $g$ and the field degree. Combined with Paper I, it also makes the common Tate multiplier computable.
+
+[Corollary 12 of Paper III](notes/abelian-varieties/surfaces/surfaces.pdf#page=18) bounds torsion levels with symmetric-power image in every dimension, independently of Bombieri–Lang.
 
 [The five statements](notes/abelian-varieties/) · [Proof checks and references](notes/abelian-varieties/CHECKS.md) · [Lean scope and reproducibility](notes/abelian-varieties/verification/)
 

@@ -131,3 +131,13 @@ Checking kisin/Progression.lean
 'LocalWeights.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying kisin.Progression
 Kernel replay passed for kisin.Progression
+Checking uniformity/Certificate.lean
+'EffectiveUniformity.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveUniformity.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveUniformity.finiteStage' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying uniformity.Certificate
+Kernel replay passed for uniformity.Certificate
+Checking uniformity/Cut.lean
+'EffectiveUniformity.descendCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying uniformity.Cut
+Kernel replay passed for uniformity.Cut

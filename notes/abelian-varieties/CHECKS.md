@@ -1,6 +1,6 @@
 # Hypotheses and proof checks
 
-[Three papers](README.md) · [Verification guide](verification/README.md)
+[Papers and supplement](README.md) · [Verification guide](verification/README.md)
 
 The list below identifies the inputs and the most consequential steps to check in the proofs. The three December references are pinned to [one revision of the OpenAI mathematics repository](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1). Their status is external to this work.
 
@@ -17,6 +17,15 @@ The list below identifies the inputs and the most consequential steps to check i
 7. **The Galois algebra.** [Section 8](coleman/coleman.pdf#page=9) uses the uniform isogeny bound of [Rémond, Theorem 1.1(2)](https://www-fourier.univ-grenoble-alpes.fr/~remond/8573.pdf) in dimension at most $2g^2$. Evaluation on an ordered basis embeds the quotient of the commutant by the additive Galois span into the kernel of an isogeny. The commutant is taken at the actual level. Reduction of the adelic commutant need not exhaust it.
 
 The formal proof starts from a [fixed-chart point bound](verification/GEOMETRY.md#4-the-point-bound-for-fixed-charts). The optional quantitative route in [Appendix A](coleman/coleman.pdf#page=10) supplies it via [FixedCount.ofCount](verification/frey_mazur/formal/Charts.lean#L73-L95). The [Lean statements](verification/frey_mazur/formal/Chow.lean#L32-L57) also require [Galois-compatible Riemann forms and marked charts](verification/GEOMETRY.md). The proof includes algebraicity of the relevant maps on period lattices. An alternative [pair of Lean statements](verification/frey_mazur/formal/Identities.lean#L92-L102) constructs the forms from [algebraic sections and the theorem of the cube](verification/GEOMETRY.md#6-constructing-the-forms-from-algebraic-sections). The normalized coordinates can change discontinuously. The proof uses regularity of ratios on each open chart.
+
+## Effective uniformity
+
+**Stronger input.** [The supplement](uniformity/uniformity.pdf) asks for effective non-density only over $\mathbb Q$. The [Vojta preprint, Theorem A](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=2) would supply it by the prescribed-constant clause. The argument uses matched height presentations, empty boundary and the prescribed integer $-1$. Theorem C by itself does not supply this computation.
+
+1. **The field in the search.** [Section 3](uniformity/uniformity.pdf#page=3) tests every rational expression in the primary variables against all irreducible rational polynomials of degree greater than one. It excludes new algebraic constants. The tests never use the auxiliary variables introduced by elimination.
+2. **Geometric input.** [Abramovich’s Lang map, Theorem 1.1](https://arxiv.org/pdf/alg-geom/9512015#page=1) descends the existence of a target of general type. The [fibered-power theorem](https://arxiv.org/pdf/alg-geom/9604024#page=1) is used in the proof of termination only. The count does not require finding the rational maps effectively.
+3. **Degree versus equations.** [Theorem 1](uniformity/uniformity.pdf#page=1) bounds a degree by comparing the evaluation rows of the rational points with those of the geometric fiber. Comparing rank with the number of monomials can instead recover an equation of the fiber itself. [Corollary 5](uniformity/uniformity.pdf#page=5) produces an actual closed set on a given input without promising this degree bound.
+4. **Changing dimension.** [Sections 5–6](uniformity/uniformity.pdf#page=5) use effective Hilbert schemes and count projective orbits of marked embeddings. The argument uses the Hilbert polynomial $108^h t^{2h}$ for the addition graph and the same marking field for every quotient used in Paper I. The [Lean checks](verification/uniformity) stop at finite certificates and descent of linear forms.
 
 ## II. The 1-period algorithm
 

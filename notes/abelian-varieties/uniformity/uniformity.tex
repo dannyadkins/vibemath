@@ -1,0 +1,589 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.97in,top=0.92in,bottom=0.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\kb}{\overline{\mathbb Q}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\EQ}{\mathrm{E}_{\Q}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Effective uniformity from non-density over $\Q$}\\[5pt]
+{\large Point counts, hypersurface degrees and integral Tate maps}\\[5pt]
+13 December 2026
+\end{center}
+
+\textbf{Abstract.}
+An algorithm for non-density over the rational numbers suffices to
+compute uniform point bounds in families with geometrically Mordellic
+fibers over number fields of bounded degree. For general-type fibers
+alone the same method bounds the degree of a proper hypersurface
+section containing all the rational points. Applied to marked
+abelian varieties, the count makes the multiplier in the finite-level
+Tate theorem computable. The search needs no effective version of
+the fibered-power theorem.
+
+\section{Statements}
+Work in characteristic zero. General type refers to bigness of the
+canonical class on a smooth projective model. Call a variety
+geometrically Mordellic (GeM) if every positive-dimensional integral
+subvariety over an algebraically closed extension is of general type.
+In the hypotheses below, geometric fibers may be taken over arbitrary
+algebraically closed fields. For data over $\Q$ it suffices to test
+over $\C$, by descent of individual subvarieties to finitely generated
+fields and invariance of bigness under extension.
+
+\textbf{Input $(\EQ)$.} Given a smooth projective geometrically
+integral variety $Y/\Q$ of positive dimension and general type,
+compute a proper closed $\Q$-subset $Z_Y$ containing $Y(\Q)$.
+A witness of bigness may be supplied with the input.
+
+\begin{theorem}\label{uniform}
+Assume $(\EQ)$. Given equations for a family $X\to B$ of
+quasi-projective varieties over $\Q$ and an integer $D\ge1$, the
+following bounds are computable. They apply to every number field
+$L$ with $[L:\Q]\le D$ and every $b\in B(L)$.
+\begin{enumerate}
+\item If the geometric fibers are GeM, one can compute a bound for
+$\#X_b(L)$. This also applies to a finite constructible decomposition
+into locally closed families with this property.
+\item Suppose $X\subseteq B\times\mathbb P^s$ is closed and the
+geometric fibers are integral of positive dimension and general type.
+One can compute $H$ such that a form over $L$ of degree at most $H$
+vanishes on $X_b(L)$ without vanishing identically on $X_b$.
+\end{enumerate}
+\end{theorem}
+
+The field degree is an input. The discriminant is not needed.
+The algorithms need not decide the hypotheses on the fibers.
+Part 2 computes a degree bound. A form of that degree may depend
+on the field and on the fiber.
+
+\begin{corollary}\label{curves}
+Assume $(\EQ)$. Given $g\ge2$ and $D$, one can compute a uniform
+bound for the number of rational points of a smooth projective
+geometrically integral curve of genus $g$ over a number field of
+degree at most $D$.
+\end{corollary}
+
+\begin{proof}
+Use the smooth geometrically integral locus of the universal family
+for Hilbert polynomial $(6g-6)t+1-g$ in $\mathbb P^{5g-6}$.
+The Hilbert scheme and its universal family are computable
+\cite[Lem.~8.23]{PTV}. The tricanonical embeddings occur here by
+Riemann--Roch and $6g-6\ge2g+1$. The relevant open locus can be
+found by the projective tests described in Section~\ref{marked}.
+\end{proof}
+
+\begin{theorem}\label{tate}
+Assume $(\EQ)$ and the short-endomorphism argument of
+\cite[Sections 1--6]{C}. There is an algorithm taking $g,d\ge1$
+to a positive integer $D_0$ such that for all number fields $K$ of
+degree at most $d$, all abelian varieties $A,B$ over $K$ of
+dimensions at most $g$ and every $n\ge1$, the cokernel of
+\[
+ \Hom_K(A,B)/n\Hom_K(A,B)\longrightarrow
+           \Hom_{G_K}(A[n],B[n])
+\]
+is killed by $D_0$. For a pair that is not $K$-isogenous every
+level of an equivariant isomorphism divides $D_0$.
+\end{theorem}
+
+Qualitative uniformity for GeM families is due to
+Abramovich--Voloch \cite[Thms.~1.5 and 1.7]{AV} with
+Abramovich's fibered-power theorem \cite{A}. The argument below
+uses the latter and the Lang map \cite{L}. For the qualitative
+passage from $\Q$ to a number field by the Lang map see also
+\cite[Lem.~2.1]{DW}. The proof uses only the existence of the
+geometric maps. A finite polynomial identity certifies termination
+relative to the non-density computations.
+
+\subsection*{One sufficient input}
+Assume Theorem A of \cite{O}, including its prescribed-constant
+clause. Use only $\Q$, degree bound one and empty boundary. Put
+$H=\mathcal O_Y(1)$, using additive notation. Search for $r$
+such that $K_Y+rH$ is globally generated and $N>0$ with
+$NK_Y-2H$ effective. Such choices exist by ampleness and bigness.
+Set $A=2NK_Y-2H$ and $\epsilon=1/(2N)$. The bundle $A$ is big
+since $A=2(NK_Y-2H)+2H$. Present
+\[
+ K_Y=(K_Y+rH)-rH,\qquad A=2N(K_Y+rH)-(2Nr+2)H .
+\]
+Use generating sections of $K_Y+rH$ and the projective coordinates
+for $H$, with all monomials for powers. For the projective maximum
+norm this gives exactly $h_{K_Y}-\epsilon h_A=h_H/N\ge0$.
+The logarithmic discriminant term and the counting term both vanish.
+Prescribe the constant $-1$. Outside the computed exceptional set
+a rational point would have $h_H/N\le-1$. This proves $(\EQ)$.
+Using arbitrary unrelated height representatives would require a
+bound on the resulting errors.
+
+\section{Fields satisfying the rational tests}\label{tests}
+Enumerate all inputs to $(\EQ)$ with witnesses. Smoothness and
+geometric integrality are decidable by polynomial ideal arithmetic.
+A nonzero section of $NK_Y-2H$ is a witness. One can enumerate
+sections in finite affine trivializations, checking the gluing
+identities on overlaps and nonvanishing on some chart. For the
+global generation test, check the absence of common zeros for the
+chosen sections. Interleave all searches. Retain one output $Z_Y$
+for each presentation queried.
+
+\begin{lemma}\label{lang}
+Let $F/\Q$ be a countably generated extension with $\Q$
+algebraically closed in $F$. Suppose $Y(F)\subseteq Z_Y(F)$
+for every test above. If a geometrically integral variety $W/F$
+has dense $F$-points, then after any field extension it cannot
+dominate a positive-dimensional variety of general type by a
+rational map.
+\end{lemma}
+
+\begin{proof}
+Otherwise the Lang map of $W$ over $F$ has a positive-dimensional
+target by its universal property \cite[Thm.~1.1]{L}. Replace the
+target by a smooth projective model $U/F$. It is geometrically
+integral by dominance from $W$, and $U(F)$ is dense.
+
+Descend $U$ to a finitely generated field $F_0\subseteq F$ over
+$\Q$. This is the function field of a geometrically integral
+variety $T/\Q$, since there are no new algebraic constants.
+Spread out to a smooth projective family $\mathcal U\to T$
+with geometrically integral fibers of general type after shrinking.
+Indeed a nonzero pluricanonical section twisted by a negative
+hyperplane class can be included in the descent and extended after
+shrinking so it is nonzero on every fiber. The source of each
+fibered power is geometrically integral, by smoothness and geometric
+integrality of the base and fibers.
+
+After extension to $\C$, some fibered power dominates a
+positive-dimensional variety of general type \cite[Thm.~0.1]{A}.
+The Lang map of this \emph{total space over $\Q$} therefore gives
+a dominant rational map over $\Q$ to a smooth projective
+geometrically integral variety $Y/\Q$ of general type and positive
+dimension. The inverse image of $Y\setminus Z_Y$ in the domain
+of this map is a nonempty open. It meets the generic fiber over $T$,
+since it contains the generic point of the total space. After base
+change to $F$ this is a nonempty open of a power of $U$. Products
+of the dense set $U(F)$ are dense there, by specializing one
+coordinate at a time. A tuple maps to $Y(F)$ outside $Z_Y$,
+a contradiction.
+\end{proof}
+
+\section{A search by finite polynomial identities}\label{search}
+Fix an exact degree $1\le e\le D$. Work on affine base charts and
+for the point count also on affine charts of the source. Encode a
+degree-$e$ field using a monic separable polynomial $P$ of degree
+$e$ and coordinates in the power basis modulo $P$. Use primary
+variables for the coefficients of $P$, the $e$ entries of each
+coordinate of $b$ and the entries of all points used below.
+They are intended to take values in $\Q$. The primitive element
+theorem ensures that every actual configuration has such a
+presentation.
+
+\subsection*{The common tests}
+Enumerate constructible conditions on finite lists of primary
+variables over $\Q$.
+\begin{enumerate}
+\item Require $\disc P\ne0$ and membership of $b$ in the base
+at every root of $P$. All references to points below also require
+membership in the fiber at every root. A projective point uses a
+nonzero coordinate vector. These tests allow split polynomials.
+\item For each irreducible $q\in\Q[t]$ of degree greater than one
+and each rational expression $R$ over $\Q$ in finitely many
+primary variables, require $q(R)\ne0$ whenever $R$ is defined.
+\item For each $(Y,Z_Y)$ obtained in Section~\ref{tests} and each
+tuple $R$ of rational expressions as above, impose
+\[
+ R\ \text{defined and representing a point of }Y
+              \quad\Longrightarrow\quad R\in Z_Y.
+\]
+\end{enumerate}
+The last two rules hold for all rational assignments. Interleave
+the tests fairly. Quantifiers over geometric points and roots
+are removed by elimination for algebraically closed fields.
+Convert each Boolean condition into polynomial equations with
+private auxiliary variables. For instance $u\ne0$ becomes $uv=1$,
+and a finite disjunction uses zero-one selectors summing to one,
+multiplying each branch's equations by its selector. The rational
+expressions in the last two rules never use auxiliary variables.
+To see why the distinction matters, adjoining a private witness
+$v^2=2$ over an algebraic closure leaves all primary assignments
+unchanged. Allowing $R=v$ in rule 2 would give an immediate
+contradiction with no arithmetic content.
+
+After each stage test the emitted equations $f_j$ for a certificate
+\begin{equation}\label{cert}
+                      1=\sum_{j\in J}c_j f_j
+\end{equation}
+in their polynomial ring over $\Q$ by Gr\"obner bases.
+If the search never succeeds, the ideal in the ring on all the
+variables is proper, since any identity uses only finitely many
+equations. Unused variables in its coefficients can be set to
+zero. Modulo a maximal ideal the equations have a solution in
+a field extension. Let $F$ be generated over $\Q$ by the primary
+values alone. Every element of $F$ is represented by one of the
+tested expressions with denominator nonzero at this solution.
+Rules 2 and 3 therefore give exactly the hypotheses of
+Lemma~\ref{lang}. Geometric tests may be read in $\overline F$,
+by quantifier elimination. The field $F$ need not be a number field. The degree $e$
+controls only the number of entries in each list.
+
+\subsection*{The point count}
+Require points $x_1,x_2,\ldots$ pairwise distinct at each root
+of $P$. A finite certificate gives the bound $n-1$, where $n$
+is the largest index used through that stage, including in the
+common tests, or one if none. Indeed $n$ distinct points in a
+single fiber over a degree-$e$ field would give a rational assignment
+to the primary variables used, with auxiliary witnesses in an
+algebraic closure.
+
+If there were no certificate, take the field $F$ just obtained.
+The coordinate lists of the points give an infinite subset of
+an affine space over $F$. Some irreducible component $W$ of its
+Zariski closure has positive dimension. The original points on
+this component are dense in it. Consequently $W$ is geometrically
+integral. Indeed in characteristic zero distinct geometric
+components of an integral variety are transitively permuted and
+all rational points would lie in their intersections. Density
+persists after extension by expanding coefficients in a linearly
+independent list over $F$.
+
+Over $\overline F$ evaluation at the $e$ distinct roots of $P$
+is an invertible linear change of variables by the Vandermonde
+determinant. At least one projection of $W$ to a root has
+positive-dimensional image. The image closure lies in the
+corresponding geometric fiber, using a closed affine presentation
+on the chosen chart. It is of general type by hypothesis. This
+contradicts Lemma~\ref{lang}. Take the maximum over field degrees
+and sum over the finite chart cover.
+
+\subsection*{The hypersurface degree}
+For each $h\ge1$ introduce a separate block of $\binom{s+h}{h}$
+points, allowing repetition. At each root require that the rows
+of degree-$h$ monomial evaluations on this block span all such
+rows on the geometric fiber. This is a constructible test by
+ranks and quantifier elimination. Scaling a vector representative
+does not change its row span.
+
+A certificate bounds the required degree by the largest block
+index used, or one if none. To see this, suppose no form through
+this degree separates the rational points from the whole fiber.
+In each degree the rational rows must span the geometric rows
+after extension. Otherwise a linear functional over an extension
+annihilates all rational rows and is nonzero on some geometric
+row. Expand its coefficients in a basis of their finite-dimensional
+$L$-span. Each component functional over $L$ still annihilates
+the rational rows, and at least one is nonzero on that geometric
+row. This would give a separating form. Thus in each needed degree
+one can choose a spanning list of the indicated length, padding
+by repetition. In the absence of a separating form the rational
+locus is nonempty. All conjugate lists work as well. This gives
+an assignment contradicting the certificate.
+
+To prove termination, suppose all blocks exist over the field
+$F$ arising from a solution. Choose one root of $P$ in
+$\overline F$. The projected points are dense in the corresponding
+geometric fiber. Otherwise some homogeneous form of positive
+degree vanishes on all of them without vanishing on the fiber,
+contradicting the span test at that degree. In the affine space of
+coordinate lists take the closure over $F$ of the points in all
+blocks. Each irreducible component has dense $F$-points and is
+geometrically integral as above. Projection at the chosen root
+and projectivization give rational maps where the evaluated vector
+is nonzero. Their images lie in the fiber by the closed equations.
+Some component dominates it by density and irreducibility.
+This again contradicts Lemma~\ref{lang}. Taking maxima proves
+part 2 of Theorem~\ref{uniform}.
+
+\textbf{Example of the rank test.}
+On the conic $[1:t:t^2]$ the rows in degree $h$ have
+$\binom{h+2}{2}$ entries. Their span has dimension $2h+1$
+because every power of $t$ from zero through $2h$ occurs.
+A list of $2h+1$ distinct parameters already spans it by the
+Vandermonde determinant. Comparing the rank with the number of
+columns instead would accept the conic's own equation as a
+separating form in degree two. This example tests the linear
+algebra alone.
+
+Only the finite identities and the finitely many non-density
+outputs they use enter the bounds. With weak Bombieri--Lang over
+$\Q$ alone one can choose closed sets without computing them.
+The same proper-ideal argument still gives finite identities and
+hence existence of the bounds, with no algorithm asserted.
+
+\section{Computing a closed set over a given number field}
+
+\begin{corollary}\label{extend}
+Input $(\EQ)$ gives the analogous non-density algorithm over
+every number field, uniformly in a presentation of the field.
+\end{corollary}
+
+\begin{proof}
+Let $Y/k$ be a smooth projective geometrically integral variety of
+general type and positive dimension. Present $k=\Q[t]/P$ with
+$P$ irreducible. Use just one point, expressed in the power basis,
+and the common tests of Section~\ref{search}. For membership in
+$Y$, evaluate the coefficients of its equations and the coordinates
+of the point at the same root. Enumerate all homogeneous forms over
+$k$ not vanishing identically on $Y$ and require that the point
+avoid every one, again at each root. A finite refutation gives
+the desired closed set, namely the union on $Y$ of the zero loci
+of the finitely many forms used. This is proper by integrality.
+A $k$-point outside it would satisfy all the active conditions,
+since its conjugates avoid the conjugate forms.
+
+Otherwise there is a solution as before. The primary coordinate
+list has a Zariski locus $T$ over $\Q$ with function field $F$
+and is its generic point. Since $\Q$ is algebraically closed in
+$F$, $T$ is geometrically integral and $T_k$ has function field
+$Fk$. The list defines a rational map $T_k\dashrightarrow Y$,
+dominant because the image avoids every proper $k$-hypersurface
+section. The Lang map of $T$ therefore gives a dominant rational
+map over $\Q$ to a positive-dimensional smooth projective variety
+of general type. Its generic value contradicts rule 3. This part
+does not use the fibered-power theorem.
+\end{proof}
+
+There is a distinction between the two searches. Theorem~\ref{uniform}
+bounds the degree of a form but need not find one. Corollary~\ref{extend}
+produces an actual closed set for an individual input, without a
+uniform bound on the degrees of its equations.
+
+\section{Counting marked abelian varieties}\label{marked}
+
+\begin{lemma}\label{marks}
+Given $h\ge1$, a prime $m>12h$ and $D\ge1$, input $(\EQ)$ suffices
+to compute a bound for the number of geometric isomorphism classes
+of principally polarized $h$-folds with a full ordered $m$-torsion
+basis, all defined over one field of degree at most $D$.
+\end{lemma}
+\begin{proof}
+The point bound must be computable as the dimension varies.
+The construction below avoids a nonuniform choice of equations for
+Siegel varieties. Work over algebraically closed fields of characteristic
+zero for the parameter tests, using effective
+Hilbert schemes \cite[Lem.~8.23]{PTV}, projective ideal arithmetic
+and quantifier elimination for algebraically closed fields.
+
+For a principally polarized $(A,\lambda)$ put
+$H=((1,\lambda)^*\mathcal P)^{\otimes3}$ with $\mathcal P$ the
+normalized Poincar\'e line bundle on $A\times A^\vee$.
+This symmetric bundle induces $6\lambda$ and is defined over the
+ground field. Over an algebraic closure it has the class of a sixth
+power of a principal bundle and is very ample \cite{M}. Use the
+complete embedding in $\mathbb P^{6^h-1}$. In a Segre embedding of
+three copies of the ambient space the graph of addition has Hilbert
+polynomial $108^h t^{2h}$. Indeed the pullback on $A^2$ is the sum
+of the two factor bundles and the addition pullback, with matrix
+$6\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$
+relative to the product principal polarization. Its determinant
+is $108$. The Euler characteristic is the $h$-th power of this
+determinant, by Riemann--Roch on abelian varieties (or by squaring
+and computing the degree of the associated isogeny). The variety
+itself has polynomial $6^h t^h$.
+
+Take these two Hilbert schemes. Require a smooth geometrically
+integral nondegenerate first member $A$, a marked identity, and
+a smooth geometrically integral graph in $A^3$ projecting bijectively
+to $A^2$ on geometric points. This projection is an isomorphism by
+properness, quasi-finiteness, characteristic zero and normality.
+Require the group identities, commutativity and that some projective
+linear transformation gives inversion. Require that each translation
+by a point killed by six be induced by a projective transformation.
+Finally mark an ordered basis of $A[m]$, checking the finite addition
+table and distinctness. These are effective constructible tests.
+For example smoothness in a flat projective family is tested by the
+Jacobian criterion and elimination, and on this locus connectedness
+can be tested by $h^0(\mathcal O)=1$ by coherent cohomology.
+One may compute on a generic fiber by a graded free resolution and
+stratify by clearing denominators, flatness and ranks, repeating over
+the proper closed complement. Equivalently, disconnectedness for these
+smooth projective fibers can be tested by a partition into two
+nonempty disjoint closed sets of bounded degree. The degree of each
+union of components is at most the total degree, and a projective
+variety of degree $a$ is set-theoretically cut out by forms of degree
+at most $a$ by linear projection away from a point.
+
+Conversely the tests give an abelian variety with a symmetric ample
+bundle $H=\mathcal O_A(1)$. The embedding is complete by Riemann--Roch,
+vanishing for an ample bundle on an abelian variety, and nondegeneracy.
+Translation invariance gives $A[6]\subseteq\ker\phi_H$.
+As $\deg\phi_H=6^{2h}$, dividing by $[6]$ gives a principal
+polarization. For example on complex homology the alternating form
+is divisible by six by the kernel condition, and the quotient form
+is integral, unimodular and positive. This criterion applies in
+general by descent to a finitely generated field and embedding in
+$\C$. The inversion condition makes $H$ symmetric. For fixed
+polarization there are only finitely many such $H$, since two differ
+by an element of $\operatorname{Pic}^0[2]$.
+
+Arbitrary changes of projective basis would introduce
+positive-dimensional rational families. Count orbits instead. Act on the
+tuples by projective linear changes of coordinates. Compute a
+constructible map $c$ over $\Q$ to affine space whose geometric
+fibers are precisely these orbits. Here are details of one search.
+Use affine charts with a disjoint convention for overlaps. Enumerate
+formulas for a graph of a map to affine space of variable dimension,
+and use quantifier elimination to test that it is total, single-valued
+and identifies exactly the equivalent pairs. Existence follows from
+elimination of imaginaries for algebraically closed fields. More
+concretely the orbit closure in a fixed projective parameter embedding
+determines the orbit, since the orbit is irreducible and contains
+an open in its closure. A uniform finite degree suffices for defining
+these closures. Indeed the incidence of the group action is a fixed
+constructible set. For fixed input its output is given by a fixed
+Boolean list of polynomial tests after elimination. The degrees of
+the closures of these sets are bounded by B\'ezout, on passing to
+each locally closed piece and discarding components excluded by
+inequalities. A closure can therefore be coded by echelon bases of
+its spaces of vanishing forms through a fixed degree, with rank tags.
+Vanishing on the orbit is a first-order test. This also proves that
+the map search terminates. Use elimination again to compute its image.
+
+Over $\C$ this image admits a constructible finite-to-one map to a
+finite union of full-level Siegel moduli spaces. Indeed the family
+on the Hilbert parameters defines the moduli map after stratification.
+The graph is a relative group law on strata by restricting the
+projection isomorphism to a dense open and inducting on the
+complement. The homomorphism $\phi_H$ divides by $[6]$ in families
+by descent along $[6]$, since the six-torsion is killed.
+The pairing matrix of the ordered level basis is locally constant,
+so a fixed change of basis on each piece gives symplectic level
+\cite[\S10.3.1]{F}.
+Keep that matrix as a label. The map is constant on orbits and
+its graph on the codes is constructible by taking the image.
+The fibers are bounded by the choices of symmetric
+bundle just discussed, since a complete embedding is unique up to
+projectivity. It follows that each integral subvariety of a locally
+closed piece of the code image is generically finite over its image
+in one of the Siegel spaces, on restricting to a dense open.
+By Brunebarbe \cite[Thm.~1.6]{B} these pieces are GeM.
+
+An object defined over $L$ has a code in $L$, since the canonical
+choice of $H$ and a basis over $L$ give an $L$-rational presentation,
+and the code map is single-valued over $\Q$. Distinct geometric
+isomorphism classes give distinct codes. Apply
+Theorem~\ref{uniform} to the computed constructible set with base a
+point. This proves the lemma.
+\end{proof}
+
+\section{The integer for all finite levels}
+
+\begin{proof}[Proof of Theorem~\ref{tate}]
+For $1\le a\le3g$ put $s=8a$ and $R=4s^2$. Choose a prime
+$m>48s$. Use Lemma~\ref{marks} with
+\[
+       h=4s,\qquad D=d\,|\GL_{2s}(\Z/m\Z)|
+\]
+to obtain $U$. For a principally polarized $s$-fold the marking
+field in \cite[\S3]{C} is obtained by adjoining the original
+$m$-torsion. All the marked quotients for a given prime use this
+\emph{same} field. Geometric isomorphism suffices since a polarized
+automorphism fixing full level $m\ge3$ is trivial, so a marked
+isomorphism descends by uniqueness.
+
+Start with $b=2s$. Repeat the following update $R$ times, using
+the first prime in the indicated progression above the given bound,
+\[
+ p\equiv1\bmod4,\qquad p>\max\{m,U+1,R!\,b^{2R}\},
+       \qquad b\gets\max\{b^2,8sp\}.
+\]
+By the rank increment in \cite[\S\S1--4]{C}, $M_a=R!\,b^{2R}$
+bounds the absolute ordinary trace discriminant in dimension $s$
+with a principal polarization. Zarhin's trick and the orthogonal
+corner in \cite[\S5]{C} give the same bound for arbitrary varieties
+of dimension $a$. Set
+\[
+           M=\max_{1\le a\le3g} M_a,\qquad D_0=M!.
+\]
+Every nonzero trace discriminant in the needed range divides $D_0$.
+The trace retraction and graph argument of \cite[\S\S5--6]{C}
+give the assertion. Dimension zero requires no discriminant.
+\end{proof}
+
+\newpage
+\section{What a certificate verifies}
+A certificate records the degree $e$, the chosen charts, all
+active point or block indices, the formulas for the tests and
+the polynomial identity \eqref{cert}. Each use of rule 3 must
+also include the variety and the output of $(\EQ)$ that produced
+the test. Checking the polynomial identity cannot certify that
+the proposed closed set contains all rational points.
+
+A small example separates these issues. Let
+$P(t)=t^n+\sum_{j<n}a_j t^j$ and require $n+1$ distinct roots
+$x_0,\ldots,x_n$. Set
+\[
+ \Delta=\prod_{i<j}(x_j-x_i),\qquad
+ \Delta_i=\prod_{\substack{j<k\\j,k\ne i}}(x_k-x_j).
+\]
+Enforce distinctness by $u\Delta-1=0$. Replacing the last
+column of the Vandermonde matrix by the values of $P$ leaves
+its determinant unchanged. Expanding in that column gives
+\[
+  1=\sum_{i=0}^n(-1)^{i+n}u\Delta_i P(x_i)-(u\Delta-1).
+\]
+The program \texttt{check.py} expands these identities through
+degree six and tests the effect of deleting each equation.
+They require no Diophantine input. The separate program
+\texttt{rows.py} checks ranks and descent of separating forms.
+
+\textbf{Scope of verification.}
+The companion file \texttt{Certificate.lean} proves that the
+absence of a solution in any extension field gives a finite
+identity \eqref{cert}, that the identity rules out solutions and
+that a finite search stage suffices. The file \texttt{Cut.lean}
+proves descent of a separating linear form on the evaluation rows.
+The equation stream, its geometric inconsistency, the non-density
+input and the moduli construction remain outside Lean. The finite
+tests do not implement the uniform algorithm or provide a numerical
+Frey--Mazur threshold.
+
+\medskip
+{\small\textbf{Provenance.} This supplement and its supporting code
+were developed with OpenAI Codex. Independent review is pending.}
+
+\begin{thebibliography}{99}\small\raggedright
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{A} D. Abramovich,
+\href{https://arxiv.org/abs/alg-geom/9604024}{A high fibered power of a family
+of varieties of general type dominates a variety of general type},
+Invent. Math. 128 (1997), 481--494.
+\bibitem{AV} D. Abramovich and J. F. Voloch,
+\href{https://nyjm.albany.edu/j/1996/2-2.pdf}{Lang's conjectures, fibered
+powers, and uniformity}, New York J. Math. 2 (1996), 20--34.
+\bibitem{B} Y. Brunebarbe,
+\href{https://arxiv.org/abs/1606.03972}{A strong hyperbolicity property
+of locally symmetric varieties}, Theorem 1.6 in the preprint.
+\bibitem{C} \emph{From Bombieri--Lang to Coleman's conjecture},
+companion manuscript, 13 December 2026.
+\bibitem{M} J. S. Milne,
+\href{https://www.jmilne.org/math/xnotes/AVs.pdf}{Abelian varieties},
+in \emph{Arithmetic Geometry}, Springer, 1986.
+\bibitem{O} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{Vojta's conjecture and strong Bombieri--Lang},
+December 2026, Theorem A. Assumed here.
+\bibitem{PTV} B. Poonen, D. Testa and R. van Luijk,
+\href{https://arxiv.org/abs/1210.3720}{Computing N\'eron--Severi groups
+and cycle class groups}, Lemma 8.23 in the preprint.
+\bibitem{L} D. Abramovich,
+\href{https://arxiv.org/abs/alg-geom/9512015}{Lang maps and Harris's conjecture},
+Theorem 1.1.
+\bibitem{DW} M. Davidson and T. D. Wooley,
+\href{https://hexagonmath.org/pdf/2612.01183v1}{Bombieri--Lang, Hypothesis
+$K^*$, and Waring's problem over number fields}, Lemma 2.1.
+\bibitem{F} T. J. Fonseca,
+\href{https://arxiv.org/pdf/1807.11044v2}{Higher Ramanujan equations
+and periods of abelian varieties}, \S10.3.1, pp.~74--75 of the linked version.
+\end{thebibliography}
+\end{document}
