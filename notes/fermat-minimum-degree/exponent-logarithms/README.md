@@ -2,6 +2,8 @@
 
 The [latest 49 cases](thousand.md) give computer-assisted proof drafts covering **all 164 primes from 11 through 997**. The [coverage audit](thousand.py) checks the tables against the prime list. The geometric and arithmetic arguments require independent review.
 
+The [polynomial formula for specialization weights](primitive.md) removes the apparent poles, gives a closed expression for the standard pair, and explains why the first three tests in the higher descent can repeat across quotient choices. At 311, 331, 641 and 997 the fourth test gains rank when a second quotient is included.
+
 The [rational function argument](poles.md) gives a uniform proof draft for the five standard disks at every regular $p\equiv1\bmod6$. At regular $p\equiv5\bmod6$ it applies when each sixth-root cluster has at most four points. [Two more equations in binomial coordinates](bernoulli.md) extend the bound to nine, using the local direction in place of a global reference point. The [additional quotient parameters](poles.md#all-quotient-parameters-at-regular-primes) are also available in finite rank computations via `fast_rank.cpp` with `--all`.
 
 The [sixth and eighth descent](higher.md) gives [26 more proof drafts](higher.md#finite-results), covering the last gaps through 601. [Lean checks](HigherCertificates.lean) the resulting degree bounds given the reduced weight matrices. The descent and the matrix calculations require independent review.
