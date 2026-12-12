@@ -23,7 +23,7 @@ Work in this directory. The integrity check uses only the Python standard librar
 python3 -B verify.py
 ```
 
-This checks the [manifest](../SHA256SUMS), local links, dependency reports and recorded replay markers. To compare the statement definitions with the original archive, add `--original /absolute/path/to/UniformBombieriLang.lean`. The local file narrows imports and removes the final unproved assertion. Its definitions are preserved.
+This checks the [manifest](../SHA256SUMS), local links, citation keys, cross-references, dependency reports and recorded replay markers. To compare the statement definitions with the original archive, add `--original /absolute/path/to/UniformBombieriLang.lean`. The local file narrows imports and removes the final unproved assertion. Its definitions are preserved.
 
 The computations below use Python 3.11 with NumPy, Tectonic and Poppler. The finite programs are independent of Lean. The PDF check compiles into a temporary directory, rejects warnings and compares the extracted text page by page, preserving layout. PDF creation dates can differ.
 

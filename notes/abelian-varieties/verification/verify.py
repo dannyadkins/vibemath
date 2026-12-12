@@ -81,13 +81,27 @@ def proof_checks():
     print("Recorded Lean checks cover 123 Coleman sources and twelve companion modules.")
     print(len(a)+len(b),"dependency reports use only the standard axiom allowlist.")
 
+def references(src, name):
+    """Check citation keys in the source, including multiline optional notes."""
+    cited={x.strip() for group in re.findall(r"\\cite(?:\[[^\]]*\])?\{([^}]*)\}",src)
+           for x in group.split(",")}
+    entries=re.findall(r"\\bibitem(?:\[[^\]]*\])?\{([^}]+)\}",src)
+    assert len(entries)==len(set(entries)),(name,"duplicate bibliography key")
+    assert cited<=set(entries),(name,"missing bibliography keys",sorted(cited-set(entries)))
+    labels=re.findall(r"\\label\{([^}]+)\}",src)
+    assert len(labels)==len(set(labels)),(name,"duplicate label")
+    refs=set(re.findall(r"\\(?:eq)?ref\{([^}]+)\}",src))
+    assert refs<=set(labels),(name,"missing labels",sorted(refs-set(labels)))
+    return len(cited)
+
 def documents():
+    keys=0
     text=(logs/"papers.txt").read_text()
     for n,k in zip(names,(11,8,14)):
         t=Path(n)/(n+".tex")
         assert t.with_suffix(".pdf").read_bytes().startswith(b"%PDF-")
         src=t.read_text()
-        assert set(re.findall(r"\\(?:eq)?ref\{([^}]+)\}",src))<=set(re.findall(r"\\label\{([^}]+)\}",src))
+        keys += references(src,n)
         assert f"{n} {k} pages, extracted layout text matches" in text
     assert (logs/"tests.txt").read_text().endswith("All six calculations passed.\n")
     count=0
@@ -100,6 +114,7 @@ def documents():
             if anchor.startswith("L"):
                 assert max(map(int,re.findall(r"\d+",anchor)))<=len(fp.read_text().splitlines()),target
             count+=1
+    print(keys,"distinct citation keys matched within the three manuscripts.")
     print(count,"local links resolve. Three paper records and six finite calculations present.")
 
 def original(p):

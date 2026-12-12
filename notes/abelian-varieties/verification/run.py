@@ -68,6 +68,7 @@ def papers():
             s=layout(p.with_suffix(".pdf"))
             assert s==layout((Path(td)/p.name).with_suffix(".pdf")),p
             assert "??" not in s and "\ufffd" not in s and "\f" in s
+            assert not re.search(r"\[[^\[\]]{0,120}\?",s),(name,"unresolved PDF citation")
             print(name,s.count("\f"),"pages, extracted layout text matches",flush=True)
 
 if __name__=="__main__":
