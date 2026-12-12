@@ -34,7 +34,7 @@ def check(p):
                     for k in range(h.degree())
                 ]
             )
-        if N < g + 2:
+        if h.degree() <= P - N:
             continue
         j = P - 1 - N
         # rank (65), omitting a common unit per root

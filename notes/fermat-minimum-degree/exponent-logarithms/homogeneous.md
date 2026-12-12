@@ -5,7 +5,7 @@ $$
  W_{-j}(u)=\sum_{2\le l<j,\ l\ {\rm even}} H_{jl}(u) W_{-l}(u),
  \qquad H_{jl}\in{\rm span}\{ S^r J^b:2r+3b=j-l,\ r,b\ge0\}.                \tag{81}
 $$
-This holds on all $p-2$ arguments. In particular $W_{-3}=0$ and $W_{-5}$ is a fixed multiple of $J W_{-2}$. An independent [calculation](bernoulli.md) gives the latter multiple explicitly.
+This holds on all $p-2$ arguments. The [center count and interpolation argument](cusp-jets.md#longer-homogeneous-relations) extends the range to every odd $j\le p-5-B$, where $B=O(p^{2/3})$ is the number of torus roots of $\ell$ in the prime field. In particular $W_{-3}=0$ and $W_{-5}$ is a fixed multiple of $J W_{-2}$. An independent [calculation](bernoulli.md) gives the latter multiple explicitly.
 
 At nonsplit primes the argument below forces **even** first indices in each occupied residue class modulo three for a vector supported entirely on the sixth-root pair. This gives a uniform restriction even where the series test (70) has not been evaluated. It does not exclude all even indices. The division and arithmetic steps need independent review.
 
