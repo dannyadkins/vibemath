@@ -6,6 +6,8 @@
 
 * **Endomorphism rings.** [Siegel.coleman](frey_mazur/formal/Siegel.lean#L115-L119) gives finitely many isomorphism classes of integral rings for both ground-field and geometric endomorphisms. Its arguments include [FixedCount](frey_mazur/formal/Charts.lean#L10-L18) and [Siegel.Inputs](frey_mazur/formal/Siegel.lean#L100-L105) at the dimension bound $g$.
 * **Tate and generalized Frey–Mazur.** [Siegel.tate](frey_mazur/formal/Siegel.lean#L121-L124) gives one positive integer $D$ for every pair and every positive level. It uses `FixedCount` and `Siegel.Inputs` at $3g$. [TateAt](frey_mazur/formal/Transfer.lean#L849-L854) gives the kernel, lifting and existence statements. [SchemeTateAt](frey_mazur/formal/Descent.lean#L561-L564) adds finite surjectivity of **every** lift of $Df$ when $f$ is bijective and $n\nmid D$.
+* **Simultaneous interpolation.** [Projection.lean](interpolation/Projection.lean) proves the common projection and block identities and combines them in `Interpolation.interpolate`. The inputs include trace duality for the orders, integrality on the quotient lattices and the action of the orders on torsion as described in [Paper I, §7](../coleman/coleman.pdf#page=8). The construction of these data is outside Lean.
+* **The Galois algebra.** [Span.lean](interpolation/Span.lean) proves the finite index bound of [Paper I, §8](../coleman/coleman.pdf#page=9) from the orbit quotient and a map back with commuting matrix entries. The existence and bounded degree of the isogeny and the passage to the full Tate module are paper arguments.
 * **A second geometric criterion.** [Criterion.lean](frey_mazur/formal/Criterion.lean) uses the complex structures obtained by differentiation. It replaces the algebraicity of period maps by a [dimension bound on the graph of torsion points](GEOMETRY.md#5-a-criterion-using-the-graph-on-torsion-points).
 * **Descent of polarizations.** [Rigidity.lean](descent/Rigidity.lean) shows that a finite-order action on an integral lattice which is scalar modulo $m>2$ and fixes a nonzero vector is trivial. [The application to the Hom lattice](GEOMETRY.md#2-descent-of-an-arbitrary-principal-form) uses geometric duality.
 * **Periods.** [Stop.lean](decision/Stop.lean) checks abstract dimension inequalities, the propagation and lifting of congruence layers, and related group identities. [PeriodIdeal.lean](decision/PeriodIdeal.lean) proves termination and equality with the evaluation kernel for a Noetherian ring under explicit hypotheses. [Elimination.lean](decision/Elimination.lean) identifies the relations among rational expressions by localization and contraction. The theorem `first_independent` combines the stopping result with a criterion for algebraic independence after the denominator tests. The arithmetic and geometric bounds, the enumeration procedure and the finite algorithms for testing ideals and computing Gröbner bases remain outside Lean.
@@ -35,7 +37,7 @@ python3 -B run.py papers
 With Elan and Lake, the [toolchain](lean-toolchain) selects Lean 4.36.0. The [manifest](lake-manifest.json) pins mathlib to `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. Fetch the project imports before running the proofs.
 
 ```sh
-lake exe cache get $(awk '/^import Mathlib[.]/ {print $2}' frey_mazur/*.lean frey_mazur/formal/*.lean descent/*.lean decision/*.lean kisin/*.lean | sort -u)
+lake exe cache get $(awk '/^import Mathlib[.]/ {print $2}' frey_mazur/*.lean frey_mazur/formal/*.lean descent/*.lean decision/*.lean kisin/*.lean interpolation/*.lean | sort -u)
 lake env python3 -B run.py companions
 lake env python3 -B run.py coleman
 lake env python3 -B run.py modules
@@ -48,8 +50,8 @@ The combined Coleman run places the 123 source bodies in dependency order, with 
 | Check | Record |
 |---|---|
 | Coleman combined kernel replay, 713 dependency reports | [Log](records/coleman.txt) |
-| Descent, period and surface modules, 48 dependency reports | [Log](records/companions.txt) |
-| Five finite computations | [Log](records/tests.txt) |
-| Three manuscripts, 31 pages | [Log](records/papers.txt) |
+| Descent, interpolation, period and surface modules, 55 dependency reports | [Log](records/companions.txt) |
+| Six finite computations | [Log](records/tests.txt) |
+| Three manuscripts, 33 pages | [Log](records/papers.txt) |
 
-The reports are per displayed declaration. They use subsets of `propext`, `Classical.choice` and `Quot.sound`. The finite runs include a [counterexample to unconditional lattice preservation](frey_mazur/review/collision_example.py), [small finite-field tests](frey_mazur/review/adversarial.py), [composite-level tests](frey_mazur/formal/exact_tests.py), [Kummer layers](decision/example.py) and the [symmetric-cube calculation](kisin/casimir.py).
+The reports are per displayed declaration. They use subsets of `propext`, `Classical.choice` and `Quot.sound`. The finite runs include a [counterexample to unconditional lattice preservation](frey_mazur/review/collision_example.py), [small finite-field tests](frey_mazur/review/adversarial.py), [composite-level tests](frey_mazur/formal/exact_tests.py), [simultaneous constraints and the diagonal example](interpolation/example.py), [Kummer layers](decision/example.py) and the [symmetric-cube calculation](kisin/casimir.py).

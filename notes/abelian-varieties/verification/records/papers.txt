@@ -1,3 +1,3 @@
-coleman 9 pages, extracted layout text matches
+coleman 11 pages, extracted layout text matches
 periods 8 pages, extracted layout text matches
 surfaces 14 pages, extracted layout text matches

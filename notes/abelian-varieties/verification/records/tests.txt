@@ -27,4 +27,9 @@ Idempotence, zero trace and bracket identities passed on all basis inputs.
 det L = 8916100448256/30517578125
 Quartic on Lie algebra verified by exact interpolation. Involution defect = -256
 All seven coordinate blocks and the cubic contraction certificate passed.
-All five calculations passed.
+interpolation/example.py
+n=2, 15 stable subgroups, 116 fits, 80 with nonequivariant input
+n=3, 36 stable subgroups, 900 fits, 756 with nonequivariant input
+n=4, 159 stable subgroups, 8784 fits, 8000 with nonequivariant input
+Possible scalars on the diagonal at level 4: [0, 2]
+All six calculations passed.

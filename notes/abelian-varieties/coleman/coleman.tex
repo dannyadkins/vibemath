@@ -73,6 +73,7 @@ is needed.
 For elliptic curves this proves the existence-of-a-cutoff form of Frey--Mazur,
 uniformly in the base degree and including composite levels. The predicted cutoff
 $17$ over $\Q$ remains a separate question. See Section~\ref{consequences} for further consequences.
+Section~\ref{relations} gives a second proof of Theorem~\ref{tate} with simultaneous constraints.
 
 The proof adapts the counting argument on a fixed moduli space due to \c{T}urca\c{s}~\cite{T}.
 The extra issue in the present setting is that the source may have a large
@@ -415,6 +416,136 @@ the construction, and descending the isomorphism in Section~\ref{rank}, are
 both important for this conclusion.
 
 \newpage
+\section{Simultaneous interpolation on torsion}\label{relations}
+
+A second proof of Theorem~\ref{tate} works for several constraints at
+once. It only uses discriminants through dimension $2g$.
+
+\begin{theorem}\label{systems}
+In the setting of Theorem~\ref{tate}, let $L_i\subseteq A[n]\times B[n]$
+be any family of Galois-stable subgroups. Suppose a single group
+homomorphism $t:A[n]\to B[n]$, with no equivariance requirement, satisfies
+\[
+              (x,y)\in L_i\quad\Longrightarrow\quad (x,t x)\in L_i
+              \qquad\text{for all }i.
+\]
+There is a $K$-homomorphism $u:A\to B$ such that
+\[
+              (x,y)\in L_i\quad\Longrightarrow\quad (Dx,u x)\in L_i
+              \qquad\text{for all }i.
+\]
+Here $D$ can be any positive common multiple of the absolute trace
+discriminants in dimensions at most $2g$ and field degree at most $d$.
+When $(D,n)=1$ one can replace $D$ in the conclusion by $1$.
+\end{theorem}
+\begin{proof}
+Put $X=A\times B$, $V=H_1(X(\C),\Q)$ and $R=\End_K^0 X\subset\End_\Q V$.
+Let $P$ be orthogonal projection onto $R$ for $(a,b)\mapsto\Tr_V(ab)$,
+which is nondegenerate on $R$. Cyclicity shows that $R^\perp$ is stable
+under multiplication by $R$ on both sides. Thus $P$ is an $R$-bimodule map.
+
+Transport the integral homology of $X/L_i$ to $V$ by the inverse of the
+quotient isogeny. Its lattice $\Lambda_i$ is the inverse image of $L_i$
+in $n^{-1}H_1(X(\C),\Z)$ modulo $H_1(X(\C),\Z)$. The corresponding
+order $O_i=\End_K(X/L_i)$ spans the same $R$. Whenever $w$ preserves
+$\Lambda_i$, the functional $a\mapsto\Tr_V(wa)$ is integral on $O_i$.
+Hence $DP(w)\in O_i$ by the adjugate formula. This holds also for the
+original lattice and $\End_K X$. The projection is independent of the quotient.
+
+Lift $t$ to an integral matrix $s$ on homology and take
+$w(a,b)=(0,sa-b)$. This preserves all the lattices, since
+$(x,y)\in L_i$ implies $(0,tx-y)\in L_i$. For the projection $e$ onto $B$,
+$ew=w$ and $we=-e$. Thus $DP(w)$ is an endomorphism of $X$ of the
+form $(a,b)\mapsto(0,ua-Db)$. It preserves each $L_i$ on torsion.
+Adding $(Dx,Dy)$ gives the assertion. In the coprime case multiply
+$u$ by an inverse of $D$ modulo $n$.
+\end{proof}
+
+\textbf{Two applications.} For a single graph this extends any equivariant
+map $H\to B[n]$ on a stable subgroup $H\subseteq A[n]$ after multiplication
+by $D$. Indeed an ordinary extension $t$ always exists. In Smith coordinates
+a generator $a e_j$, $a\mid n$, maps to a point killed by $n/a$, hence
+divisible by $a$ in $B[n]$.
+
+If $H$ is a direct summand as an abstract group, take $B=A$ and use
+the diagonal of $H$ and $A[n]\times H$ as the two subgroups. An ordinary
+projection onto $H$ works for $t$. The resulting $u$ maps $A[n]$ into
+$H$ and acts by $D$ on $H$. For $(D,n)=1$ this gives an equivariant
+retraction.
+
+\textbf{Why a multiplier is necessary.} Take an elliptic curve $E/K$ with
+$E[4]$ rational, a quadratic extension $F/K$ and
+$A=\operatorname{Res}_{F/K} E_F$. On $A[4]=E[4]^2$ Galois acts by
+interchange. The diagonal is an abstract direct summand. Any equivariant
+map to it has the form $(x,y)\mapsto (r(x+y),r(x+y))$, so a retraction
+would require $2r=1$ on $E[4]$. This is impossible. Taking $r=1$ gives
+a map induced by a $K$-endomorphism acting by $2$ on the diagonal.
+
+\newpage
+\section{The additive span of Galois}\label{span}
+
+Theorem~\ref{tate} compares algebraic endomorphisms with the commutant
+of Galois. The reverse comparison also has a uniform integral form.
+The orbit argument used at prime powers in Section 7 of the companion
+paper \emph{Adelic uniformity for abelian surfaces} works at every
+level and in arbitrary dimension.
+For the relation between the $\ell$-adic Galois algebra and endomorphism
+orders of isogenous varieties see \cite[Thm.~4.6]{OSZ}.
+
+\begin{theorem}\label{index}
+Assume weak Bombieri--Lang and fix $g,d$. For $\dim A\le g$ and
+$[K:\Q]\le d$, set $E=\End_K A$. At every positive level $n$ put
+\[
+ S_n=\operatorname{span}_{\Z/n}\{\rho_n(\sigma):\sigma\in G_K\},
+ \qquad C_n=\End_E(A[n]),
+\]
+where $\rho_n$ is the action on geometric torsion and $C_n$ consists
+of additive maps commuting with $E$. Then
+$[C_n:S_n]\le b(g,d)$ as additive groups. The same bound holds for
+the index of the closed $\widehat{\Z}$-span of Galois in the continuous
+$E$-linear endomorphisms of the full Tate module.
+\end{theorem}
+\begin{proof}
+The cases $n=1$ and $\dim A=0$ are immediate at finite level.
+Otherwise set $r=2\dim A$ and $X=A^r$. By Theorem~\ref{main} and
+R\'emond~\cite[Thm.~1.1(2)]{R}, every $K$-isogenous quotient of $X$
+admits a $K$-isogeny back of degree at most $b(g,d)$, since
+$\dim X\le 2g^2$.
+
+Choose a basis $e_1,\ldots,e_r$ of $A[n]$ over $\Z/n$ and put
+$x=(e_j)_j\in X[n]$. For $c\in C_n$ write $cx=(ce_j)_j$.
+The map $c\mapsto cx$ is injective. Let $H=S_n x$, the subgroup
+generated by the Galois orbit of $x$. Form the quotient
+$q:X\to Y=X/H$ over $K$ and choose $f:Y\to X$ as above.
+The matrix of $fq$ has entries in $E$, so $fq$ commutes on $X[n]$
+with the diagonal action of every $c\in C_n$. Since $fq(x)=0$,
+the homomorphism
+\[
+                 C_n\longrightarrow\ker f,\qquad c\longmapsto q(cx)
+\]
+is well defined. Its kernel is exactly $S_n$ by injectivity of evaluation.
+This gives the index bound.
+
+Write $C$ and $S$ for the adelic commutant and closed span. Reduction
+modulo $n$ maps $C$ into $C_n$ and $S$ onto $S_n$. Thus the image of
+$C$ modulo $n$ has at most $b$ cosets modulo the image of $S$. If
+there were more than $b$ distinct cosets in $C/S$, finitely many
+representatives witnessing this could be distinguished at one common
+level by closedness of $S$. This gives the adelic bound.
+\end{proof}
+
+For $n$ supported on primes larger than $b$, the two finite algebras
+coincide, since $C_n/S_n$ is killed by $n$. At arbitrary $n$ the
+integer $b!$, taking $b$ integral, annihilates this additive quotient.
+Consequently, for every $s\ge1$, every Galois-stable subgroup
+$H\subseteq A[n]^s$ and every $c\in C_n$, one has $b!\,cH\subseteq H$
+for the diagonal action. There is no dependence on $s$.
+
+The index in Theorem~\ref{index} concerns addition of matrices.
+Bounding the index of the Galois \emph{group} in a group of
+similitudes requires additional arguments.
+
+\newpage
 \section*{Appendix A. An alternative quantitative input}
 For a second route to the point bound, assume the quantitative counting
 statement \texttt{Count} in \texttt{UniformBombieriLang.lean}
@@ -515,7 +646,9 @@ December 2026, especially Section 2.
 qualitative point bound on fixed charts and explicit geometric data.
 It also derives that bound from the hypothesis in Appendix A.
 The construction of the geometric data and the deduction of the
-point bound from weak Bombieri--Lang remain outside Lean.}
+point bound from weak Bombieri--Lang remain outside Lean.
+The files \texttt{Projection.lean} and \texttt{Span.lean}
+verify the algebraic steps of Sections~\ref{relations} and~\ref{span}.}
 
 \medskip
 {\small\textbf{Provenance.} This research manuscript and its supporting

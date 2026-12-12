@@ -27,6 +27,10 @@ For $A,B$ over the same $K$, one positive integer $D=D(g,d)$ works for every $n\
 
 [Section 5](coleman/coleman.pdf#page=6) constructs the uniform retraction. [Section 6](coleman/coleman.pdf#page=7) applies it to the graph of $f$.
 
+[Theorem 5](coleman/coleman.pdf#page=8) gives a second proof and a simultaneous version. For instance, a Galois-equivariant map from **any** stable subgroup $H\subseteq A[n]$ into $B[n]$ extends to a $K$-homomorphism $A\to B$ after multiplication by $D$. If $H$ splits as an abstract direct summand, one can also arrange that an endomorphism of $A$ carries $A[n]$ into $H$ and acts on $H$ by $D$. The level-four example shows why exact equivariant splitting can fail.
+
+[Theorem 6](coleman/coleman.pdf#page=9) bounds the additive index of the span of Galois in the commutant of $\operatorname{End}_K A$ at every level and on the full Tate module. This comparison of algebras applies in arbitrary dimension. Paper III treats the separate question of the index of the Galois group.
+
 ## II. Algebraic independence of 1-periods
 
 [Paper](periods/periods.pdf) · [LaTeX](periods/periods.tex) · [Example](verification/decision/example.py)

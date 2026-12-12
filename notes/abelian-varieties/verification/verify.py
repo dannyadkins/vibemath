@@ -46,8 +46,8 @@ def reports(s):
 
 def proof_checks():
     main=sorted(formal.rglob("*.lean"))
-    extras=sorted(p for name in ("descent","decision","kisin") for p in (here/name).glob("*.lean"))
-    assert len(main)==123 and len(extras)==10
+    extras=sorted(p for name in ("descent","decision","kisin","interpolation") for p in (here/name).glob("*.lean"))
+    assert len(main)==123 and len(extras)==12
     for p in main+extras:
         assert not re.search(r"\b(sorry|admit|axiom|unsafe|native_decide|run_tac|implemented_by)\b",p.read_text()),p
     combined=(logs/"coleman.txt").read_text()
@@ -61,14 +61,15 @@ def proof_checks():
         assert key in dict(a)
     sides=(logs/"companions.txt").read_text()
     b=reports(sides)
-    assert len(b)==48==sum(len(re.findall(r"^#print axioms ",p.read_text(),re.M)) for p in extras)
+    assert len(b)==55==sum(len(re.findall(r"^#print axioms ",p.read_text(),re.M)) for p in extras)
     def modules(body,paths):
         for p in paths:
             key=".".join(p.relative_to(here).with_suffix("").parts)
             assert "replaying "+key+"\nKernel replay passed for "+key+"\n" in body,p
     modules(sides,extras)
     for key in ("PolarizationDescent.fixesHom","PeriodDecision.first_correct",
-                "PeriodDecision.first_independent",
+                "PeriodDecision.first_independent","Interpolation.interpolate",
+                "GaloisSpan.index_bound",
                 "IntegralFrobenius.Filtered.excludeFiltered","IntegralFrobenius.Surface.exclusion"):
         assert key in dict(b),key
     modular=logs/"modular.txt"
@@ -77,18 +78,18 @@ def proof_checks():
         modules(s,main)
         assert sorted(a)==sorted(reports(s))
         print("The separate 123-module replay agrees with the combined proof.")
-    print("Recorded Lean checks cover 123 Coleman sources and ten companion modules.")
+    print("Recorded Lean checks cover 123 Coleman sources and twelve companion modules.")
     print(len(a)+len(b),"dependency reports use only the standard axiom allowlist.")
 
 def documents():
     text=(logs/"papers.txt").read_text()
-    for n,k in zip(names,(9,8,14)):
+    for n,k in zip(names,(11,8,14)):
         t=Path(n)/(n+".tex")
         assert t.with_suffix(".pdf").read_bytes().startswith(b"%PDF-")
         src=t.read_text()
         assert set(re.findall(r"\\(?:eq)?ref\{([^}]+)\}",src))<=set(re.findall(r"\\label\{([^}]+)\}",src))
         assert f"{n} {k} pages, extracted layout text matches" in text
-    assert (logs/"tests.txt").read_text().endswith("All five calculations passed.\n")
+    assert (logs/"tests.txt").read_text().endswith("All six calculations passed.\n")
     count=0
     for file in [Path("README.md"),Path("CHECKS.md"),here/"README.md",here/"GEOMETRY.md"]:
         for target in re.findall(r"\]\(([^()\n]+)\)",file.read_text()):
@@ -99,7 +100,7 @@ def documents():
             if anchor.startswith("L"):
                 assert max(map(int,re.findall(r"\d+",anchor)))<=len(fp.read_text().splitlines()),target
             count+=1
-    print(count,"local links resolve. Three paper records and five finite calculations present.")
+    print(count,"local links resolve. Three paper records and six finite calculations present.")
 
 def original(p):
     data=p.read_bytes()

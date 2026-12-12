@@ -77,3 +77,16 @@ Checking kisin/Surface.lean
 'IntegralFrobenius.Surface.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying kisin.Surface
 Kernel replay passed for kisin.Surface
+Checking interpolation/Projection.lean
+'Interpolation.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interpolation.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interpolation.on_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interpolation.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interpolation.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying interpolation.Projection
+Kernel replay passed for interpolation.Projection
+Checking interpolation/Span.lean
+'GaloisSpan.injective' depends on axioms: [propext, Quot.sound]
+'GaloisSpan.index_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying interpolation.Span
+Kernel replay passed for interpolation.Span
