@@ -1,6 +1,6 @@
 # Points of degree p − 1 and pencils through cusps
 
-**Research draft.** The predicted classification one degree beyond the [low-degree range](rigidity.md) is that every closed point of degree $p-1$ on $X^p+Y^p+Z^p=0$ is cut out by a rational line through a rational cusp, with that cusp removed. This note gives a sufficient test at the exponent prime. An additional polynomial test treats a totally ramified orbit in a single cusp cluster. All the tests succeed at the 363 primes from 11 through 2477. For context, [Debarre–Klassen](https://www.math.ens.psl.eu/~debarre/26.pdf#page=1) prove that outside finitely many exceptions the points through this degree on a smooth plane curve of degree at least eight come from rational lines through rational points. Here the proposed result at degree exactly $p-1$ has no exceptions at the indicated exponents. The analytic arguments, descent and calculations need independent verification.
+**Research draft.** The predicted classification one degree beyond the [low-degree range](rigidity.md) is that every closed point of degree $p-1$ on $X^p+Y^p+Z^p=0$ is cut out by a rational line through a rational cusp, with that cusp removed. This note gives a sufficient test at the exponent prime. An additional polynomial test treats a totally ramified orbit in a single cusp cluster. All the tests succeed at the 363 primes from 11 through 2477 and 206 further split primes below 6000. For context, [Debarre–Klassen](https://www.math.ens.psl.eu/~debarre/26.pdf#page=1) prove that outside finitely many exceptions the points through this degree on a smooth plane curve of degree at least eight come from rational lines through rational points. Here the proposed result at degree exactly $p-1$ has no exceptions at the indicated exponents. The analytic arguments, descent and calculations need independent verification.
 
 Let $p\ge11$ be prime, $P=p-1=2g$. Assume the following inputs.
 
@@ -161,3 +161,20 @@ cmp /tmp/fermat-slope.txt pencil_slope.txt
 ```
 
 [Pencil.lean](Pencil.lean) checks the pole and cost budgets, the integer alternatives, the correction and valuation inequalities, and the Euler derivative and polynomial vanishing implications. Run `lake env lean ../../fermat-minimum-degree/exponent-logarithms/Pencil.lean` from `notes/uniform-fermat/lean`. The finite calculations, the analytic trace argument and the geometric and arithmetic inputs are outside Lean.
+
+## Direct evaluation at the slopes
+
+As an independent way to check (110), [the field calculation](slope.cpp) evaluates $V_d(M)$ at every allowed $M$. Store its coefficients at $2j$ and $2j+1$ in two rows. Multiply these rows by the matrix $((m^2)^j)$ for $1\le m\le g$. For $M=m,-m$ the value is the product in the even row plus $M$ times the product in the odd row. This covers $\mathbb F_p^\times$, skipping only $M=-1$ at the root test. On each zero the program evaluates the polynomial again together with its first and second derivatives by Horner's rule, and checks that at least one derivative is nonzero. The matrix products use the [exact binary64 bounds](direct.md#exact-arithmetic-and-replays), with inner dimension at most $g$ and entries in $[0,p-1]$. The remaining arithmetic uses integer remainders.
+
+The [comparison](slope.py) computes coefficients by integer binomial coefficients and evaluates by modular powers on all 116,418 polynomial and slope pairs at the 26 primes from 11 to 113. The complete lists of 1,414 roots with both derivative values agree. The [records](slope.txt) give $p$, number of polynomials, number of roots and number of double roots at allowed slopes. This last count can exceed the number of polynomials with repeated roots. For example at $p=193$ the polynomial of index 53 has two double roots, 121 and 127, with second derivatives 123 and 36. The audit checks the prime list and ranges. To reproduce the actual tests, regenerate the table with the executable.
+
+```sh
+c++ -O3 -std=c++17 slope.cpp -framework Accelerate -o /tmp/fermat-slope-fast
+export VECLIB_MAXIMUM_THREADS=1
+python slope.py compare /tmp/fermat-slope-fast
+python slope.py /tmp/fermat-slope-fast 6000 > /tmp/slope-fast.txt
+python slope.py audit /tmp/slope-fast.txt 6000
+cmp /tmp/slope-fast.txt slope.txt
+```
+
+At all 779 primes from 11 to 5987, among 2,173,159 polynomials there are 2,169,733 roots at allowed slopes counting each distinct root once per polynomial, including 769 double roots and no triple root. This completes the degree-$p-1$ criterion also at the 206 split primes between 2500 and 6000, where the nonsplit matrices are unnecessary.
