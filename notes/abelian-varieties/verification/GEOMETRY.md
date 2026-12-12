@@ -16,13 +16,15 @@ The remaining field in the structure is simultaneous equivariance. The [evaluati
 
 ## 2. Descent of an arbitrary principal form
 
-There is a field-of-definition issue in [Siegel.Charts](frey_mazur/formal/Siegel.lean#L83-L90). Its input can be **any** principal Riemann form on the complex torus. It is not given over $K$. The chart coordinates have to be fixed by every Galois element fixing the full level. Here is a direct argument for prime level $m>2$.
+There is a field-of-definition issue in [Siegel.Charts](frey_mazur/formal/Siegel.lean#L83-L90). Its input can be **any** principal Riemann form on the complex torus. It is not given over $K$. The chart coordinates have to be fixed by every Galois element fixing the full level. Here is a direct argument for every integer level $m>2$.
 
 Let $A$ have positive dimension and write $L=K(A[m])$. A principal Riemann form gives a geometric polarization $\lambda:A\to A^\vee$ by the Riemann bilinear relations and invariance of homomorphisms under algebraically closed extension. Put $H=\operatorname{Hom}_{\overline K}(A,A^\vee)$, a free integral lattice of finite rank. The Galois image on $H$ is finite because each element of a finite basis is defined over a finite extension.
 
 For $\sigma\in G_L$ the action on $A[m]$ is trivial, and the action on $A^\vee[m]$ is scalar $\chi_m(\sigma)$ by the perfect duality pairing. Since a morphism killing $A[m]$ factors through $[m]$, the reduction of $H$ modulo $m$ embeds equivariantly into the torsion Hom group. Thus the integral matrix $U$ of $\sigma$ on $H$ is scalar modulo $m$.
 
-Reduction is injective on the finite image by the congruence rigidity argument of [Paper I, §4](../coleman/coleman.pdf#page=5). Consequently $U^{m-1}=1$. Over $\mathbb Z_m$, the roots of $X^{m-1}-1$ lift separately from $\mathbb F_m^\times$. Every factor $U-\zeta I$ except the one matching the residual scalar is invertible. The remaining factor vanishes, so $U$ itself is scalar. Its integral entries and finite order force $U=\pm I$. The negative sign would send $\lambda$ to $-\lambda$, which is not a polarization in positive dimension. Hence $U=I$, and $H$ has positive rank, so $\chi_m(\sigma)=1$ as well.
+Choose any polarization defined over $K$, for instance from a projective embedding. This gives a nonzero fixed vector in $H$. Dividing its coordinates by their greatest common divisor gives a primitive fixed vector $v$ because $H$ is torsion free. Apply an integral linear functional taking $v$ to $1$. The scalar is therefore $1$ modulo $m$, even when $m$ is composite.
+
+The action is now trivial by finite-order congruence rigidity. A coordinate proof appears in [Rigidity.lean](descent/Rigidity.lean). For any $x\in H$ bound the absolute values of a given coordinate along its finite orbit by an integer $b$. The same coordinate of $y=(Ux-x)/m$ is bounded along its orbit by $2b/m$. Induction on $b$ shows that this coordinate of $U^i y$ is constant. Periodicity of $U^i x$ then forces the constant to be zero. Applying this to every coordinate gives $Ux=x$.
 
 It follows that $\lambda$ is defined over $L$ and $\mu_m\subset L$. The argument uses descent of the polarization homomorphism. A line bundle representing it over $L$ is unnecessary.
 

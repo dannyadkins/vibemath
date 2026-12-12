@@ -94,8 +94,8 @@ It also computes the ideal of relations among any finite list
 of rational expressions in the entries with algebraic coefficients
 and defined denominators. It decides whether denominators vanish.
 In particular it computes the transcendence degree of any such
-list and decides algebraic independence. In particular the answer is
-affirmative precisely when the eliminated ideal for the list is zero.
+list. The list is algebraically independent precisely when the
+eliminated ideal is zero.
 \end{theorem}
 
 \textbf{Input convention.} A 1-period is specified here by its
@@ -551,8 +551,16 @@ $\log 6=\log 2+\log 3$, alongside the block identities.
 \textbf{Verification.} The program \texttt{example.py} checks the
 finite Kummer tables and their successive dimensions. The file
 \texttt{Stop.lean} verifies abstract implications about the
-dimension test, consecutive layers and lifting. The geometric,
-analytic and algorithmic arguments above are outside these checks.
+dimension test, consecutive layers and lifting.
+In \texttt{PeriodIdeal.lean} the stopping rule is proved for
+prime ideals in a Noetherian ring. Here take
+$R=\al[X_{ij},d]/(d\det X-1)$ and evaluate at $(P,(\det P)^{-1})$.
+The coheight of a prime is the dimension of its closed locus.
+Given a sound and exhaustive enumeration for $T$, valid lower
+bounds eventually attaining $\dim T$, and the genericity bound
+for evaluation, the first successful test returns a radical equal
+to the evaluation kernel. Construction of these inputs, execution
+of the finite tests and elimination remain outside Lean.
 
 \medskip
 {\small\textbf{Provenance.} This research manuscript and its supporting

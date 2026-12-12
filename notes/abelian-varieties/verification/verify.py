@@ -46,8 +46,8 @@ def reports(s):
 
 def proof_checks():
     main=sorted(formal.rglob("*.lean"))
-    extras=sorted((here/"decision").glob("*.lean"))+sorted((here/"kisin").glob("*.lean"))
-    assert len(main)==100 and len(extras)==3
+    extras=sorted(p for name in ("descent","decision","kisin") for p in (here/name).glob("*.lean"))
+    assert len(main)==100 and len(extras)==6
     for p in main+extras:
         assert not re.search(r"\b(sorry|admit|axiom|unsafe|native_decide|run_tac|implemented_by)\b",p.read_text()),p
     combined=(logs/"coleman.txt").read_text()
@@ -59,24 +59,27 @@ def proof_checks():
         assert key in dict(a)
     sides=(logs/"companions.txt").read_text()
     b=reports(sides)
-    assert len(b)==18==sum(len(re.findall(r"^#print axioms ",p.read_text(),re.M)) for p in extras)
+    assert len(b)==32==sum(len(re.findall(r"^#print axioms ",p.read_text(),re.M)) for p in extras)
     def modules(body,paths):
         for p in paths:
             key=".".join(p.relative_to(here).with_suffix("").parts)
             assert "replaying "+key+"\nKernel replay passed for "+key+"\n" in body,p
     modules(sides,extras)
+    for key in ("PolarizationDescent.fixesHom","PeriodDecision.first_correct",
+                "IntegralFrobenius.Filtered.excludeFiltered"):
+        assert key in dict(b),key
     modular=logs/"modular.txt"
     if modular.exists():
         s=modular.read_text()
         modules(s,main)
         assert sorted(a)==sorted(reports(s))
         print("The separate 100-module replay agrees with the combined proof.")
-    print("Recorded Lean checks cover 100 Coleman sources and three companion modules.")
+    print("Recorded Lean checks cover 100 Coleman sources and six companion modules.")
     print(len(a)+len(b),"dependency reports use only the standard axiom allowlist.")
 
 def documents():
     text=(logs/"papers.txt").read_text()
-    for n,k in zip(names,(9,8,13)):
+    for n,k in zip(names,(9,8,14)):
         t=Path(n)/(n+".tex")
         assert t.with_suffix(".pdf").read_bytes().startswith(b"%PDF-")
         src=t.read_text()

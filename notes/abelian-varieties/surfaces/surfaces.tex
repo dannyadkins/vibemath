@@ -915,6 +915,37 @@ Both one-entry corners have multiplier $12$. Substitution proves
 the identity in each block. This also explains why the larger
 determinant need never be evaluated to control the special fiber.
 
+\subsection*{Direct proof on the filtered space}
+The cubic identity also gives a proof of Theorem~\ref{localex}
+that dispenses with the orbit closure and the second specialization.
+Reduce $B$ in the proof of Lemma~\ref{limit} and call the result $S$.
+Equations~\eqref{eq:br}, \eqref{eq:four} and the cubic identity for
+$T=5C_S$ hold for $B$ by conjugation and coefficient Frobenius,
+hence for $S$ by reduction. This uses polynomial identities in
+the matrix entries, including the variables $x,y,z$.
+
+Write $F^0$ for the lower block triangular matrices and $F^1$ for
+the strictly lower block. Thus $x\in F^0$ means $DxD=xD$, and
+$x\in F^1$ means $Dx=x$, $xD=0$. Since $S$ has no negative weights,
+it preserves both spaces. Put $Z=2(D-SD)-I$. Then $\tr Z=0$ and
+\[
+       [Sx,Z]=2(1-S)[Sx,D].
+\]
+This commutator lies in $F^0$ for every $x$, since $[Sx,D]-Sx$
+lies in $F^0$ and $(1-S)Sx=0$. For $x\in F^0$ it lies in $F^1$,
+since $[Sx,D]\in F^1$. For $x\in F^1$ it is zero, since
+$[Sx,D]=-Sx$. The same three inclusions hold with any element
+of $F^1$ in place of $Z$, by block multiplication.
+
+It follows that $TZ,T^2Z,T^3Z$ all lie in $F^1$. Indeed each pair
+$E_{ij},E_{ji}$ either has one member in $F^1$ or has both members
+in $F^0$. In the first case the inner commutator vanishes or the
+outer one brackets $F^1$ with $F^0$. In the second case the outer
+one brackets $F^0$ with $F^1$. The cubic identity now gives
+$144Z\in F^1$, so $Z\in F^1$. In particular $DZ=Z$, $ZD=Z^2=0$.
+Thus $S(2D)=2D-I-Z$ still squares to $I$, giving the same
+contradiction to \eqref{eq:four}.
+
 \section*{Verification}
 The file \texttt{Specialization.lean} proves the integer valuation
 inequalities, the centralizer calculation, the forced involution and
@@ -922,8 +953,10 @@ the quartic contradiction in an abstract associative algebra with
 explicit hypotheses. The file \texttt{Contraction.lean} checks the
 cubic identity block by block over a field, and derives the traceless
 centralizer assertion from the cubic identity for the contraction.
-The correspondence of the blocks with matrix entries is the calculation
-above. The independent script \texttt{casimir.py}
+The file \texttt{Filtered.lean} proves the direct argument from
+the polynomial identities, the two filtration inclusions and the
+condition on pairs of matrix units. The identification of the
+coordinate blocks with the contraction is made above. The script \texttt{casimir.py}
 computes the determinant in sixteen matrix units using exact rational
 arithmetic. It also checks the bilinear identities on basis vectors
 and the quartic by polynomial interpolation, and matches the seven diagonal blocks to the contraction. These checks do not formalize

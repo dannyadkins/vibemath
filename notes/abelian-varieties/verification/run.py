@@ -38,7 +38,8 @@ def lean(which):
             print("Kernel replay passed for",source.stem)
             return
         if which=="companions":
-            names = ["decision.Stop","kisin.Specialization","kisin.Contraction"]
+            names = ["descent.Rigidity","decision.Stop","decision.PeriodIdeal",
+                     "kisin.Specialization","kisin.Contraction","kisin.Filtered"]
         else:
             recipe=Path("frey_mazur/formal/replay.sh").read_text()
             order=next(x.split()[3:] for x in recipe.splitlines() if x.startswith("for mod in "))

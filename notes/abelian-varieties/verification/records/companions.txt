@@ -1,4 +1,10 @@
 Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking descent/Rigidity.lean
+'PolarizationDescent.trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarizationDescent.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolarizationDescent.fixesHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying descent.Rigidity
+Kernel replay passed for descent.Rigidity
 Checking decision/Stop.lean
 'PeriodDecision.stop' does not depend on any axioms
 'PeriodDecision.fullLayers' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -8,6 +14,14 @@ Checking decision/Stop.lean
 'PeriodDecision.descent' depends on axioms: [propext]
 replaying decision.Stop
 Kernel replay passed for decision.Stop
+Checking decision/PeriodIdeal.lean
+'PeriodDecision.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodDecision.stabilize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodDecision.certificate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodDecision.termination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodDecision.first_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying decision.PeriodIdeal
+Kernel replay passed for decision.PeriodIdeal
 Checking kisin/Specialization.lean
 'IntegralFrobenius.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntegralFrobenius.negativeWeightVanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -26,3 +40,12 @@ Checking kisin/Contraction.lean
 'IntegralFrobenius.noExtraCentralizer' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying kisin.Contraction
 Kernel replay passed for kisin.Contraction
+Checking kisin/Filtered.lean
+'IntegralFrobenius.Filtered.raisesHigh' depends on axioms: [propext, Quot.sound]
+'IntegralFrobenius.Filtered.contractionHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralFrobenius.Filtered.raisesError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralFrobenius.Filtered.errorHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralFrobenius.Filtered.involution' depends on axioms: [propext, Quot.sound]
+'IntegralFrobenius.Filtered.excludeFiltered' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying kisin.Filtered
+Kernel replay passed for kisin.Filtered
