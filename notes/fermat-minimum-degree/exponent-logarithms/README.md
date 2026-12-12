@@ -1,5 +1,7 @@
 # Three logarithm coordinates at the exponent prime
 
+The [finite difference calculation](nested.md) removes a large cusp with all its corrections. It gives 135 more cases in the proof drafts, completing **all primes from 11 through 2999**. The [recorded ranks](nested.txt) cover 217 primes congruent to five modulo six from 29 through 2999.
+
 The [arithmetic orbit calculation](arithmetic.md) gives the exact minimum in the proof drafts at all **250 primes congruent to one modulo six between 1000 and 5000**. All 501 primes in this interval pass the nonstandard orbit and depth tests. The [weighted regulator equations](weighted.md) reduce the size of the exterior calculation to at most $\lfloor(n-4)/4\rfloor$ columns for a row of index $n$.
 
 The [rational boundary calculation](auxiliary.md) gives rank $(p-1)/2-3$ on the global unit coordinates for **every prime from 11 through 997**. All 37,481 rows were computed. Through degree $p-2$ the resulting proof draft allows either no nonstandard reductions or the entire residual line with its exact multiplicities.
