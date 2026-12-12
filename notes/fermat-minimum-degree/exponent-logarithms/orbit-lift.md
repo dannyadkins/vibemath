@@ -1,6 +1,6 @@
 # Permutation symmetry in characteristic zero
 
-**Research draft.** Let $p\ge11$ be regular and $F_p$ the Fermat curve $X^p+Y^p+Z^p=0$. Put $P=p-1=2g$. This argument uses [symmetry in reduction](../cyclotomic-reduction/exponent-orbits.md) and the [three logarithm equations at all parameters](poles.md#all-quotient-parameters-at-regular-primes). It works at any exponent with those inputs. It requires no orbit ranks, higher descent or standard-disk matrices. The arithmetic and geometric arguments need independent review.
+**Research draft.** Let $p\ge11$ be regular and $F_p$ the Fermat curve $X^p+Y^p+Z^p=0$. Put $P=p-1=2g$. This argument uses [symmetry in reduction](../cyclotomic-reduction/exponent-orbits.md) and the [first descent for the three logarithm equations](first-descent.md). It works at any exponent with those inputs. It requires no orbit ranks, higher descent or standard-disk matrices. The arithmetic and geometric arguments need independent review.
 
 **Theorem.** If a noncuspidal point of $F_p$ has degree at most $(p+3)/2$, every coordinate permutation of the point is a Galois conjugate. Unless it is a member of the standard pair, its degree is a multiple of six and its field has a group of automorphisms isomorphic to $S_3$. Every such point outside the pair has at least one nonstandard reduction.
 
