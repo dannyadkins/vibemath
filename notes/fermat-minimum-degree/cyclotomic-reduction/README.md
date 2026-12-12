@@ -2,6 +2,7 @@
 
 Let $F_p:X^p+Y^p+Z^p=0$ with $p\ge11$ prime. Fix an embedding of $\overline{\mathbb Q}$ into $\overline{\mathbb Q}_p$. Reduce every conjugate of a closed torus point after local projective scaling and keep multiplicities. The resulting divisor lies on the line $X+Y+Z=0$ in characteristic $p$.
 
+* The [high coefficient test](../exponent-logarithms/irregular-table.md) gives permutation symmetry through degree $p-1$ at every prime $11\le p<2^{31}$ using the Hart–Harvey–Ong irregular indices.
 * The [single missing character argument](../exponent-logarithms/irregular-index.md) gives permutation invariance through degree $p-1$ at every prime with exactly one irregular index.
 * The [irregular-exponent proof](irregular-symmetry.md) recovers permutation invariance throughout degrees up to $p-1$ for every prime from 11 through 1013, and through degree $\min(64,p-1)$ for $11\le p<2^{31}$. It gives exact minima for points with a nonstandard reduction at three irregular exponents.
 * For a regular prime the [full-range argument](exponent-orbits.md) proves invariance of the noncuspidal part of the reduced divisor under every coordinate permutation for $d\le p-1$, including rational effective divisors. The shorter argument below gives the earlier range $2(d+1)<p$.

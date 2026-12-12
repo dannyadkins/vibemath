@@ -2,6 +2,8 @@
 
 The [latest 49 cases](thousand.md) give computer-assisted proof drafts covering **all 164 primes from 11 through 997**. The [coverage audit](thousand.py) checks the tables against the prime list. The geometric and arithmetic arguments require independent review.
 
+The [rank test for several missing characters](irregular-table.md) gives permutation symmetry of the noncuspidal reductions through degree $p-1$ at every prime $11\le p<2^{31}$. It uses the published irregular indices and at most nine matrix rows per prime. This addresses the symmetry step alone.
+
 The [single irregular index argument](irregular-index.md) recovers permutation symmetry of all noncuspidal reductions through degree $p-1$ at every prime of irregularity one. This is a uniform restriction on the specialization, with the logarithm and multiplicity problems still separate.
 
 The [shifted regulator test](shifted.md) gives a second necessary condition on a first surviving sixth-root index in the absence of cusp terms. It rules out 951 of 952 tested indices on its own. The series test rules out the remaining one.
