@@ -2,6 +2,8 @@
 
 The [latest 49 cases](thousand.md) give computer-assisted proof drafts covering **all 164 primes from 11 through 997**. The [coverage audit](thousand.py) checks the tables against the prime list. The geometric and arithmetic arguments require independent review.
 
+The [shifted regulator test](shifted.md) gives a second necessary condition on a first surviving sixth-root index in the absence of cusp terms. It rules out 951 of 952 tested indices on its own. The series test rules out the remaining one.
+
 The [homogeneous equations](homogeneous.md) remove the additive term of the higher plane relations by one more division. In the absence of cusp terms, the first surviving sixth-root index in each residue class modulo three must be even. The least index also forces the coefficient in (82).
 
 The [two-end calculation](edges.md) covers standard reductions at every regular prime congruent to 5 modulo 6 when each sixth-root cluster has size at most **18**, with arbitrary allowed cusp counts. It also gives a second degree inequality allowing unbounded cluster size.
