@@ -4,7 +4,7 @@
 
 The [one-cusp calculation](exponent-logarithms/cusp-jets.md) gives logarithm constraints through odd index $p-5-O(p^{2/3})$ at regular primes. It excludes a triangular space of logarithm digits of dimension $d(d+1)/2$ for $3d\le p+4$ at regular primes from 17. This supplies part of the totally ramified argument without testing slopes.
 
-The [Hecke calculation](exponent-logarithms/hecke.md) gives a uniform rank criterion for the enlarged auxiliary exterior system at every prime $p\ge11$. It has full column rank at even $8\le n\le p-3$ exactly when $p\nmid B_n$. The rank of the arithmetic system on the actual orbits remains open.
+The [Hecke calculation](exponent-logarithms/hecke.md) gives a uniform rank criterion for the enlarged auxiliary exterior system at every prime $p\ge11$. It has full column rank at even $8\le n\le p-3$ exactly when $p\nmid B_n$. The [divided polynomial](exponent-logarithms/period-regulator.md) computes the corresponding arithmetic rows modulo $p$ and eliminates the explicit Bernoulli products in the long pairs. The rank of the arithmetic system on the actual orbits remains open.
 
 **Degree $p-1$.** A [pencil argument](exponent-logarithms/pencil.md) gives a proof draft at the 363 prime exponents from 11 through 2477 and 317 further primes congruent to one modulo six between 2500 and 8000, plus the 16 nonsplit primes between 7700 and 8000. Every closed point of degree exactly $p-1$ is the intersection with a rational line through a rational cusp after removing the cusp. This includes a separate test at total ramification. The arithmetic and analytic steps require independent review.
 
