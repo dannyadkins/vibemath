@@ -2,6 +2,8 @@
 
 The [latest 49 cases](thousand.md) give computer-assisted proof drafts covering **all 164 primes from 11 through 997**. The [coverage audit](thousand.py) checks the tables against the prime list. The geometric and arithmetic arguments require independent review.
 
+The [extreme-coefficient test](obstruction.md) excludes specialization entirely to the sixth-root pair at all regular primes congruent to 5 modulo 6 from 11 through 15,000. It allows the full cluster size under the degree bound in that case. Cusp columns require a separate argument.
+
 The [full-Jacobian division argument](plane.md) gives another proof draft for the first three equations at regular primes. It derives further relations for odd moments from [polynomial interpolation on the reduction line](plane.md#the-interpolation-space).
 
 The [coordinate-symbol argument](full.md) gives a proposed extension of the derivative equations to **all even indices through $p-3$** at regular primes. The [comparison with the moment formula](full.py) checks 2,013 rows through 229, with two omitted rows. This approach uses [pairs of symbols and exterior products](pairs.md) to account for ramified points. The arguments require independent review.
