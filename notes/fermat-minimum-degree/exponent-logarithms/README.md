@@ -4,7 +4,7 @@
 
 **Uniform result at regular primes.** The [fourth logarithm equation](fourth-lift.md) extends the [two-divisor comparison](orbit-lift.md) to degree $(p+13)/2$ at every regular prime $p\ge29$. The original comparison covers $(p+3)/2$ from $p=11$. In these ranges the Galois orbit contains every coordinate permutation. Any non-torsion point has degree divisible by six and an $S_3$ subgroup in its field automorphism group. For every rational line except $X+Y+Z=0$, the section remaining after removing rational cusps is empty or irreducible. The shorter proof of the first three equations uses [first descent](first-descent.md). These arguments require independent review.
 
-The [line calculation](line-jets.md) excludes logarithm digits given by arbitrary jets through order four along the entire reduction line at regular primes from 17. This excludes a space of dimension $5p-20$ except for zero. Through order three the first four zero moments suffice.
+The [line calculation](line-jets.md) excludes logarithm digits given by arbitrary jets through order four along the entire reduction line at regular primes from 17. This excludes a space of dimension $5p-20$ except for zero. Through order three the first four zero moments suffice. The [higher equations](jet-minors.md) extend this to order seven for all 721 regular primes from 41 through 9973, using a determinant of size three.
 
 The [one-cusp calculation](cusp-jets.md) gives logarithm constraints through odd index $p-5-O(p^{2/3})$ at regular primes. It excludes a triangular space of logarithm digits of dimension $d(d+1)/2$ for $3d\le p+4$ at regular primes from 17. This supplies part of the totally ramified argument without testing slopes.
 
