@@ -4,7 +4,7 @@
 
 1. At degree $d\le\min(g+28,p-6)$ every noncuspidal closed point of $X^p+Y^p+Z^p=0$ has a Galois orbit containing all its coordinate permutations. Outside the standard pair it has a nonstandard reduction, its degree is divisible by six, and its field has an $S_3$ subgroup of automorphisms.
 2. Consequently, if $f$ is the least irreducible factor degree of the [invariant polynomial $T_p$](moments.md#one-variable-for-each-geometric-orbit), the least non-torsion degree is at least $\min(g+29,6f)$.
-3. For a rational effective divisor with only standard reductions, the conclusion that it is already supported on the standard centers holds through degree $\min(g+48,p-6)$.
+3. For a rational effective divisor with only standard reductions, the conclusion that it is already supported on the standard centers holds through degree $\min(g+80,p-6)$.
 
 These are restrictions on a potential counterexample to the predicted minimum, which remains open for general $p$. For $p<10000$ these conclusions follow from the [earlier classification](ten-thousand.md). In that case the residual line point has all its permutations on the same closed point and has a nonstandard reduction by [the simple-root argument](lifted.md#why-reduction-modulo-p-suffices-for-the-degree). In what follows take $p>10000$.
 
@@ -96,11 +96,11 @@ The three-point orbit is the only possible nonstandard orbit of size below six. 
 
 ## The common series at the pair
 
-It remains to exclude a nonzero $F_3$ for (163) and for the separate comparison with the standard centers. In the standard comparison take $d\le g+48$. Use the unpadded cusp costs and $T_0=0$, and again take the effective length $h$ of the pair. The root count forces $h\ge4$ and
+It remains to exclude a nonzero $F_3$ for (163) and for the separate comparison with the standard centers. In the standard comparison take $d\le g+80$. Use the unpadded cusp costs and $T_0=0$, and again take the effective length $h$ of the pair. The root count forces $h\ge4$ and
 $$
               0\le q=P_0+\lambda-10,\qquad
-                 P_0\le K\le48-(1+\lambda)/2,\qquad
-                 -75\le\lambda\le95.                                     \tag{164}
+                 P_0\le K\le80-(1+\lambda)/2,\qquad
+                 -139\le\lambda\le159.                                     \tag{164}
 $$
 For all calculations below put $B_*=\lambda-16$, $b_* = h-4=(p+B_*)/4$. As $p>10000$ and $\lambda$ is odd, the reduction of $b_*$ is a fixed quarter-integer $B_*/4$ with odd numerator.
 
@@ -137,7 +137,7 @@ $$
 $$
 All these rows must annihilate the $c_j$. Clear denominators separately in each row. Take the $e_0+1$ square minors using consecutive rows. For every case listed below their integer gcd is positive with no prime divisor above 10000. Thus the matrix has full column rank, impossible since $c_0\ne0$.
 
-* With $T_0=0$, let $m=\max(1,K_*-2)$. Use $D_0=(1-t)^m$, $q'=3m+\lambda-13$ and $e_0=2$. In the permutation comparison take $K_*=\min(70,28-(1+\lambda)/2)$ at the 94 odd values from $-131$ through 55. In the standard comparison take $K_*=48-(1+\lambda)/2$ at the 86 odd values from $-75$ through 95. These bounds on the largest padded size suffice at all three cusps.
+* With $T_0=0$, let $m=\max(1,K_*-2)$. Use $D_0=(1-t)^m$, $q'=3m+\lambda-13$ and $e_0=2$. In the permutation comparison take $K_*=\min(70,28-(1+\lambda)/2)$ at the 94 odd values from $-131$ through 55. In the standard comparison take $K_*=80-(1+\lambda)/2$ at the 150 odd values from $-139$ through 159. These bounds on the largest padded size suffice at all three cusps.
 * For the equal-coordinate triple the three parameters are $Z^3=-1$. Indeed the argument $1/2$ gives $Z=-1$ and the three-cycle rotates by a cube root of unity. Take $D_0=(1-t)^2(1+t)^r$ with $r=1,2,3$, so $q'=6+3r+\lambda-13$. Here $e_0=3$. Check the odd values $1\le\lambda\le13$ with $0\le q'\le9$ as required by the triple case of (163).
 
 For the remaining six-node case, the denominator is
@@ -154,6 +154,6 @@ In (167) the normalized left side is $1+lt$. Subtract $D_0 V_0$ and then the app
 
 This rules out the first differing digit for a comparison with standard centers in the asserted range. For the permutation comparison it excludes every possible failure, so the padded divisors coincide. The padding is supported on actual cusps and neither unpadded orbit contains such a point. Thus the orbit itself is permutation invariant. The [point-field argument](orbit-lift.md#consequences-for-the-point-field) gives the free action outside the pair and the subgroup of automorphisms. In reduction the stabilizer of a torus node acts freely on its geometric preimages. Consequently each permutation orbit of nonstandard reductions uses at least six conjugates, and Frobenius produces at least $f$ such orbits. This gives the lower bound also when the degree cutoff is $p-6$, since $6f\le6\deg T_p\le p-5$.
 
-Run `python half_window.py 48` here with python-flint and assertions enabled. The [script](half_window.py) checks coefficients directly against (71), tests the triple and six-node cases, then checks the two families of minors. For the two families the largest $n$ used is respectively 75 and 111. The command without the last argument skips the larger standard family.
+Run `python half_window.py 80` here with python-flint and assertions enabled. The [script](half_window.py) checks coefficients directly against (71), tests the triple and six-node cases, then checks the two families of minors. For the two families the largest $n$ used is respectively 75 and 197. The command without the last argument skips the larger standard family.
 
 [HalfWindow.lean](HalfWindow.lean) checks the elimination, the degree estimates, several budget and reflection inequalities, the two-end scalar argument and the precision bounds. From `notes/uniform-fermat/lean` run `lake env lean ../../fermat-minimum-degree/exponent-logarithms/HalfWindow.lean`. The arithmetic inputs, the geometric and analytic arguments, the series identity and the integer matrix calculations remain outside Lean. The general minimum and the exclusion of all small nonstandard orbits remain open.

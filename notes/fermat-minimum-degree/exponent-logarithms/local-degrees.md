@@ -3,7 +3,7 @@
 **Research draft.** Let $p\ge11$ be regular and let $K$ be a number field of degree $d\le p-2$. Write $f_v$ and $e_v$ for the residue degree and ramification index at each place $v$ above $p$. Give $v$ weight $w_v=e_v f_v=[K_v:\mathbb Q_p]$, and set $D_2=\sum_{2\mid f_v}w_v$ over these places. Use any of the following hypotheses.
 $$
   p\equiv1\bmod6,\qquad d+D_2\le p+9,\qquad
-            d\le\min((p-1)/2+48,p-6).                                      \tag{175}
+            d\le\min((p-1)/2+80,p-6).                                      \tag{175}
 $$
 
 **Claim.** A point of $X^p+Y^p+Z^p=0$ over $K$ other than the rational cusps and the standard pair requires at least one of the following.
