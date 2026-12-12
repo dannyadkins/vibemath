@@ -1,5 +1,7 @@
 # Three logarithm coordinates at the exponent prime
 
+The [integer matrices from residues](residual.md) exclude standard-disk configurations at every regular nonsplit prime when the second largest cusp count is at most 170 and the count at each sixth root is at most 85. Each size uses a matrix independent of the prime.
+
 The [finite difference calculation](nested.md) removes a large cusp with all its corrections. It gives 135 more cases in the proof drafts, completing **all primes from 11 through 2999**. The [recorded ranks](nested.txt) cover 217 primes congruent to five modulo six from 29 through 2999.
 
 The [arithmetic orbit calculation](arithmetic.md) gives the exact minimum in the proof drafts at all **250 primes congruent to one modulo six between 1000 and 5000**. All 501 primes in this interval pass the nonstandard orbit and depth tests. The [weighted regulator equations](weighted.md) reduce the size of the exterior calculation to at most $\lfloor(n-4)/4\rfloor$ columns for a row of index $n$.

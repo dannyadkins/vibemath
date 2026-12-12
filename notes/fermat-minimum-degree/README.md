@@ -8,7 +8,7 @@ The [permutation symmetry computation](exponent-logarithms/irregular-table.md) t
 
 The [single irregular index argument](exponent-logarithms/irregular-index.md) extends permutation symmetry of the noncuspidal reduction through degree $p-1$ to all primes of index of irregularity one. The result is independent of the height hypotheses.
 
-The [rational function argument](exponent-logarithms/poles.md) removes the standard-disk rank hypotheses at every regular $p\equiv1\bmod6$. At regular $p\equiv5\bmod6$ the [two-end calculation](exponent-logarithms/edges.md) gives this conclusion when each sixth-root cluster has at most **18 points**, and under a separate degree inequality for larger clusters. These results address the standard disks only.
+The [rational function argument](exponent-logarithms/poles.md) removes the standard-disk rank hypotheses at every regular $p\equiv1\bmod6$. At regular $p\equiv5\bmod6$ the [two-end calculation](exponent-logarithms/edges.md) gives this conclusion when each sixth-root cluster has at most **18 points**, and under a separate degree inequality for larger clusters. The [integer residue calculation](exponent-logarithms/residual.md) gives a separate uniform range of **85 points** at each sixth root when the second largest cusp count is at most 170. These results address the standard disks only.
 
 The remaining 89 primes through 997 comprise the following groups.
 
