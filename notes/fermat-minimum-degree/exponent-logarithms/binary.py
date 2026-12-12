@@ -113,7 +113,10 @@ def solve2(p, q, limit):
     step(1, back(W))
     partial = []
     counts = [0]
-    assert limit == ((p - 1) // 6 - 1 - (p % 6 == 1)) and len(T) == {31: 11, 73: 150, 89: 60}[p]
+    assert (
+        limit == ((p - 1) // 6 - 1 - (p % 6 == 1))
+        and len(T) == {31: 11, 47: 57, 73: 150, 89: 60}[p]
+    )
     for j in range(1, limit + 1):
         points = line if gcd(q ** (6 * j) - 1, p) == 1 else hard
         K = fq_default_ctx(q, j)
@@ -144,13 +147,17 @@ def solve2(p, q, limit):
             )
         counts.append(num)
         print(j, num, len(G[j]), flush=True)
+    if p == 47:
+        assert not partial and f == 23
+        kept = {k for k, v in T.items() if v in G[k[-1]]}
+        assert len(kept) == 22
+        return kept
     assert not any(v in G[k[-1]] for k, v in T.items())
     assert (
         not partial
         if p == 31
         else (
-            len(partial) == 4
-            and all(j == f and v.count(None) == 1 for j, v in partial)
+            len(partial) == 4 and all(j == f and v.count(None) == 1 for j, v in partial)
         )
     )
     assert all(j * 2 > limit for j, _ in partial)

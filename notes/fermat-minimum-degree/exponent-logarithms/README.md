@@ -1,6 +1,6 @@
 # Three logarithm coordinates at the exponent prime
 
-The [second-prime argument](permutation-descent.md) uses the same logarithm constraints on differences of divisors. It treats six further exponents where there are several nonstandard residue orbits.
+The [second-prime argument](permutation-descent.md) uses the same logarithm constraints on differences of divisors. It treats six further exponents where there are several nonstandard residue orbits. The [powered ratio calculation](forty-seven.md) also treats 47.
 
 **Computer-assisted proof draft.** For the least field degree of a non-torsion point on $F_p:X^p+Y^p+Z^p=0$ this argument gives
 $$
