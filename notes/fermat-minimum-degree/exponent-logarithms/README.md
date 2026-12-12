@@ -10,6 +10,8 @@ The [Hecke calculation](hecke.md) gives a uniform rank criterion for the enlarge
 
 **Degree $p-1$.** A [pencil argument](pencil.md) gives a proof draft at all 1,225 prime exponents from 11 through 9973. Every closed point of degree exactly $p-1$ is the intersection with a rational line through a rational cusp after removing the cusp. This includes a separate test at total ramification. The arithmetic and analytic steps require independent review.
 
+The [ramified slope argument](slope-moments.md) strengthens the triple-root test in the single-cusp case. At regular primes, outside [at most 91 offsets](slope-count.md), a surviving unit slope would force a root of multiplicity at least eleven in a related polynomial. The unbounded case remains open.
+
 **Classification through degree $p-2$.** The [lifting argument](rigidity.md) and [enlarged matrix tests](rigidity.md#using-the-degree-p--1-tests) give a proof draft for all 1,225 primes from 11 through 9973. The only closed points in this range are the three rational cusps, the pair of sixth roots and one further closed point on $X+Y+Z=0$, of degree $p-5$ or $p-7$ according as $p$ is five or one modulo six. The [arithmetic tests](arithmetic.md) alone give irreducibility of that residual intersection at all 1,225 primes from 11 through 9973. The geometric and arithmetic arguments and the computations need independent review. The general case remains open.
 
 The [two-index recurrence](two-indices.md) proves permutation symmetry through degree $p-1$ for every prime with exactly two missing odd characters when the smaller index is at most 511. There is no restriction on the larger index.

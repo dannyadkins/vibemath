@@ -95,7 +95,7 @@ In (111) put $w=\rho W$. At the given residues of $\mu,W$ the derivative with re
 
 ### Unit slope
 
-For regular primes from 17 the [one-cusp argument](cusp-jets.md) excludes the entire range $3d\le p+4$ below without using (110).
+The [full trace digit](slope-moments.md) gives stronger necessary conditions than (110) and a [count of possible offsets](slope-count.md) in terms of the first surviving moment. For regular primes from 17 the [one-cusp argument](cusp-jets.md) excludes the entire range $3d\le p+4$ below without using (110).
 
 Suppose $m\ne0$. Take $\mu_0=c_0$ in the expansion of $\mu$. If $\mu\ne\mu_0$, set $\delta=\mu-\mu_0$ with
 $$
