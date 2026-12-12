@@ -2,6 +2,8 @@
 
 **Research draft.** Let $p\ge11$ be regular and $F_p$ the Fermat curve $X^p+Y^p+Z^p=0$. Put $P=p-1=2g$. This argument uses [symmetry in reduction](../cyclotomic-reduction/exponent-orbits.md) and the [first descent for the three logarithm equations](first-descent.md). It works at any exponent with those inputs. It requires no orbit ranks, higher descent or standard-disk matrices. The arithmetic and geometric arguments need independent review.
 
+[The fourth moment](fourth-lift.md) extends the degree bound to $(p+13)/2$ when $p\ge29$.
+
 **Theorem.** If a noncuspidal point of $F_p$ has degree at most $(p+3)/2$, every coordinate permutation of the point is a Galois conjugate. Unless it is a member of the standard pair, its degree is a multiple of six and its field has a group of automorphisms isomorphic to $S_3$. Every such point outside the pair has at least one nonstandard reduction.
 
 In particular this would answer [Tzermias's Question 1.1](https://www.impan.pl/shop/en/publication/transaction/download/product/83103#page=1) for all regular primes $p\ge11$. The question asks for containment in the other direction through degree six. In that range the two orbits coincide, also for the standard pair. The assertion for points on the distinguished line has a separate history, see [Helou's theorem as discussed by Tzermias](https://doi.org/10.4153/CMB-2007-030-7).
