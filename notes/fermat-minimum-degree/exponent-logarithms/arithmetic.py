@@ -1,4 +1,4 @@
-"""Arithmetic orbit rank and exceptional depth checks at larger exponents."""
+"""Arithmetic orbit rank and exceptional depth checks through 10000."""
 
 import argparse
 from pathlib import Path
@@ -70,7 +70,7 @@ def check(p, exe):
     V = columns(p, T, inv)
     k = len(V)
     small = [n for n in range(8, min(P, 2 * k + 14), 2) if n not in missing]
-    needed = [j + 4 for j in jumps if 8 <= j <= P - 8 and j + 4 not in missing]
+    needed = [j + 4 for j in jumps if 4 <= j <= P - 8 and j + 4 not in missing]
     U = values(exe, p, B, I, sorted(set(small + needed)))
     jump = [
         U[j + 4][(P - j) // 2] if j + 4 in needed and j + 4 in U else 0 for j in jumps
@@ -117,7 +117,7 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions")
     a = argparse.ArgumentParser()
-    a.add_argument("--start", type=int, default=1001)
+    a.add_argument("--start", type=int, default=11)
     a.add_argument("--stop", type=int, default=10000)
     a.add_argument("--parts", type=int, default=1)
     a.add_argument("--part", type=int, default=0)
@@ -129,7 +129,7 @@ if __name__ == "__main__":
         primes = [p for p in range(args.start, args.stop + 1) if fmpz(p).is_prime()]
         table = Path(__file__).with_suffix(".txt").read_text().splitlines()
         assert [int(row.split()[0]) for row in table] == [
-            p for p in range(1001, 10001) if fmpz(p).is_prime()
+            p for p in range(11, 10001) if fmpz(p).is_prime()
         ]
         ref = {int(row.split()[0]): row for row in table}
         for p in primes[args.part :: args.parts]:
