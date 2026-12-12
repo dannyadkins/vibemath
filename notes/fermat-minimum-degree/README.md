@@ -4,6 +4,8 @@
 
 The [weighted regulator calculation](exponent-logarithms/weighted.md) gives a smaller system for each moment equation. At all 1,061 primes between 1000 and 10000 the nonstandard reductions of any point of degree at most $p-2$ are either empty or the full nonstandard part of the distinguished line. This leaves the standard disks for 279 primes congruent to five modulo six between 5000 and 10000.
 
+The [two-index recurrence](exponent-logarithms/two-indices.md) proves permutation symmetry through degree $p-1$ for every prime with exactly two missing odd characters when the smaller index is at most 511. There is no restriction on the larger index.
+
 The [interval of roots argument](exponent-logarithms/sparse-interval.md) gives permutation symmetry when all missing indices lie far enough above the midpoint. With two missing indices a gap greater than $\sqrt p$ suffices. For any fixed number of indices the required gap is sublinear in $p$.
 
 The [harmonic sum argument](exponent-logarithms/period-shift.md) gives permutation symmetry through degree $p-1$ when every missing odd character index $a$ satisfies $a\le J$ or $p-1-a\le B$ with $2B+3J(J+1)\le(p-1)/2$. This permits a growing number of missing indices.
