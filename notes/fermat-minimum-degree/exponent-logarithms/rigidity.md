@@ -143,12 +143,12 @@ The [pencil matrices](pencil.md#the-last-nonsplit-matrices) give an alternative 
 * For $h_0=2$ use [the negative moment](pencil.md#the-negative-moment). Each member of the pair costs a simple pole. Each occupied cusp costs its size minus one. Thus the total cost is at most $d-2<p-2$, including the corrections. The identity kills the second column of each member and all cusp indices above one. The middle moment now has at most five columns, with only simple poles or a constant, and forces all remaining coefficients to be zero.
 * For $h_0\ge3$ the ordinary matrices allow the extra index at each member of the pair, so full rank implies the required independence. For $A>g$ use $L=P-A$ with $P=p-1$. We have $6\le 2h_0\le L-1$ and $B,C\le L-1-2h_0\le L-7$. The pencil prefix at $L$ includes all these columns. Its tests have $0\le i<L-1$, exactly the previously allowed range. This proves the claim without any assumption on irreducibility of the divisor being tested.
 
-The [additional records](pencil_high.txt) cover the 69 nonsplit primes between 7700 and 9000 with 575,766 prefixes. Use the [pencil build](pencil.md#numerical-and-formal-checks) and run
+The [additional records](pencil_high.txt) cover the 108 nonsplit primes between 7700 and 9700 with 940,596 prefixes. Use the [pencil build](pencil.md#numerical-and-formal-checks) and run
 
 ```sh
-python direct.py --pencil /tmp/fermat-pencil 7700 9000 > /tmp/pencil-high.txt
-python direct.py --pencil audit /tmp/pencil-high.txt 9000 7700
+python direct.py --pencil /tmp/fermat-pencil 7700 9700 > /tmp/pencil-high.txt
+python direct.py --pencil audit /tmp/pencil-high.txt 9700 7700
 cmp /tmp/pencil-high.txt pencil_high.txt
 ```
 
-Together with the [orbit and depth tests](arithmetic.md) this gives the classification through degree $p-2$ at all 1,113 primes from 11 through 8999 and 59 further split primes below 10000. The general case is open.
+Together with the [orbit and depth tests](arithmetic.md) this gives the classification through degree $p-2$ at all 1,193 primes from 11 through 9697 and 18 further split primes below 10000. The general case is open.

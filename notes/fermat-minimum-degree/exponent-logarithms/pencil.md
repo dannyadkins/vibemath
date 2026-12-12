@@ -1,6 +1,6 @@
 # Points of degree p − 1 and pencils through cusps
 
-**Research draft.** The predicted classification one degree beyond the [low-degree range](rigidity.md) is that every closed point of degree $p-1$ on $X^p+Y^p+Z^p=0$ is cut out by a rational line through a rational cusp, with that cusp removed. This note gives a sufficient test at the exponent prime. An additional polynomial test treats a totally ramified orbit in a single cusp cluster. All the tests succeed at the 363 primes from 11 through 2477 and 317 further split primes below 8000 and the 16 nonsplit primes between 7700 and 8000. For context, [Debarre–Klassen](https://www.math.ens.psl.eu/~debarre/26.pdf#page=1) prove that outside finitely many exceptions the points through this degree on a smooth plane curve of degree at least eight come from rational lines through rational points. Here the proposed result at degree exactly $p-1$ has no exceptions at the indicated exponents. The analytic arguments, descent and calculations need independent verification.
+**Research draft.** The predicted classification one degree beyond the [low-degree range](rigidity.md) is that every closed point of degree $p-1$ on $X^p+Y^p+Z^p=0$ is cut out by a rational line through a rational cusp, with that cusp removed. This note gives a sufficient test at the exponent prime. An additional polynomial test treats a totally ramified orbit in a single cusp cluster. All the tests succeed at the 363 primes from 11 through 2477 and 404 further split primes below 9500 and the 99 nonsplit primes between 7700 and 9500. For context, [Debarre–Klassen](https://www.math.ens.psl.eu/~debarre/26.pdf#page=1) prove that outside finitely many exceptions the points through this degree on a smooth plane curve of degree at least eight come from rational lines through rational points. Here the proposed result at degree exactly $p-1$ has no exceptions at the indicated exponents. The analytic arguments, descent and calculations need independent verification.
 
 Let $p\ge11$ be prime, $P=p-1=2g$. Assume the following inputs.
 
@@ -174,9 +174,9 @@ The [comparison](slope.py) computes coefficients by integer binomial coefficient
 c++ -O3 -std=c++17 slope.cpp -framework Accelerate -o /tmp/fermat-slope-fast
 export VECLIB_MAXIMUM_THREADS=1
 python slope.py compare /tmp/fermat-slope-fast
-python slope.py /tmp/fermat-slope-fast 8000 > /tmp/slope-fast.txt
-python slope.py audit /tmp/slope-fast.txt 8000
+python slope.py /tmp/fermat-slope-fast 9500 > /tmp/slope-fast.txt
+python slope.py audit /tmp/slope-fast.txt 9500
 cmp /tmp/slope-fast.txt slope.txt
 ```
 
-At all 1,003 primes from 11 to 7993, among 3,736,543 polynomials there are 3,733,920 roots at allowed slopes counting each distinct root once per polynomial, including 983 double roots and no triple root. This completes the degree-$p-1$ criterion also at the 317 split primes between 2500 and 8000 and the 16 nonsplit primes between 7700 and 8000 using the [higher matrix records](pencil_high.txt). This gives 696 exponents in all.
+At all 1,173 primes from 11 to 9497, among 5,226,973 polynomials there are 5,223,478 roots at allowed slopes counting each distinct root once per polynomial, including 1,163 double roots and no triple root. This completes the degree-$p-1$ criterion also at the 404 split primes between 2500 and 9500 and the 99 nonsplit primes between 7700 and 9500 using the [higher matrix records](pencil_high.txt). This gives 866 exponents in all.
