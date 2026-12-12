@@ -32,6 +32,9 @@ def frob(p, m, q, scale):
         ],
         p,
     )
+    # The diagonal entries here were computed directly from real unit logs.
+    for i in range(3, p - 1, 2):
+        assert scale[p - i] == 2 * factorial(i - 1) * i * scalar(p, i) % p
     tested = 0
     for r in (1, 2, 3, 4, 5, 7):
         L = [(dig(i) + r * dig(1 - i)) % p for i in range(2, q)]

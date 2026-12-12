@@ -1,3 +1,56 @@
+# Differentiating the descent equations in the quotient parameter
+
+**Research draft.** This gives a proposed sequence of necessary equations on specialization multiplicities. It uses the local and global comparisons in [the fourth descent](ninth.md) and [the higher kernels](higher.md). The proof needs independent verification. The geometric rank tests at the end are finite experiments.
+
+## Statement
+
+Let $p\ge47$ be regular, $P=p-1=2g$ and $8\le N\le g-3$. Use $K,F,\pi,\Delta$ and the character and log conventions of [the fourth descent](ninth.md#statement-and-conventions). Use the rational divisor of degree at most $p-2$ and the integral logarithm digit of [the residue test](residue-test.md). Let $R_n(U)$ be the sum of [the polynomials (34)](primitive.md#removal-of-the-poles) for its noncuspidal specialization orbits with their multiplicities, including the standard pair. The permutations preserve these multiplicities by [cyclotomic descent](../cyclotomic-reduction/exponent-orbits.md). The cusps give zero. Write $b_i,d_i$ as in [(33)](primitive.md#a-diagonal-identity), with $b_i=0$ outside the odd indices $i\ge3$. Assume we have at least $N-1$ wild quotients with distinct $u=1/(1+r)$.
+
+For even $a$ between $2$ and $P-2$ let $V_a$ be the global real unit class of character $-a$ with log coefficient one at $P-a$. Write $\chi_a$ for its Kummer character. For $i+j=n$ even with $i,j$ odd and at least three, put $a=i-1,\ b=j-1,\ m=P-a-b$. Assume there is a linear combination $\Xi_{i,j}$ of real global symbols in character $m$ with boundary $V_a\wedge V_b$ modulo $p$, using $p$-units for both entries. For the constants below take $\Xi_{j,i}=-\Xi_{i,j}$, with zero for the diagonal. Use the regulator $\mathcal R_m$ of [the local comparison](ninth.md#a-comparison-on-the-real-local-field). Then for even $8\le n\le N$ the proposed equations are
+$$
+ \begin{aligned}
+ R_n'(0)&=\sum_{\substack{i+j=n\\i,j\ge3\ {\rm odd}}}
+                b_i'(0)\, C(i-1,j-1)\,R_j(0),\\
+ C(a,b)&=m/2-(P-a)+m\mathcal R_m(\Xi_{i,j}).
+ \end{aligned}                                                               \tag{37}
+$$
+Here $b_i'(0)=-B_{p-i}/i$ and $C(a,b)+C(b,a)=1$ in $\mathbb F_p$. The parameter zero is outside the actual family. The point of interpolation is that the action on the torsion becomes trivial there, so one derivative needs only the length-two comparison.
+
+## The Jacobi sum action
+
+Use $e_l$ of [the two unit families](irregular-four.md#two-families-of-symbols). For even $2\le l\le P-2$ its log coefficient is
+$$
+                     s_l=\frac{2B_l}{l\,l!}.
+$$
+Indeed expand the log of $(2-\zeta^a-\zeta^{-a})/(2-\zeta-\zeta^{-1})$ by using the square of $\sinh(az/2)/\sinh(z/2)$. The derivative of $\log(\sinh(z/2)/(z/2))$ has coefficient $B_l/l!$ at $z^{l-1}$. The quotient after removal of $a^2$ is a principal unit of depth at least two, so terms with logarithmic denominators divisible by $p$ do not affect this range. For the substitution use $z=\log(1+(\zeta-1))$ **formally truncated** before degree $P$. It is $\pi$ modulo $\pi^P$ by character one and the leading coefficient. Equivalently first cancel the two powers of $\zeta-1$ in the quotient and then expand the resulting unit through degree $P-2$. Thus $V_a=e_{P-a}/s_{P-a}$ exists and is unique by regularity and the unit rank.
+
+Write $\rho_r$ for the action on the rank-one cyclotomic Tate module as in [(15)](higher.md#the-galois-action). For $\sigma\in G_K$,
+$$
+ \log\rho_r(\sigma)=
+        -\sum_{\substack{3\le i\le N\\i\ {\rm odd}}}
+           b_i(u)\chi_{i-1}(\sigma)(\pi/u)^i
+                \pmod{\pi^{N+1}}.                                           \tag{38}
+$$
+All logarithms of actions here are truncated. To prove this identity of characters it suffices by Chebotarev to check Frobenius at primes of residue degree one away from $p$. Indeed the relevant finite quotient over $K$ is abelian and the primes of larger residue degree have density zero in $K$.
+
+At such a prime of norm $q$ write $l(x)$ for the power digit defined by $x^{(q-1)/p}=\bar\zeta^{l(x)}$. Work in total degree at most $N$ over $\mathbb F_p$ and set
+$$
+       J(A,B)=-\sum_{x\ne0,1}\exp(A l(x)+B l(1-x)),\qquad L=\log J.
+$$
+Here $J(A,0)=J(0,A)=1$ since every digit occurs equally often on $\mathbb F_q^\times$ and the sums of powers vanish through degree $N$. We have
+$$
+             J(A,B)J(A+B,C)=J(A,B+C)J(B,C).
+$$
+In fact the first product sums the weights of triples of nonzero elements of sum one with the first two having nonzero sum. The omitted terms sum to zero since $l(-1)=0$ and the digit sum of exponentials vanishes. Grouping the last two gives the other side. Taking the log and differentiating in $C$ at zero shows that in degree $i\ge2$, $L_i$ is the coefficient of $A^{i-1}B$ times $((A+B)^i-A^i-B^i)/i$.
+
+Even terms vanish by the multiplier and Rosati argument of (15) after substitution $A=\pi,B=r\pi$. In odd degree $i\ge3$ the required mixed coefficient is
+$$
+ -\frac{1}{(i-1)!}\sum_{a=1}^{p-1}a^{i-1}l(1-\bar\zeta^a)
+       =\frac{s_{p-i}}{2(i-1)!}\chi_{i-1}({\rm Frob})
+       =\frac{B_{p-i}}{i}\chi_{i-1}({\rm Frob}).
+$$
+For the first expression differentiate $J$ at $B=0$. The product of $1-x$ for $l(x)=a\ne0$ is $1-\bar\zeta^a$. Pair $a$ with $-a$ and use the expansion of the real units defining $e_l$. Only $l=p-i$ survives, with power sum $-1$. The last equality uses $(p-i)!(i-1)!=-1\bmod p$. The Frobenius trace computation of [(16)](higher.md#the-galois-action) identifies the substituted $J$ with $\rho_r({\rm Frob})$. This proves (38).
+
 
 ## Two input series and the grading
 
