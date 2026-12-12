@@ -1,5 +1,7 @@
 # Three logarithm coordinates at the exponent prime
 
+**Degree $p-1$.** A [pencil argument](pencil.md) gives a proof draft at the 363 prime exponents from 11 through 2477. Every closed point of degree exactly $p-1$ is the intersection with a rational line through a rational cusp after removing the cusp. This includes a separate test at total ramification. The arithmetic and analytic steps require independent review.
+
 **Classification through degree $p-2$.** The [lifting argument](rigidity.md) and [enlarged matrix tests](wide.txt) give a proof draft for all 665 primes from 11 through 4999 and the 281 further primes below 10000 congruent to one modulo six. The only closed points in this range are the three rational cusps, the pair of sixth roots and one further closed point on $X+Y+Z=0$, of degree $p-5$ or $p-7$ according as $p$ is five or one modulo six. The [arithmetic tests](arithmetic.md) alone give irreducibility of that residual intersection at all 1,225 primes from 11 through 9973. The geometric and arithmetic arguments and the computations need independent review. The general case remains open.
 
 The [two-index recurrence](two-indices.md) proves permutation symmetry through degree $p-1$ for every prime with exactly two missing odd characters when the smaller index is at most 511. There is no restriction on the larger index.

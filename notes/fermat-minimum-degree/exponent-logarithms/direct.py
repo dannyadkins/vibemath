@@ -10,11 +10,14 @@ from flint import fmpz, nmod_mat
 
 # With --full, work through degree p-2 and test large cusps only
 # when each of the two sixth-root clusters has at least two terms.
-full = __name__ == "__main__" and sys.argv[1:2] == ["--full"]
+# With --pencil, test degree p-1 for at least three at each sixth root.
+pencil = __name__ == "__main__" and sys.argv[1:2] == ["--pencil"]
+full = pencil or (__name__ == "__main__" and sys.argv[1:2] == ["--full"])
 if full:
     sys.argv.pop(1)
 start_prime = 11 if full else 29
-offset = 4 if full else 0
+offset = 6 if pencil else 4 if full else 0
+bonus = 5 if pencil else offset
 
 
 def primes(start, stop):
@@ -23,15 +26,15 @@ def primes(start, stop):
 
 def dimensions(p):
     g = p // 2
-    h = g - (1 if full else 3)
-    L = g - 6 + offset
+    h = g if pencil else g - (1 if full else 3)
+    L = g - 6 + bonus
     o = (g + 1) // 3
     return [
         ((g + 1) // 2 + h // 3, 3 * o),
         (g // 2 + h // 3, 3 * o),
         (g + h - h // 3, 6 * o),
-        (max(0, L - offset) + L // 2, 3 * ((L - offset + 5) // 2)),
-        (max(0, L - offset) + L // 2, 3 * ((L - offset + 4) // 2)),
+        (max(0, L - offset) + L // 2, 3 * ((L - bonus + 5) // 2)),
+        (max(0, L - offset) + L // 2, 3 * ((L - bonus + 4) // 2)),
     ]
 
 
@@ -46,8 +49,8 @@ def audit(line):
 def matrices(p):
     """Sum over all triples a+b+c=p in the three original rows."""
     g = p // 2
-    h = g - (1 if full else 3)
-    L = g - 6 + offset
+    h = g if pencil else g - (1 if full else 3)
+    L = g - 6 + bonus
     inv2 = pow(2, -1, p)
     # x+y*d where d^2=-3. Twice each component of the sixth-root power.
     units = [(2, 0), (1, 1), (-1, 1), (-2, 0), (-1, -1), (1, -1)]
@@ -125,7 +128,7 @@ def matrices(p):
                 [2 * g + a // 2 - 1] if a % 2 == 0 else []
             ):
                 row = []
-                for i in range(ep, L + 4 - offset, 2):
+                for i in range(ep, L + 4 - bonus, 2):
                     for t in range(3):
                         row.append(
                             sum(
@@ -139,7 +142,7 @@ def matrices(p):
                             % p
                         )
                 rows.append(row)
-            cols = 3 * len(range(ep, a + 4 - offset, 2))
+            cols = 3 * len(range(ep, (max(a, 4) if pencil else a) + 4 - bonus, 2))
             assert nmod_mat([r[:cols] for r in rows], p).rank() == len(rows)
         yield rows
 
@@ -184,7 +187,7 @@ if __name__ == "__main__":
         print(
             len(v),
             "primes",
-            sum(2 * (p // 2 - (3 if full else 6)) for p in v),
+            sum(2 * (p // 2 - (4 if pencil else 3 if full else 6)) for p in v),
             "prefixes",
         )
     else:
