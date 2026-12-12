@@ -1,6 +1,6 @@
 # Small systems for the exterior regulators
 
-**Research draft.** In a nonexceptional equation [(96)](lifted.md) of index $n$, at most $\lfloor(n-4)/4\rfloor$ entries of an alternating form are needed. Other pairs in the same character usually make the system much larger. We eliminate all of them by summing two families of symbols with polynomial weights. The resulting matrix for a fixed $n$ is rational and independent of $p$ before reduction. This does not establish its rank in general. The analytic and arithmetic arguments below require independent review.
+**Research draft.** In a nonexceptional equation [(96)](lifted.md) of index $n$, at most $\lfloor(n-4)/4\rfloor$ entries of an alternating form are needed. Other pairs in the same character usually make the system much larger. We eliminate all of them by summing two families of symbols with polynomial weights. The resulting matrix for a fixed $n$ is rational and independent of $p$ before reduction. The [Hecke calculation](hecke.md) gives an exact rank criterion after enlarging the set of auxiliary symbols. The analytic and arithmetic arguments below require independent review.
 
 ## The weighted equations
 
