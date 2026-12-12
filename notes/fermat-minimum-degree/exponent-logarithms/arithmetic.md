@@ -6,7 +6,7 @@ In particular for **all 610 primes $11\le p<10000$ with $p\equiv1\bmod6$**, incl
 $$
                                   D(p)=p-7.
 $$
-The same rank test now covers the 164 primes through 997, independently of the [cup product rows](lifted.md). The [nested calculation](nested.md) deals with the other 251 primes below 5000. For the remaining 279 primes congruent to five modulo six above 5000 this argument still needs to exclude a non-torsion point of degree at most $p-6$ specializing only to the three cusps and two sixth roots. The calculations use no height inequality. The arithmetic and geometric proofs need independent review.
+The same rank test now covers the 164 primes through 997, independently of the [cup product rows](lifted.md). The [enlarged matrices](rigidity.md) handle all nonsplit primes below 7700. For the remaining 122 primes congruent to five modulo six above 7700 this argument still needs to exclude a non-torsion point of degree at most $p-6$ specializing only to the three cusps and two sixth roots. The calculations use no height inequality. The arithmetic and geometric proofs need independent review.
 
 ## Reducing to a matrix with few rows
 

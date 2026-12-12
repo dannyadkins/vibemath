@@ -128,12 +128,12 @@ python direct.py --full compare /tmp/fermat-wide /tmp/fermat-wide-int
 
 The [comparison](direct.py) independently sums the triples on the enlarged ranges. All 142,410 entries at the fourteen nonsplit primes from 11 through 113 agree with both implementations. The comparison checks the ranks including all prefixes with FLINT. The integer and accelerated builds also agree on the rank records at 293, 503 and 1013.
 
-[The records](wide.txt) use the [direct format](direct.md#recorded-ranks). All three ordinary tests and 773,154 parity and cost prefixes succeed over the 336 nonsplit primes from 11 through 4973. The prefix count includes both signs at $2\le L\le g-2$.
+[The records](wide.txt) use the [direct format](direct.md#recorded-ranks). All three ordinary tests and 1,767,226 parity and cost prefixes succeed over the 493 nonsplit primes from 11 through 7691. The prefix count includes both signs at $2\le L\le g-2$.
 
 ```sh
-python direct.py --full /tmp/fermat-wide 11 5000 > /tmp/fermat-wide.txt
-python direct.py --full audit /tmp/fermat-wide.txt 5000
+python direct.py --full /tmp/fermat-wide 11 7700 > /tmp/fermat-wide.txt
+python direct.py --full audit /tmp/fermat-wide.txt 7700
 cmp /tmp/fermat-wide.txt wide.txt
 ```
 
-Together with the [orbit and depth tests](arithmetic.md) this gives the classification through degree $p-2$ at all 665 primes from 11 through 4999 and 281 further split primes below 10000. The general case is open.
+Together with the [orbit and depth tests](arithmetic.md) this gives the classification through degree $p-2$ at all 973 primes from 11 through 7699 and 130 further split primes below 10000. The general case is open.
