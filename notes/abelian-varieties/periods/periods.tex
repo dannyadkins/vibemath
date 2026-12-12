@@ -1,0 +1,589 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.95in,top=0.88in,bottom=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\G}{\mathbb G}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\MT}{\operatorname{MT}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\begin{document}
+
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Qp}{\mathbb Q_p}
+
+\newcommand{\DR}{\mathrm{dR}}
+\newcommand{\al}{\overline{\Q}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Isom}{\operatorname{Isom}}
+\newcommand{\I}{\mathcal I}
+\hypersetup{pdftitle={Algebraic independence of 1-periods},pdfdisplaydoctitle=true,bookmarksopen=true}
+\begin{center}
+{\LARGE\bfseries Algebraic independence of 1-periods}\\[6pt]
+{\large A decision procedure from finite Galois images}\\[6pt]
+{\small 13 December 2026}
+\end{center}
+
+\textbf{Abstract.}
+Under two comparison hypotheses, the full ideal of polynomial relations
+over $\al$ among a finite list of 1-periods is computable.
+Two searches give the stopping criterion. Formal period identities
+give a decreasing sequence of algebraic sets containing the
+comparison torsor. Consecutive reductions of the Galois image
+give increasing lower bounds for its dimension. Once an
+irreducible set meets the lower bound, elimination recovers the
+requested relations. Termination and correctness use the two
+statements on monodromy and periods specified below.
+
+\section{Problem and hypotheses}
+Let $K\subset\al\subset\C$ be a number field with a specified embedding.
+Use a finite direct sum of the following rational cohomology groups,
+with algebraic models over $K$:
+\[
+ H^1(U,D),\qquad H^1(A).
+\]
+Here $U$ is a smooth geometrically connected quasi-projective
+curve, $D$ a finite reduced closed subscheme, possibly empty, and
+$A$ an abelian variety. Denote the sum in its Betti, algebraic
+de Rham and $p$-adic realizations by $V_B,V_{\DR},V_p$. Write
+$N=\dim V_B$. If $N=0$ only algebraic constants occur, so assume $N>0$.
+Use an integral Betti basis modulo torsion and a
+$K$-basis in de Rham cohomology. The period matrix
+\[
+                P:V_{\DR,\C}\longrightarrow V_{B,\C}
+\]
+is the comparison in the integration direction. The full matrix
+includes all blocks, with the prescribed zero entries. Write
+$M=\MT(V_B)$, and $G_p$ for the Zariski closure of the Galois
+action on $V_p$, in Betti coordinates. Superscript $\circ$ means
+the identity component. The argument uses two hypotheses.
+\begin{itemize}
+\item[(M)] $G_p^\circ=M_{\Qp}$ for this sum. The dyadic case
+suffices for the period algorithm.
+\item[(P)] $\operatorname{trdeg}_{\al}\al(P)\ge\dim G_2^\circ$.
+\end{itemize}
+These are applications of the $1$-motive theorem in \cite{MT}
+and the period orbit bound in \cite[Thm.~7.3]{Orbit}.
+For the first application, relative homology of the curve is the
+realization of the $1$-motive built from degree-zero divisors on
+$D$ and the generalized Jacobian of the completion with reduced
+modulus at infinity. See \cite[Lem.~5.7]{ABV}. Take duals throughout.
+For the second, a reduced set of points on a smooth curve is a
+smooth divisor and the required systems are among the initial
+objects of the orbit theorem.
+
+\begin{theorem}\label{main}
+Assume (M) at $2$ and (P). There is a terminating algorithm
+that computes a Gr\"obner basis of
+\[
+          \I_P=\{f\in\al[X_{ij}]: f(P)=0\}.
+\]
+It also computes the ideal of relations among any finite list
+of rational expressions in the entries with algebraic coefficients
+and defined denominators. It decides whether denominators vanish.
+In particular it computes the transcendence degree of any such
+list and decides algebraic independence. In particular the answer is
+affirmative precisely when the eliminated ideal for the list is zero.
+\end{theorem}
+
+\textbf{Input convention.} A 1-period is specified here by its
+algebraic data and Betti class. The algorithm takes exact inputs,
+including the bases or the data defining the desired linear combinations.
+It does not operate on decimal approximations to unspecified constants.
+
+For a univariate algebraic integral one may give the normalized
+curve, the differential and the lifted piecewise semialgebraic
+path with algebraic data. Remove the poles and mark the endpoints.
+Splitting a path, choosing the indicated sheets by real algebraic
+cell decomposition, and normalizing give this format for the usual
+convergent algebraic integrals. Indeed a pole on a branch has
+nonintegrable principal term in a local parameter at an improper
+endpoint. This excludes principal values and regularizations. Integrals
+over piecewise paths of this form are entries or linear combinations
+of entries by relative integration. Thus Theorem~\ref{main}
+extends the type of decision available for \emph{linear} relations
+in \cite{SOW} to polynomials, with the additional premises just
+stated. The termination proof gives no practical runtime bound.
+
+\textbf{Why the stopping criterion is needed.} A list of polynomial
+identities may generate the full ideal long before there is any
+way to recognize that fact. The independent lower bound supplies
+a finite certificate for stopping. Irreducibility in the test is
+essential, since dimension alone cannot identify the component
+containing the comparison.
+
+\section{An upper bound with algebraic witnesses}\label{upper}
+Use the Nori category over $\al$ with rational coefficients and
+consider the rigid tensor subcategory generated by the indicated
+direct sum, closed under subquotients. By the theorem of Andr\'e
+on $1$-motives \cite{Andre}, its Betti group is $M$. In particular
+this holds in the mixed case, where using only fixed vectors in
+tensor powers in place of subobjects would require justification.
+The comparison torsor for this subcategory is a closed subvariety
+\[
+        T\subset\Isom(V_{\DR,\al},V_{B,\al})\simeq\GL_{N,\al}.
+\]
+It is a left torsor under $M_{\al}$. Faithfulness on the generator
+gives the closed immersion by Tannaka duality. The comparison gives
+$P\in T(\C)$ and $M$ is connected. Thus $T$ is geometrically
+irreducible of dimension $\dim M$.
+
+Nori's formal period theorem applies over $\al$
+\cite{HMS,Hub}. The universal
+comparison algebra is generated by symbols for matrix entries of
+comparisons for algebraic pairs $(X,Y)$ in all degrees. Use both
+linearity relations, functoriality and the connecting maps for
+triples, exterior products with the K\"unneth convention, the
+unit, and inversion of the Tate period. The algebra is the
+coordinate ring of the torsor of tensor comparisons. The restriction
+to the category generated by $V$ is faithfully flat on torsors,
+since the subcategory is full and closed under subquotients.
+Consequently a polynomial in the chosen entries vanishes on $T$ if and
+only if it is zero in this universal algebra. No assertion about
+injectivity of evaluation of the full period algebra is involved.
+
+\begin{lemma}\label{enum}
+One can enumerate generators, with repetitions allowed, of the
+ideal of $T$ in the coordinate ring of $\GL_N$. At each finite
+stage every equation obtained vanishes identically on $T$.
+\end{lemma}
+\begin{proof}
+It suffices to enumerate zero certificates for polynomials in
+the entries and $\det^{-1}$. Clear powers of the determinant,
+which is invertible on the universal comparison torsor. Expand
+each monomial by the external product as \emph{one} formal
+period of a product pair, using the unit in degree zero.
+Here one needs products only of the given pairs. Let $s$ be the
+resulting linear combination of effective symbols. Write $t$
+for the formal Tate period. In the localized algebra the test is
+\[
+ s=0\quad\Longleftrightarrow\quad
+ \text{for some }a\ge0,\quad t^a s=0
+ \text{ in the effective formal period space}.
+\]
+The left side refers to the image of $s$ in the localization.
+Expand $t^a s$ by the same product rule. By the linear presentation
+\cite[Def.~3.1 and Thm.~3.5]{Hub}, the last equality has a finite
+witness consisting of a linear combination of bilinearity,
+functoriality and boundary relations. Use the presentation over
+$\al$ throughout. In particular multiplying a symbol by an
+algebraic coefficient multiplies its de Rham argument. The
+intermediate pairs in this witness are unrestricted.
+
+Dovetail over polynomials, $a$ and witnesses. Checking a proposed
+witness takes finite linear algebra once the operations of
+Section~\ref{implementation} are available. The resulting equations
+generate an ascending sequence of ideals in the localized
+polynomial ring. Each lies in the ideal of $T$ and every element
+of that ideal eventually occurs. Noetherianity gives eventual
+equality. This search never tests products of arbitrary
+intermediate pairs.
+\end{proof}
+
+\section{A lower bound from consecutive levels}\label{layer}
+Let $\Gamma_p\subset\GL_N(\Zp)$ be the Galois image. For a closed
+subgroup $H$ of this ambient group put
+\[
+ U_n=1+p^n\Mat_N(\Zp),\qquad H_n=H\cap U_n,\qquad
+ D_n(H)=\{(h-1)/p^n\bmod p:h\in H_n\}.
+\]
+Take $n\ge1$ for $p$ odd and $n\ge2$ for $p=2$.
+This vector space can be read from reduction modulo $p^{n+1}$.
+In fact only two cardinalities are needed. If $h_n$ denotes
+the order of the image of $H$ modulo $p^n$, then
+$p^{\dim D_n(H)}=h_{n+1}/h_n$ by the kernel formula.
+Multiplication gives addition, and the binomial formula for $h^p$
+gives $D_n(H)\subseteq D_{n+1}(H)$.
+
+\begin{lemma}\label{local}
+For a compact $H$ contained in an algebraic subgroup $G$ of
+$\GL_{N,\Qp}$,
+\[
+                  \dim_{\F_p} D_n(H)\le \dim G .
+\]
+If $\Lie H=\Lie G$, equality holds for all sufficiently large $n$.
+If equality holds at one allowed $n$, then $H$ contains
+$G(\Qp)\cap U_n$.
+\end{lemma}
+\begin{proof}
+For $h\in H_n$, its logarithm is congruent to $h-1$ modulo
+$p^{n+1}$. It lies in $\Lie G$, by differentiating the powers
+of $h$ interpolated on $\Zp$. Thus $p^{-n}\log h$ gives an integral Lie element reducing to
+the digit of $h$. Reduction of $\Lie G\cap\Mat_N(\Zp)$ has dimension $\dim G$ by saturation.
+This proves the bound. If the Lie algebras agree, the closed
+subgroup theorem for $p$-adic Lie groups makes $H$ open in
+$G(\Qp)$. Exponentiating sufficiently small multiples of an
+integral Lie basis gives eventual equality.
+
+If equality holds at $n$, the increasing spaces for $H$ exhaust
+the bound at every $j\ge n$. They therefore equal the corresponding
+spaces for $G(\Qp)\cap\GL_N(\Zp)$. Match any $g\in G(\Qp)\cap U_n$
+successively modulo $p^{n+1},p^{n+2},\ldots$ by elements of $H$,
+correcting the error at level $j$ by an element of $H_j$.
+Closedness gives the assertion, without smoothness of an integral
+model.
+\end{proof}
+
+\begin{lemma}\label{open}
+For the inputs of this paper $\Lie\Gamma_p=\Lie G_p$.
+\end{lemma}
+\begin{proof}
+Pass to a finite extension to reach the identity component and
+to split the finite actions on the lattice and torus parts.
+Set $\mathfrak g=\Lie G_p$ and $\mathfrak a=\Lie\Gamma_p$.
+The latter is an ideal in $\mathfrak g$ because its stabilizer
+under the adjoint action is Zariski closed and contains the image.
+Project to the weight graded pieces. On these the image has full
+Lie algebra by Bogomolov's theorem for the joint abelian part
+\cite{Zywina} and the cyclotomic character. Indeed a polarization
+realizes the Tate action as a multiplier if the abelian part
+is present. If absent, the only infinite graded action can be
+cyclotomic. The Lie algebra of the compact image maps onto the
+Lie algebra of its projected image by the $p$-adic Lie group
+homomorphism theorem.
+
+In particular $\mathfrak a$ contains a lift $w$ of the operator
+acting by the weight $j$ on every graded piece of weight $j$.
+Here one uses the scalar homotheties on weight one and their
+square on weight two. Let $\mathfrak u$ be the kernel on gradeds.
+Its elements strictly lower weights. The operator
+$\operatorname{ad}(w)$ is invertible on this kernel, since on
+each successive space of maps lowering weight by $b>0$ it acts
+by $-b$. Thus $\mathfrak u=[w,\mathfrak u]\subseteq\mathfrak a$.
+Together with surjectivity on gradeds this proves the lemma.
+It also applies to any open subgroup of $\Gamma_p$.
+\end{proof}
+
+\subsection*{Algorithm and proof of Theorem~\ref{main}}
+Use the finite computations of Section~\ref{implementation}.
+At stage $i\ge 1$ set $n=i+1$ and perform the following steps.
+\begin{enumerate}
+\item Compute the reduced zero locus $T_i$ inside $\GL_N$ from
+the first $i$ steps of the formal search of Lemma~\ref{enum}.
+Test geometric irreducibility and compute dimension.
+\item Compute the image on $V$ modulo $2^{n+1}$, and take $a_n=\dim_{\F_2}D_n(\Gamma_2)$.
+\item Stop when $T_i$ is irreducible and $\dim T_i=a_n$.
+Return its radical ideal contracted to the polynomial ring by
+eliminating the inverse determinant.
+\end{enumerate}
+Indeed $T\subseteq T_i$ and
+\[
+        a_n\le\dim G_2^\circ\le\dim M=\dim T\le\dim T_i .
+\]
+The middle inequality is an equality by (M). At a successful stop
+all dimensions agree. Since a proper
+closed subset of an irreducible variety has smaller dimension,
+$T_i=T$. Lemma~\ref{enum} yields eventual equality on the right.
+Lemmas~\ref{local} and \ref{open} and (M) give eventual equality
+on the left. This proves termination. By (P), $P$ is generic
+over $\al$ in $T$. Thus the computed ideal is exactly $\I_P$.
+For rational expressions add graph equations and inverse variables
+for the nonzero denominators and eliminate. The resulting quotient
+ring has Krull dimension equal to the requested transcendence degree.
+\hfill$\square$
+
+\section{Effective input to the two searches}\label{implementation}
+Each unbounded search requires a procedure for recognizing finite witnesses. Work with
+polynomial data, algebraic numbers specified by isolating
+regions, finite affine charts and compatible maps. All searches
+over unbounded choices are dovetailed. The algebraic operations
+below use elimination, primary decomposition, arithmetic of
+number fields and real closed field quantifier elimination.
+
+\subsection*{Finite Galois tables in the specified basis}
+For $m\ge2$ let $\Lambda=\Z/m$. The relative group in degree
+one classifies finite \'etale $\Lambda$-torsors on the geometric variety
+with a section on $D$. For an absolute group omit the section.
+Indeed the relative cocycle consists of a torsor and a
+trivialization of its restriction, modulo simultaneous isomorphism,
+as also seen from the exact sequence with $H^0(D,\Lambda)$.
+Betti--\'etale comparison identifies this description with
+ordinary finite covering theory. Integral $H_1$ here is free and
+$H_0$ has no torsion, so finite coefficients give exactly the
+reductions of integral cohomology. For the relative curves
+this follows also from the exact sequence of the pair.
+
+Enumerate torsors over $\al$ in finite charts with gluing and
+action. One may give the finite locally free algebra by bases on
+a refining cover. The multiplication laws, gluing identities,
+\'etaleness, simple transitivity on geometric fibers and the
+section data are finite algebraic checks. Compute the class in
+the chosen basis by lifting semialgebraic paths. For relative
+paths compare the transported section with the prescribed section
+at the other end. Lifts can be found by semialgebraic connected
+components after pullback to an interval. Sum their increments
+on relative cycles, using arbitrary choices at internal vertices
+which cancel. Loops give the absolute case. Every required class
+exists over $\al$ by finite comparison. Thus one can stop at a
+representative for each basis class. Take a common finite normal
+extension of $K$ defining all representatives and apply each
+of its automorphisms to the data. Computing the conjugate
+classes by the same method gives the entire joint matrix table.
+Using one common extension preserves correlations. This computation
+also works when $m$ is a product of prime powers.
+
+\subsection*{The formal diagram}
+The following implementation of Lemma~\ref{enum} allows singular intermediate pairs. A good or very good pair presentation
+can equally be used with the corresponding comparison theorem.
+\begin{enumerate}
+\item \emph{Betti coordinates.} Semialgebraic triangulation of a
+compactification compatible with the relevant subsets gives the
+homology dimensions and bases. For locally closed sets one may
+use the finite subcomplex of the barycentric subdivision on the
+faces retained in the set. On each subdivided simplex renormalize
+the barycentric weights of retained vertices. This gives a
+homotopy equivalence. Work with the absolute spaces and a mapping
+cone for an inclusion, so no compatible retractions of different
+spaces are required. Equivalently compute the relative groups by
+a triangulation of the pair. For a closed subset of the locally
+closed space, retained vertices lying in the closure of the
+subset lie in the subset, so the retraction just described does
+respect this pair. Maps of pairs can be computed by subdivision
+and simplicial approximation on compact cores. Alternatively
+enumerate semialgebraic bounding chains to express images in
+chosen homology bases. Semialgebraic singular homology agrees
+with singular homology and uses only real algebraic parameters
+here, by triangulation and transfer. This also computes boundary
+and exterior product matrices.
+
+\item \emph{Smooth diagrams.} For algebraic de Rham cohomology
+use proper cohomological descent in characteristic zero
+\cite{Deligne,HMSbook}. Resolve a variety by a proper smooth-term
+hypercover, and use the cone for a closed subvariety. Only levels
+through total degree $d+1$ are needed for degree $d$. Concretely,
+take a proper surjective resolution at level zero, and at each
+next stage resolve the reduced matching variety of compatible
+faces. Split degeneracies can be included as copies of the
+earlier terms. For maps choose a resolution of the target first,
+then resolve on the source with its matching varieties pulled
+back along the target matching maps. More precisely at degree
+$j$ one covers the fiber product of the source matching variety
+and the target term over the target matching variety. This
+projects properly and surjectively to the source matching variety.
+The same construction for a common target of a span of refinements
+compares choices. For example two covers of one base are dominated
+by resolving their levelwise fiber product over the base.
+For a chain of closed inclusions choose these resolutions from
+the largest to the smallest. Use projective
+surjections from smooth quasi-projective terms, by Chow's lemma
+and resolution of singularities applied componentwise. Even if
+a matching scheme is not quasi-projective, one can enumerate
+closed subschemes of its product with projective space,
+checking smoothness of the source and surjectivity by elimination
+in charts. No smoothness of the target is required. Varieties
+here can be encoded by finite affine gluings with principal
+refinements on overlaps. Coverage, equality and the cocycle
+conditions are finite algebraic tests, and separatedness is
+tested by the diagonal. All these constructions are over $\al$.
+
+\item \emph{Cochains and a basis test.} On each smooth term take
+the alternating \v Cech complex for a finite affine cover with
+the ordinary algebraic de Rham complex on intersections. These
+are affine by separatedness. Covers can be made compatible with
+the finitely many faces by refinement. For example index the
+refined opens by a choice of a chart for every face, intersect
+the inverse images and take an affine refinement, requiring
+also choices of the refined charts at lower levels. Use the
+alternating face complex or the unnormalized ordered \v Cech
+complex, with the usual total signs. Equivalently first take
+a simplicial open cover of each smooth term by disjoint unions
+of affines and refine it along face maps. The total complexes
+in the required finite range have enumerable cochains and
+decidable equality and differential, by finite polynomial module
+computations on affines. Their vector spaces of cochains need
+not have finite dimension.
+
+On the dual diagram use semialgebraic singular simplices over
+the real algebraic numbers admitting a semialgebraic $C^1$
+extension to a neighborhood of the closed simplex in its affine
+span. Specify the extension as part of a witness. The derivative
+condition and the equality of two restricted graphs are decidable
+by real closed field elimination. Boundary cancellation is tested
+on the restrictions alone. A chain comparison is needed here.
+The weaker condition of $C^1$ regularity on open faces, as permitted in \cite[Notation~7.1
+and Thm.~7.5]{Tame}, need not give continuous integrands on
+closed simplices.
+
+Embed each smooth affine chart as a closed smooth real
+submanifold of Euclidean space by real and imaginary coordinates.
+On a neighborhood of any compact subset the nearest-point
+projection is single-valued and smooth by the tubular neighborhood
+theorem. Its graph wherever the minimizer is unique is
+semialgebraic over the real algebraic numbers by quantifier
+elimination. For any finite collection of continuous singular
+simplices closed under faces, approximate each simplex in ambient
+coordinates by its barycentric Bernstein polynomial of the same
+degree $m$,
+\[
+ \sum_{|b|=m}\binom m b t^b\,\sigma(b/m).
+\]
+These converge uniformly by uniform continuity and concentration
+of multinomial samples. Replace the finitely many sample values by
+nearby rational vectors, with equal values replaced identically.
+The error added is bounded by the largest replacement error. This
+procedure commutes exactly with restriction to faces. Project back
+to the chart. For sufficiently close approximations these maps
+extend smoothly and semialgebraically to neighborhoods of the
+closed simplices over the real algebraic numbers. Indeed one can
+take a small rational thickening on which the polynomial lands
+inside the smooth projection neighborhood.
+
+Projection of straight-line interpolation gives compatible
+homotopies and hence the usual prism chains. This proves
+surjectivity on homology. For injectivity apply the construction
+to a finite bounding chain and its faces. The approximated chain
+bounds the approximated cycle. On the original cycle the prisms
+are themselves allowed simplices after the usual affine
+triangulation, since the original maps there have the required
+extensions. Thus the original cycle bounds in the smaller complex.
+Chartwise quasi-isomorphisms give the assertion on the total
+complex by first-quadrant comparison. The approximation
+construction need not commute with chart maps, since it is the
+inclusion of chain complexes that is natural.
+
+Termwise integration with totalization signs yields the comparison
+pairing by Stokes and the affine de Rham theorem, followed by
+descent. In particular it is perfect on cohomology.
+Integrals of the continuous pullbacks on compact simplices
+are computable with certified errors. For example search by
+quantifier elimination for a modulus of uniform continuity and
+use rational Riemann sums with algebraic evaluations.
+
+If the Betti dimension in the required degree is $b$, enumerate
+$b$ algebraic cocycles and $b$ total cycles until the determinant
+of their period pairing is certified nonzero by approximation.
+A full-rank pairing exists by comparison. For $b=0$ take the
+empty basis. After this search each further cocycle can be
+expressed in the algebraic basis by enumerating algebraic
+coefficients and a cochain witnessing the coboundary. This is
+an exact terminating computation. Approximation was used only
+to certify a nonzero determinant. The auxiliary test cycles need
+not coincide with the Betti basis in the presentation.
+
+\item \emph{Arrows and products.} Compute a pullback on a common
+diagram as above and invert the refinement isomorphisms by
+linear algebra. Cones compute the connecting maps for triples,
+using the same signs on the two sides. For clarity,
+one convention for the relative complex of $f:C_X\to C_Y$
+is $C_X^i\oplus C_Y^{i-1}$ with differential
+$(a,b)\mapsto(da,fa-db)$. For $Z\subset Y\subset X$ the
+connecting map from $(Y,Z)$ to $(X,Y)$ is represented, up to
+the common choice of boundary sign, by $(b,c)\mapsto(0,b)$.
+Use the dual convention on chains.
+
+The products actually used in Lemma~\ref{enum} have smooth
+factors $X_i$ and smooth closed parts $Y_i$ (possibly empty).
+The boundary in $\prod X_i$ is the union of the inverse images
+of $Y_i$. Resolve this finite closed union by its alternating
+intersection complex, which computes its cohomology by proper
+descent or repeated Mayer--Vietoris. Include the ambient term in
+degree zero. The resulting cube has at $J$ the product of $Y_i$
+for $i\in J$ and $X_i$ otherwise. It is precisely the expansion
+of the tensor product of the relative complexes, using product
+covers with one \v Cech direction per factor. On affine products
+the de Rham complexes are tensor products by exterior product.
+The differential in factor $i$ carries the sign
+$(-1)^{\sum_{j<i}d_j}$ for preceding total degrees $d_j$.
+The dual Betti external product uses the oriented simplex
+shuffle. Equivalently triangulate each product of oriented
+simplices with the product orientation. Naturality and
+integration on products give the same sign convention.
+To compare with a previously chosen diagram use a common
+refinement of the closed cover and its resolutions. A multiple
+simplicial resolution may be passed to its diagonal by the
+Eilenberg--Zilber maps, which in any given degree use only
+finite sums of face and degeneracy maps.
+Thus products can be expressed in the chosen bases. On smooth
+input pairs one may start with their ordinary complexes and
+pull the prescribed de Rham basis to the resolution.
+\end{enumerate}
+
+These details are one route to the finite formal computations.
+No oracle for vanishing of a complex approximation or for
+algebraicity of an arbitrary Hodge class enters the algorithm.
+
+\section{An example with two logarithms}
+The finite calculation in this example detects the first level at
+which the dimension bound is sharp. Take the pairs $(\G_m,\{1,2\})$, $(\G_m,\{1,3\})$ with the positive
+paths and the oriented unit circle. In adapted bases the nonconstant
+entries are $2\pi i,\log 2,\log 3$. Over $\Q(\mu_{2^\infty})$
+the simultaneous Kummer action has rank two. Indeed any positive
+rational $2^a3^b$ with at least one odd exponent has no fourth
+root in this abelian extension. A real fourth root would generate
+a real nonnormal quartic field, by the valuation with odd
+exponent and the nonreal conjugates. If a different root were
+present so would be the real one. In fact one can certify the lower bound at a
+single level. In $F=\Q(\mu_{16})$, $\sqrt2$ is present and
+$\sqrt3$ is absent by ramification. If $2^a3^b$ is a sixteenth
+power in $F$, its valuation at $3$ gives $16\mid b$, and the
+fourth-root obstruction gives $8\mid a$ (divide out $3^b$ and
+use B\'ezout). Conversely these conditions suffice. Kummer
+duality therefore gives every even translation at $2$ and
+every translation at $3$, independently, modulo 16. Above a
+cyclotomic unit $u$ the first translation has parity determined
+by the action on $\sqrt2$, and there is no other constraint.
+In Betti coordinates these are the usual affine matrices on
+a loop and two paths, since lifting a path through $z\mapsto
+z^{16}$ records exactly the change of the chosen sixteenth
+root. Dual matrices give the same layer dimensions.
+At level $n=2$ the layer has dimension two since $u=5\bmod8$
+reverses $\sqrt2$. At $n=3$ the choices $u=1,9\bmod16$ both
+fix $\sqrt2$ and each translation takes $0,8$ independently.
+Thus the layer has dimension three. The graded pieces and the
+two path extensions give a three-dimensional upper triangular
+ambient group, so the joint dimension is three. By (P) the three entries are algebraically
+independent. Adding a path to $6$ introduces exactly the relation
+$\log 6=\log 2+\log 3$, alongside the block identities.
+
+\medskip
+\textbf{Verification.} The program \texttt{example.py} checks the
+finite Kummer tables and their successive dimensions. The file
+\texttt{Stop.lean} verifies abstract implications about the
+dimension test, consecutive layers and lifting. The geometric,
+analytic and algorithmic arguments above are outside these checks.
+
+\medskip
+{\small\textbf{Provenance.} This research manuscript and its supporting
+code were developed with OpenAI Codex. Independent review is pending.}
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{MT} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf}{The Mumford--Tate conjecture for abelian varieties},
+December 2026, Thm.~1.2.
+\bibitem{Orbit} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{Monodromy and algebraic relations among periods},
+December 2026, Thm.~7.3 and the description of systems in \S8.1.
+\bibitem{SOW} E.~C.~Sert\"oz, J.~Ouaknine and J.~Worrell,
+\href{https://arxiv.org/abs/2505.20397}{Computing transcendence and linear relations of 1-periods}.
+\bibitem{Andre} Y.~Andr\'e,
+\href{https://arxiv.org/abs/1807.09121}{A note on 1-motives},
+Thm.~1.2.1.
+\bibitem{ABV} J.~Ayoub and L.~Barbieri-Viale,
+\href{https://user.math.uzh.ch/ayoub/PDF-Files/N-1-Mot.pdf}{Nori 1-motives}.
+\bibitem{HMS} A.~Huber and S.~M\"uller-Stach,
+\href{https://arxiv.org/abs/1105.0865}{On the relation between Nori motives and Kontsevich periods}.
+\bibitem{HMSbook} A.~Huber and S.~M\"uller-Stach,
+\emph{Periods and Nori Motives}, Springer, 2017, especially
+Chapters 5 and 12--13.
+\bibitem{Hub} A.~Huber,
+\href{https://arxiv.org/abs/1811.06268}{Galois theory of periods},
+\S\S4--5 and Thm.~7.11.
+\bibitem{Deligne} P.~Deligne,
+\href{https://www.numdam.org/article/PMIHES_1974__44__5_0.pdf}{Th\'eorie de Hodge III}, \S\S5--9.
+\bibitem{Zywina} D.~Zywina,
+\href{https://pi.math.cornell.edu/~zywina/papers/EffectiveOpenImage.pdf}{An effective open image theorem for abelian varieties},
+p.~1 for the openness theorem of Bogomolov.
+\end{thebibliography}
+\end{document}

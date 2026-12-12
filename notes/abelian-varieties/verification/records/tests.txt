@@ -1,0 +1,30 @@
+frey_mazur/review/adversarial.py
+M2(F5) proper unital subspaces, subalgebras, good, (S,f), singular f: [63, 38, 26, 724, 144]
+Graph checks over all four nonzero parameters (including adjoints): 1448
+M4(F5) dimension of S, perpendicular basis tested, graph core dimensions: 4 12 [2]
+M4(F5) dimension of S, perpendicular basis tested, graph core dimensions: 5 11 [2, 3]
+M4(F5) dimension of S, perpendicular basis tested, graph core dimensions: 2 14 [0]
+M2 acting with multiplicity two, original primitive corners tested: 2480
+Detected all four controls: arbitrary outsider, bad discriminant, identity-only test, level 2.
+frey_mazur/review/collision_example.py
+m = 53 p = 2047957 s = 1609075 t = 438882 sqrt(-1) = 731311
+Both graphs are Lagrangian and complementary. Both kernel/image identities hold.
+N+/p preserves both forms, is 1 modulo m, carries the first lattice onto the second,
+and fails to preserve the base lattice or commute with a coordinate projection.
+frey_mazur/formal/exact_tests.py
+35 integral orders checked across 12 frames. Residues separate all 44 pairs with identical tables.
+162 basis trace identities and 2700 graph maps checked. All 810000 torsion point evaluations passed.
+Each lattice splitting failed complex linearity. Each functional required the factor 2.
+Checked 162048 integral lifts of 10128 bijections at levels 4, 8, 9 and 12. Both composites vanished modulo the level.
+decision/example.py
+n=2, modulus=8, order=128, layer dimension=2
+n=3, modulus=16, order=1024, layer dimension=3
+n=4, modulus=32, order=8192, layer dimension=3
+n=5, modulus=64, order=65536, layer dimension=3
+First full dyadic layer at n=3. All finite image tests passed.
+kisin/casimir.py
+Idempotence, zero trace and bracket identities passed on all basis inputs.
+det L = 8916100448256/30517578125
+Quartic on Lie algebra verified by exact interpolation. Involution defect = -256
+All seven coordinate blocks and the cubic contraction certificate passed.
+All five calculations passed.

@@ -1,0 +1,969 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.95in,top=0.88in,bottom=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ov}{\overline}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\begin{document}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\lie}{\mathfrak l}
+\hypersetup{pdftitle={Adelic uniformity for abelian surfaces},pdfdisplaydoctitle=true,bookmarksopen=true}
+\begin{center}
+{\LARGE\bfseries Adelic uniformity for abelian surfaces}\\[6pt]
+{\large Endomorphism discriminants and the symmetric cube}\\[6pt]
+{\small 13 December 2026}
+\end{center}
+
+\textbf{Abstract.}
+A uniform bound on endomorphism discriminants implies a uniform
+adelic index bound for all abelian surfaces over their endomorphism
+fields. The discriminant bound follows from weak Bombieri--Lang
+by the companion paper \cite{Col}.
+The local step excludes a residual symmetric cube for a semistable
+surface at a prime of bounded ramification. It uses the integral
+Frobenius equation and a projector on the symmetric-cube Lie algebra.
+
+\textbf{Global hypothesis (D).} For every $g,d$ the absolute
+discriminant of $\End_K X$ for the pairing
+$(x,y)\mapsto\tr(xy\mid H_1(X(\C),\Q))$ is bounded in terms of $g,d$
+for all abelian varieties $X/K$ with $\dim X\le g$ and $[K:\Q]\le d$.
+This includes auxiliary products and quotients.
+
+Fix an embedding $\ov K\hookrightarrow\C$. For an abelian surface
+$A/K$ write $M_A$ for its Mumford--Tate group on rational homology,
+$T=H_1(A(\C),\Z)$ and
+\[
+ M_A(\widehat\Z)=M_A(\mathbb A_f)\cap\GL(T\otimes\widehat\Z).
+\]
+Use comparison to put the adelic representation $\rho_A$ on this
+lattice. Let $K_{\rm end}$ be the fixed field of the kernel of
+the action on $\End_{\ov K} A$.
+
+\begin{theorem}[Adelic index]\label{all}
+Assume (D). For every $d$ there is a constant $B(d)$ such that
+every abelian surface over a number field $K$ of degree at most $d$
+satisfies
+\[
+ \rho_A(G_{K_{\rm end}})\subset M_A(\widehat\Z),\qquad
+ [M_A(\widehat\Z):\rho_A(G_{K_{\rm end}})]\le B(d).
+\]
+\end{theorem}
+
+The statement includes products, complex multiplication and arbitrary
+polarization type. For $\End_{\ov K} A=\Z$ one has $K_{\rm end}=K$.
+The extra endomorphisms in the other cases change the target group.
+The following local assertion is independent of (D).
+
+\begin{theorem}[Local exclusion]\label{localex}
+Let $E/\Q_p$ be finite of absolute ramification index $e$. Suppose
+$p>5$ and $p-1>2e$. For a semistable abelian surface $A/E$ the image
+on $A[p](\ov E)$, even after extending coefficients to $\ov\F_p$,
+cannot normalize a conjugate of
+\[
+                 d\Sym^3(\mathfrak{sl}_2)\subset\mathfrak{gl}_4 .
+\]
+In particular it cannot lie in a conjugate of the group of scalar
+multiples of symmetric cubes. This holds already on the subgroup
+fixing a compatible tower of $p$-power roots of a uniformizer.
+\end{theorem}
+
+\textbf{Strategy.} Sections 1--3 prove the local exclusion.
+Sections 4--6 use it to treat the case of geometric endomorphism ring $\Z$. Section~\ref{extra} treats the
+real and quaternionic cases. Section~\ref{cm} treats CM and proves
+Theorem~\ref{all}.
+
+\begin{theorem}[Simultaneous images]\label{main}
+Assume (D). Fix $s,d$. Let $A_1,\ldots,A_s$ be elliptic curves or
+abelian surfaces over a number field $K$ of degree at most $d$, with
+$\End_{\ov K} A_i=\Z$, pairwise nonisogenous over $\ov K$.
+There are constants $P,B$ depending only on $s,d$ with the following
+properties. At every $p>P$ the simultaneous image on $p$-torsion
+contains $\prod_i\Sp_{2g_i}(\F_p)$, where $g_i=\dim A_i$. On all
+Tate modules together the index in the integral group of symplectic
+similitudes with common multiplier is at most $B$. The forms used
+here come from primitive polarizations.
+\end{theorem}
+
+No restriction on the discriminant of $K$, the places of bad reduction,
+or the polarization types is imposed. For a single surface over $\Q$
+the residual group is therefore $\GSp_4(\F_p)$ above a uniform cutoff.
+The argument gives no practical value for that cutoff.
+
+\section{An integral Frobenius equation}
+Let $A/E$ be semistable of dimension $g$ and put $n=2g$. Fix $\pi$ of valuation one and $\pi_0=\pi$,
+$\pi_{j+1}^p=\pi_j$. Set $E_\infty=\bigcup_j E(\pi_j)$.
+A finite unramified extension of $E$ splits the torus and
+period lattice without changing $\pi_j$ and $e$. Such a restriction
+only shrinks the group in Theorem~\ref{localex}. Write $k$ for the
+resulting residue field, $F=k((u))$ and $\mathcal O=k[[u]]$.
+The field-of-norms identification $G_{E_\infty}\simeq G_F$ uses
+$u\mapsto(\pi_j\bmod p)_j$ in the tilt, as in \cite[\S2.2]{Hat}.
+For matrices, $[p]$ on a superscript means entrywise $p$th powers.
+
+\begin{lemma}\label{matrix}
+For $p>2$ and $p-1>ge$ the actual action $\rho$ on $A[p]$
+restricted to $G_{E_\infty}$ admits a solution matrix
+$Y\in\GL_n(F^{\rm sep})$ with
+\[
+ \sigma Y=Y\rho(\sigma),\qquad Y^{[p]}=M Y,\qquad
+ M=U\lambda(u^e)V,\qquad
+ \lambda(t)=\operatorname{diag}(I_g,t I_g),
+ \quad U,V\in\GL_n(\mathcal O).
+\]
+\end{lemma}
+\begin{proof}
+\textit{Removing the valuations of the periods.}
+Write $R=\mathcal O_E$. Raynaud uniformization \cite{Ray,Gun}
+gives an extension $G$ over $R$ of an abelian scheme by a split torus $T$,
+with periods $b:\Lambda\to G(E)$ for a free lattice of rank $\dim T$.
+There are homomorphisms $b_0:\Lambda\to G(R)$ and
+$\nu:\Lambda\to X_*(T)$ with $b(w)=b_0(w)+\nu(w)(\pi)$.
+Indeed the image of each basis period on the abelian quotient is
+integral by properness and lifts to $G(R)$ since $\operatorname{Pic}R=0$.
+Split each remaining torus coordinate into a unit and a power of $\pi$.
+
+Over $\ov E$, the $p^a$-torsion of the analytic quotient is described by
+\[
+ \{(z,w):p^a z=b(w)\}/\{(b(v),p^a v):v\in\Lambda\}.
+\]
+Over $G_{E_\infty}$ the change $(z,w)\mapsto
+(z-\nu(w)(\pi_a),w)$ identifies this with the formula using $b_0$.
+Indeed changing a representative shifts the corrected first coordinate
+by $b_0(v)$. This also respects the transition $(z,w)\mapsto(z,pw)$.
+
+The corrected formula defines the levels of a $p$-divisible group
+$\mathcal H/R$. To see representability, take one representative
+per class in $\Lambda/p^a\Lambda$ and use the disjoint union of
+the fibers of $[p^a]$ over the $b_0(w)$. These are torsors under
+$G[p^a]$, finite flat since the same holds on the torus and abelian
+quotient. Translation by the $b_0(v)$ identifies choices and supplies
+the addition law. The levels are extensions of $\Lambda/p^a\Lambda$
+by $G[p^a]$. Multiplication by $p$ to the preceding level sends
+$(z,w)$ to $(pz,w)$, surjectively as fppf sheaves. Its iterates
+have the indicated kernels by the two outer terms. Thus the height
+is $2\dim(G/T)+2\dim T=n$. In particular this construction retains
+extensions in the original representation on restriction.
+
+\textit{Elementary divisors.} By the Breuil--Kisin comparison in
+\cite[Thm.~4.1 and \S\S2.1--2.2]{Hat}, $\mathcal H$ corresponds
+contravariantly to a free height-at-most-one module of rank $n$ over
+$\mathfrak S=W(k)[[u]]$. Let $\Phi$ have as columns the coordinates
+of Frobenius on a basis. Then $\Phi C=f I$ for an integral matrix
+$C$, where $f$ is the Eisenstein polynomial of $\pi$. There exist
+invertible left and right changes over $\mathfrak S$ taking $\Phi$
+to $\operatorname{diag}(I_{n-s},f I_s)$. Indeed split all unit pivots,
+transforming $C$ correspondingly. The remaining block $\Phi'$ has
+entries in $\mathfrak m=(p,u)$ and satisfies $\Phi'C'=f I_s$.
+If $C'$ had a kernel modulo $\mathfrak m$, a primitive lift $v$
+would give $fv\in\mathfrak m^2\mathfrak S^s$, impossible since
+$f\notin\mathfrak m^2$. Thus $C'$ is invertible. This computation
+uses the free module before reducing modulo $p$.
+
+The resolution by multiplication by $p$ in \cite[Thm.~4.1(3)]{Hat}
+identifies $\mathcal H[p]$ with the reduced module. A Frobenius-compatible
+functional has column of values $x$ satisfying
+$x^{[p]}=(\Phi\bmod p)^t x$. Thus $M=(\Phi\bmod p)^t$ has the indicated
+factorization with $s$ copies of $u^e$ for now. The solution coordinates
+in the tilt belong to $F^{\rm sep}$, since the equations are finite
+by reduction of powers $x_i^p$ and have invertible Jacobian $-M$ over
+$F$. Use a basis of $\mathcal H[p](\ov E)$ for the columns of $Y$.
+These are independent even over $F^{\rm sep}$. In a shortest relation
+normalize one coefficient to $1$, raise to the $p$th power and multiply
+by $M^{-1}$. Subtraction forces every coefficient into $\F_p$,
+contrary to the basis choice. Equivariance gives the stated action.
+
+\textit{Counting the two blocks.} The equation
+$(\det Y)^{p-1}=\det M$ gives inertia character $\theta^{es}$, where
+$\theta$ describes the action on a $(p-1)$st root of $u$. Indeed units
+have $(p-1)$st roots over an unramified extension. This character
+$\theta$ has order $p-1$. The cyclotomic character modulo $p$ restricts
+to $\theta^e$ on inertia. Explicitly, choose compatible $(p-1)$st roots
+of the $\pi_j$ with successive $p$th powers equal to their predecessors.
+Their ratios under Galois are constant along the tower since $p$th
+power fixes $\mu_{p-1}$. They give a $(p-1)$st root of $u$ in the
+tilt. Inertia acts trivially on the residue of the unit
+$(\zeta_p-1)/(\pi^{1/(p-1)})^e$, proving the assertion. Inertia here
+corresponds on the two sides since constants give the residue action.
+The determinant on $A[p]$ is the $g$th power of the cyclotomic
+character by the rational Weil pairing and reduction of the determinant
+on the integral lattice. No perfect residual polarization is needed.
+Thus $p-1\mid e(s-g)$, and $p-1>ge$ forces $s=g$.
+\end{proof}
+\section{Specializing an invariant tensor without losing its equations}
+Write $W=\End(\End(V_0))$ for the vector space of operators on
+$n$ by $n$ matrices, with $V_0$ the standard $n$-space. Its action is
+$r(h)P=\Ad_h\circ P\circ\Ad_{h^{-1}}$. Put
+$D=\operatorname{diag}(0_g,I_g)$.
+
+\begin{lemma}\label{limit}
+Assume the equations of Lemma~\ref{matrix} and $p-1>2e$.
+If $P\in W(\ov\F_p)$ is fixed by $\rho(G_F)$, then the Zariski
+closure over $\ov\F_p$ of its $\GL_n$-orbit contains an operator $Q$
+fixed by $r(\lambda(t))$ for all $t$. In particular
+$Q([D,x])=[D,Q(x)]$.
+\end{lemma}
+\begin{proof}
+The zero case is immediate. Put $P_i=P^{[p^i]}$ and $T_i=r(Y)P_i$
+for the finite cycle of conjugates under coefficient Frobenius.
+All $P_i$ are fixed since $\rho$ is over $\F_p$. Over a common finite
+extension $k'/k$ of constants defining them, each $T_i$ has entries
+in $k'((u))$ by Galois invariance. The equations give
+\[
+                  T_i^{[p]}=r(M)T_{i+1}.
+\]
+Let $m$ be the minimum $u$-adic valuation of all nonzero entries
+over this cycle. This is an \emph{integer}, even if $Y$ is ramified.
+Each coefficient of $r(M)$ is a sum of products involving two entries
+of $M$ and two of $M^{-1}$. The former are integral and the latter
+have valuations at least $-e$. Taking a minimal entry on the left
+gives $pm\ge m-2e$. Hence $m\ge0$.
+
+Both $B=r(V)T_1$ and
+$r(\lambda(u^e))B=r(U^{-1})T_0^{[p]}$ are integral.
+In the matrix-unit basis of $W$ a coordinate of weight $w<0$
+must be divisible by $u^{-ew}$ in $B$. Thus the reduction $B(0)$
+has only nonnegative weights. It belongs to the orbit closure of
+$P_1$, since $B=r(VY)P_1$ and any equation vanishing on that orbit
+still vanishes upon reduction, after adjoining constants as needed.
+Consequently the limit
+\[
+                  Q'=\lim_{t\to0}r(\lambda(t))B(0)
+\]
+exists in the same closed set and has only weight zero. Apply inverse
+coefficient Frobenius to $Q'$ to get the assertion for $P$.
+Differentiation at $t=1$ gives the commutator identity.
+\end{proof}
+
+It is essential to control what survives the two specializations.
+A dimension count on a generic Lie algebra would not by itself
+identify the special fiber. An invariant polynomial prevents the appearance of a new traceless centralizer.
+
+\section{The four-dimensional obstruction}
+Let $\lie$ be the symmetric-cube Lie algebra in dimension four.
+Use the monomial basis with $H=\operatorname{diag}(3,1,-1,-3)$,
+$X$ having superdiagonal $(1,2,3)$ and $Y_-$ having subdiagonal
+$(3,2,1)$, all other entries of the last two matrices zero. The
+trace form on $\lie$ has $\tr(H^2)=20$ and $\tr(XY_-)=10$,
+with all other entries zero apart from symmetry. Thus for $p>5$
+there is an orthogonal projector $P$ for the matrix trace form onto
+$\lie$. Conjugate the projector along with the Lie algebra whenever
+necessary. Every normalizer fixes this projector.
+
+For any operator $S$ on matrices set
+\[
+ C_S(z)=\sum_{i,j}[S(E_{ij}),[S(E_{ji}),z]],\qquad
+ L_S(z)=C_S(z)+\tr(z)I.
+\]
+The contraction uses trace-dual bases and is independent of the basis
+chosen. Thus $L_{r(h)S}=\Ad_h L_S\Ad_{h^{-1}}$.
+The following relations hold throughout the orbit closure of $P$:
+\begin{align}
+ S^2=S,\quad \tr(Sx)&=0,\quad S([Sx,y])=[Sx,Sy],\label{eq:br}\\
+ 100\tr((Sx)^4)&=41\big(\tr((Sx)^2)\big)^2,\label{eq:four}\\
+ \det L_S&=4(2/5)^3(6/5)^5(12/5)^7.\label{eq:det}
+\end{align}
+Indeed these are polynomial identities and it suffices to check them
+on the original projector, since they are invariant under conjugation.
+For \eqref{eq:br} use stability of the orthogonal complement under
+the adjoint Lie action. For \eqref{eq:four} the eigenvalues of a
+symmetric-cube Lie element are $3a,a,-a,-3a$ by triangularizing
+the original traceless two by two matrix. The second and fourth
+power traces are $20a^2$ and $164a^4$.
+
+For \eqref{eq:det}, projection in both slots of the trace-dual
+tensor gives the inverse form on $\lie$. Hence
+\[
+ 20C_P=(\ad H)^2+
+       2\big((\ad X)(\ad Y_-)+(\ad Y_-)(\ad X)\big).
+\]
+Over $\Q$ the decomposition of the endomorphism representation has
+one summand of each highest weight $j=0,2,4,6$ by Clebsch--Gordan.
+The displayed central operator has eigenvalue $j(j+2)$, by applying
+it to a highest weight vector. The trace correction contributes
+$4$ on scalars and zero elsewhere to $L_P$. This proves the formula
+over $\Q$, hence also after reduction since the projector is over
+$\Z[1/10]$. In particular the determinant is nonzero for $p>5$.
+Equivalently, one can compute the matrix in the sixteen matrix units
+as in the accompanying exact check.
+
+\begin{proof}[Proof of Theorem~\ref{localex}]
+If the group normalized such a Lie algebra, Lemmas~\ref{matrix}
+and~\ref{limit} would give a $Q$ satisfying all three equations and
+commuting with $\ad D$. For every $x$,
+\[
+ [D,Qx]=Q([D,Qx])=[QD,Qx].
+\]
+Here the first equality uses idempotence and commutation, the second
+uses \eqref{eq:br} with skew-symmetry. Thus
+$Z=2(D-QD)-I$ is traceless and commutes with the image of $Q$.
+Consequently $L_Q(Z)=0$, so \eqref{eq:det} gives $Z=0$.
+But $Q(2D)=2D-I$ squares to $I$. Equation~\eqref{eq:four}
+would imply $100\cdot4=41\cdot16$, or $256=0$, impossible.
+\end{proof}
+\section{A global span estimate from the discriminant}
+Here and below bounds may depend on fixed dimension, tuple length and
+field degree bounds. The deduction of (D) from weak Bombieri--Lang is given in Sections 1--5 of \cite{Col}. It uses a bound on the number of
+full-level principally polarized abelian varieties over any one field
+of bounded degree at a fixed level $m>12h$ in dimension $h$. The
+companion derives this from weak Bombieri--Lang, following the counting approach of
+\c{T}urca\c{s} for elliptic curves \cite{Tur}, and gives a second route from a quantitative counting hypothesis.
+The global argument assumes (D) throughout.
+
+In the next lemma the $A_i$ satisfy the hypotheses of
+Theorem~\ref{main}.
+
+\begin{lemma}\label{hom}
+Assume (D). Let $Z=\prod_i A_i^{a_i}$ with $a_i>0$ fixed, and
+let $Y$ be $K$-isogenous to $Z$. There is a $K$-isogeny $Y\to Z$
+of bounded degree.
+\end{lemma}
+\begin{proof}
+Choose integral bases $f_{ij}$ of $\Hom_K(Y,A_i)$ and $h_{ij}$ of
+$\Hom_K(A_i,Y)$, each of rank $a_i$. The products $f_{ij}h_{ik}$
+are integral scalars, forming a square matrix $B_i$ of size $a_i$.
+In $\End_K(Y\times A_i)$ the two off-diagonal blocks together are
+an orthogonal direct summand for ordinary trace, with Gram matrix
+\[
+              \begin{pmatrix}0&2g_i B_i\\2g_i B_i^t&0\end{pmatrix}.
+\]
+Indeed use cyclicity across the two homology spaces. The absolute
+determinant divides the nonzero discriminant of the whole order. Thus
+$0<|\det B_i|$ is uniformly bounded. The map $f:Y\to Z$ with the
+indicated rows composed with the map $h:Z\to Y$ with the indicated
+columns gives the block sum of the $B_i$, as cross terms vanish.
+It has degree $\prod_i|\det B_i|^{2g_i}$. Both maps are isogenies
+and the degree of $f$ is at most this product.
+\end{proof}
+
+The primitive positive generator of $\Hom(A_i,A_i^\vee)$ over the
+algebraic closure is a polarization, by the rank-one condition and
+the description of polarizations by positive forms. It is defined
+as a homomorphism over $K$ since its sign is distinguished. Its
+degree is bounded. Indeed the composition
+of the primitive generators in the two directions is a scalar of
+bounded absolute value by the same off-diagonal trace calculation
+with $Y=A_i^\vee$. Consequently only finitely many integral
+alternating matrices $J_i$ in elementary-divisor bases are needed.
+
+Write $\mathcal G(R)$ for the tuples of invertible integral matrices
+satisfying $h_i^t J_i h_i=\nu J_i$ with one common unit $\nu$, and
+$\mathcal S(R)$ for the kernel of $\nu$. Use $R=\Z_\ell$ or
+$\widehat\Z$. At all sufficiently large primes the forms are
+unimodular. The actual multiplier is cyclotomic.
+
+For $n=\ell^a$, choose a basis of each $A_i[n]$. Concatenate these
+as a point $x\in Z[n]$ for $a_i=2g_i$, and let $H$ be the additive
+span of its Galois orbit. Put $q:Z\to Y=Z/H$. Apply Lemma~\ref{hom}
+to obtain $f:Y\to Z$ of degree at most $b$. Since $fq$ kills $x$,
+each entry of its integral multiplicity matrices is divisible by $n$.
+Thus $fq$ kills $Z[n]$, and
+\[
+                   |Z[n]|\le \deg(fq)\le b |H|.
+\]
+In the chosen bases the subgroup $H$ is precisely the additive span of
+the simultaneous Galois matrices. Hence the index of this span in
+$\prod_i\operatorname{Mat}_{2g_i}(\Z/n)$ is at most $b$, uniformly
+in $n$. The argument applies over any extension of bounded degree
+with a correspondingly changed constant. In particular at large $p$
+every subgroup of the residual image with index bounded in advance
+spans the full matrix product over $\F_p$. This yields absolute
+irreducibility on each factor and excludes intertwiners between
+distinct factors over $\ov\F_p$ even after such a restriction.
+
+\section{Residual images}
+For a single factor let $H$ now denote the image on $A[p]$ and $V_0$
+its space over $\ov\F_p$. Take $p$ sufficiently large in terms of
+the global bounds. In particular the form is perfect.
+
+\textit{Passing to logarithms.} The subgroup $N$ generated by elements
+of order $p$ in $H$ acts irreducibly. Indeed the sum of all simple
+$N$-submodules is nonzero and $H$-stable, so is the whole space.
+The kernel of the permutation action on the at most $\dim V_0$
+isotypic components has bounded index. Thus there is just one component
+and $V_0=U\otimes W$, where $U$ is simple for $N$ and $W$ is trivial
+for $N$. Every element of $H$ acts by a tensor product, by choosing
+an intertwiner on $U$ and using Schur's lemma. The projective action
+on $W$ factors through $H/N$ of order prime to $p$, since for
+$p>\dim V_0$ every nontrivial $p$-element has order $p$. The full
+inverse image of that finite projective group in $\SL(W)$ also has
+order prime to $p$. By the prime-to-characteristic Jordan theorem
+it has an abelian subgroup of bounded index \cite{Jor}. A common
+eigenline gives a proper invariant subspace for a bounded-index
+subgroup of $H$ if $\dim W>1$. This proves the assertion.
+
+Let $\lie$ be the span of $\log u$ for elements of order $p$, using
+the truncated logarithm. It is $H$-stable and acts irreducibly since
+exponentiating recovers the generators of $N$. It lies in $\mathfrak{sp}$
+and is closed under brackets. Indeed $\exp(t\log u)=u^t$ for
+$t\in\F_p$, and $u$ has trivial multiplier. The symplectic equation
+and preservation of $\lie$ by conjugation are polynomial identities
+of bounded degree in $t$. Interpolating and taking their linear
+coefficients proves both assertions.
+
+\textit{Classification in bounded dimension.} In characteristic zero
+an irreducible linear Lie algebra has scalar solvable radical. Inside
+$\mathfrak{sp}$ it is therefore semisimple. In dimension two it is
+$\mathfrak{sl}_2$. In dimension four it is either $\mathfrak{sp}_4$
+or the symmetric-cube Lie algebra. Two simple factors would require
+the tensor of two standard $2$-spaces, which is orthogonal. The simple
+Lie algebras of dimension at most ten are of types $A_1,A_2,C_2$,
+and $A_2$ has no irreducible representation of dimension four.
+The assertion transfers to all sufficiently large characteristics.
+Indeed the Lie subspace, rank and irreducibility conditions and existence
+of a change of basis to the displayed model are first-order field
+conditions on bounded matrices. Failure at arbitrarily large primes
+would give a counterexample over an algebraically closed field of
+characteristic zero by ultraproducts. Here the bounds need not be
+effective.
+
+For a surface, choose any completion above $p$ and adjoin the full
+$3$-torsion. The semistable reduction criterion \cite{SS} gives
+semistability for $p>3$, and the new absolute ramification index is
+at most $d|\GL_4(\F_3)|$. If the second Lie type occurred, the
+restricted representation would still normalize it, contradicting
+Theorem~\ref{localex} for $p>2d|\GL_4(\F_3)|+1$ and $p>5$.
+For the earlier study of the
+symmetric-cube case with an unramified-prime condition see
+\cite[\S3]{Lom}. Here the estimate uses only the bounded ramification
+index after the extension.
+
+\textit{Several factors.} Form the log span for the joint image.
+It projects onto each of the individual Lie algebras since an element
+of order $p$ in one image lifts to a $p$-element in the joint image
+by taking a power congruent to $1$ modulo $p$ and divisible by the
+prime-to-$p$ part of the lift's order. A subdirect Lie algebra of a
+product of simple algebras in characteristic zero is full unless two
+factors are linked by an isomorphism, by induction using the description
+of ideals of a direct sum. The linked standard modules are then
+isomorphic since types $C_1,C_2$ have no diagram automorphisms. Their
+intertwiner space is one-dimensional and every
+nonzero intertwiner is a similitude by uniqueness of the invariant
+alternating form. These conclusions transfer by the same first-order
+argument. The joint group normalizes this line and acts on it by a
+character whose square is one, by the common multiplier. Its kernel
+contradicts the matrix span bound. The joint Lie span is therefore full.
+
+\textit{Recovering the finite group.} Let $m$ be the dimension of
+the symplectic product. Choose $m$ independent logarithms $X_j$ over
+$\F_p$. The map $\prod_{j=1}^m\exp(t_jX_j)$ has rank $m$ at zero.
+Choose $m$ output entries with nonzero Jacobian determinant there.
+Outside its zero set there are $p^m-O(p^{m-1})$ inputs and every
+output has $O(1)$ nonsingular preimages by the affine B\'ezout bound
+for isolated zeros. Hence the intersection with the symplectic
+product has bounded index. The action on cosets is trivial for large
+$p$, as the generators are transvections of order $p$ greater than
+the index. This proves the first assertion of Theorem~\ref{main}.
+\section{Fixed primes and adelic independence}\label{fixed}
+The second assertion of Theorem~\ref{main} requires a uniform
+bound at fixed primes and control of the intersections between
+division fields at different primes.
+For a fixed $\ell$, pass to any sequence of tuples with fixed dimensions
+and polarization matrices, then to a subsequence along which the image
+subgroups stabilize as sets modulo every $\ell^a$. Their limit $\Gamma$
+is the inverse limit of these finite groups. Every open subgroup of
+$\Gamma$ contains the kernel of some reduction. That kernel is the limit
+of the corresponding kernels of the original images. Their indices
+are bounded in terms of $a$ and the dimensions. Applying the span estimate
+after the corresponding base changes and then passing to every finite
+level shows that \emph{each open subgroup of $\Gamma$ spans the full
+product of matrix algebras over $\Q_\ell$}. In particular the identity
+component $G$ of its Zariski closure acts absolutely irreducibly in each
+factor, and no two standard representations become equivalent there.
+Indeed $\Gamma\cap G$ is open, and matrix span is unchanged under scalar
+extension. The group $G$ is reductive, since its unipotent radical must
+fix a vector on each summand and hence acts trivially by normality.
+
+Choose a place above $\ell$ for each tuple. Adjoin full torsion of
+an auxiliary prime at least three different from $\ell$ for all factors.
+This gives semistability over a local field of bounded degree.
+There are only finitely many local extensions of bounded degree.
+Pass to a subsequence and identify algebraic closures so that
+one local field $F$ works throughout. Only finitely many homomorphisms
+$G_F\to\GL_n(\Z/\ell^a)$ are continuous for each $n,a$, by the
+same finiteness. Extract a subsequence with compatible stabilized
+local actions. Their inverse limit lands in $\Gamma$.
+
+For each factor this limiting representation is semistable with
+Hodge--Tate weights in $\{0,1\}$, using weight one for the cyclotomic
+character. Indeed every finite torsion quotient of the lattice
+arises from the original semistable representations with this fixed
+weight interval, so Liu's theorem \cite{Liu} applies. The determinant
+is still $\chi_\ell^{g_i}$, so both multiplicities are $g_i$.
+The Hodge--Tate decomposition over $\C_\ell$ gives a cocharacter of
+the algebraic monodromy group after scalar extension, since the
+grading on the tensor category generated by a Hodge--Tate representation
+is functorial, compatible with tensor products, duals and subquotients.
+Equivalently it preserves every invariant subspace in every tensor
+construction. It lands in the connected component. Hence on a
+four-dimensional factor the symmetric cube is impossible, as a
+cocharacter in the group generated by scalars and this simple
+group has either one weight or four distinct weights. By the
+characteristic-zero classification in the preceding section, the
+derived Lie algebra of $G$ projects onto every symplectic Lie algebra.
+
+A subdirect Lie subalgebra of a product of simple Lie algebras is the
+full product unless two factors are identified by an isomorphism.
+This follows by induction, since ideals in a product of simple algebras
+are sums of factors. Such an isomorphism would identify equal ranks,
+and the standard representations agree up to conjugacy (type $C$ has
+no diagram automorphisms, including $C_2$ with its root lengths).
+The connected center acts by the same scalar on the Lie algebra level
+because multipliers are equal. The representations of $G$ would therefore
+be equivalent, contradicting the span argument. The multiplier in the
+limit has index at most $d$ in $\Z_\ell^\times$, by the cyclotomic degree
+bound at every finite level. Consequently $G$ is the full common-multiplier
+group over $\Q_\ell$.
+
+The analytic Lie algebra of $\Gamma$ is invariant under its Zariski
+closure and hence an ideal. It projects nontrivially to each simple
+factor modulo center, since otherwise the compact projected projective
+image would be finite, contrary to Zariski density. It also surjects to
+the multiplier Lie algebra. Thus $\Gamma$ is open. To obtain \emph{uniform} openness, take a sufficiently deep open normal pro-$\ell$
+congruence subgroup $U\subset\Gamma$ of the ambient group. It is
+topologically finitely generated and its Frattini subgroup contains a
+deeper ambient congruence subgroup. Stabilization modulo that deeper
+level implies $\Gamma_i\cap U$ surjects onto the Frattini quotient,
+hence equals $U$. This contradicts any sequence escaping every fixed
+congruence kernel. The same argument works for a fixed finite set of
+primes by extracting a simultaneous limit. It has open projections, and the
+intersection with a product of open pro-$\ell$ subgroups has finite index
+and open projections. A closed subgroup of a product of pro-groups of
+distinct prime characteristics is the product of its projections, as
+seen on finite quotients. Apply the Frattini argument to that product.
+Thus at each fixed finite set of primes the joint image contains a
+fixed open congruence subgroup, uniformly in the tuple.
+
+\textit{Passing to the full product.}
+Let $\Delta$ be the closed commutator subgroup of the adelic image.
+Its projection at every such large $p$ surjects modulo $p$ onto
+$\prod_i\Sp_{2g_i}(\F_p)$ by perfectness, and equals
+$\prod_i\Sp_{2g_i}(\Z_p)$. Here is a direct lifting argument. Lift a
+transvection supported on one factor as $U+pA$ with $U=1+N$ an integral
+transvection on that factor, $N^2=0$. Then
+\[
+        (U+pA)^p\equiv 1+pN\pmod{p^2},
+\]
+since the correction term divided by $p$ is a sum of polynomials of
+degree at most two in the summation index modulo $p$, and $p\ge5$.
+Transvection directions span the symplectic Lie algebra because squares
+span the symmetric square. Taking successive $p$th powers and multiplying
+therefore fills every consecutive congruence quotient. Closedness gives
+the claim, in agreement with \cite{Lift}.
+
+For different large primes these products have no common nontrivial
+finite simple quotients. They are perfect by the residual perfectness
+and the same lifting argument applied to the closed commutator.
+The reduction kernels are pro-$p$, so the only possible finite simple
+quotients are $\mathrm{PSp}_{2g_i}(\F_p)$. These simple groups in distinct
+large characteristics are nonisomorphic by the classical isomorphism
+theorem for finite simple groups of Lie type (the small exceptional
+isomorphisms do not intervene). Goursat's lemma on finite subproducts
+and compactness give the entire product in projection.
+
+To see that this product also separates from the small primes, let $S$
+be the fixed set of primes below or at the uniform large-prime threshold.
+The projection of $\Delta$ there is uniformly open in $\prod_{p\in S}
+\mathcal S(\Z_p)$ since by the fixed-prime argument it contains the closed commutator
+of a fixed open congruence subgroup of the common-multiplier group.
+That commutator is open in the symplectic product, by the derived Lie
+algebra calculation, or the logarithm and commutator formula at deep
+levels. The small projection has an open normal subgroup contained in
+the product of first congruence kernels, of index bounded by
+$M=\prod_{p\in S,i}|\GL_{2g_i}(\F_p)|$. This subgroup is pronilpotent.
+Every nonabelian simple quotient of the small projection has order at
+most $M$. Enlarge $S$ by the finitely many larger primes with a possible
+simple quotient of order at most $M$. The new small projection is still
+uniformly open by the fixed-prime argument. Its nonabelian simple quotients
+come either from the original small projection or from the added factors. Indeed the kernel of projection onto the added product identifies with a normal
+subgroup of the original small projection by subdirectness. Any nonabelian
+simple quotient arising from that kernel still has order at most $M$ by
+the same first-congruence argument. The remaining large product thus has
+no common simple quotient with the new small projection. Another application
+of Goursat proves the asserted independence. Finally the common multiplier
+has adelic index at most $d$, by cyclotomic theory. This proves
+Theorem~\ref{main}.
+
+\section{Real and quaternionic multiplication}\label{extra}
+For each $i$ let $A_i/K$ be absolutely simple with geometric
+endomorphism algebra $D_i$ either a totally real field $F_i$ (type I)
+or a totally indefinite quaternion division algebra over $F_i$
+(type II). Put $b_i=1,2$ respectively, $f_i=[F_i:\Q]$, and
+\[
+                        h_i=\frac{\dim A_i}{b_i f_i}.
+\]
+Thus over a splitting field the first homology representation is
+a sum over the $f_i$ embeddings of modules $U_{ij}\otimes W_{ij}$,
+with $\dim U_{ij}=2h_i$, $\dim W_{ij}=b_i$, and $D_i$ acting on
+the $W$-spaces by full matrix algebras. The same notation denotes
+the corresponding Tate modules after scalar extension. A polarization
+induces the identity on the totally real center, and on the matrix
+factors of type II the Rosati involution is orthogonal. Indeed at a
+real embedding it is the adjoint for a positive definite symmetric
+form on the standard real module of the split quaternion algebra,
+by positivity. Consequently the different embeddings are mutually
+orthogonal and the form on each summand is alternating on $U_{ij}$
+times symmetric on $W_{ij}$. This follows also by writing the adjoint
+identity for matrix units. The group commuting with all endomorphisms
+and preserving the polarizations up to a common scalar is over a
+splitting field the common-multiplier product on the $U_{ij}$.
+
+\begin{theorem}\label{extraThm}
+Assume (D). Bound the tuple length, absolute dimensions and field
+degree. Suppose the $A_i$ are pairwise geometrically nonisogenous
+as above, with $\dim A_i\le 2$. Let $K'$ be the field defining all
+their geometric endomorphisms. Let $\mathcal G_D$ be the adelic
+group centralizing these endomorphisms and preserving polarizations
+up to a common multiplier on the actual integral Tate lattices.
+Then
+\[
+                 [\mathcal G_D:\rho(G_{K'})]\le B
+\]
+uniformly. At all sufficiently large rational primes $p$, the
+simultaneous residual image contains
+\[
+              \prod_i\prod_{v\mid p\ {\rm in}\ F_i}
+                     \Sp_{2h_i}(\kappa(v)),
+\]
+in its natural action, including multiplicity $b_i$. All primes
+above the cutoff are unramified in the centers. There is no
+unramifiedness assumption on $K$ or $K'$.
+\end{theorem}
+Here the target does not depend on the chosen polarizations. Their
+ratio in the isogeny category belongs to $D_i$, which the target
+centralizes. In particular the theorem gives a uniform adelic bound
+over the original field relative to the preimage of its actual
+action on endomorphisms in the corresponding normalizer with
+similitude condition whenever the polarizations are defined over $K$.
+Indeed the quotient actions then agree and the kernel bound suffices.
+
+\begin{proof}
+\textit{Uniform integral control.} The degree of $K'/K$ is bounded.
+The finite image on the endomorphism lattice has bounded rank and
+injects on reduction modulo three by torsion-freeness of the principal
+congruence kernel. Work over $K'$ and over further extensions of
+bounded degree as necessary. By \cite[Prop.~3.2, Thm.~3.4]{OSZ},
+(D) implies finiteness of the orders up to isomorphism. R\'emond \cite[Thm.~1.1]{Rem} then gives
+polarizations of bounded degree and bounded-degree isogenies in either
+direction between varieties isogenous over the field in question. All auxiliary dimensions are bounded.
+By Jordan--Zassenhaus the integral homology lattices as modules for
+these orders occur in finitely many types. Thus the order actions
+may be fixed in finitely many integral bases.
+
+Write $J$ for a
+polarization matrix and $\dagger$ for the Rosati involution.
+For an order $O$ of the finite list, $\dagger$ maps $O$ into
+$N^{-1}O$ for a fixed integer $N$, by the bounded degrees.
+The positive trace metric $\tr(xy^\dagger)$ on $O$, multiplied by
+$N$, is integral of bounded determinant. Indeed the determinant
+of the involution on the rational algebra is $\pm1$. By finiteness
+of positive integral lattices of bounded rank and determinant it
+has a basis of bounded norms. In such bases the multiplication
+tables and involutions come from finite lists. This follows by
+submultiplicativity of the Rosati norm and inversion of the bounded
+positive Gram matrices, since the involution is isometric. Apply
+Jordan--Zassenhaus with these marked rings. Along a subsequence the order actions and their involutions are both fixed.
+
+At a fixed $\ell$, the matrices $J$ are integral alternating of
+bounded determinant valuation. A subsequence converges to a nondegenerate
+$J_0$ with the same adjoint on the order. Then $J_0^{-1}J$ is
+self-adjoint for $J_0$, tends to one and commutes with the order.
+Its convergent binomial square root for sufficiently close $J$
+works also at $2$ and is an integral change to the fixed form.
+At large $p$ the orders are maximal and split matrix orders over
+unramified centers, since the orders come from a finite list.
+Here $J$ is perfect. The center idempotents give orthogonal local
+summands. On each one the perfect trace pairing of the unramified
+integer ring converts the form to a perfect alternating form over
+that ring. The involution on the matrix ring is adjoint to a
+unimodular symmetric form after scaling. Indeed the associated
+lattice and its dual have identical endomorphism rings so are
+homothetic over the discrete valuation ring. Matrix units now give
+the tensor decomposition above over the integer ring, with the
+multiplicity form unimodular and the other form perfect alternating.
+In particular over the algebraic residue field each $U_{ij}$ may
+be realized by choosing a nonisotropic line in $W_{ij}$. Its
+resulting copy is a nondegenerate summand of the original space.
+This description also identifies the integral multiplier-one
+group at $p$ with the product over $i,v\mid p$ of the standard
+symplectic groups over $\mathcal O_{F_i,v}$.
+
+\textit{A span argument for arbitrary endomorphism rings.}
+Let $X=\prod_i A_i$, $n=2\dim X$, and $Z=X^n$. At level
+$L=\ell^a$ concatenate a full ordered basis of $X[L]$ into
+$x\in Z[L]$. Let $H$ be the additive span of the Galois orbit,
+$q:Z\to Z/H$ the quotient, and $f:Z/H\to Z$ an isogeny back
+of bounded degree. If $u$ is any endomorphism of the finite
+module $X[L]$ commuting with $\End_{K'} X$, then $fq$ kills
+$u^{\oplus n}x$ since the entries of $fq$ belong to that ring.
+The group of all such vectors contains $H$ and its quotient
+by $H$ injects via $q$ into $\ker f$. Thus the Galois matrix
+span has bounded additive index in the full finite-level commutant.
+This argument works over all bounded-degree extensions.
+In particular for large $p$ the span over $\ov\F_p$ is the
+full product $\prod_{ij}\End(U_{ij})$ on the simple blocks,
+by the integral description above. At a fixed $\ell$ the limit
+argument of Section~\ref{fixed} gives this same assertion over
+$\ov\Q_\ell$ for every open subgroup of a limiting image.
+Indeed the finite-level commutants contain the reductions of
+the integral commutant, which spans the rational commutant.
+
+\textit{The varying prime.} Apply the argument of Section 5
+to the finite action on each $U_{ij}$ over $\ov\F_p$. The proof
+of irreducibility for the subgroup generated by elements of order
+$p$ applies verbatim, since it requires the span after bounded-index
+restriction. The Lie possibilities are those in dimensions two
+and four. The only four-dimensional block here occurs for
+$D_i=\Q$ on a surface. Its geometric endomorphism ring is $\Z$,
+so the local exclusion applies to the entire factor as in Section 5.
+All other blocks have dimension two.
+The joint log span after
+scalar extension is full by the same subdirect argument. This
+includes two different embeddings of the same center, since
+the span estimate separates those blocks as well.
+
+Before scalar extension this is an $\F_p$-space spanned by the
+original logarithms, of dimension
+$\sum_i f_i\dim\Sp_{2h_i}$. The polynomial product argument
+of Section 5 uses this many $\F_p$ parameters and applies in
+the original $\F_p$ matrices. The target product of finite groups
+has order at most $p$ to that dimension, and is generated by
+elements of order $p$. Thus residual fullness follows over the
+indicated residue fields simultaneously.
+
+\textit{Fixed primes and the product.} The local limiting action
+at $\ell$ preserves the order and forms with cyclotomic multiplier.
+On every $U_{ij}$ its Hodge--Tate cocharacter has weights in
+$\{0,1\}$. These occur equally often because of the nondegenerate
+alternating form on this block with multiplier of weight one.
+Thus the symmetric cube is excluded, as in Section~\ref{fixed}.
+The full span excludes links between different blocks. After
+extension of scalars the Lie algebra of the connected Zariski
+closure is therefore the full common-multiplier algebra. The
+analytic Lie ideal and Frattini arguments of Section~\ref{fixed}
+give the uniform bound at any fixed finite set of primes.
+
+At the remaining primes lift transvections including all residue
+field coefficients. Their directions span the full symplectic Lie
+algebra over each residue field, and allowing all coefficients
+spans it over $\F_p$ as well. Unramifiedness of the centers makes
+$p$ a uniformizer, so the same successive powering argument applies.
+The large-prime simple quotients are now
+$\operatorname{PSp}_{2h_i}(\kappa(v))$. They are still disjoint
+across distinct sufficiently large rational primes and grow in
+order. The compact product argument of Section~\ref{fixed}
+and the cyclotomic index bound over $K'$ complete the proof.
+\end{proof}
+
+\section{CM factors and the proof of Theorem~\ref{all}}\label{cm}
+Write $X$ for the surface and work over $K_{\rm end}$. Its degree
+over $K$ is uniformly bounded by the argument of Section~\ref{extra}.
+Choose a complete system of orthogonal primitive idempotents of the
+rational endomorphism algebra over this field. Clearing denominators
+gives maps with absolutely simple images. Addition from the product
+of those images is an isogeny. All geometric homomorphisms between
+the images are defined over $K_{\rm end}$, by composing them with
+the rational projections and inclusions. By \cite[Thm.~1.1]{Rem}
+there is such an isogeny of bounded degree over this field.
+For repeated isogeny classes take powers of a single representative. Repetition leaves the rational Mumford--Tate
+group unchanged, acting diagonally in these coordinates.
+
+By the classification of geometric endomorphism algebras in
+dimension two \cite{Surf}, the non-CM simple factors are exactly
+of the types treated in Section~\ref{extra}. Denote by $Y$ the
+product of the distinct CM factors, one per isogeny class.
+Omit the corresponding group for an empty product.
+
+\textit{A finite list for CM.} For absolutely simple CM constituents
+of bounded dimension and field degree, (D) gives a finite list of
+endomorphism orders. The integral homology modules have finitely
+many types by Jordan--Zassenhaus. For each, there are finitely many
+choices of complex structure commuting with the field, since homology
+has rank one over it and each conjugate pair of embeddings supplies
+a choice of sign. The complex tori thus have finitely many isomorphism
+types. Isomorphisms between the resulting abelian varieties descend
+to $\ov\Q$ by invariance of homomorphisms under algebraically closed
+extension. Fix models over number fields. After taking a compositum
+with their fields and defining all homomorphisms on the combined
+product, the CM part is isomorphic over a bounded-degree extension
+to one of finitely many fixed products. This also controls
+twists even when the geometric automorphism group is infinite.
+
+\textit{The CM torus.} The possibilities for $Y$ are a CM elliptic
+curve, two nonisogenous CM elliptic curves or a simple quartic CM
+surface. For a single CM elliptic class its Hodge circle fills
+the one-dimensional norm-one torus. For two distinct classes the
+imaginary quadratic fields, hence the sign characters on the two
+norm-one tori, are distinct. The Hodge circle has nonzero
+projection to each, so its conjugates span their direct sum.
+Repeated isogeny classes simply supply multiplicities.
+
+For the quartic field the norm-one torus over its real subfield,
+viewed over $\Q$, has a two-dimensional cocharacter space. The
+Hodge circle has sign vector $(\pm1,\pm1)$ in the two embedding
+pairs. Its Galois translates span both dimensions. Otherwise the
+connected Hodge group would be a one-dimensional torus, with two
+characters each repeated twice on the four-space over $\C$.
+Its linear commutant would have dimension eight, whereas the
+Hodge endomorphism algebra is the quartic field of dimension four.
+Here the scalar weight torus does not change the commutant.
+Thus the Hodge group is the full norm-one torus in these cases.
+Adding the scalar torus shows that $M_Y$ is the full torus
+commuting with the CM fields subject to the common multiplier.
+For one or two independent conjugate
+embedding pairs, the integral cocharacter lattice has coordinates
+$(m,x_1,\ldots,x_t)$ with paired exponents $x_i,m-x_i$ and
+$t=1$ or $2$. The translates of the Hodge cocharacter include every
+$(1,\epsilon_1,\ldots,\epsilon_t)$ with $\epsilon_i\in\{0,1\}$
+up to simultaneous negation according to convention. Indeed
+complex conjugation complements the bits, and in the two-pair case
+the sign vectors span two dimensions, so both complementary pairs
+occur. These generate the full integral lattice, by taking differences
+and the vector $(1,0,\ldots,0)$. Hence $Y$ is Hodge-maximal in the
+sense of \cite[Def.~2.3]{Cad}. By the classical CM theorem and
+\cite[Thm.~A(ii)]{Cad}, the adelic image for each fixed model is
+open in the integral torus after a fixed finite extension defining
+all its endomorphisms. The index is uniformly bounded for this finite list
+after the bounded extensions above. Returning to $K_{\rm end}$ can
+only enlarge the image, which already lies in $M_Y$ since it
+centralizes the CM fields and respects the common multiplier.
+
+\begin{proof}[Proof of Theorem~\ref{all}]
+On the non-CM product the rational Mumford--Tate group is the
+common-multiplier group of Theorem~\ref{extraThm}. Indeed the
+connected algebraic monodromy group is full there by that theorem
+and lies in the Mumford--Tate group by absolute Hodge cycles
+\cite{Del}. Endomorphisms and polarizations give the reverse
+inclusion. The integral assertion for a purely non-CM product now
+follows from Theorem~\ref{extraThm}, and for a CM product it was
+proved above.
+
+In the mixed case the joint group projects onto the two individual
+Mumford--Tate groups by its definition, and the multipliers agree.
+The derived group contains the full symplectic group on the non-CM
+side acting trivially on the torus, since the torus is commutative.
+It follows that the joint group is the fiber product over the
+multiplier. The action over $K_{\rm end}$ already lies in this group.
+
+On the product lattice the kernel of projection of the integral
+target to $M_Y(\widehat\Z)$ is the integral symplectic group on the
+non-CM side. The closed commutator of the Galois image lies in this
+kernel, with uniformly bounded index by Sections~\ref{fixed}
+and~\ref{extra} applied to the non-CM projection. The image of
+Galois in the torus has uniformly bounded index even in the whole
+integral torus. Multiplying these two bounds gives the required
+index, with no surjectivity assumption on integral points of the
+fiber product.
+
+Finally, changing the lattice by an isogeny of bounded degree costs
+a bounded factor. Identify rational homologies through the isogeny
+and arrange $N L\subseteq L'\subseteq L$ for bounded $N$.
+The stabilizer of each lattice in the rational adelic group has
+bounded orbit on the other by counting subgroups of $L/NL$ or
+$N^{-1}L'/L'$. Their intersection has bounded index in both and
+contains the Galois image. This gives the bound on the original
+integral lattice.
+\end{proof}
+
+\section*{A second certificate for the centralizer step}
+For an independent way to control the degeneration in Section 3,
+put $T=5C_P$. The following polynomial identity is valid for all matrices:
+\[
+         T^3z-20T^2z+108Tz-144z=-36\tr(z)I .
+\]
+It persists through both specializations. If $z$ is traceless and
+centralizes the image, then $Tz=0$ and $144z=0$. This suffices in
+every characteristic in Theorem~\ref{localex}.
+
+Here are details permitting a check without representation theory.
+Index entries from zero. Write $(d_0,d_1,d_2,d_3)=(3,7,7,3)$.
+Expanding the displayed double commutator of Section 3 gives
+\begin{align*}
+ (Tz)_{ij}={}&\big((i-j)^2+(d_i+d_j)/2\big)z_{ij}\\
+              &-(i+1)(3-j)z_{i+1,j+1}-(4-i)j z_{i-1,j-1},
+\end{align*}
+with out-of-range entries zero. Thus $T$ preserves each diagonal.
+On the main diagonal, first upper diagonal and second upper diagonal
+its blocks in order of increasing row are
+\[
+ \begin{pmatrix}3&-3&0&0\\-3&7&-4&0\\0&-4&7&-3\\0&0&-3&3\end{pmatrix},
+ \quad \begin{pmatrix}6&-2&0\\-6&8&-2\\0&-6&6\end{pmatrix},
+ \quad \begin{pmatrix}9&-1\\-9&9\end{pmatrix}.
+\]
+The lower blocks are the transposes of their upper counterparts.
+Both one-entry corners have multiplier $12$. Substitution proves
+the identity in each block. This also explains why the larger
+determinant need never be evaluated to control the special fiber.
+
+\section*{Verification}
+The file \texttt{Specialization.lean} proves the integer valuation
+inequalities, the centralizer calculation, the forced involution and
+the quartic contradiction in an abstract associative algebra with
+explicit hypotheses. The file \texttt{Contraction.lean} checks the
+cubic identity block by block over a field, and derives the traceless
+centralizer assertion from the cubic identity for the contraction.
+The correspondence of the blocks with matrix entries is the calculation
+above. The independent script \texttt{casimir.py}
+computes the determinant in sixteen matrix units using exact rational
+arithmetic. It also checks the bilinear identities on basis vectors
+and the quartic by polynomial interpolation, and matches the seven diagonal blocks to the contraction. These checks do not formalize
+the comparison theorem, the geometric specialization, the arithmetic
+input or the full global theorem.
+
+\medskip
+{\small\textbf{Provenance.} This research manuscript and its supporting
+code were developed with OpenAI Codex. Independent review is pending.}
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{Col} \emph{From Bombieri--Lang to Coleman's conjecture},
+companion manuscript, 13 December 2026, Sections 1--5.
+\bibitem{Ray} T. Foster, J. Rabinoff, F. Shokrieh and A. Soto,
+\href{https://arxiv.org/abs/1705.08212}{Non-Archimedean and tropical theta functions}, Section 3.
+\bibitem{Gun} C. Gunton,
+\href{https://arxiv.org/abs/1812.07936}{Semistable abelian varieties and maximal torsion 1-crystalline submodules}, Section 2.
+\bibitem{Hat} S. Hattori,
+\href{https://arxiv.org/abs/1007.3094}{Ramification correspondence of finite flat group schemes over equal and mixed characteristic local fields}, Sections 2 and 4, especially Theorem 4.1.
+\bibitem{Lift} A. Landesman, A. Swaminathan, J. Tao and Y. Xu,
+\href{https://arxiv.org/abs/1607.04698}{Lifting subgroups of symplectic groups over $\Z/\ell\Z$}.
+\bibitem{Jor} M. J. Larsen and R. Pink,
+\href{https://people.math.ethz.ch/~pink/ftp/LP5.pdf}{Finite subgroups of algebraic groups}, Section 12.
+\bibitem{Liu} T. Liu,
+\href{https://www.numdam.org/item/10.1016/j.ansens.2007.05.002.pdf}{Torsion $p$-adic Galois representations and a conjecture of Fontaine},
+with the \href{https://www.math.purdue.edu/~tongliu/pub/latticesnew2.pdf}{errata in A note on lattices in semi-stable representations}.
+\bibitem{OSZ} M. Orr, A. Skorobogatov and Y. Zarhin,
+\href{https://arxiv.org/abs/1809.01440}{On uniformity conjectures for abelian varieties and K3 surfaces}.
+\bibitem{Rem} G. R\'emond,
+\href{https://www-fourier.univ-grenoble-alpes.fr/~remond/8573.pdf}{Conjectures uniformes sur les vari\'et\'es ab\'eliennes}, Theorem 1.1.
+\bibitem{SS} A. Silverberg and Y. Zarhin,
+\href{https://www.numdam.org/article/AIF_1995__45_2_403_0.pdf}{Semistable reduction and torsion subgroups of abelian varieties}, introduction, recalling Raynaud's criterion.
+\bibitem{Tur} G. C. \c{T}urca\c{s},
+\href{https://arxiv.org/abs/2612.13015}{On Serre's uniformity question and the Bombieri--Lang conjecture}.
+\bibitem{Surf} J. Voight, \href{https://link.springer.com/chapter/10.1007/978-3-030-56694-4_43}{Quaternion algebras, Chapter 43, QM abelian surfaces}.
+\bibitem{Cad} A. Cadoret and B. Moonen,
+\href{https://arxiv.org/abs/1508.06426}{Integral and adelic aspects of the Mumford--Tate conjecture}, Theorem A and Section 2.
+\bibitem{Del} P. Deligne,
+\href{https://www.jmilne.org/math/Documents/Deligne82.pdf}{Hodge cycles on abelian varieties}.
+\bibitem{Lom} D. Lombardo,
+\href{https://arxiv.org/abs/1411.1703}{Explicit surjectivity of Galois representations attached to abelian surfaces and $\GL_2$-varieties}, Section 3.
+\end{thebibliography}
+\end{document}

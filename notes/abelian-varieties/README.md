@@ -1,0 +1,56 @@
+# Abelian varieties and 1-periods
+
+13 December 2026 · Research manuscripts for review
+
+A bound on endomorphism discriminants connects the torsion and adelic results. The period algorithm uses two separate hypotheses on 1-motives and periods.
+
+| Question | Result | Where to read it |
+|---|---|---|
+| Which endomorphism rings occur in bounded dimension and degree? | Finitely many integral rings, both over the ground field and over its algebraic closure. | [I, Theorem 1](coleman/coleman.pdf#page=1) |
+| When does an isomorphism on torsion force an isogeny? | All exceptional levels for nonisogenous pairs divide a single integer. | [I, Corollary 3](coleman/coleman.pdf#page=1) |
+| Can algebraic independence of 1-periods be decided? | An algorithm computes the entire ideal of polynomial relations over the algebraic numbers. | [II, Theorem 1](periods/periods.pdf#page=1) |
+| How far can the integral Tate map fail at a finite level? | One integer annihilates the cokernel at every level, including prime powers and composite levels. | [I, Theorem 2](coleman/coleman.pdf#page=1) |
+| Is the adelic index bounded for all abelian surfaces? | A uniform bound in the integral Mumford–Tate group over the field defining all geometric endomorphisms. | [III, Theorem 1](surfaces/surfaces.pdf#page=1) |
+
+## I. From Bombieri–Lang to Coleman’s conjecture
+
+[Paper](coleman/coleman.pdf) · [LaTeX](coleman/coleman.tex) · [Lean statements](verification/frey_mazur/formal/Siegel.lean#L100-L130)
+
+Assume **weak Bombieri–Lang over number fields**. Fix bounds $g$ on the dimension and $d$ on the absolute degree of the ground field $K$. The bounds below work simultaneously for all such $K$ and all abelian varieties in these dimensions. No polarization or simplicity restriction is imposed.
+
+The key step is to find a new short endomorphism. A point bound forces two marked polarized quotients of $A^4$ to coincide. If all the blocks of the resulting map belonged to the old span, the map would preserve a common lattice. The marking would then force it to be the identity. [Sections 2–4](coleman/coleman.pdf#page=3) give the lattice argument.
+
+For $A,B$ over the same $K$, one positive integer $D=D(g,d)$ works for every $n\ge 1$. Every equivariant map $f:A[n]\to B[n]$ lifts after multiplication by $D$. Two different tests on the level are useful.
+
+* If $\gcd(n,D)=1$, the restriction map from $\operatorname{Hom}_K(A,B)/n$ is an isomorphism.
+* If $n\nmid D$ and $f$ is an isomorphism, **every** lift of $Df$ is a $K$-isogeny. This is the qualitative form of generalized Frey–Mazur. The conjectural numerical cutoff 17 for elliptic curves over $\mathbb Q$ remains open here.
+
+[Section 5](coleman/coleman.pdf#page=6) constructs the uniform retraction. [Section 6](coleman/coleman.pdf#page=7) applies it to the graph of $f$.
+
+## II. Algebraic independence of 1-periods
+
+[Paper](periods/periods.pdf) · [LaTeX](periods/periods.tex) · [Example](verification/decision/example.py)
+
+The input consists of exact algebraic and topological data for marked open curves and abelian varieties, as specified in §1. Formal period identities bound the dimension of the comparison torsor from above. Consecutive finite Galois images give lower bounds. When an irreducible candidate meets the lower bound, elimination produces a Gröbner basis for the requested relations. The example with $2\pi i,\log 2,\log 3$ illustrates why a single early congruence layer can underestimate dimension.
+
+The proof assumes the **dyadic Mumford–Tate equality for the indicated 1-motives** and the **period orbit lower bound**. It proves termination under those hypotheses. The accompanying program implements the worked example. No practical runtime bound is claimed for the general algorithm.
+
+## III. Adelic uniformity for abelian surfaces
+
+[Paper](surfaces/surfaces.pdf) · [LaTeX](surfaces/surfaces.tex) · [Local calculation](verification/kisin/casimir.py)
+
+The global hypothesis **(D)** bounds ordinary homology trace discriminants in every bounded dimension and field degree. Paper I derives (D) from weak Bombieri–Lang. The local symmetric-cube exclusion in Theorem 2 is independent of (D).
+
+For a surface $A/K$, put $K_{\rm end}$ equal to the field of definition of all geometric endomorphisms. On the actual integral homology lattice the claim is
+
+$$
+[M_A(\widehat{\mathbb Z}):\rho_A(G_{K_{\rm end}})]\le B(d),\qquad [K:\mathbb Q]\le d.
+$$
+
+Here $M_A$ is the Mumford–Tate group. The target varies with $A$. The statement includes CM surfaces, products and arbitrary polarization types. For geometric endomorphism ring $\mathbb Z$, the field is already $K$ and the large-prime image contains the symplectic group.
+
+## Evidence and dependencies
+
+[External theorems and proof checks](CHECKS.md) · [Lean scope and replay instructions](verification/README.md) · [Geometric inputs to the Lean proof](verification/GEOMETRY.md)
+
+The manuscripts and code were developed with OpenAI Codex. The results are conditional on the stated inputs and await independent mathematical review. The formal proofs cover implications and selected calculations. None of the three papers has an end-to-end Lean verification.

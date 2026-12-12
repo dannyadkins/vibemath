@@ -1,0 +1,115 @@
+"""Verify the distribution and its recorded evidence, offline, with the standard library."""
+from hashlib import sha256
+from pathlib import Path
+import argparse
+import os
+import re
+
+if not __debug__:
+    raise SystemExit("Assertions must be enabled")
+root = Path(__file__).resolve().parents[1]
+os.chdir(root)
+here = Path("verification")
+logs = here/"records"
+formal = here/"frey_mazur"
+manifest = Path("SHA256SUMS")
+names = ("coleman","periods","surfaces")
+ignored = {".git",".lake","__pycache__",".DS_Store",".venv"}
+
+def files():
+    out={}
+    for base,dirs,fs in os.walk("."):
+        dirs[:] = [d for d in dirs if d not in ignored]
+        for name in fs:
+            p=Path(base)/name
+            if name in ignored or p==manifest:continue
+            assert not p.is_symlink(),p
+            out[p.as_posix()]=sha256(p.read_bytes()).hexdigest()
+    return out
+
+def check_manifest():
+    rows=manifest.read_text().splitlines()
+    expected={f:h for h,f in [r.split("  ",1) for r in rows]}
+    assert len(expected)==len(rows)
+    actual=files()
+    diff=[p for p in set(actual)|set(expected) if actual.get(p)!=expected.get(p)]
+    if diff: raise ValueError("Changed inventory: "+repr(sorted(diff)))
+    print(len(expected),"files match SHA-256.")
+
+def reports(s):
+    assert not re.search(r"warning:|error:|sorryAx|failed to|panicked|uncaught exception",s,re.I)
+    assert "version 4.36.0," in s
+    pairs=re.findall(r"^'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)$",s,re.M)
+    for name,deps in pairs:
+        assert not set(deps.split(", "))-{"","propext","Quot.sound","Classical.choice"},name
+    return pairs
+
+def proof_checks():
+    main=sorted(formal.rglob("*.lean"))
+    extras=sorted((here/"decision").glob("*.lean"))+sorted((here/"kisin").glob("*.lean"))
+    assert len(main)==100 and len(extras)==3
+    for p in main+extras:
+        assert not re.search(r"\b(sorry|admit|axiom|unsafe|native_decide|run_tac|implemented_by)\b",p.read_text()),p
+    combined=(logs/"coleman.txt").read_text()
+    a=reports(combined)
+    assert len(a)==631==sum(len(re.findall(r"^#print axioms ",p.read_text(),re.M)) for p in main)
+    assert "Combined 100 sources" in combined
+    assert combined.endswith("replaying ColemanVerification\nKernel replay passed for ColemanVerification\n")
+    for key in ["Coleman.Siegel.coleman","Coleman.Siegel.tate"]:
+        assert key in dict(a)
+    sides=(logs/"companions.txt").read_text()
+    b=reports(sides)
+    assert len(b)==18==sum(len(re.findall(r"^#print axioms ",p.read_text(),re.M)) for p in extras)
+    def modules(body,paths):
+        for p in paths:
+            key=".".join(p.relative_to(here).with_suffix("").parts)
+            assert "replaying "+key+"\nKernel replay passed for "+key+"\n" in body,p
+    modules(sides,extras)
+    modular=logs/"modular.txt"
+    if modular.exists():
+        s=modular.read_text()
+        modules(s,main)
+        assert sorted(a)==sorted(reports(s))
+        print("The separate 100-module replay agrees with the combined proof.")
+    print("Recorded Lean checks cover 100 Coleman sources and three companion modules.")
+    print(len(a)+len(b),"dependency reports use only the standard axiom allowlist.")
+
+def documents():
+    text=(logs/"papers.txt").read_text()
+    for n,k in zip(names,(9,8,13)):
+        t=Path(n)/(n+".tex")
+        assert t.with_suffix(".pdf").read_bytes().startswith(b"%PDF-")
+        src=t.read_text()
+        assert set(re.findall(r"\\(?:eq)?ref\{([^}]+)\}",src))<=set(re.findall(r"\\label\{([^}]+)\}",src))
+        assert f"{n} {k} pages, extracted layout text matches" in text
+    assert (logs/"tests.txt").read_text().endswith("All five calculations passed.\n")
+    count=0
+    for file in [Path("README.md"),Path("CHECKS.md"),here/"README.md",here/"GEOMETRY.md"]:
+        for target in re.findall(r"\]\(([^()\n]+)\)",file.read_text()):
+            if target.startswith(("https:","http:","#")):continue
+            path,_,anchor=target.partition("#")
+            fp=file.parent/path
+            assert fp.exists(),(file,target)
+            if anchor.startswith("L"):
+                assert max(map(int,re.findall(r"\d+",anchor)))<=len(fp.read_text().splitlines()),target
+            count+=1
+    print(count,"local links resolve. Three paper records and five finite calculations present.")
+
+def original(p):
+    data=p.read_bytes()
+    assert sha256(data).hexdigest()=="67d4daeeba9253703487c9841615dcdecb04a47f4baf911fb9728593e371ede4"
+    before=data.decode()
+    after=(formal/"PointInput.lean").read_text()
+    start="set_option autoImplicit false"
+    skip="theorem statement : Statement := sorry\n"
+    assert before.count(skip)==1 and before[before.index(start):].replace(skip,"")==after[after.index(start):]
+    print("Original counting definitions match after removing the unproved final assertion.")
+
+if __name__=="__main__":
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--original",type=Path,help="absolute path to the statement file")
+    args=ap.parse_args()
+    check_manifest()
+    proof_checks()
+    documents()
+    if args.original: original(args.original)

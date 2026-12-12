@@ -1,0 +1,522 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.95in,top=0.88in,bottom=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\M}{\mathrm M}
+\newcommand{\Ag}{\mathcal A}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+\begin{document}
+\hypersetup{pdftitle={From Bombieri-Lang to Coleman's conjecture},pdfdisplaydoctitle=true,bookmarksopen=true}
+\begin{center}
+{\LARGE\bfseries From Bombieri--Lang to Coleman's conjecture}\\[6pt]
+{\large Uniform integral Tate maps and generalized Frey--Mazur}\\[6pt]
+{\small 13 December 2026}
+\end{center}
+\textbf{Abstract.}
+Weak Bombieri--Lang over number fields implies finiteness of
+integral endomorphism rings up to isomorphism in bounded dimension
+and field degree. A single positive integer then annihilates the cokernels
+of the Tate maps at all finite levels.
+In particular, the torsion levels at which two nonisogenous
+varieties can have isomorphic Galois modules divide this integer.
+
+The key step is to produce a new endomorphism of bounded norm whenever
+the short endomorphisms span a proper subalgebra. A uniform point bound
+forces two marked principally polarized quotients of a fourth power
+to coincide. Integral operators constructed from
+the trace pairing detect a lattice common to all the quotients.
+
+\begin{theorem}[Endomorphism rings]\label{main}
+Fix integers $g,d\ge1$. Assume weak Bombieri--Lang. Among abelian varieties $A/K$ of dimension
+at most $g$ over number fields of degree at most $d$, the rings $\End_K A$ belong to
+finitely many isomorphism classes. The same holds for $\End_{\overline K} A$.
+For a principal polarization defined over $K$, the algebra
+$\End_K A\otimes\Q$ is spanned over $\Q$ by integral $K$-endomorphisms of
+uniformly bounded Rosati norm.
+\end{theorem}
+
+\begin{theorem}[Uniform finite-level Tate map]\label{tate}
+Under the same hypothesis there is a positive integer $D=D(g,d)$ such that for every
+pair $A,B$ as above over the same $K$ and every $n\ge1$, the cokernel of
+\[
+ \Hom_K(A,B)/n\Hom_K(A,B)\longrightarrow \Hom_{G_K}(A[n],B[n])
+\]
+is annihilated by $D$. In particular, the map is an isomorphism for $(n,D)=1$.
+\end{theorem}
+
+\begin{corollary}[Generalized Frey--Mazur]\label{fm}
+With $A,B,K,n,D$ as in Theorem~\ref{tate}, suppose $n\nmid D$.
+For any $G_K$-equivariant isomorphism $f:A[n]\to B[n]$,
+every lift of $Df$ is a $K$-isogeny. No restriction on endomorphism type, simplicity, or polarization
+is needed.
+\end{corollary}
+
+For elliptic curves this proves the existence-of-a-cutoff form of Frey--Mazur,
+uniformly in the base degree and including composite levels. The predicted cutoff
+$17$ over $\Q$ remains a separate question. See Section~\ref{consequences} for further consequences.
+
+The proof adapts the counting argument on a fixed moduli space due to \c{T}urca\c{s}~\cite{T}.
+The extra issue in the present setting is that the source may have a large
+endomorphism algebra. A collision need not preserve the axes of a product.
+Sections~\ref{corner}--\ref{separation} instead recover a lattice intrinsic to all the
+candidate quotients within a common rational homology space.
+
+Orr--Skorobogatov--Zarhin~\cite[Thm.~4.1(c)]{OSZ} deduced the endomorphism
+comparison at sufficiently large primes from Coleman-type bounds.
+Applying that result to a product gives the corresponding statement for
+homomorphisms. The proof of Theorem~\ref{tate} gives a single multiplier
+at all levels by an integral trace calculation.
+
+\newpage
+\section{The uniform input and the short algebra}\label{input}
+Write $G_K=\Gal(\overline K/K)$. Let $U(h,m,D)$ bound the number of points of the fine Siegel moduli variety
+$\Ag_h(m)$ over any \emph{one} field $L\supseteq\Q(\zeta_m)$ of degree at most $D$
+over $\Q$, for $m>12h$. Fix the primitive root in the definition of symplectic
+level~\cite[\S10.3.1]{F}. Such a bound follows from weak Bombieri--Lang, which asserts non-density of
+rational points on positive-dimensional smooth projective varieties of general type
+over number fields. Indeed every positive-dimensional geometric subvariety is of
+general type by Brunebarbe~\cite[Thm.~1.6, preprint]{B}. Apply Abramovich--Voloch
+\cite[Thm.~1.7]{AV} to this fixed geometrically Mordellic variety, using Abramovich's
+fibered-power theorem~\cite{A}. See \cite[Lem.~2.2]{T} for the single-variety
+argument. More explicitly, set $k_0=\Q(\zeta_m)$ and take the family over
+$\operatorname{Spec} k_0$. By the observation in \cite[proof of Thm.~B]{Br},
+weak Lang over $k_0$ suffices here. One takes the maximum over the finitely
+many possible degrees $[L:k_0]\le D$. Alternatively Appendix A derives this
+one input directly from the quantitative statement~\cite{Al}.
+
+The zero variety has the zero endomorphism ring and requires no iteration.
+For standard facts on polarizations and Rosati adjoints see \cite{Milne}.
+Let $(A,\lambda)/K$ be principally polarized, $\dim A=g\ge1$ and
+$[K:\Q]\le d$. Fix a complex
+embedding and write $T=H_1(A(\C),\Z)$, $E=\End_K A$, $R=4g^2$. The action on $T$
+is faithful and $E$ has rank at most $R$. Set $E_\Q=E\otimes_\Z\Q$. Write $\dagger$ for the Rosati involution
+and use the norm
+\[
+ \|x\|^2=\Tr_T(xx^\dagger).
+\]
+Here $\Tr_T$ is the ordinary trace on rational homology. This is the squared
+Hilbert--Schmidt norm for the positive real metric of the polarization because
+endomorphisms commute with the complex structure. The squared norm is integral on $E$, invariant
+under $\dagger$, and $\|xy\|\le\|x\|\|y\|$. Principality makes $E$ stable under
+$\dagger$. For $b\ge 2g$ define
+\[
+ S_b=\operatorname{span}_{\Q}\{x\in E:\|x\|\le b\}\subset E_{\Q}.
+\]
+This space contains $1$ and is $\dagger$-stable. If it is not a subalgebra, then
+$\dim S_{b^2}>\dim S_b$, since otherwise every product of two short
+spanning elements would belong to $S_b$.
+
+Suppose $S=S_b$ is a subalgebra. Put $\oo=S\cap E$, a saturated order, and
+$r=\dim S$. Choose a $\Z$-basis $a_1,\ldots,a_r$ of $\oo$. Put
+\[
+ G_{ij}=\Tr_T(a_i a_j),\qquad \delta=\det G .
+\]
+The trace pairing on $S$ is nondegenerate since a nonzero $x\in S$ pairs
+positively with $x^\dagger\in S$. In particular
+\begin{equation}\label{disc}
+  1\le |\delta| \le r!\, b^{2r}\le R!\,b^{2R}.
+\end{equation}
+Indeed $r$ independent short elements span a sublattice of finite index.
+Each trace entry on that list has absolute value at most $b^2$, by
+Cauchy--Schwarz for the Rosati metric. Expand the determinant and divide
+by the square of the index. The integral basis itself need not be short.
+
+Choose once for this $g,d$ a prime $m>48g$, and put
+\[
+ U=U(4g,m,d\,|\GL_{2g}(\Z/m)|).
+\]
+Given $b$, take a prime $p\equiv1\pmod4$ exceeding $m,U+1,R!\,b^{2R}$.
+These choices are independent of $A$. Sections 2--4 show that if $S\ne E_{\Q}$, there
+is an element outside $S$ of norm at most $\sqrt{8g}\,p$.
+
+\newpage
+\section{An integral test from the trace pairing}\label{corner}
+Write $k=\F_p$ and identify $V=T/pT$ with $A[p](\overline K)$ by sending
+$z\bmod p$ to $z/p\bmod T$ in the complex torus. Fix an embedding of
+$\overline K$ in $\C$. The Galois action on $V$ is transported through this
+identification. No Galois action on integral Betti homology is required.
+
+Reduction embeds $E/pE$ into $\End_k V$, since a morphism killing $A[p]$
+factors over $K$ through $[p]$. Saturation embeds $O=\oo/p\oo$ into $E/pE$.
+Assume $S$ is proper. Since $\dim_k E/pE>r$, there is a nonzero
+$f\in E/pE$ satisfying the $r$ homogeneous equations
+\begin{equation}\label{perp}
+ \tr_V(fa)=0 \quad(a\in O).
+\end{equation}
+Here $\tr_V$ is ordinary matrix trace, the reduction of $\Tr_T$.
+Since $p\nmid\delta$, such an $f$ is outside $O$. Write $b_0$ for the alternating Weil form on $V$, using a primitive
+$p$th root to identify its values with $k$ additively. By functoriality
+of the Weil pairing the adjoint $f^\dagger$ for $b_0$ is the reduction
+of the Rosati adjoint. It
+satisfies~\eqref{perp} as well. Indeed $O$ is stable under adjunction and
+$\tr_V(f^\dagger a)=\tr_V(a^\dagger f)=\tr_V(f a^\dagger)$.
+The rank of $f$ is unrestricted.
+
+For $\phi\in T^*=\Hom_{\Z}(T,\Z)$ define $P_\phi:T\to\oo$ using the
+coefficients in the basis $a_i$ given by the column
+$\operatorname{adj}(G)(\phi(a_j x))_j$ at $x$. Thus
+\begin{equation}\label{pair}
+ \Tr_T(aP_\phi(x))=\delta\,\phi(ax)\qquad(a\in\oo).
+\end{equation}
+For $s\in\oo$, pairing $P_\phi(sx)$ and $sP_\phi(x)$ with any $a\in\oo$
+gives the same number $\delta\phi(asx)$. Nondegeneracy gives
+$P_\phi(sx)=sP_\phi(x)$. Consequently the integral operators
+\[
+ c_{\phi,v}:T\to T,\qquad x\longmapsto P_\phi(x)v \qquad (v\in T)
+\]
+commute with $\oo$ and hence with $S$ after rational extension. Let
+$\mathcal C$ consist of the identity and all these operators. They need
+neither preserve the complex structure nor come from endomorphisms of $A$.
+
+\begin{lemma}[Trace test]\label{graph}
+For any $t\in k^\times$ the set of $(x,y)\in V^2$ satisfying
+$cy=tf(cx)$ for every $c\in\mathcal C$ is independent of $t$.
+This holds also for $f^\dagger$.
+\end{lemma}
+\begin{proof}
+Reduce all the integral data modulo $p$. For fixed $\phi$, varying $v$
+over a full set of lifts gives $P_\phi(y)=tfP_\phi(x)$ in $\End_k V$.
+Taking the trace, \eqref{pair} with $a=1$ and \eqref{perp} give
+$\delta\phi(y)=0$. The reduced coordinate functionals separate points and
+$p\nmid\delta$, so $y=0$. The remaining conditions are just $f(cx)=0$
+for every test $c$, since $t$ is a unit. The adjoint has the same trace property.
+\end{proof}
+
+\newpage
+\section{Marked quotients and their common lattice}\label{separation}
+Let $X=A^4$ with product principal polarization $\lambda_X$. On $X[p]=V^4$
+the form is $b_0$ tensored with the ordinary dot product on $k^4$. As
+$p\equiv1\pmod4$, choose $i^2=-1$ in $k$. In each of two coordinate planes
+the vectors $(1,i)$ and $(1,-i)/2$ form a hyperbolic pair. Order the two
+first members before the two second members. In these coordinates the
+pairing is
+\[
+ b_0(z_1,w_3)+b_0(z_2,w_4)+b_0(z_3,w_1)+b_0(z_4,w_2).
+\]
+These changes of coordinates commute with $G_K$ and with the
+diagonal tests from $\mathcal C$. For $t\in k^\times$ set
+\[
+ H_t=\{(x,t f x,-t f^\dagger y,y):x,y\in V\}.
+\]
+These $p-1$ subspaces are distinct since $f\ne0$. They are Galois stable,
+as all the endomorphisms used belong to $E/pE$. For parameters $(x,y)$ and $(x',y')$ the value of the pairing is
+\[
+ t\big(-b_0(x,f^\dagger y')+b_0(fx,y')
+       -b_0(f^\dagger y,x')+b_0(y,fx')\big)=0 .
+\]
+Thus $H_t$ is isotropic. Its dimension $4g$ is half of $\dim X[p]$.
+In characteristic zero the stable subgroup descends as a finite subgroup
+scheme, so $q_t:X\to Y_t=X/H_t$ exists over $K$.
+The maximal isotropic quotient has a unique polarization $\lambda_t$ with
+$q_t^*\lambda_t=p\lambda_X$~\cite[Prop.~1.1.18]{K}. Uniqueness descends
+this homomorphism over $K$. It is principal since $(\deg q_t)^2=p^{8g}$.
+
+Write $T_X=T^4$ in the original coordinates. Via the rational inverse of $q_t$
+the homology lattice of $Y_t$ becomes
+\[
+ \Lambda_t=\{z/p:z\in T_X,\ z\bmod p\in H_t\}.
+\]
+This follows directly from the complex torus quotient. The $p-1$ lattices
+are distinct. The following lattice, however, is the same for all $t$:
+\begin{equation}\label{D}
+ \Delta_t=\{z\in T_X\otimes\Q:c z\in\Lambda_t\text{ for all }c\in\mathcal C\}
+ =\Delta.
+\end{equation}
+Integrality gives $T_X\subseteq\Delta_t$ and the identity test gives
+$\Delta_t\subseteq p^{-1}T_X$.
+Modulo $T_X$, use multiplication by $p$ to view $p^{-1}T_X/T_X$ as $V^4$.
+Membership in $\Delta_t$ now means that the reduction and every diagonal
+test of it lie in $H_t$. Lemma~\ref{graph} on the first graph and on the
+reversed second graph (with $f^\dagger$ and $-t$) gives the same condition
+for every $t\ne0$. This proves~\eqref{D}. Only the reduction is written
+in hyperbolic coordinates. No integral lift of the change of basis is used.
+
+Put $L=K(A[m])$, of degree over $\Q$ at most $d\,|\GL_{2g}(\Z/m)|$.
+The Weil pairing puts $\zeta_m$ in $L$. Choose once a basis $\beta$ of $X[m]$
+symplectic for the $p$th power of the original pairing, which is perfect since
+$p$ is a unit modulo $m$. Each $q_t\beta$ gives a symplectic full marking
+over $L$. Thus all the marked quotients give points $P_t\in\Ag_{4g}(m)(L)$.
+
+\newpage
+\section{A collision increases the rank}\label{rank}
+As $p-1>U$, two points $P_s,P_t$ coincide with $s\ne t$. A polarized
+isomorphism $h:Y_s\to Y_t$ respecting the markings satisfies
+$h[m]=q_t[m]q_s[m]^{-1}$. This restriction is $G_K$-equivariant. Hence every
+conjugate has the same restriction to $m$-torsion. A polarized automorphism
+fixing full level $m\ge3$ is trivial, so $h$ descends to $K$.
+Here is a direct proof of the rigidity used twice in this argument. If an
+isometry $v$ of a positive definite lattice is trivial modulo $m>2$ and moves
+a vector, choose a shortest moved vector $x$. Then $y=(vx-x)/m$ is a nonzero
+lattice vector and $\|y\|\le2\|x\|/m<\|x\|$. Thus $vy=y$, so
+$\langle vx-x,y\rangle=0$, contradicting $vx-x=my$. Apply this on integral
+homology with the polarization metric to the ratio of a conjugate and the
+given isomorphism.
+
+Set $u=q_t^{-1} h q_s\in\End_K^0(X)$. Then $u^\dagger u=1$ since both
+pullback polarizations are $p\lambda_X$. Also
+\[
+ u\Lambda_s=\Lambda_t,\qquad
+ pu=q_t^\dagger h q_s\in\M_4(E),\qquad
+ \|pu\|^2=8g p^2.
+\]
+Indeed $q_t^\dagger=\lambda_X^{-1}q_t^\vee\lambda_t$ is integral by
+principality and $q_t^\dagger q_t=p$. Thus $q_t^\dagger=pq_t^{-1}$
+in the isogeny category. The norm squared of a block matrix is the sum of the squared norms of the
+blocks, so every entry of $pu$ has norm at most $\sqrt{8g}\,p$.
+
+Suppose all entries of $pu$ belong to $S$. Then $u$ commutes with
+every diagonal $c\in\mathcal C$ on rational homology. For every $z$,
+\[
+ uz\in\Delta_t\iff u(cz)\in\Lambda_t\ \text{for all }c
+ \iff cz\in\Lambda_s\ \text{for all }c\iff z\in\Delta_s .
+\]
+Equation~\eqref{D} now gives $u\Delta=\Delta$.
+The marking implies $(pu-p)T_X\subseteq mT_X$, because the integral maps
+$q_t^\dagger h q_s$ and $q_t^\dagger q_t$ agree on $X[m]$. For $z\in\Delta$,
+apply this to $pz\in T_X$ to obtain $p^2(uz-z)\in mT_X$. Since $uz-z\in\Delta$
+and $(m,p)=1$, B\'ezout gives $uz-z\in m\Delta$. The isometry $u$ is therefore
+the identity on $\Delta$ by the shortest-vector argument. This forces
+$\Lambda_s=\Lambda_t$, a contradiction. Some entry
+of $pu$ therefore lies outside $S$, as claimed.
+
+\textbf{Iteration.} Start at $b_0'=2g$ and, at each step with bound $b$, use a
+prime as in Section~\ref{input} and replace $b$ by
+$\max(b^2,8gp)$. Until $S_b=E_\Q$, its dimension strictly increases, either
+by multiplication or by the collision argument. After at most $R$ steps the
+resulting bound $B$ works for every principally polarized $A$ of dimension $g$
+in degree at most $d$.
+
+In particular the ordinary homology trace form $(x,y)\mapsto\Tr_T(xy)$ on
+$E$ has nonzero discriminant of absolute value at most
+$R!(B^2)^R$. Use a short rational basis in $E$ and the bound
+$|\Tr_T(xy)|\le\|x\|\|y\|$ followed by the index formula. Its
+nondegeneracy follows from Rosati positivity.
+
+\newpage
+\section{Arbitrary polarizations and uniform lifting}\label{lifting}
+For any $A/K$ of dimension $g$, Zarhin's trick gives a principal polarization
+over $K$ on $Z=(A\times A^\vee)^4$~\cite{Z}. Let $e$ select one copy of $A$
+and put $R_Z=\End_K Z$. Then $\End_K A=eR_Z e$. The integral projection
+$x\mapsto exe$ is self-adjoint for the ordinary trace pairing by cyclicity.
+It gives an orthogonal direct sum of lattices, and the restriction to the
+corner is exactly the trace on $A$. The corner discriminant thus divides the
+nonzero discriminant for $Z$. Taking the maximum over the finitely many
+dimensions bounds all the ordinary trace discriminants.
+
+Ring finiteness now follows by \cite[Prop.~3.2, Thm.~3.4]{OSZ}.
+Their $\delta_A$ uses exactly this trace, by comparison of integral homology
+with the Tate module. For clarity, the rational algebra
+of endomorphisms is semisimple by complete reducibility. On a simple factor,
+the ordinary trace is the reduced trace followed by the trace to $\Q$ and
+multiplied by a positive integer. Indeed, over a splitting field each simple
+matrix block acts on a positive number of copies of its standard module,
+with equal multiplicities for conjugate blocks. The central multiplier
+that records these multiplicities preserves the rational algebra and
+has integral, nonzero determinant there. Thus bounded absolute discriminant
+for the ordinary trace gives bounded absolute discriminant for the reduced
+trace. For each dimension this is the boundedness condition in
+\cite[Prop.~3.2]{OSZ}.
+
+To pass to geometric endomorphisms, the Galois action on their integral
+lattice has finite image, as a finite basis is defined over a finite extension.
+The rank is at most $4g^2$. Reduction modulo $3$ is injective on this finite
+image by the same rigidity proof, using any positive definite form averaged
+over the finite image. A field of degree at most
+$d\,|\GL_{4g^2}(\F_3)|$ therefore suffices. This proves Theorem~\ref{main}.
+
+\textbf{A uniform retraction.} Let $i:B\hookrightarrow Y$ be any inclusion
+over $K$ with $\dim(B\times Y)\le3g$. Use $R'=\End_K(Y\times B)$ with
+ordinary homology trace $T'$. Let $D$ be a positive common multiple of all
+absolute trace discriminants in dimensions up to $3g$ and base degree up to
+$d$. For example take the factorial of an integer upper bound. There exists a map
+$r:Y\to B$ over $K$ with $ri=[D]_B$.
+
+The subgroup $i\End_K B$ is saturated in $\Hom_K(B,Y)$. If $a v$ lands in
+$iB$ for an integer $a>0$, the image of $v$ in $Y/iB$ is connected and killed
+by $a$, hence zero. So $v$ itself factors through $i$. As $\Hom_K(B,Y)$
+is a direct summand of $R'$, the functional $ix\mapsto\Tr_B(x)$ extends to
+an integral linear functional on $R'$. Multiplying it by $D$ makes it
+$z\mapsto T'(wz)$ for some $w\in R'$, by the adjugate formula for the trace
+matrix. The $Y\to B$ block $r$ then satisfies
+$\Tr_B((ri-D)x)=0$ for all $x\in\End_K B$. The trace pairing on this
+corner is nondegenerate, proving the claim.
+
+\newpage
+\section{Lifting torsion maps and detecting isogenies}\label{consequences}
+\begin{proof}[Proof of Theorem~\ref{tate}]
+Given $f:A[n]\to B[n]$ over $K$, take
+$q:A\times B\to Y=(A\times B)/\operatorname{graph}(f)$.
+In characteristic zero a Galois-equivariant homomorphism of geometric torsion
+points defines the required subgroup scheme. The restriction to $B$ is an
+embedding $i$, since the graph meets that axis trivially. Here
+$\dim(Y\times B)=\dim A+2\dim B\le3g$. Choose $r$ as in
+Section~\ref{lifting}. The homomorphism $u=-r q|_A$ then satisfies, for $x\in A[n]$,
+\[
+ u(x)=r q(0,f(x))=D f(x).
+\]
+Injectivity of the map in the theorem follows by factoring any homomorphism
+killing $A[n]$ through $[n]$. The target is killed by $n$, giving bijectivity
+when $(n,D)=1$.
+
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{fm}]
+Let $u$ be any lift of $Df$. Suppose $f$ is injective and $n\nmid D$.
+If $\ker u$ had positive dimension,
+its identity component would be a positive-dimensional abelian variety,
+so would contain a geometric point $x$ of exact order $n$. Then $Df(x)=0$.
+Injectivity gives $Dx=0$, contradicting $n\nmid D$. Thus $u$ has finite
+kernel. If $f$ is an isomorphism, then $n>1$ and equality of torsion orders
+gives $\dim A=\dim B$, so $u$ is a $K$-isogeny. In particular all exceptional
+levels for nonisogenous pairs divide a single integer $D$.
+\end{proof}
+
+\textbf{Further implications of Theorem~\ref{main}.}
+For fixed dimension and field degree, R\'emond~\cite[Thm.~1.1]{R} gives
+a uniform bound on the minimum degree of a $K$-isogeny between $K$-isogenous
+abelian varieties. He also gives uniform bounds for the degree of a small
+polarization and for rational torsion. In particular, under the hypotheses of
+Corollary~\ref{fm} the pair admits an isogeny of bounded degree. The
+morphism realizing the prescribed multiple of $f$ may have larger degree.
+
+Orr, Skorobogatov and Zarhin~\cite[Secs.~4--6]{OSZ} deduce from Coleman
+uniform boundedness of $\#\Br(\overline A)^{G_K}$ in bounded dimension and
+degree, and finiteness of the isometry classes of $\NS(\overline X)$ for
+K3 surfaces $X$ over number fields of bounded degree. Their Theorem~5.2 gives
+the latter conclusion. Their Theorem~6.2 then bounds
+$\#\Br(\overline X)^{G_K}$ uniformly in the field degree, since the
+N\'eron--Severi discriminants are bounded. These are applications of their
+implications, subject here to the same Bombieri--Lang assumption.
+
+\textbf{Scope.} The proof gives a finite recursion in the two parameters
+$g,d$ once the fixed-moduli-space point bounds are supplied. A practical
+numerical evaluation is not asserted. The uniform isogeny conclusion concerns
+isogenies defined over the original field. Working with $\End_K$ throughout
+the construction, and descending the isomorphism in Section~\ref{rank}, are
+both important for this conclusion.
+
+\newpage
+\section*{Appendix A. An alternative quantitative input}
+For a second route to the point bound, assume the quantitative counting
+statement \texttt{Count} in \texttt{UniformBombieriLang.lean}
+in~\cite{Al}. Its application requires the following field and valuation checks.
+
+Fix $h,m$ as in Section~\ref{input}, and put $k_0=\Q(\zeta_m)$. Choose a finite
+affine open cover of $\Ag_h(m)$ over $k_0$. Its disjoint union $W$ is affine,
+since there are only finitely many charts. Fix a closed embedding
+$W\hookrightarrow\mathbb A^N$ and finite defining equations of degree at most
+$\delta$. For each extension $L/k_0$ the map $W(L)\to\Ag_h(m)(L)$ is
+surjective. Over $k=\overline\Q$ put $X=W(k)$ in these coordinates.
+For $[L:\Q]\le D$ take
+\[
+ \sigma=\max(N,\delta,D),\qquad t=\varnothing.
+\]
+Then the field generated by $t$ over $\Q$ is the prime field and the module
+rank of $L$ over it is at most $\sigma$. The polynomial degree and ambient
+dimension conditions in \texttt{Uniformly} hold.
+
+For any extension field of $k$ and any tuple $\xi$ satisfying the polynomial
+relations of $X$, the kernel of evaluation at $\xi$ is a prime ideal. Its
+variety is an irreducible closed subvariety of one of the charts and its
+function field is $k(\xi)$. When the dimension is positive, this is a
+general-type field by Brunebarbe, after base change to $\C$ and invariance
+of plurigenera for a smooth projective model. At dimension zero the field
+is $k$, with empty basis and constant section $1$.
+
+For clarity, the positive-dimensional geometric criterion gives the specific
+predicate \texttt{GeneralType} as follows. On a smooth
+projective model choose sections $s_0,\ldots,s_r$ of a common positive
+pluricanonical power $m'$ whose ratios $z_i=s_i/s_0$ for $1\le i\le r$ form
+a transcendence basis. They exist because a big canonical bundle has a
+pluricanonical map generically finite onto its image. Use the derivations
+dual to $dz_i$ and write $s_0=g(dz_1\wedge\cdots\wedge dz_r)^{\otimes m'}$.
+Every discrete valuation ring of this field containing $k$ has a center on
+the proper model. Choose functions $u_j$ regular there whose differentials
+are a local basis, using smoothness. In that basis each section has regular
+coefficient $a$ at the center, hence $a$ belongs to the valuation ring. The
+change of basis expresses $g$ and each $g z_i$ in the required form
+$a\det(D_i u_j)^{m'}$. This also explains why the quantifier over arbitrary
+extension-field tuples is valid.
+
+Thus the counting hypothesis allows $U(h,m,D)=\operatorname{ack}(23,\sigma+1)$
+for this presentation. In the recursion take $m$ to be the least prime
+above $48g$ and $p$ the least admissible prime. The construction gives a
+bound in terms of the presentation sizes. Obtaining small presentations and evaluating the resulting integers are
+separate computational issues.
+
+\textbf{Qualitative alternative.} The first conjunct of the announced
+\texttt{BombieriLangBound} suffices for Section~1. Embed a smooth projective
+variety of general type over a number field using its homogeneous prime ideal.
+Degree-zero coordinate ratios generate its function field. As above, choose
+pluricanonical sections over the base field with algebraically independent
+ratios. Their exterior differential tensors are regular at the center of each
+divisorial valuation. A local expression as a regular coefficient times a
+tensor power of a wedge of differentials is a one-term instance of
+\texttt{IsRegularOn}. This supplies \texttt{IsGeneralType}. The conclusion
+\texttt{PointsNotDense} gives a homogeneous equation outside the ideal
+vanishing on all rational points, precisely the needed non-density.
+The proof in the main text is independent of the status of these announced results.
+
+\newpage
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{A} D. Abramovich,
+\href{https://arxiv.org/abs/alg-geom/9604024}{A high fibered power of a family of varieties of general type dominates a variety of general type},
+Invent. Math. 128 (1997), 481--494.
+\bibitem{AV} D. Abramovich and J. F. Voloch,
+\href{https://nyjm.albany.edu/j/1996/2-2.html}{Lang's conjectures, fibered powers, and uniformity},
+New York J. Math. 2 (1996), 20--34.
+\bibitem{Al} L. Alp\"oge et al., announced statements, December 2026,
+\href{https://alpo.ge/statements_only.tar.gz}{statement archive},
+in particular \texttt{UniformBombieriLang.lean} and \texttt{BombieriLangConjecture.lean}.
+\bibitem{B} Y. Brunebarbe,
+\href{https://arxiv.org/abs/1606.03972}{A strong hyperbolicity property of locally symmetric varieties},
+Ann. Sci. \'Ec. Norm. Sup\'er. 53 (2020), 1545--1560. Theorem 1.4 in print,
+Theorem 1.6 in the linked preprint.
+\bibitem{Br} G. Bresciani, \href{https://arxiv.org/abs/2012.15765}{On the
+Bombieri--Lang conjecture over finitely generated fields}, proof of Theorem B.
+\bibitem{K} J. Kieffer, \href{https://members.loria.fr/JKieffer/files/isogenycourse.pdf}{Isogeny course notes}, Proposition 1.1.18.
+\bibitem{Milne} J. S. Milne, \href{https://www.jmilne.org/math/xnotes/AVs.pdf}{Abelian varieties},
+sections on polarizations, quotient isogenies and Rosati involutions.
+\bibitem{OSZ} M. Orr, A. N. Skorobogatov and Yu. G. Zarhin,
+\href{https://arxiv.org/abs/1809.01440}{On uniformity conjectures for abelian varieties and K3 surfaces},
+sections 3--6. Numbering follows the arXiv version.
+\bibitem{R} G. R\'emond,
+\href{https://www-fourier.univ-grenoble-alpes.fr/~remond/8573.pdf}{Conjectures uniformes sur les vari\'et\'es ab\'eliennes},
+Theorem 1.1.
+\bibitem{T} G. C. \c{T}urca\c{s},
+\href{https://arxiv.org/abs/2612.13015}{On Serre's uniformity question and the Bombieri--Lang conjecture},
+December 2026, especially Section 2.
+\bibitem{Z} Yu. G. Zarhin,
+\href{https://arxiv.org/abs/2010.07995}{Abelian varieties, quaternion trick and endomorphisms}.
+\bibitem{F} T. J. Fonseca, \href{https://arxiv.org/pdf/1807.11044v2}{Higher Ramanujan equations and periods of abelian varieties}, \S10.3.1, pp.~74--75 of the linked version.
+\end{thebibliography}
+
+\medskip
+{\small\textbf{Formal verification.} The accompanying Lean proofs use
+the counting hypothesis in Appendix A and additional geometric
+inputs, including the marked charts. The deduction from weak
+Bombieri--Lang in the main text is a mathematical argument.}
+
+\medskip
+{\small\textbf{Provenance.} This research manuscript and its supporting
+code were developed with OpenAI Codex. Independent review is pending.}
+\end{document}

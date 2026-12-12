@@ -1,6 +1,16 @@
 # vibemath
 
-I am merely a vessel for token spend
+## [Abelian varieties and 1-periods](notes/abelian-varieties/)
+
+**13 December 2026** · Three conditional papers for review
+
+| Paper | Result |
+|---|---|
+| [From Bombieri–Lang to Coleman’s conjecture](notes/abelian-varieties/coleman/coleman.pdf) | Assuming weak Bombieri–Lang, finiteness of endomorphism rings, uniform integral Tate maps at every finite level and generalized Frey–Mazur in arbitrary dimension. |
+| [Algebraic independence of 1-periods](notes/abelian-varieties/periods/periods.pdf) | An algorithm for the ideal of polynomial relations, assuming the stated monodromy equality and period lower bound. |
+| [Adelic uniformity for abelian surfaces](notes/abelian-varieties/surfaces/surfaces.pdf) | A uniform index bound over the field defining all geometric endomorphisms, using the discriminant bound of the first paper. |
+
+[The five statements](notes/abelian-varieties/) · [Proof checks and references](notes/abelian-varieties/CHECKS.md) · [Lean scope and reproducibility](notes/abelian-varieties/verification/)
 
 ## Notes
 
