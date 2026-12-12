@@ -66,7 +66,7 @@ def weights(p, r, h):
     ]
 
 
-def signatures(p, r, blocks):
+def digit_rows(p, r, blocks):
     X = nmod_poly([0, 1], p)
     indices = [i for i in range(1, p) if i + r * i % p < p]
     g = (p - 1) // 2
@@ -84,7 +84,11 @@ def signatures(p, r, blocks):
     tests = constraints(p, r, rows, 6)
     assert all(not any(v) for v in tests[:5])
     assert tests[5][0] == 0
-    return list(map(int, tests[5][1:]))
+    return rows, list(map(int, tests[5][1:]))
+
+
+def signatures(p, r, blocks):
+    return digit_rows(p, r, blocks)[1]
 
 
 def shortest(p, steps):
