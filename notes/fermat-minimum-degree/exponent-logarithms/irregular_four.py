@@ -116,10 +116,10 @@ def setup(p, depths):
     return scale, syms, q, factor
 
 
-def target(p, k, syms):
-    # Evaluate on e_(-k) wedge e_(-2) using the formal global unit basis.
+def target(p, k, syms, w=2):
+    # Evaluate on e_(-k) wedge e_(-w) using the formal global unit basis.
     P = p - 1
-    m = P - k - 2
+    m = P - k - w
     assert 6 <= m <= P - 6
     cols = [
         (a, b)
@@ -127,11 +127,11 @@ def target(p, k, syms):
         for b in range(a + 2, P, 2)
         if (a + b - m) % P == 0
     ]
-    idx = cols.index((P - k, P - 2))
+    idx = cols.index((P - k, P - w))
     rows = []
     for X, Y, L, T in syms:
         row = [(X[i] * Y[j] - X[j] * Y[i]) % p for i, j in cols]
-        rows.append(row + [reg(p, k, L, T)[1]])
+        rows.append(row + [reg(p, k + w - 2, L, T, exterior=False)[1]])
     A, d = M(rows, p).rref()
     assert d == M([row[:-1] for row in rows], p).rank()
     hit = [

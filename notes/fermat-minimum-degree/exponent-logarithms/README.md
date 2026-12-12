@@ -1,5 +1,7 @@
 # Three logarithm coordinates at the exponent prime
 
+The [sixth and eighth descent](higher.md) gives [26 more proof drafts](higher.md#finite-results), bringing the total to **115 primes**, including all primes from 11 through 601. [Lean checks](HigherCertificates.lean) the resulting degree bounds given the reduced weight matrices. The descent and the matrix calculations require independent review.
+
 The [irregular extension](irregular-four.md) uses a second family of cyclotomic units to control localization and gives 17 more minimum-degree drafts.
 
 A [fourth descent](ninth.md) proposes a seventh equation, comparing a cyclic dilogarithm with the Coleman dilogarithm. Together with the sixth equation it gives [26 numerical certificates](NinthCertificates.lean), including 25 additional minima in the proof drafts.

@@ -84,7 +84,7 @@ def inputs(p, negative_ratio=False):
     return data
 
 
-def reg(p, k, L, R):
+def reg(p, k, L, R, exterior=True):
     g = p // 2
     j = g - k // 2 - 1
     t = g + j
@@ -92,7 +92,11 @@ def reg(p, k, L, R):
     def wedge(a, b):
         return (L[a] * R[b] - R[a] * L[b]) % p
 
-    low = [(a, b) for a in range(1, g) for b in range(a + 1, g) if (a + b - j) % g == 0]
+    low = (
+        [(a, b) for a in range(1, g) for b in range(a + 1, g) if (a + b - j) % g == 0]
+        if exterior
+        else []
+    )
     value = wedge(0, j) * inv(2, p) + wedge(1, j - 1) * inv(j, p)
     value -= sum((t - 2 * a) * L[a] * R[t - a] for a in range(1, t)) * inv(2 * t, p)
     value += sum(
