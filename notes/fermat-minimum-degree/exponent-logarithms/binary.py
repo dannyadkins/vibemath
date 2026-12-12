@@ -113,7 +113,7 @@ def solve2(p, q, limit):
     step(1, back(W))
     partial = []
     counts = [0]
-    assert limit == ((p - 1) // 6 - 1 - (p % 6 == 1)) and len(T) == {31: 11, 89: 60}[p]
+    assert limit == ((p - 1) // 6 - 1 - (p % 6 == 1)) and len(T) == {31: 11, 73: 150, 89: 60}[p]
     for j in range(1, limit + 1):
         points = line if gcd(q ** (6 * j) - 1, p) == 1 else hard
         K = fq_default_ctx(q, j)
@@ -150,9 +150,10 @@ def solve2(p, q, limit):
         if p == 31
         else (
             len(partial) == 4
-            and all(j == 11 and v.count(None) == 1 for j, v in partial)
+            and all(j == f and v.count(None) == 1 for j, v in partial)
         )
     )
+    assert all(j * 2 > limit for j, _ in partial)
     for j, par in partial:
         for k, v in T.items():
             if k[-1] < j:
@@ -174,4 +175,5 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled.")
     solve2(31, 2, 3)
+    solve2(73, 2, 10)
     solve2(89, 2, 13)

@@ -120,5 +120,5 @@ def check(p):
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled.")
-    for p in [17, 31, 41, 43, 47, 53, 89]:
+    for p in [17, 31, 41, 43, 47, 53, 73, 89]:
         check(p)

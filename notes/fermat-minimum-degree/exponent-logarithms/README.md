@@ -1,6 +1,6 @@
 # Three logarithm coordinates at the exponent prime
 
-The [second-prime argument](permutation-descent.md) uses the same logarithm constraints on differences of divisors. It treats five further exponents where there are several nonstandard residue orbits.
+The [second-prime argument](permutation-descent.md) uses the same logarithm constraints on differences of divisors. It treats six further exponents where there are several nonstandard residue orbits.
 
 **Computer-assisted proof draft.** For the least field degree of a non-torsion point on $F_p:X^p+Y^p+Z^p=0$ this argument gives
 $$
@@ -168,6 +168,7 @@ Take an $I_r$-indexed vector for each cusp column, with the one entry at the ind
 | 43 | 6, 6, 24 | 117 | 97 | 35 |
 | 47 | 6, 36 | 135 | 114 | 32, 41 |
 | 53 | 6, 42 | 153 | 131 | 37, 47 |
+| 73 | 18, 24, 24 | 207 | 182 | 51, 65 |
 | 89 | 36, 48 | 261 | 233 | 64, 74, 83 |
 | 139 | 132 | 405 | 369 | 100, 116, 124, 131 |
 | 181 | 174 | 531 | 488 | 132, 153, 163, 173 |

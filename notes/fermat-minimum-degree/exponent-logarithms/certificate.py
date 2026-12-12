@@ -6,7 +6,7 @@ database is used. For 29 see independent29.py for a second construction.
 from math import comb, isqrt
 from flint import nmod_mat, nmod_poly
 
-EXAMPLES = (11, 13, 17, 19, 23, 29, 31, 41, 43, 47, 53, 89, 139, 181)
+EXAMPLES = (11, 13, 17, 19, 23, 29, 31, 41, 43, 47, 53, 73, 89, 139, 181)
 
 
 def regular(p):
