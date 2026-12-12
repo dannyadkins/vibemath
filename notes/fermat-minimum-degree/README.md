@@ -1,10 +1,12 @@
 # Low-degree points on Fermat curves
 
+**Current status.** The proof drafts give the predicted minimum $D(p)=p-5$ for $p\equiv5\pmod6$ and $D(p)=p-7$ for $p\equiv1\pmod6$ at 46 primes. These comprise the [38 primes in the weighted congruence table](exponent-logarithms/residue-test.md#finite-results) together with 11, 13, 17, 19, 23, 29, 31 and 37. [Lean checks](exponent-logarithms/OrbitCertificates.lean) the degree bounds from the 38 lists of weights. The arithmetic geometry and the computation of the lists and ranks still require independent verification. The general minimum remains open.
+
 The [first irregular exponent](exponent-logarithms/thirty-seven.md) and [second descent](exponent-logarithms/six.md) give computer-assisted proof drafts of **$D(37)=30$ and $D(127)=120$**. At 37 a known rational class measures a possible discrepancy between global and local divisibility. At 127 the second descent supplies another constraint for proving permutation symmetry. Independent review remains necessary.
 
 The [degree-ten obstruction](exponent-logarithms/seventy-one.md) gives a computer-assisted proof draft of **$D(71)=66$**. The [fourth logarithm condition](exponent-logarithms/fourth.md) also extends the permutation result to 107. The analytic arguments and finite calculations have separate verification requirements.
 
-The [powered ratio test](exponent-logarithms/forty-seven.md) gives a proof draft of **$D(47)=42$** using the exponent-prime calculation and reductions at 2 and 283. Together the drafts now give the predicted minima at every prime from 11 through 53, as well as at 71, 73, 89, 127, 139 and 181. The general minimum remains open.
+The [powered ratio test](exponent-logarithms/forty-seven.md) gives a proof draft of **$D(47)=42$** using the exponent-prime calculation and reductions at 2 and 283.
 
 The [permutation and power-residue argument](exponent-logarithms/permutation-descent.md) gives computer-assisted proof drafts of **$D(31)=24$, $D(41)=36$, $D(43)=36$, $D(53)=48$, $D(73)=66$ and $D(89)=84$**. At these exponents, some proper subsets of the distinguished-line roots are stable under Frobenius and permutations modulo $p$. The second-prime tests exclude every such specialization in degrees below the proposed minima. Independent review of the argument remains important.
 

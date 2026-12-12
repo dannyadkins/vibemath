@@ -19,14 +19,14 @@ def regular(p):
     return all(bernoulli[2::2])
 
 
-def orbit_polynomials(p):
+def orbit_blocks(p):
     t = nmod_poly([0, 1], p)
     section = nmod_poly([0] + [(-1)**j * (comb(p, j) // p) for j in range(1, p)], p)
     standard = t * (t - 1) * (t*t - t + 1)**(1 if p % 6 == 5 else 2)
     residual, rem = divmod(section, standard)
     assert not rem and residual.gcd(standard).degree() == 0
-    assert residual.gcd(residual.derivative()).degree() == 0
-    factors = {tuple(map(int, f.coeffs())) for f, _ in residual.factor()[1]}
+    mult = {tuple(map(int, f.coeffs())): m for f, m in residual.factor()[1]}
+    factors = set(mult)
     result = []
     while factors:
         key = next(iter(factors))
@@ -46,9 +46,16 @@ def orbit_polynomials(p):
         h = nmod_poly([1], p)
         for k in orbit:
             h *= nmod_poly(list(k), p)
-        result.append(h)
-    assert sum(h.degree() for h in result) == residual.degree()
-    return sorted(result, key=lambda h: (h.degree(), tuple(map(int, h.coeffs()))))
+        assert all(mult[x] == mult[key] for x in orbit)
+        result.append((h, mult[key]))
+    assert sum(h.degree()*m for h,m in result) == residual.degree()
+    return sorted(result, key=lambda t: (t[0].degree(), tuple(map(int, t[0].coeffs()))))
+
+
+def orbit_polynomials(p):
+    result = orbit_blocks(p)
+    assert all(m == 1 for h,m in result)
+    return [h for h,m in result]
 
 
 def orbits(p):

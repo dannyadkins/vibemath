@@ -1,5 +1,7 @@
 # Three logarithm coordinates at the exponent prime
 
+The [weighted congruence](residue-test.md) combines the six logarithm equations below and in the subsequent notes. It gives a direct test for the proposed minimum at 38 primes through 991, including 83 and 337 where the residual polynomial has repeated roots modulo the exponent. [Lean certificates](OrbitCertificates.lean) verify the resulting bounds given the block sizes and weights.
+
 The [second-prime argument](permutation-descent.md) uses the same logarithm constraints on differences of divisors. It treats six further exponents where there are several nonstandard residue orbits. The [powered ratio calculation](forty-seven.md) also treats 47. The [fourth logarithm constraint](fourth.md) and [degree-ten search](seventy-one.md) treat 71. A [two-step descent](six.md) gives two more equations and a draft of the minimum at 127. A [depth bound at 37](thirty-seven.md) handles the first irregular exponent separately.
 
 **Computer-assisted proof draft.** For the least field degree of a non-torsion point on $F_p:X^p+Y^p+Z^p=0$ this argument gives
