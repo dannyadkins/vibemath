@@ -8,6 +8,8 @@ The [harmonic sum argument](period-shift.md) gives permutation symmetry through 
 
 The [integer matrices from residues](residual.md) exclude standard-disk configurations at every regular nonsplit prime when the second largest cusp count is at most 170 and the count at each sixth root is at most 85. Each size uses a matrix independent of the prime.
 
+A [direct binomial calculation](direct.md) independently checks the standard-disk ranks at all 333 nonsplit primes from 29 through 4973 by reducing to three permutation tests and two parity tests.
+
 The [finite difference calculation](nested.md) removes a large cusp with all its corrections. It completes the proof drafts at **all 665 primes from 11 through 4999**. The [recorded ranks](nested.txt) cover 333 primes congruent to five modulo six from 29 through 4973.
 
 The [arithmetic orbit calculation](arithmetic.md) gives the exact minimum in the proof drafts at all **531 primes congruent to one modulo six between 1000 and 10000**. All 1,061 primes in this interval pass the nonstandard orbit and depth tests. The [weighted regulator equations](weighted.md) reduce the size of the exterior calculation to at most $\lfloor(n-4)/4\rfloor$ columns for a row of index $n$.
