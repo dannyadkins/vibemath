@@ -238,4 +238,298 @@ theorem bound_601 : Bound 601 99 (1, 3, 3, 1) [(29, 220, 291, 109, 0), (28, 128,
 
 #print axioms bound_601
 
+theorem bound_607 : Bound 607 100 (4, 9, 19, 1) [(68, 1, 1, 1, 0)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_607
+
+theorem bound_613 : Bound 613 101 (19, 19, 1, 1) [(63, 1, 1, 0, 0)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_613
+
+theorem bound_617 : Bound 617 102 (1, 3, 3, 37) [(58, 1, 1, 1, 1)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_617
+
+theorem bound_619 : Bound 619 102 (1, 1, 2, 29) [(68, 1, 2, 1, 1)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_619
+
+theorem bound_631 : Bound 631 104 (1, 1, 2, 5) [(58, 10, 542, 289, 512), (27, 480, 199, 305, 73), (10, 142, 522, 38, 47)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_631
+
+theorem bound_641 : Bound 641 106 (1, 4, 5, 6) [(51, 236, 200, 380, 42), (22, 449, 170, 54, 50), (10, 294, 340, 573, 205), (7, 304, 573, 276, 345)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_641
+
+theorem bound_643 : Bound 643 106 (1, 1, 3, 16) [(61, 102, 20, 196, 283), (24, 542, 624, 448, 361)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_643
+
+theorem bound_647 : Bound 647 107 (1, 6, 50, 1) [(50, 1, 1, 1, 0)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_647
+
+theorem bound_653 : Bound 653 108 (2, 2, 7, 27) [(35, 245, 418, 458, 106), (35, 409, 236, 196, 548)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_653
+
+theorem bound_659 : Bound 659 109 (1, 2, 5, 8) [(93, 1, 1, 1, 1)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_659
+
+theorem bound_661 : Bound 661 109 (1, 5, 34, 1) [(69, 1, 1, 1, 0)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_661
+
+theorem bound_673 : Bound 673 111 (2, 2, 13, 15) [(50, 60, 506, 659, 345), (29, 614, 168, 15, 329)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_673
+
+theorem bound_677 : Bound 677 112 (2, 3, 5, 6) [(75, 422, 224, 237, 507), (21, 256, 454, 441, 171)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_677
+
+theorem bound_683 : Bound 683 113 (1, 1, 3, 5) [(53, 534, 176, 378, 323), (50, 150, 508, 306, 361)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_683
+
+theorem bound_691 : Bound 691 114 (1, 2, 1, 1) [(97, 284, 358, 0, 0), (10, 95, 438, 0, 0), (3, 314, 587, 0, 0)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_691
+
+theorem bound_701 : Bound 701 116 (1, 1, 2, 2) [(102, 172, 352, 427, 275), (3, 96, 493, 586, 218), (3, 435, 559, 390, 209)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_701
+
+theorem bound_709 : Bound 709 117 (1, 2, 8, 13) [(74, 551, 535, 140, 453), (19, 159, 175, 570, 257)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_709
+
+theorem bound_719 : Bound 719 119 (1, 1, 5, 7) [(105, 1, 1, 1, 1)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_719
+
+theorem bound_727 : Bound 727 120 (1, 1, 1, 2) [(90, 431, 126, 114, 419), (25, 297, 602, 614, 309)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_727
+
+theorem bound_733 : Bound 733 121 (4, 5, 46, 1) [(66, 1, 1, 1, 0)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_733
+
+theorem bound_743 : Bound 743 123 (2, 11, 51, 1) [(59, 1, 1, 1, 0)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_743
+
+theorem bound_751 : Bound 751 124 (2, 15, 19, 1) [(88, 1, 1, 1, 0)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_751
+
+theorem bound_757 : Bound 757 125 (1, 2, 8, 12) [(87, 254, 695, 544, 671), (14, 505, 63, 214, 87)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_757
+
+theorem bound_761 : Bound 761 126 (1, 3, 7, 53) [(62, 1, 1, 1, 1)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_761
+
+theorem bound_769 : Bound 769 127 (1, 5, 13, 21) [(45, 401, 13, 201, 658), (42, 369, 757, 569, 112)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_769
+
+theorem bound_773 : Bound 773 128 (5, 29, 42, 1) [(52, 1, 1, 1, 0)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_773
+
+theorem bound_787 : Bound 787 130 (1, 4, 5, 8) [(111, 2, 1, 1, 1)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_787
+
+theorem bound_797 : Bound 797 132 (1, 3, 16, 29) [(83, 1, 1, 1, 1)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_797
+
+theorem bound_809 : Bound 809 134 (1, 1, 5, 27) [(100, 1, 1, 1, 1)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_809
+
+theorem bound_811 : Bound 811 134 (35, 1, 1, 1) [(99, 1, 0, 0, 0)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_811
+
+theorem bound_821 : Bound 821 136 (3, 5, 6, 7) [(93, 412, 813, 433, 655), (22, 410, 9, 389, 167)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_821
+
+theorem bound_827 : Bound 827 137 (7, 63, 1, 1) [(67, 1, 1, 0, 0)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_827
+
+theorem bound_839 : Bound 839 139 (1, 1, 3, 5) [(92, 612, 44, 238, 799), (22, 299, 8, 818, 463), (15, 768, 788, 623, 417)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_839
+
+theorem bound_857 : Bound 857 142 (1, 1, 1, 34) [(104, 1, 2, 1, 1)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_857
+
+theorem bound_863 : Bound 863 143 (5, 7, 8, 9) [(49, 337, 134, 657, 285), (33, 644, 532, 728, 268), (32, 746, 198, 342, 311)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_863
+
+theorem bound_877 : Bound 877 145 (1, 3, 1, 1) [(58, 498, 368, 0, 0), (38, 499, 161, 0, 0), (36, 387, 377, 0, 0), (9, 371, 849, 0, 0)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_877
+
+theorem bound_881 : Bound 881 146 (3, 5, 9, 17) [(112, 1, 1, 1, 1)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_881
+
+theorem bound_883 : Bound 883 146 (1, 3, 4, 4) [(83, 743, 231, 340, 43), (32, 324, 44, 856, 247), (19, 700, 609, 571, 594)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_883
+
+theorem bound_887 : Bound 887 147 (1, 1, 3, 4) [(65, 208, 795, 660, 875), (43, 622, 750, 551, 408), (29, 58, 231, 564, 492)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_887
+
+theorem bound_907 : Bound 907 150 (1, 1, 1, 4) [(142, 1, 2, 1, 1)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_907
+
+theorem bound_911 : Bound 911 151 (1, 6, 1, 1) [(143, 2, 1, 0, 0)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_911
+
+theorem bound_919 : Bound 919 152 (2, 3, 9, 23) [(115, 1, 1, 1, 1)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_919
+
+theorem bound_929 : Bound 929 154 (1, 5, 19, 20) [(87, 456, 672, 692, 102), (21, 475, 258, 238, 828)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_929
+
+theorem bound_937 : Bound 937 155 (1, 4, 16, 17) [(78, 663, 297, 435, 98), (39, 275, 641, 503, 840)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_937
+
+theorem bound_941 : Bound 941 156 (1, 6, 29, 1) [(120, 1, 1, 1, 0)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_941
+
+theorem bound_953 : Bound 953 158 (5, 1, 1, 1) [(153, 1, 0, 0, 0)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_953
+
+theorem bound_971 : Bound 971 161 (1, 1, 20, 51) [(87, 1, 2, 1, 1)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_971
+
+theorem bound_977 : Bound 977 162 (1, 1, 15, 1) [(144, 1, 2, 1, 0)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_977
+
+theorem bound_997 : Bound 997 165 (1, 1, 1, 2) [(113, 54, 718, 578, 233), (33, 996, 382, 502, 13), (6, 437, 157, 934, 740), (6, 837, 347, 582, 295), (2, 668, 391, 396, 714)] := by
+  apply certificate
+  decide +kernel
+
+#print axioms bound_997
+
 end FermatHigher

@@ -78,14 +78,17 @@ def frobenius(p, r, q, scale, u, depth):
     return coeffs
 
 
-def weights(p, r=2):
+def weights(p, r=2, depth=None):
+    if depth is None:
+        depth = 8 if p == 311 else 6
+    assert depth in (6, 8)
     assert p >= 149 and fmpz(p).is_prime() and wild(p, r)
     P = p - 1
     J = exceptional(p)
     assert all(12 <= k <= P - 14 for k in J)
     assert all(P - k - 3 != j + 1 for k in J + [2, 4, 6, 8] for j in J)
-    if p == 311:
-        assert J == [18] and P - 10 - 3 != J[0] + 1
+    if depth == 8:
+        assert all(P - 10 - 3 != j + 1 for j in J)
     blocks = orbit_blocks(p)
     moments, group = symmetry(p)
     assert group == sorted((h.degree(), m) for h, m in blocks)
@@ -93,7 +96,6 @@ def weights(p, r=2):
     jumps = [target(p, k, syms) for k in J]
     assert all(jumps)
     u = factor * r * (r + 1) % p
-    depth = 8 if p == 311 else 6
     coeffs = frobenius(p, r, q, scale, u, depth)
 
     @lru_cache(None)

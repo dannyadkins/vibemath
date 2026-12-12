@@ -141,9 +141,12 @@ def bound(p):
     return r, sizes, mult, values, ans
 
 
-def rank(exe, p):
+def rank(exe, p, all_parameters=False):
     output = subprocess.run(
-        [exe, str(p)], check=True, text=True, capture_output=True
+        [exe, str(p)] + (["--all"] if all_parameters else []),
+        check=True,
+        text=True,
+        capture_output=True,
     ).stdout
     d = p - (6 if p % 6 == 5 else 8)
     head, *cases = output.strip().splitlines()
@@ -153,7 +156,12 @@ def rank(exe, p):
             (
                 p,
                 "ordinary",
-                3 * sum(wild(p, r) for r in range(1, p - 1)),
+                3
+                * (
+                    (p - 2)
+                    if all_parameters
+                    else sum(wild(p, r) for r in range(1, p - 1))
+                ),
                 d + 3 * (d // 2) + d // 3,
             ),
         )
