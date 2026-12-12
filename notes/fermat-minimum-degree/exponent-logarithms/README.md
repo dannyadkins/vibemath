@@ -2,6 +2,8 @@
 
 The [latest 49 cases](thousand.md) give computer-assisted proof drafts covering **all 164 primes from 11 through 997**. The [coverage audit](thousand.py) checks the tables against the prime list. The geometric and arithmetic arguments require independent review.
 
+The [mixed cusp calculation](mixed.md) adds distributions where the two largest cusp counts sum to at most 46 to the following sixth-root test. It uses integer matrices to eliminate the cusp terms first.
+
 The [extreme-coefficient test](obstruction.md) excludes specialization entirely to the sixth-root pair at all regular primes congruent to 5 modulo 6 from 11 through 15,000. It allows the full cluster size under the degree bound in that case. Cusp columns require a separate argument.
 
 The [full-Jacobian division argument](plane.md) gives another proof draft for the first three equations at regular primes. It derives further relations for odd moments from [polynomial interpolation on the reduction line](plane.md#the-interpolation-space).
