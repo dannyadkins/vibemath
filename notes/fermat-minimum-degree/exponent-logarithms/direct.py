@@ -183,7 +183,9 @@ if __name__ == "__main__":
             print(p, "integer replay")
     elif sys.argv[1] == "audit":
         v = [audit(l) for l in Path(sys.argv[2]).read_text().splitlines()]
-        assert v == primes(start_prime, int(sys.argv[3]))
+        lo = int(sys.argv[4]) if len(sys.argv) == 5 else start_prime
+        assert len(sys.argv) in (4, 5) and lo >= start_prime
+        assert v == primes(lo, int(sys.argv[3]))
         print(
             len(v),
             "primes",
