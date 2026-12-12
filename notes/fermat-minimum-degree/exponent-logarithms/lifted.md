@@ -1,6 +1,6 @@
 # Global unit coordinates and a cup product row at each irregular index
 
-**Research draft requiring review.** The [coordinate argument](full.md) can be continued at irregular primes. The key changes are to retain a variable for each unit character invisible in the local logarithm, and to use divisibility in the $K_2$ of the ring of $p$-integers at the characters where the regulator comparison can fail. In the computations below this restores a square rank test after removing the two known solutions. A general proof of its rank is open.
+**Research draft requiring review.** The [coordinate argument](full.md) can be continued at irregular primes. The key changes are to retain a variable for each unit character invisible in the local logarithm, and to use divisibility in the $K_2$ of the ring of $p$-integers at the characters where the regulator comparison can fail. In the computations below this restores a square rank test after removing the two known solutions. A general proof of its rank is open. A subsequent [inconsistency test](cup.md) gives an independent argument for nonzero cup rows through 10000.
 
 ## A matrix before imposing permutation symmetry
 
