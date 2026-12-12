@@ -249,11 +249,21 @@ void ordinary(Disk &D,int mode){
 }
 
 void large(Disk &D,int eps){
+#ifndef FULL_RANGE
     int L=g-6,par=eps==1?0:1;
     // For size a use powers i=0,...,a+3 of the indicated parity.
     auto cols=[&](int a){return (a+5-par)/2;};
+#else /* FULL_RANGE */
+    int L=g-2,par=eps==1?0:1;
+    // For size a use powers i=0,...,a-1 of the indicated parity.
+    auto cols=[&](int a){return (a+1-par)/2;};
+#endif /* FULL_RANGE */
     int m=cols(L);
+#ifndef FULL_RANGE
     Rank E(L+L/2,3*m);
+#else /* FULL_RANGE */
+    Rank E(std::max(0,L-4)+L/2,3*m);
+#endif /* FULL_RANGE */
     Mat U(g,m);
     for(int i=0;i<g;i++){
         int u=i+2,x=2*u-1;
@@ -266,9 +276,14 @@ void large(Disk &D,int eps){
         }
     }
     V order;
+#ifndef FULL_RANGE
     for(int a=1;a<=L;a++){
         order.push_back(a);
         E.cap[order.size()-1]=3*cols(a);
+#else /* FULL_RANGE */
+    for(int a=2;a<=L;a++){
+        if(a>=5){order.push_back(a-4); E.cap[order.size()-1]=3*cols(a);}
+#endif /* FULL_RANGE */
         if(a%2==0){
             order.push_back(-a/2+1);
             E.cap[order.size()-1]=3*cols(a);
@@ -301,9 +316,17 @@ int main(int argc,char **argv){
     assert(argc==2 || (argc==3 && std::string(argv[2])=="--dump"));
     dump=argc==3;
     p=std::stoi(argv[1]);
+#ifndef FULL_RANGE
     assert(29<=p && p<=10000 && p%6==5);
+#else /* FULL_RANGE */
+    assert(11<=p && p<=10000 && p%6==5);
+#endif /* FULL_RANGE */
     for(int a=2;a*a<=p;a++)assert(p%a);
+#ifndef FULL_RANGE
     g=p/2;h=g-3;
+#else /* FULL_RANGE */
+    g=p/2;h=g-1;
+#endif /* FULL_RANGE */
     inv.assign(p,0);fac.assign(p,1);ifac.assign(p,1);
     inv[1]=1;
     for(int i=1;i<p;i++){

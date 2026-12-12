@@ -1,5 +1,7 @@
 # Three logarithm coordinates at the exponent prime
 
+**Classification through degree $p-2$.** The [lifting argument](rigidity.md) and [enlarged matrix tests](wide.txt) give a proof draft for all 665 primes from 11 through 4999 and the 281 further primes below 10000 congruent to one modulo six. The only closed points in this range are the three rational cusps, the pair of sixth roots and one further closed point on $X+Y+Z=0$, of degree $p-5$ or $p-7$ according as $p$ is five or one modulo six. The [arithmetic tests](arithmetic.md) alone give irreducibility of that residual intersection at all 1,225 primes from 11 through 9973. The geometric and arithmetic arguments and the computations need independent review. The general case remains open.
+
 The [two-index recurrence](two-indices.md) proves permutation symmetry through degree $p-1$ for every prime with exactly two missing odd characters when the smaller index is at most 511. There is no restriction on the larger index.
 
 The [interval of roots argument](sparse-interval.md) gives permutation symmetry when all missing indices lie far enough above the midpoint. With two missing indices a gap greater than $\sqrt p$ suffices. For any fixed number of indices the required gap is sublinear in $p$.

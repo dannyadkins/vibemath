@@ -8,27 +8,36 @@ from pathlib import Path
 from flint import fmpz, nmod_mat
 
 
+# With --full, work through degree p-2 and test large cusps only
+# when each of the two sixth-root clusters has at least two terms.
+full = __name__ == "__main__" and sys.argv[1:2] == ["--full"]
+if full:
+    sys.argv.pop(1)
+start_prime = 11 if full else 29
+offset = 4 if full else 0
+
+
 def primes(start, stop):
     return [p for p in range(start, stop + 1) if p % 6 == 5 and fmpz(p).is_prime()]
 
 
 def dimensions(p):
     g = p // 2
-    h = g - 3
-    L = g - 6
+    h = g - (1 if full else 3)
+    L = g - 6 + offset
     o = (g + 1) // 3
     return [
         ((g + 1) // 2 + h // 3, 3 * o),
         (g // 2 + h // 3, 3 * o),
         (g + h - h // 3, 6 * o),
-        (L + L // 2, 3 * ((L + 5) // 2)),
-        (L + L // 2, 3 * ((L + 4) // 2)),
+        (max(0, L - offset) + L // 2, 3 * ((L - offset + 5) // 2)),
+        (max(0, L - offset) + L // 2, 3 * ((L - offset + 4) // 2)),
     ]
 
 
 def audit(line):
     p, *v = map(int, line.split())
-    assert len(v) == 10 and p >= 29 and p % 6 == 5 and fmpz(p).is_prime()
+    assert len(v) == 10 and p >= start_prime and p % 6 == 5 and fmpz(p).is_prime()
     for i, (r, c) in enumerate(dimensions(p)):
         assert v[2 * i] == r and 0 <= v[2 * i + 1] <= c - r
     return p
@@ -37,8 +46,8 @@ def audit(line):
 def matrices(p):
     """Sum over all triples a+b+c=p in the three original rows."""
     g = p // 2
-    h = g - 3
-    L = g - 6
+    h = g - (1 if full else 3)
+    L = g - 6 + offset
     inv2 = pow(2, -1, p)
     # x+y*d where d^2=-3. Twice each component of the sixth-root power.
     units = [(2, 0), (1, 1), (-1, 1), (-2, 0), (-1, -1), (1, -1)]
@@ -111,10 +120,12 @@ def matrices(p):
     for ep in [0, 1]:
         A = C[ep]
         rows = []
-        for a in range(1, L + 1):
-            for x in [a - 1] + ([2 * g + a // 2 - 1] if a % 2 == 0 else []):
+        for a in range(2 if full else 1, L + 1):
+            for x in ([a - offset - 1] if a > offset else []) + (
+                [2 * g + a // 2 - 1] if a % 2 == 0 else []
+            ):
                 row = []
-                for i in range(ep, L + 4, 2):
+                for i in range(ep, L + 4 - offset, 2):
                     for t in range(3):
                         row.append(
                             sum(
@@ -128,7 +139,7 @@ def matrices(p):
                             % p
                         )
                 rows.append(row)
-            cols = 3 * len(range(ep, a + 4, 2))
+            cols = 3 * len(range(ep, a + 4 - offset, 2))
             assert nmod_mat([r[:cols] for r in rows], p).rank() == len(rows)
         yield rows
 
@@ -157,7 +168,9 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions")
     if sys.argv[1] == "compare":
-        print(sum(compare(p, *sys.argv[2:]) for p in primes(29, 113)), "entries")
+        print(
+            sum(compare(p, *sys.argv[2:]) for p in primes(start_prime, 113)), "entries"
+        )
         for p in [293, 503, 1013]:
             lines = [
                 subprocess.check_output([exe, str(p)], text=True)
@@ -167,8 +180,13 @@ if __name__ == "__main__":
             print(p, "integer replay")
     elif sys.argv[1] == "audit":
         v = [audit(l) for l in Path(sys.argv[2]).read_text().splitlines()]
-        assert v == primes(29, int(sys.argv[3]))
-        print(len(v), "primes", sum(2 * (p // 2 - 6) for p in v), "prefixes")
+        assert v == primes(start_prime, int(sys.argv[3]))
+        print(
+            len(v),
+            "primes",
+            sum(2 * (p // 2 - (3 if full else 6)) for p in v),
+            "prefixes",
+        )
     else:
         for p in primes(int(sys.argv[2]), int(sys.argv[3])):
             row = subprocess.check_output([sys.argv[1], str(p)], text=True)
