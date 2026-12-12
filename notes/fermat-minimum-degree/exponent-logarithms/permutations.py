@@ -1,9 +1,13 @@
 """Specialization rigidity for cyclic permutations, swaps and pairs of symmetric divisors."""
 
+from fourth import constraints
 from certificate import block, wild, orbit_polynomials, regular
 from flint import nmod_mat, nmod_poly
 from itertools import product
 from functools import lru_cache
+
+
+FOURTH = {71, 107}
 
 
 @lru_cache(None)
@@ -12,13 +16,13 @@ def base(p, d):
         list(map(int, row))
         for r in range(1, p - 1)
         if wild(p, r)
-        for row in block(p, r, [d, d, d], d // 2)
+        for row in block(p, r, [d, d, d], d // 2, p in FOURTH)
     ]
 
 
 def tblock(p, r, h, cap):
     # Hasse coefficients over the product of residue fields, with the same
-    # order of rows as the three linear conditions of the standard test.
+    # order of rows as the linear conditions of the standard test.
     g = (p - 1) // 2
     ix = [i for i in range(1, p) if i + r * i % p < p]
     V = nmod_mat([[pow(i, k, p) for k in range(-1, g - 1)] for i in ix], p)
@@ -37,7 +41,7 @@ def tblock(p, r, h, cap):
             row += [int(v[z]) for z in range(h.degree())]
             v = (v * (i - 1 + j * alpha - l) * pow(l + 1, -1, p)) % h
         rows.append(row)
-    return (V.inv() * nmod_mat(rows, p)).tolist()[:3]
+    return constraints(p, r, (V.inv() * nmod_mat(rows, p)).tolist(), p in FOURTH)
 
 
 def check(p):
@@ -97,7 +101,7 @@ def check(p):
                 x = lambda i: row[i - 1]
                 y = lambda i: row[d + i - 1]
                 z = lambda i: row[2 * d + i - 1]
-                r = wilds[k // 3]
+                r = wilds[k // (4 if p in FOURTH else 3)]
                 # Y cyclic order (b,c,i) where i=current first exponent. c/b=-(1+r)/r.
                 rp = (-1 - pow(r, -1, p)) % p
                 sys.append(
@@ -120,5 +124,5 @@ def check(p):
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled.")
-    for p in [17, 31, 41, 43, 47, 53, 73, 89]:
+    for p in [17, 31, 41, 43, 47, 53, 61, 71, 73, 89, 107]:
         check(p)

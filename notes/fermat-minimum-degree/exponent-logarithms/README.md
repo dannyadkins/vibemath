@@ -1,6 +1,6 @@
 # Three logarithm coordinates at the exponent prime
 
-The [second-prime argument](permutation-descent.md) uses the same logarithm constraints on differences of divisors. It treats six further exponents where there are several nonstandard residue orbits. The [powered ratio calculation](forty-seven.md) also treats 47.
+The [second-prime argument](permutation-descent.md) uses the same logarithm constraints on differences of divisors. It treats six further exponents where there are several nonstandard residue orbits. The [powered ratio calculation](forty-seven.md) also treats 47. The [fourth logarithm constraint](fourth.md) and [degree-ten search](seventy-one.md) treat 71.
 
 **Computer-assisted proof draft.** For the least field degree of a non-torsion point on $F_p:X^p+Y^p+Z^p=0$ this argument gives
 $$
@@ -22,7 +22,7 @@ Use the action on divisor classes induced by $v\mapsto\zeta_p v$. The sum of the
 
 We use two descent facts.
 
-1. $T=A_r[(1-\zeta_p)^3]$ and $T/\pi T$ has character $\chi^{-2}$. The third kernel is defined over $K$. The fourth kernel generates a degree-$p$ extension totally ramified at $p$ for regular $p$. The Tate module is free of rank one over $\mathcal O_F$ by dimension and the cyclotomic action. Thus the kernels are cyclic over this ring, and even a single element of exact fourth order in this filtration would generate the fourth kernel. See [McCallum–Tzermias, `2, (2.2) and the characters of the generators](https://archive.math.arizona.edu/wmc/Research/McCallumTzermiasFinal.pdf).
+1. $T=A_r[(1-\zeta_p)^3]$ and $T/\pi T$ has character $\chi^{-2}$. The third kernel is defined over $K$. The fourth kernel generates a degree-$p$ extension totally ramified at $p$ for regular $p$. The Tate module is free of rank one over $\mathcal O_F$ by dimension and the cyclotomic action. Thus the kernels are cyclic over this ring, and even a single element of exact fourth order in this filtration would generate the fourth kernel. See [McCallum–Tzermias, §2, (2.2) and the characters of the generators](https://archive.math.arizona.edu/wmc/Research/McCallumTzermiasFinal.pdf).
 2. Any rational class with nonzero logarithm has depth **different from $-1,0,1$ modulo $P$**. For the untwisted quotient the first descent over $K$ injects into the local descent at $p$. Its Selmer generators are nonzero locally in distinct even characters between $g$ and $p-3$. This is [Shu, Lemma 4.10 and Theorem 4.16](https://arxiv.org/pdf/1809.09285#page=34), with twist one and $x=1-t$. The descent map is evaluation of a rational function, so it carries the ordinary character action. Local division of a global point by $1-\zeta_p$ gives a global point by injectivity and rationality of the kernel over $K$. This iterates and also works modulo $T$, which is global. Passage to pro-$p$ completions preserves the finite divisibility tests. If $E=\pi^j y$ modulo torsion with $E$ rational and $y$ primitive, then $y\bmod\pi$ has character $\chi^{-j}$ by injectivity of multiplication by $\pi$ on the free quotient. The character must occur in the global first quotient, giving the exclusion. See the [division argument](../twentynine/cyclotomic-depth.md).
 
 ## Local classes with prescribed leading logarithms
@@ -168,8 +168,11 @@ Take an $I_r$-indexed vector for each cusp column, with the one entry at the ind
 | 43 | 6, 6, 24 | 117 | 97 | 35 |
 | 47 | 6, 36 | 135 | 114 | 32, 41 |
 | 53 | 6, 42 | 153 | 131 | 37, 47 |
+| 61 | 6, 6, 12, 12, 18 | 171 | 148 | 42, 53 |
+| 71 | 6, 12, 24, 24 | 207 | 182 | 50, 58, 65 |
 | 73 | 18, 24, 24 | 207 | 182 | 51, 65 |
 | 89 | 36, 48 | 261 | 233 | 64, 74, 83 |
+| 107 | 12, 12, 78 | 315 | 284 | 77, 89, 101 |
 | 139 | 132 | 405 | 369 | 100, 116, 124, 131 |
 | 181 | 174 | 531 | 488 | 132, 153, 163, 173 |
 

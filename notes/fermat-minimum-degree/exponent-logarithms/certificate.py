@@ -3,10 +3,11 @@
 Run with python-flint. No integer factorization, height bound, or class-group
 database is used. For 29 see independent29.py for a second construction.
 """
+from fourth import constraints
 from math import comb, isqrt
 from flint import nmod_mat, nmod_poly
 
-EXAMPLES = (11, 13, 17, 19, 23, 29, 31, 41, 43, 47, 53, 73, 89, 139, 181)
+EXAMPLES = (11, 13, 17, 19, 23, 29, 31, 41, 43, 47, 53, 61, 71, 73, 89, 107, 139, 181)
 
 
 def regular(p):
@@ -59,7 +60,7 @@ def wild(p, r):
     return pow(u, p - 1, p*p) != 1
 
 
-def block(p, r, caps, h):
+def block(p, r, caps, h, extra=False):
     # Residue algebra F_p[w]/(w^2-w+1) in the basis 1,w, including the split case.
     sixth = [(1, 0), (0, 1), (-1, 1), (-1, 0), (0, -1), (1, -1)]
     g = (p - 1)//2
@@ -86,7 +87,7 @@ def block(p, r, caps, h):
         rows.append([j*pow(scale, -1, p) % p for j in row])
     # Columns of W are the two conjugate power sums after an invertible
     # change of basis, equivalently traces against 1 and w.
-    return (vand.inv()*nmod_mat(rows, p)).tolist()[:3]
+    return constraints(p, r, (vand.inv()*nmod_mat(rows, p)).tolist(), extra)
 
 
 def matrix(p, d):
