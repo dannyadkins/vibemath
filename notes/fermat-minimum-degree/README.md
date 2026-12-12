@@ -1,5 +1,7 @@
 # Low-degree points on Fermat curves
 
+The [exponent-prime logarithm calculation](exponent-logarithms/) gives a computer-assisted proof draft of **$D(29)=24$, $D(139)=132$ and $D(181)=174$**. It uses simultaneous constraints from the cyclic quotients at the exponent prime. It also excludes nonstandard lifts of the five standard points in the indicated degree range at eleven other primes. These arguments require independent review. The finite rank checks and selected Lean lemmas have separate replay instructions.
+
 A [uniform division-field argument](sextic-points/good-prime-depth.md#a-common-division-field-at-every-regular-exponent) gives simultaneous threefold divisibility on all cyclic factors at primes of even residue degree for regular exponents $p\ge11$. At 29 two Hermitian-prime computations locate the known rational classes at depth four.
 
 A [conditional finite search at each prime](effective-enumeration.md) gives a height bound and an exact polynomial test through degree $p-2$. The [general plane-curve argument](plane-curve-enumeration.md) gives an algorithm in the full Debarre–Klassen finiteness range for smooth plane curves over $\mathbb Q$ of degree $n\ge7$, assuming the supplied fixed-degree $abc$ inequality. At $n\ge10$ it also gives a finite search at degree $n-1$ outside rational-point pencils. The global arguments are proof drafts. The coefficient search at exponent 29 has only been run in small boxes.

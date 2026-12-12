@@ -1,5 +1,7 @@
 # Permutation symmetry throughout the low-degree range at a regular exponent
 
+The [simultaneous logarithm test](../exponent-logarithms/) treats divisors specializing entirely to the five standard points. Combined with the single-orbit calculation here, it gives a proof draft of the unrestricted minima at 29, 139 and 181.
+
 Let $p\ge11$ be a regular prime and $F_p:X^p+Y^p+Z^p=0$. Reduce the conjugates of a rational effective divisor $D$ at a fixed embedding into $\overline{\mathbb Q}_p$, counting multiplicities after local projective normalization.
 
 **Theorem (proof draft).** If $\deg D\le p-1$, its reduction away from the three coordinate cusps is invariant under all coordinate permutations. In particular it is a sum of full orbits under Frobenius and $S_3$. This includes the entire range of degrees relevant to the minimum. The result concerns the specialization of a divisor. It allows global points close to the cusps and to the pair of cube-root points. The argument uses regularity and no $abc$ or GRH assumption.

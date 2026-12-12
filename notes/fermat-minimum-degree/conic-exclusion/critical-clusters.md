@@ -72,7 +72,7 @@ The following comparisons use maximal-order discriminants in PARI/GP. In the deg
 | 23 | 3 | 46 | 1 | 1, 1, 1 | 3 |
 | 11 | 3 | 55 | 2 | 6 | 6 |
 
-All five sections are irreducible and the other residue disks have squarefree reduction. The certificate also computes the wild different directly from (2) through exponent 179. Run [the certificate](check_critical_clusters.gp) with `gp -fq -s 120M check_critical_clusters.gp`. These are intersections with specified auxiliary curves. The least degree on the unrestricted Fermat curve at 29 is still open in the project.
+All five sections are irreducible and the other residue disks have squarefree reduction. The certificate also computes the wild different directly from (2) through exponent 179. Run [the certificate](check_critical_clusters.gp) with `gp -fq -s 120M check_critical_clusters.gp`. These are intersections with specified auxiliary curves. For the unrestricted degree at 29 see the [exponent-prime logarithm argument](../exponent-logarithms/).
 
 ## Scope of the formal checks
 

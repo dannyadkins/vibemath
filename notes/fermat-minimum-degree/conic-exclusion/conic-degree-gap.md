@@ -6,7 +6,7 @@ Let $F_p$ be the projective curve $X^p+Y^p+Z^p=0$ over $\mathbb Q$, and $L$ the 
 $$
              (X+Y+Z)^2=6(XY+YZ+ZX) \quad\text{over }\mathbb F_{29}.
 $$
-The possible degrees are necessary local conditions. The result applies uniformly to all rational lifts, with no bound on their coefficients. It also excludes degrees 5 through 26 on many conics with singular reduction, as specified below. The first unsettled minimum on the whole Fermat curve remains $D(29)$.
+The possible degrees are necessary local conditions. The result applies uniformly to all rational lifts, with no bound on their coefficients. It also excludes degrees 5 through 26 on many conics with singular reduction, as specified below. The [exponent-prime logarithm argument](../exponent-logarithms/) treats the unrestricted minimum at 29.
 
 At every prime $p\ge11$ the small global factors of a rational conic with smooth reduction have **total degree at most ten**, counting intersection multiplicities, where small means degree $<p-2$. If $p^2\mid 2^{p-1}-1$, omit the three reductions $X_i^2=4X_jX_k$ from this assertion. In fact any degree in $[7,p-3]$ must be 8 or 10 and requires both $p\equiv5\pmod 6$ and the same symmetric conic as above, with the same caveat at base-two Wieferich primes. For smooth plane curves of degree $e\ge3$, the corresponding bound is $e(e^2+1)$ in degrees $<p-e$, whenever $p>2(e^2+1)$.
 

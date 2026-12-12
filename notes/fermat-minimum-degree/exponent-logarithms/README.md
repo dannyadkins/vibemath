@@ -1,0 +1,193 @@
+# Three logarithm coordinates at the exponent prime
+
+**Computer-assisted proof draft.** For the least field degree of a non-torsion point on $F_p:X^p+Y^p+Z^p=0$ this argument gives
+$$
+ D(29)=24,\qquad D(139)=132,\qquad D(181)=174.
+$$
+The proof uses regularity of these primes. It needs no assumption on the ranks of cyclic factors, the class group of a pure field, or an effective height inequality. The main step is to calculate three linear constraints on leading logarithms of rational classes at $p$. Every cyclic quotient used in the argument must pass its test on the **same divisor**. The proofs below have not been independently reviewed or fully formalized.
+
+More generally let $d=p-6$ for $p\equiv5\bmod6$ and $d=p-8$ for $p\equiv1\bmod6$. Call the three rational cusps and the two points $(w,1-w,-1)$ with $w^2-w+1=0$ the standard points. At all primes in the table below, every rational effective divisor of degree at most $d$ specializing entirely to the five standard points at $p$ is supported on those very points in characteristic zero. For the seven rows with a single nonstandard orbit this proves the minimum is $d+1$.
+
+## The depth obstruction
+
+Let $p\ge11$ be regular, $P=p-1$, $g=P/2$, $K=\mathbb Q(\zeta_p)$, $F=\mathbb Q_p(\zeta_p)$, and $\chi$ the Teichmüller character of $\Delta=\operatorname{Gal}(F/\mathbb Q_p)$. Choose $\pi$ with $\pi^P=-p$ and $\sigma_a\pi=\chi(a)\pi$ for $\sigma_a\zeta_p=\zeta_p^a$. Indeed $(\zeta_p-1)^P/(-p)\equiv1$ modulo the maximal ideal by the cyclotomic polynomial. Correct by a principal unit, then reduce the Galois ratios to identify them.
+
+For $1\le r\le p-2$ let $A_r$ be the Jacobian of the smooth completion of
+$$
+ H_r:\quad v^p=f(t)=t(1-t)^r.
+$$
+Use the action on divisor classes induced by $v\mapsto\zeta_p v$. The sum of the $p$ automorphisms acts by zero by descent to the $t$-line. Thus $\mathcal O_F=\mathbb Z_p[\zeta_p]$ acts on the pro-$p$ completion $M$ of $A_r(F)$. Write $\overline M=M/T$ for its quotient by torsion. This is a finite free $\mathcal O_F$-module since the compact local group has an open subgroup isomorphic to a lattice by the logarithm. The logarithm embeds $\overline M$ into $\operatorname{Lie}(A_r)(F)$. Depth means the largest $j$ such that a nonzero class belongs to $\pi^j\overline M$. Multiplication by $p$ increases depth by $P$. The endomorphism $\pi$ and the scalar $\pi$ on the Lie algebra play different roles.
+
+We use two descent facts.
+
+1. $T=A_r[(1-\zeta_p)^3]$ and $T/\pi T$ has character $\chi^{-2}$. The third kernel is defined over $K$. The fourth kernel generates a degree-$p$ extension totally ramified at $p$ for regular $p$. The Tate module is free of rank one over $\mathcal O_F$ by dimension and the cyclotomic action. Thus the kernels are cyclic over this ring, and even a single element of exact fourth order in this filtration would generate the fourth kernel. See [McCallum–Tzermias, `2, (2.2) and the characters of the generators](https://archive.math.arizona.edu/wmc/Research/McCallumTzermiasFinal.pdf).
+2. Any rational class with nonzero logarithm has depth **different from $-1,0,1$ modulo $P$**. For the untwisted quotient the first descent over $K$ injects into the local descent at $p$. Its Selmer generators are nonzero locally in distinct even characters between $g$ and $p-3$. This is [Shu, Lemma 4.10 and Theorem 4.16](https://arxiv.org/pdf/1809.09285#page=34), with twist one and $x=1-t$. The descent map is evaluation of a rational function, so it carries the ordinary character action. Local division of a global point by $1-\zeta_p$ gives a global point by injectivity and rationality of the kernel over $K$. This iterates and also works modulo $T$, which is global. Passage to pro-$p$ completions preserves the finite divisibility tests. If $E=\pi^j y$ modulo torsion with $E$ rational and $y$ primitive, then $y\bmod\pi$ has character $\chi^{-j}$ by injectivity of multiplication by $\pi$ on the free quotient. The character must occur in the global first quotient, giving the exclusion. See the [division argument](../twentynine/cyclotomic-depth.md).
+
+## Local classes with prescribed leading logarithms
+
+Write $t_*=1/(1+r)$, $u=f(t_*)$ and assume **$u^p-u\not\equiv0\bmod p^2$**. Retain only those $r$ satisfying this test. Put
+$$
+ b_i=ri\bmod p\in[1,p-1],\quad I_r=\{1\le i<p:\ i+b_i<p\},
+ \quad h_i=\lfloor ri/p\rfloor,\quad C_i=\bar t_*^i(1-\bar t_*)^{b_i}.
+$$
+Use the $g$ differential coordinates
+$$
+ \eta_i=\frac{v^i(1-t)^{-h_i}}{p\,t(1-t)}\,dt
+       =\frac{v^{i-1}(1-t)^{-h_i}}{1-(1+r)t}\,dv,\qquad i\in I_r .
+$$
+Their orders at the places over $0,1,\infty$ are $i-1,b_i-1,p-i-b_i-1$. They are a basis by distinct characters and Riemann–Hurwitz. In these coordinates the endomorphism $\pi$ acts on logarithms by the scalar $\chi(i)\pi$ in component $i$, first by pullback for polynomials in $\zeta_p$ and then by continuity.
+
+**Local construction.** For $k=0,\ldots,g-2$ there is an invariant class $B_k$ in $\overline M$ of depth at least $k$, whose logarithm is integral and reduces to a nonzero multiple of $(C_i i^k)_i$. Depth is exactly $k$ for $k=0,1$. There is also an invariant $B_{-1}$ of exact depth $P-1$ whose logarithm **divided by $p$** is integral and reduces to a nonzero multiple of $(C_i/i)_i$.
+
+Here and in the divisor test we integrate power series on analytic open disks. These give the abelian logarithm differences. Indeed Berkovich–Coleman integration on a disk integrates exact forms, and the tropical correction to the abelian integral is constant on a disk by [Katz–Rabinoff–Zureick-Brown, Propositions 3.16 and 3.21](https://arxiv.org/pdf/1504.00694#page=22). One can base change to the completed algebraic closure.
+
+Take $v_0=u$ and work over an unramified extension $F'/F$ of degree at most two. In
+$$
+ v=v_0+\pi Y,\qquad t=t_*+\pi^g U
+$$
+divide $f(t)-v^p$ by $\pi^{2g}$. Since $f'(t_*)=0$ and $f''(t_*)/2$ is a unit, its reduction is a nondegenerate quadratic in $U$ with nonzero constant, independent of $Y$. All nonconstant coefficients of $(v^p-v_0^p)/\pi^{2g}$ are divisible by $\pi$. Choose a simple root $\bar s$ of the quadratic and lift it to a unit $s$ of $F'$. Hensel lifting gives $U(Y)\equiv s\bmod\pi$ in the integral restricted series ring, by Newton iteration from $s$ with a unit derivative. This gives an analytic graph over $Y$.
+
+For $k=-1,0,\ldots,g-2$ set $l=g-k\ge2$, and move from $Y=0$ to $Y=\pi^{l-1}s$. Trace the resulting difference of points to $F$, calling the class $D_k$. Before tracing,
+$$
+ \eta_i=\pi^{1-g}(a_i+\pi R_i(Y))\,dY,\qquad
+ \bar a_i=\frac{\bar v_0^{i-1}(1-\bar t_*)^{-h_i}}{-(1+r)\bar s},
+$$
+where $R_i$ is integral. The leading integral has valuation $l-g=-k$ in $\pi$-units. For an integrated term of index $n\ge1$ from the error series its excess valuation is at least
+$$
+ 1+(n-1)(l-1)-P v_p(n)\ge1
+$$
+since $P v_p(n)\le n-1$. After multiplying the logarithm by the scalar $\pi^k$, the leading coefficient is $\bar s\bar a_i$, a common nonzero multiple of $C_i$. Indeed $\bar v_0=\bar t_*(1-\bar t_*)^r$. The leading coefficient is in the prime field, so trace multiplies it by $[F':F]$.
+
+Project $D_k$ by the Galois idempotent of character $\chi^{-k}$, calling the result $Y_k$. The leading term survives because $\pi^{-k}$ has this character. For $k\ge0$ put $B_k=\pi^k Y_k$, now using the endomorphism. Put $B_{-1}=\pi^{P-1}Y_{-1}$. This proves the claimed leading logarithms and lower bounds on depths. The extra power of $p$ in the last case comes from the scalar $\pi^P=-p$.
+
+To prove exact depth for $k=-1,0,1$, evaluate the descent function $1-t$. By the differential identity
+$$
+ dt=\frac{p\,t(1-t)}{v(1-(1+r)t)}\,dv
+$$
+the change in $t$ has valuation $P-k$, with leading coefficient in $\mathbb F_p^\times$ after division by $\pi^{P-k}$. In fact the same integration estimate applies after taking out $p\pi^{1-g}$, and the factor $s$ cancels as before. Hence the quotient of the two values of $1-t$, normed to $F$, belongs to $1+\pi^{P-k}\mathcal O_F$ with a nonzero first digit there. This digit survives the idempotent, since $P-k\equiv-k\bmod P$. Here one can use integer representatives for the idempotent coefficients modulo $p$ and multiply the conjugate units raised to these powers. None of these three units is a $p$th power. A $p$th root would reduce to one, and for $a\in\mathcal O_F$ the linear and final terms in $(1+\pi a)^p-1$ cancel modulo $\pi^{p+1}$ because $\bar a^p=\bar a$ and $\pi^P=-p$. All the middle terms vanish to that precision.
+
+Evaluation modulo $p$th powers kills $\pi M$, equivalently $(1-\zeta_p)M$, by invariance of $t$ under the deck transformation. It is well defined on divisor classes since the divisor of $1-t$ is $p$ times a divisor, by Weil reciprocity. The three characters used here are distinct from $\chi^{-2}$. Thus their nonzero classes modulo $\pi$ persist on removing torsion. This proves the local construction.
+
+## The three linear constraints
+
+Let $E\in A_r(\mathbb Q)$, and suppose $\log E\in p^n\mathbb Z_p^g$ for some $n\ge1$ in the coordinates $\eta_i$. Then
+$$
+ p^{-n}\log E\bmod p\quad\in\quad
+ \operatorname{span}_{\mathbb F_p}\{(C_i i^k)_{i\in I_r}: 2\le k\le g-2\}. \tag{1}
+$$
+Indeed the vectors $p^{-1}\log B_{-1},\log B_0,\ldots,\log B_{g-2}$ are an integral basis of the coordinate lattice. Their reductions give a Vandermonde matrix after multiplying each row by $i/C_i$ and rescaling columns. Thus in the free quotient
+$$
+ E=p^{n-1}a_{-1}B_{-1}+p^n\sum_{k=0}^{g-2}a_k B_k,\qquad a_k\in\mathbb Z_p.
+$$
+The equality follows by injectivity of the logarithm. No assertion that the entire coordinate lattice is a logarithm lattice is needed. If the first unit among $a_{-1},a_0,a_1$ occurs at index $k$, its term has depth exactly $nP+k$. Every other term has strictly greater depth, including any earlier term since its coefficient is divisible by $p$. This contradicts the depth obstruction. This proves (1), including the zero-log case. [Lean checks the filtered-group implication](FirstDigit.lean).
+
+## A single system for all conjugates
+
+Let $D$ be a rational effective divisor of degree at most $d$ specializing entirely to standard points, with multiplicities $s_X\ge s_Y\ge s_Z$ at the cusps after permuting coordinates. The two multiplicities at the sixth-root points agree by [regular-prime permutation symmetry](../cyclotomic-reduction/exponent-orbits.md), even when $w$ is in $\mathbb F_p$. Call their common value $h$. Thus the divisor $D_0$ of the corresponding characteristic-zero centers with these multiplicities is rational. For every retained $r$ apply (1) to the pushforward of $D-D_0$ along
+$$
+ x=-X/Z,\quad y=-Y/Z,\qquad t=x^p,\quad v=xy^r.
+$$
+In the chart $(x,y,-1)$ the pullback of $\eta_i$ is $x^{i-1}y^{b-p}\,dx$ with $b=b_i$. Write $c=p-i-b$. The same expression in the two cyclically permuted charts uses $(b,c,i)$ and $(c,i,b)$ respectively with factors $(-1)^{c+i}$ and $(-1)^{c+b}$. This follows by differentiating $(-y/x,1/x)$ and using $x^p+y^p=1$.
+
+At a cusp take the vanishing affine coordinate as parameter $z$, using cyclic permutation. At $(w,1-w,-1)$ use $z=x/w-1$ with the actual sixth root $w$. All parameter values have valuation greater than $1/P$ with $v_p(p)=1$, because a local ramification index is at most $\deg D$. The indicated branch of the Fermat curve is a graph there. Indeed for the sixth-root chart put $y=(1-w)(1+u)$, so
+$$
+ (1+u)^p-1=\alpha((1+z)^p-1),\qquad
+ \alpha=-w^p/(1-w)^p.
+$$
+At a cusp put $y=1+u$, replacing the right side by $-z^p$. After $z=\pi Z$, $u=\pi U$ and division by $p\pi$, the left side has integral coefficients and linear term $U$. Its compositional inverse is integral and converges for positive valuation. This gives the graph containing all the specified points and shows the parameters distinguish them.
+
+For a geometric disk containing $s>0$ parameters $z_j$, form $Q(T)=\prod_j(1-z_jT)$. Its coefficients are integral in the unramified center field by local Galois invariance, and positive-degree coefficients are divisible by $p$. Suppose $D\ne D_0$. Let $n\ge1$ be the least valuation among all nonconstant coefficients in all these polynomials. The power sums $S_m=\sum_j z_j^m$ satisfy
+$$
+ v_p(S_m)\ge n\lceil m/s\rceil,\qquad
+ S_m\equiv-m[T^m]Q(T)\pmod {p^{n+1}}\quad(1\le m\le s).
+$$
+Indeed $\sum S_m T^m=-TQ'/Q$. Each monomial contributing at index $m$ is a product of coefficients with indices summing to $m$, each index between $1$ and $s$. We now determine the digit of the integrated forms after summing over the disk and dividing by $p^n$.
+
+### At a cusp
+
+With the appropriate cyclic ordering $(a,b',c')$ and the indicated sign removed, the sum is
+$$
+ \sum_{j\ge0}(-1)^j\binom{b'/p-1}{j}
+                     \frac{S_{a+pj}}{a+pj}.                    \tag{2}
+$$
+This is integration of $z^{a-1}(1-z^p)^{b'/p-1}dz$.
+
+The loss from the scalar multiplying $S_{a+pj}$ is $j+v_p(j!)$ since $a+pj$ is a unit. For $j\ge p-1$, put $B=v_p(j!)\le j/(p-1)$. Then
+$$
+ s(j+B+1)\le sj+j+s\le sj+2j<pj .
+$$
+All such terms vanish after division by $p^n$ and reduction. The same estimates show convergence. For $0\le j<p-1$, one has $\lceil(a+pj)/s\rceil\ge j+1$. Thus all terms in (2) have valuation at least $n$. When $n>1$ only $j=0$ can contribute. Its digit at $a$ is $S_a/(ap^n)$ modulo $p$, zero for $a>s$.
+
+For $n=1$, define $m$ to be the largest index of a coefficient of $Q$ of valuation one in this disk, or zero if there is none. For $1\le j<p-1$, any surviving monomial from the power sum must contain exactly $j+1$ factors, all of valuation one. Consequently
+$$
+ a+pj\le(j+1)m,\qquad 1\le a\le m-j(p-m).                        \tag{3}
+$$
+This is possible only for $m>g$, hence in at most one disk, which must be the first cusp by the ordering. For each $(a,j)$ in (3) the correction in (2) after division by $p$ and reduction is
+$$
+ (b')^j\cdot \frac{(-1)^j}{j!\,a}\cdot
+          \frac{S_{a+pj}}{p^{j+1}}\pmod p.
+$$
+Only the first factor depends on the cyclic quotient when the index $a$ is fixed. We allow each remaining scalar to be an independent unknown. In particular, the leading $j=0$ digit at $a=m$ is nonzero if $m>0$. The estimate uses the largest index reaching the first digit, which can be smaller than the number of parameters in the disk.
+
+### At a sixth-root point
+
+Write the pullback as $\sum_{l\ge1} d_{l-1}z^{l-1}dz$. The coefficients are in the unramified field by formal inversion in characteristic zero. After $z=\pi Z$ all nonconstant coefficients of the integrand before $dz$ are in $\pi\mathcal O$ by the graph construction. Hence
+$$
+ v_p(d_{l-1})\ge-\lfloor(l-2)/P\rfloor\quad(l\ge2)
+$$
+and the constant is integral. For $l\le p$, the term $d_{l-1}S_l/l$ has valuation at least $n$ and vanishes modulo $p^{n+1}$ for $l>h$. Indeed for $l=p$ the denominator loses one digit but $\lceil p/h\rceil\ge3$ when $h>0$. For $p<l<2p$ there is at most one lost digit and again at least three from the power sum. For $l\ge2p$,
+$$
+ \lfloor(l-2)/P\rfloor+v_p(l)+1 < \lceil l/h\rceil .
+$$
+Here $2p v_p(l)\le l$ since for $b\ge2$ one has $p^b\ge2pb$. Also $2h\le p-6$. Multiplying the left by $h$ bounds the three terms by $l/2,l/4$ and strictly less than $l/4$. This proves the required strict inequality, and the gap grows linearly. Empty disks need no estimate.
+
+Through degree $h-1$ modulo $p$ the graph is $1+u=(1+z)^\alpha$ in truncated binomial notation. Indeed division of the defining equation by $p$ in degrees below $p$ yields the identity of truncated logarithms. Thus the coefficient multiplying $S_l/(lp^n)$ after reduction is
+$$
+ w^i(1-w)^{b-p}\binom{i-1+b\alpha}{l-1},
+ \qquad 1\le l\le h,\qquad
+ \alpha=\begin{cases}w&p\equiv5\bmod6,\\1-w&p\equiv1\bmod6.\end{cases} \tag{4}
+$$
+Use the two components in the basis $1,w$ of $\mathbb F_p[w]/(w^2-w+1)$ as columns. The sum over the two geometric centers is recovered by pairing against the two corresponding power sums. The matrix of evaluations of $1,w$ at the two distinct roots is invertible, so vanishing of both resulting unknowns forces both power sums to vanish. This applies also to the split algebra. The argument only uses $h\le d/2$.
+
+## The finite rank certificates
+
+Take an $I_r$-indexed vector for each cusp column, with the one entry at the indicated index in the appropriate cyclic order and with the sign above. Use (4) for the two columns of each sixth-root order. In every block apply the inverse of the matrix $(C_i i^k)_{i\in I_r,\,-1\le k\le g-2}$ and keep its first three rows. Stack over the allowed $r$. By (1) the resulting matrix kills the common vector of digits when there are no corrections. Pad the three cusp lengths to $d,\lfloor d/2\rfloor,\lfloor d/3\rfloor$, and each sixth-root length to $\lfloor d/2\rfloor$. All these matrices have full column rank.
+
+| $p$ | Nonstandard orbit sizes | Rows | Columns and rank | Upper endpoints in the large-cusp test |
+|---:|:---|---:|---:|:---|
+| 11 | 6 | 27 | 12 | none |
+| 13 | 6 | 27 | 12 | none |
+| 17 | 6, 6 | 45 | 29 | 11 |
+| 19 | 12 | 45 | 29 | 11 |
+| 23 | 18 | 63 | 46 | 17 |
+| 29 | 24 | 81 | 63 | 23 |
+| 31 | 6, 18 | 81 | 63 | 23 |
+| 41 | 18, 18 | 117 | 97 | 28, 35 |
+| 43 | 6, 6, 24 | 117 | 97 | 35 |
+| 47 | 6, 36 | 135 | 114 | 32, 41 |
+| 53 | 6, 42 | 153 | 131 | 37, 47 |
+| 89 | 36, 48 | 261 | 233 | 64, 74, 83 |
+| 139 | 132 | 405 | 369 | 100, 116, 124, 131 |
+| 181 | 174 | 531 | 488 | 132, 153, 163, 173 |
+
+For the remaining case $n=1$ and $m>g$ at the first cusp, take consecutive inclusive intervals $[L,H]$ from $g+1$ through $d$ with the indicated upper endpoints. Suppose $L\le m\le H$. Use only the first $H$ ordinary columns of that cusp since larger indices have zero digit. The other cusps need at most $d-L$ and $\lfloor(d-L)/2\rfloor$ columns, and each sixth-root point needs at most $\lfloor(d-L)/2\rfloor$. Indeed at least $m$ conjugates already occur at the first cusp. Append for each $j\ge1$ and $1\le a\le H-j(p-H)$ the first-cusp column at $a$ multiplied in each $r$-block by $(ra)^j$. By (3) this accounts for all terms.
+
+The test is that deleting ordinary columns $L$ through $H$ of the first cusp drops the rank by exactly $H-L+1$. Equivalently every kernel vector has zero entries in those positions. For example, at 29 the expanded matrix has 76 columns, rank 74 and rank 65 after deletion. At 181 the last interval gives 1,979 columns, rank 519 and rank 509 after deletion. The drop forces the digit at $m$ to vanish, a contradiction. Allowing separate unknowns for every correction is harmless because the ordinary digit at $m$ is compulsory.
+
+Thus (1) rules out the large-cusp case, and the full-column-rank test in all other cases forces every digit to vanish. The Newton congruences would make all the nonconstant coefficients divisible by $p^{n+1}$, contradicting the choice of $n$. Hence $D=D_0$.
+
+## Passing from the five points to the whole Fermat curve
+
+The [specialization theorem](../cyclotomic-reduction/exponent-orbits.md) implies that any other reduction consumes at least one entire orbit under Frobenius and coordinate permutations. Here the other roots are those of the reduction of
+$$
+ \frac{T^p+(1-T)^p-1}{p\,T(T-1)(T^2-T+1)^\epsilon},
+ \qquad \epsilon=1\ (p\equiv5\bmod6),\quad
+ \epsilon=2\ (p\equiv1\bmod6).
+$$
+The certificate checks regularity using the Bernoulli recurrence, squarefreeness and disjointness from the removed roots. It groups the irreducible factors using $T\mapsto 1-T,1/T$. This gives the sizes in the table. An orbit containing any nonstandard residue in the seven single-orbit rows has degree at least $d+1$. Combined with the logarithm calculation, this excludes every non-torsion point through degree $d$. The displayed polynomial in characteristic zero has degree $d+1$. Any root gives a point on $X+Y+Z=0$, and none is a cusp or a torsion point. Indeed two complex units on the circle summing to one must be the removed sixth-root pair. This proves the matching upper bound and irreducibility in those rows. With several orbits the argument gives only the smallest orbit size as a lower bound. It does not show that this size occurs in characteristic zero.
+
+## Verification and limits
+
+Run `python certificate.py` with python-flint. It constructs the matrices and recursively subdivides an interval only if needed. [The independent implementation at 29](independent29.py) uses the Python standard library, solves the original divided equation for $y$ through degree ten, eliminates the allowed subspace directly, and tests each possible large index separately. Run `python independent29.py` and `python compare29.py`. The latter uses python-flint and checks all 27 row spaces after the parameter and basis changes.
+
+[FirstDigit.lean](FirstDigit.lean) checks the argument with three consecutive forbidden depths in a filtered group and several of the inequalities controlling integrated terms. From the pinned project in `notes/uniform-fermat/lean` run `lake env lean ../../fermat-minimum-degree/exponent-logarithms/FirstDigit.lean`. The arithmetic geometry and analytic integration are manuscript proofs. The finite matrices are checked by the programs. The method as given requires regularity, suitable ranks for these matrices and control of nonstandard orbits. Those conditions have not been established for general $p$.
