@@ -1,12 +1,12 @@
-"""Create one fresh compilation unit from the 123 Lean files, preserving their bodies."""
+"""Create one fresh compilation unit from the 143 Lean files, preserving their bodies."""
 import sys
 from pathlib import Path
 root = Path("frey_mazur")
 recipe = (root/"formal/replay.sh").read_text()
 order = next(line.split()[3:] for line in recipe.splitlines() if line.startswith("for mod in "))
 sources = [(root / mod.replace(".", "/")).with_suffix(".lean") for mod in order]
-if len(sources) != 123 or set(sources) != set(root.rglob("*.lean")):
-    raise RuntimeError("Expected the 123 sources in this release")
+if len(sources) != 143 or set(sources) != set(root.rglob("*.lean")):
+    raise RuntimeError("Expected the 143 sources in this release")
 bodies = []
 seen = set()
 imports = set()

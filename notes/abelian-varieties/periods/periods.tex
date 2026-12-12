@@ -346,23 +346,25 @@ Using one common extension preserves correlations. This computation
 also works when $m$ is a product of prime powers.
 
 \subsection*{The formal diagram}
-The following implementation of Lemma~\ref{enum} allows singular intermediate pairs. A good or very good pair presentation
-can equally be used with the corresponding comparison theorem.
 \begin{enumerate}
-\item \emph{Betti coordinates.} Semialgebraic triangulation of a
-compactification compatible with the relevant subsets gives the
-homology dimensions and bases. For locally closed sets one may
-use the finite subcomplex of the barycentric subdivision on the
-faces retained in the set. On each subdivided simplex renormalize
-the barycentric weights of retained vertices. This gives a
-homotopy equivalence. Work with the absolute spaces and a mapping
-cone for an inclusion, so no compatible retractions of different
-spaces are required. Equivalently compute the relative groups by
-a triangulation of the pair. For a closed subset of the locally
-closed space, retained vertices lying in the closure of the
-subset lie in the subset, so the retraction just described does
-respect this pair. Maps of pairs can be computed by subdivision
-and simplicial approximation on compact cores. Alternatively
+\item \emph{Betti coordinates.} For any intermediate pair, even
+singular, take closed affine embeddings of finitely many charts
+with real coordinates $x_i$. Extend $(r_i,r_i x_i)$ by zero off
+each chart, where $r_i=(1+\|x_i\|^2)^{-1}$. This is continuous
+since bounded closed balls in the chart are compact, hence closed
+in the Hausdorff analytic space. The tuple embeds the space
+since division recovers $x_i$ wherever $r_i>0$. Quantifier elimination
+gives the bounded semialgebraic image and its compact closure.
+
+Triangulate this closure compatibly with the space and the closed
+subset of the pair. In the barycentric subdivision retain the full
+subcomplex on vertices corresponding to faces whose interiors
+belong to the space. Renormalize the weights of the retained vertices,
+setting the others to zero. The largest face in the support is
+retained, so straight interpolation gives a deformation retraction.
+It respects the pair since retained vertices in the closure of the
+marked subset belong to it. This gives homology bases and allows
+simplicial approximation on compact cores. Alternatively
 enumerate semialgebraic bounding chains to express images in
 chosen homology bases. Semialgebraic singular homology agrees
 with singular homology and uses only real algebraic parameters
@@ -580,7 +582,7 @@ and Gr\"obner basis computations remain outside Lean.
 {\small\textbf{Provenance.} This research manuscript and its supporting
 code were developed with OpenAI Codex. Independent review is pending.}
 
-\begin{thebibliography}{99}\small\raggedright
+\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{2pt}
 \bibitem{MT} OpenAI,
 \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf}{The Mumford--Tate conjecture for abelian varieties},
 December 2026, Thm.~1.2.

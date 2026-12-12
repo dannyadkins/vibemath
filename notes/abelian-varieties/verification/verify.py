@@ -47,17 +47,19 @@ def reports(s):
 def proof_checks():
     main=sorted(formal.rglob("*.lean"))
     extras=sorted(p for name in ("descent","decision","kisin","interpolation") for p in (here/name).glob("*.lean"))
-    assert len(main)==123 and len(extras)==12
+    assert len(main)==143 and len(extras)==12
     for p in main+extras:
         assert not re.search(r"\b(sorry|admit|axiom|unsafe|native_decide|run_tac|implemented_by)\b",p.read_text()),p
     combined=(logs/"coleman.txt").read_text()
     a=reports(combined)
-    assert len(a)==713==sum(len(re.findall(r"^#print axioms ",p.read_text(),re.M)) for p in main)
-    assert "Combined 123 sources" in combined
+    assert len(a)==776==sum(len(re.findall(r"^#print axioms ",p.read_text(),re.M)) for p in main)
+    assert "Combined 143 sources" in combined
     assert combined.endswith("replaying ColemanVerification\nKernel replay passed for ColemanVerification\n")
     for key in ["Coleman.Siegel.coleman","Coleman.Siegel.tate","Coleman.Charts.FixedCount.ofCount",
                 "Coleman.Siegel.colemanOfCount","Coleman.Siegel.tateOfCount",
-                "Coleman.Criterion.coleman","Coleman.Criterion.tate"]:
+                "Coleman.Criterion.coleman","Coleman.Criterion.tate",
+                "Coleman.Chow.dimension","Coleman.Chow.algebraic",
+                "Coleman.Chow.coleman","Coleman.Chow.tate"]:
         assert key in dict(a)
     sides=(logs/"companions.txt").read_text()
     b=reports(sides)
@@ -77,8 +79,8 @@ def proof_checks():
         s=modular.read_text()
         modules(s,main)
         assert sorted(a)==sorted(reports(s))
-        print("The separate 123-module replay agrees with the combined proof.")
-    print("Recorded Lean checks cover 123 Coleman sources and twelve companion modules.")
+        print("The separate 143-module replay agrees with the combined proof.")
+    print("Recorded Lean checks cover 143 Coleman sources and twelve companion modules.")
     print(len(a)+len(b),"dependency reports use only the standard axiom allowlist.")
 
 def references(src, name):
@@ -105,7 +107,7 @@ def documents():
         assert f"{n} {k} pages, extracted layout text matches" in text
     assert (logs/"tests.txt").read_text().endswith("All six calculations passed.\n")
     count=0
-    for file in [Path("README.md"),Path("CHECKS.md"),here/"README.md",here/"GEOMETRY.md"]:
+    for file in [Path("README.md"),Path("CHECKS.md"),here/"README.md",here/"GEOMETRY.md",formal/"formal/SCOPE.md"]:
         for target in re.findall(r"\]\(([^()\n]+)\)",file.read_text()):
             if target.startswith(("https:","http:","#")):continue
             path,_,anchor=target.partition("#")
