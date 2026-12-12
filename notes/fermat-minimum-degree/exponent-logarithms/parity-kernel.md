@@ -7,7 +7,7 @@
 
 There is no bound on the multiplicities at cusps, at the pair $w^2-w+1=0$, or anywhere in the prime field. This removes the bounds three and six from [the explicit interval result](quarter-det.md) for fixed $C,H$, at the cost of a much worse threshold. The threshold here is computable in principle.
 
-In particular, along any sequence of failures at fixed $C$ and increasing regular primes, there must be a **nonstandard** node outside the prime field with multiplicity tending to infinity, chosen to maximize this multiplicity. Its permutation invariant has degree $f$ with $42f<2C+4$. To prove the last statement use [(239)](quarter-det.md#from-a-failure-to-a-small-matrix) and the saving seven on each of the $6f$ nodes once the multiplicity reaches four. This leaves the case of heavy nonstandard clusters open. All arithmetic inputs and the new arguments need review.
+In particular, along any sequence of failures at fixed $C$ and increasing regular primes, there must be a **nonstandard** node outside the prime field with multiplicity tending to infinity, chosen to maximize this multiplicity. Its permutation invariant has degree $f$ with $42f<2C+4$. To prove the last statement use [(239)](quarter-det.md#from-a-failure-to-a-small-matrix) and the saving seven on each of the $6f$ nodes once the multiplicity reaches four. The [saddle reflection argument](saddle-reflection.md) addresses the case of heavy nonstandard clusters separately. All arithmetic inputs and the new arguments need review.
 
 ## An irrationality theorem
 
