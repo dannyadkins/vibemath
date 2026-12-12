@@ -339,4 +339,428 @@ theorem bound_353 : Bound 353 58 [(1, 341, 218), (1, 105, 119), (13, 284, 257), 
 
 #print axioms bound_353
 
+-- Calibrated rows above 1000
+set_option maxHeartbeats 100000000
+set_option maxRecDepth 32768
+
+theorem large_1009 : Bound 1009 167 [(1, 266, 443), (2, 843, 414), (141, 812, 338), (19, 811, 935), (4, 295, 897)] := by
+  apply certificate (r := (235, 918)) (s := (565, 73))
+  decide +kernel
+
+#print axioms large_1009
+
+theorem large_1021 : Bound 1021 169 [(14, 833, 0), (1, 0, 1), (55, 664, 0), (53, 266, 0), (47, 279, 0)] := by
+  apply certificate (r := (668, 0)) (s := (0, 1020))
+  decide +kernel
+
+#print axioms large_1021
+
+theorem large_1051 : Bound 1051 174 [(1, 887, 612), (11, 727, 424), (88, 470, 827), (50, 772, 124), (24, 297, 115)] := by
+  apply certificate (r := (840, 979)) (s := (136, 270))
+  decide +kernel
+
+#print axioms large_1051
+
+theorem large_1063 : Bound 1063 176 [(1, 598, 0), (1, 0, 1), (175, 465, 0)] := by
+  apply certificate (r := (1047, 0)) (s := (0, 1062))
+  decide +kernel
+
+#print axioms large_1063
+
+theorem large_1069 : Bound 1069 177 [(1, 586, 511), (8, 228, 474), (144, 224, 724), (24, 31, 429)] := by
+  apply certificate (r := (1026, 156)) (s := (856, 443))
+  decide +kernel
+
+#print axioms large_1069
+
+theorem large_1087 : Bound 1087 180 [(2, 302, 638), (6, 360, 55), (58, 648, 319), (49, 915, 819), (40, 692, 730), (17, 995, 460), (8, 436, 240)] := by
+  apply certificate (r := (305, 1067)) (s := (810, 983))
+  decide +kernel
+
+#print axioms large_1087
+
+theorem large_1171 : Bound 1171 194 [(3, 519, 291), (3, 740, 1107), (83, 371, 929), (71, 85, 183), (31, 784, 298), (3, 1014, 705)] := by
+  apply certificate (r := (801, 845)) (s := (989, 1061))
+  decide +kernel
+
+#print axioms large_1171
+
+theorem large_1231 : Bound 1231 204 [(1, 556, 199), (2, 340, 932), (101, 220, 1071), (69, 285, 813), (17, 254, 613), (8, 791, 589), (5, 691, 508)] := by
+  apply certificate (r := (770, 855)) (s := (953, 919))
+  decide +kernel
+
+#print axioms large_1231
+
+theorem large_1249 : Bound 1249 207 [(2, 106, 341), (9, 1054, 985), (161, 1180, 765), (24, 539, 538), (11, 868, 1118)] := by
+  apply certificate (r := (335, 79)) (s := (797, 613))
+  decide +kernel
+
+#print axioms large_1249
+
+theorem large_1321 : Bound 1321 219 [(1, 49, 1005), (3, 237, 1036), (198, 693, 575), (12, 678, 768), (5, 985, 579)] := by
+  apply certificate (r := (51, 543)) (s := (597, 172))
+  decide +kernel
+
+#print axioms large_1321
+
+theorem large_1399 : Bound 1399 232 [(1, 1183, 727), (5, 23, 79), (182, 1213, 135), (36, 950, 32), (8, 828, 426)] := by
+  apply certificate (r := (730, 850)) (s := (773, 501))
+  decide +kernel
+
+#print axioms large_1399
+
+theorem large_1423 : Bound 1423 236 [(4, 107, 104), (5, 281, 1291), (199, 515, 767), (22, 288, 917), (6, 232, 1190)] := by
+  apply certificate (r := (960, 750)) (s := (627, 1421))
+  decide +kernel
+
+#print axioms large_1423
+
+theorem large_1447 : Bound 1447 240 [(3, 566, 1420), (3, 1168, 465), (100, 608, 1046), (63, 242, 1022), (42, 576, 361), (17, 119, 473), (12, 1062, 1001)] := by
+  apply certificate (r := (499, 10)) (s := (141, 1348))
+  decide +kernel
+
+#print axioms large_1447
+
+theorem large_1453 : Bound 1453 241 [(1, 902, 798), (6, 3, 1014), (197, 385, 8), (23, 117, 757), (14, 46, 329)] := by
+  apply certificate (r := (655, 587)) (s := (671, 1259))
+  decide +kernel
+
+#print axioms large_1453
+
+theorem large_1459 : Bound 1459 242 [(3, 735, 0), (1, 0, 1), (172, 266, 0), (39, 240, 0), (28, 218, 0)] := by
+  apply certificate (r := (663, 0)) (s := (0, 1458))
+  decide +kernel
+
+#print axioms large_1459
+
+theorem large_1543 : Bound 1543 256 [(18, 1212, 575), (20, 728, 879), (115, 1397, 1410), (57, 1011, 321), (24, 607, 541), (22, 1217, 903)] := by
+  apply certificate (r := (1439, 611)) (s := (951, 636))
+  decide +kernel
+
+#print axioms large_1543
+
+theorem large_1549 : Bound 1549 257 [(1, 397, 700), (1, 932, 1094), (255, 220, 1304)] := by
+  apply certificate (r := (873, 1315)) (s := (509, 103))
+  decide +kernel
+
+#print axioms large_1549
+
+theorem large_1567 : Bound 1567 260 [(10, 1345, 1006), (20, 47, 1031), (97, 862, 596), (77, 482, 1133), (33, 253, 784), (23, 145, 151)] := by
+  apply certificate (r := (285, 1133)) (s := (646, 884))
+  decide +kernel
+
+#print axioms large_1567
+
+theorem large_1579 : Bound 1579 262 [(1, 179, 664), (3, 969, 1275), (185, 419, 1512), (57, 715, 1208), (16, 876, 78)] := by
+  apply certificate (r := (995, 507)) (s := (1550, 53))
+  decide +kernel
+
+#print axioms large_1579
+
+theorem large_1747 : Bound 1747 290 [(1, 1600, 1276), (2, 1327, 520), (141, 1483, 29), (99, 1680, 1400), (26, 1570, 955), (12, 1465, 1078), (9, 1357, 1730)] := by
+  apply certificate (r := (1076, 1541)) (s := (343, 1295))
+  decide +kernel
+
+#print axioms large_1747
+
+theorem large_1801 : Bound 1801 299 [(1, 786, 848), (4, 1082, 1457), (143, 1527, 1386), (108, 592, 670), (43, 1416, 1042)] := by
+  apply certificate (r := (1451, 386)) (s := (1734, 695))
+  decide +kernel
+
+#print axioms large_1801
+
+theorem large_1861 : Bound 1861 309 [(2, 750, 644), (9, 633, 1337), (165, 1003, 751), (75, 677, 1044), (32, 645, 383), (17, 1020, 1239), (9, 855, 185)] := by
+  apply certificate (r := (1701, 929)) (s := (1295, 1607))
+  decide +kernel
+
+#print axioms large_1861
+
+theorem large_1867 : Bound 1867 310 [(2, 1060, 0), (1, 0, 1), (283, 664, 0), (25, 143, 0)] := by
+  apply certificate (r := (428, 0)) (s := (0, 1866))
+  decide +kernel
+
+#print axioms large_1867
+
+theorem large_1999 : Bound 1999 332 [(4, 705, 0), (1, 0, 1), (207, 740, 0), (73, 1166, 0), (48, 1387, 0)] := by
+  apply certificate (r := (224, 0)) (s := (0, 1998))
+  decide +kernel
+
+#print axioms large_1999
+
+theorem large_2011 : Bound 2011 334 [(4, 1823, 665), (6, 94, 1784), (324, 94, 1573)] := by
+  apply certificate (r := (489, 1239)) (s := (272, 467))
+  decide +kernel
+
+#print axioms large_2011
+
+theorem large_2029 : Bound 2029 337 [(4, 770, 0), (1, 0, 1), (225, 1483, 0), (72, 1617, 0), (36, 188, 0)] := by
+  apply certificate (r := (1473, 0)) (s := (0, 2028))
+  decide +kernel
+
+#print axioms large_2029
+
+theorem large_2083 : Bound 2083 346 [(1, 1221, 1464), (5, 1162, 1772), (157, 1563, 1190), (121, 1143, 1203), (42, 413, 598), (20, 747, 22)] := by
+  apply certificate (r := (133, 296)) (s := (1470, 1668))
+  decide +kernel
+
+#print axioms large_2083
+
+theorem large_2161 : Bound 2161 359 [(1, 868, 835), (7, 588, 1913), (308, 776, 1860), (43, 2090, 1875)] := by
+  apply certificate (r := (998, 1460)) (s := (2088, 829))
+  decide +kernel
+
+#print axioms large_2161
+
+theorem large_2179 : Bound 2179 362 [(122, 2156, 0), (1, 0, 1), (240, 23, 0)] := by
+  apply certificate (r := (379, 0)) (s := (0, 2178))
+  decide +kernel
+
+#print axioms large_2179
+
+theorem large_2203 : Bound 2203 366 [(24, 940, 0), (1, 0, 1), (169, 1193, 0), (108, 152, 0), (37, 1236, 0), (28, 885, 0)] := by
+  apply certificate (r := (532, 0)) (s := (0, 2202))
+  decide +kernel
+
+#print axioms large_2203
+
+theorem large_2221 : Bound 2221 369 [(1, 1961, 1593), (9, 2096, 414), (192, 42, 409), (129, 887, 265), (38, 1677, 1761)] := by
+  apply certificate (r := (1120, 424)) (s := (229, 273))
+  decide +kernel
+
+#print axioms large_2221
+
+theorem large_2281 : Bound 2281 379 [(3, 1272, 0), (1, 0, 1), (376, 1009, 0)] := by
+  apply certificate (r := (1379, 0)) (s := (0, 2280))
+  decide +kernel
+
+#print axioms large_2281
+
+theorem large_2287 : Bound 2287 380 [(1, 2014, 1869), (2, 506, 999), (295, 1333, 1616), (80, 1204, 677), (2, 1804, 1700)] := by
+  apply certificate (r := (1366, 700)) (s := (1311, 911))
+  decide +kernel
+
+#print axioms large_2287
+
+theorem large_2341 : Bound 2341 389 [(1, 683, 228), (2, 988, 772), (305, 87, 283), (81, 583, 1058)] := by
+  apply certificate (r := (170, 959)) (s := (1842, 581))
+  decide +kernel
+
+#print axioms large_2341
+
+theorem large_2473 : Bound 2473 411 [(1, 1144, 886), (4, 2156, 1345), (301, 2461, 1369), (83, 519, 62), (22, 1139, 1284)] := by
+  apply certificate (r := (150, 2444)) (s := (986, 1479))
+  decide +kernel
+
+#print axioms large_2473
+
+theorem large_2521 : Bound 2521 419 [(1, 137, 2456), (2, 1391, 908), (184, 2492, 2364), (135, 2398, 1066), (54, 2349, 1528), (38, 411, 583), (5, 906, 1179)] := by
+  apply certificate (r := (976, 1359)) (s := (714, 225))
+  decide +kernel
+
+#print axioms large_2521
+
+theorem large_2593 : Bound 2593 431 [(16, 287, 1867), (17, 1298, 459), (324, 1398, 2559), (43, 1686, 2035), (31, 517, 859)] := by
+  apply certificate (r := (1598, 571)) (s := (1087, 519))
+  decide +kernel
+
+#print axioms large_2593
+
+theorem large_2617 : Bound 2617 435 [(1, 714, 2076), (11, 435, 274), (329, 2411, 1508), (81, 2054, 578), (13, 2237, 798)] := by
+  apply certificate (r := (1381, 2287)) (s := (2125, 2166))
+  decide +kernel
+
+#print axioms large_2617
+
+theorem large_2677 : Bound 2677 445 [(1, 791, 390), (2, 2666, 1618), (305, 206, 1444), (111, 2265, 396), (21, 1783, 2003), (5, 320, 2180)] := by
+  apply certificate (r := (2029, 621)) (s := (1589, 120))
+  decide +kernel
+
+#print axioms large_2677
+
+theorem large_2797 : Bound 2797 465 [(1, 2142, 2712), (2, 130, 237), (240, 992, 17), (159, 297, 2730), (41, 62, 2625), (22, 1971, 70)] := by
+  apply certificate (r := (122, 771)) (s := (1755, 2271))
+  decide +kernel
+
+#print axioms large_2797
+
+theorem large_2803 : Bound 2803 466 [(3, 1246, 2742), (8, 1053, 1543), (237, 620, 482), (128, 263, 2747), (56, 2647, 1802), (22, 2226, 1376), (12, 354, 520)] := by
+  apply certificate (r := (2605, 275)) (s := (1331, 1317))
+  decide +kernel
+
+#print axioms large_2803
+
+theorem large_2851 : Bound 2851 474 [(1, 2017, 2661), (4, 628, 2333), (184, 898, 93), (167, 497, 468), (118, 1662, 147)] := by
+  apply certificate (r := (2375, 964)) (s := (2178, 2624))
+  decide +kernel
+
+#print axioms large_2851
+
+theorem large_2887 : Bound 2887 480 [(3, 2089, 1949), (6, 2601, 650), (208, 550, 2705), (203, 1446, 10), (35, 1524, 2661), (25, 451, 686)] := by
+  apply certificate (r := (2823, 1935)) (s := (1400, 274))
+  decide +kernel
+
+#print axioms large_2887
+
+theorem large_3121 : Bound 3121 519 [(2, 1693, 771), (6, 1211, 348), (226, 1383, 3047), (157, 2689, 534), (86, 1031, 2662), (42, 1356, 2001)] := by
+  apply certificate (r := (851, 2321)) (s := (2823, 1889))
+  decide +kernel
+
+#print axioms large_3121
+
+theorem large_3163 : Bound 3163 526 [(6, 3155, 0), (1, 0, 1), (493, 1038, 0), (14, 1819, 0), (13, 314, 0)] := by
+  apply certificate (r := (1977, 0)) (s := (0, 3162))
+  decide +kernel
+
+#print axioms large_3163
+
+theorem large_3169 : Bound 3169 527 [(3, 242, 1236), (4, 236, 402), (258, 312, 2298), (159, 2174, 935), (103, 205, 1467)] := by
+  apply certificate (r := (2408, 1172)) (s := (2056, 141))
+  decide +kernel
+
+#print axioms large_3169
+
+theorem large_3217 : Bound 3217 535 [(4, 914, 3183), (32, 1722, 2246), (198, 973, 1647), (165, 2843, 2178), (103, 997, 1711), (33, 2202, 1903)] := by
+  apply certificate (r := (2590, 1406)) (s := (996, 1985))
+  decide +kernel
+
+#print axioms large_3217
+
+theorem large_3253 : Bound 3253 541 [(11, 413, 2264), (12, 1067, 3131), (282, 2731, 2203), (137, 269, 3056), (99, 2026, 2358)] := by
+  apply certificate (r := (802, 2588)) (s := (2031, 858))
+  decide +kernel
+
+#print axioms large_3253
+
+theorem large_3259 : Bound 3259 542 [(1, 1666, 2968), (10, 1342, 3235), (419, 482, 2641), (72, 2484, 19), (28, 3240, 3112), (12, 563, 1061)] := by
+  apply certificate (r := (2659, 2299)) (s := (757, 2542))
+  decide +kernel
+
+#print axioms large_3259
+
+theorem large_3307 : Bound 3307 550 [(52, 645, 0), (1, 0, 1), (312, 373, 0), (124, 2695, 0), (62, 2901, 0)] := by
+  apply certificate (r := (605, 0)) (s := (0, 3306))
+  decide +kernel
+
+#print axioms large_3307
+
+theorem large_3343 : Bound 3343 556 [(1, 2945, 1475), (2, 196, 2430), (272, 311, 674), (131, 2655, 2385), (74, 372, 2043), (42, 1868, 1038), (34, 1682, 3327)] := by
+  apply certificate (r := (263, 386)) (s := (824, 2967))
+  decide +kernel
+
+#print axioms large_3343
+
+theorem large_3361 : Bound 3361 559 [(17, 2193, 0), (1, 0, 1), (446, 2438, 0), (96, 2091, 0)] := by
+  apply certificate (r := (3220, 0)) (s := (0, 3360))
+  decide +kernel
+
+#print axioms large_3361
+
+theorem large_3673 : Bound 3673 611 [(4, 2694, 1726), (13, 3122, 1375), (290, 2555, 2809), (227, 3643, 1416), (77, 2678, 20)] := by
+  apply certificate (r := (115, 2704)) (s := (3542, 1975))
+  decide +kernel
+
+#print axioms large_3673
+
+theorem large_3769 : Bound 3769 627 [(1, 206, 1743), (6, 325, 3270), (586, 1802, 2286), (34, 1436, 239)] := by
+  apply certificate (r := (2844, 2449)) (s := (3242, 3388))
+  decide +kernel
+
+#print axioms large_3769
+
+theorem large_3877 : Bound 3877 645 [(1, 3536, 3600), (24, 3626, 1843), (482, 3567, 994), (103, 2782, 2734), (35, 1997, 2460)] := by
+  apply certificate (r := (44, 3193)) (s := (867, 1578))
+  decide +kernel
+
+#print axioms large_3877
+
+theorem large_3907 : Bound 3907 650 [(39, 2666, 0), (1, 0, 1), (507, 3824, 0), (54, 2003, 0), (50, 3228, 0)] := by
+  apply certificate (r := (2909, 0)) (s := (0, 3906))
+  decide +kernel
+
+#print axioms large_3907
+
+theorem large_3943 : Bound 3943 656 [(5, 3583, 1283), (18, 732, 2484), (603, 478, 923), (30, 3093, 3196)] := by
+  apply certificate (r := (3201, 3114)) (s := (2323, 1079))
+  decide +kernel
+
+#print axioms large_3943
+
+theorem large_4111 : Bound 4111 684 [(65, 2701, 0), (1, 0, 1), (235, 3561, 0), (156, 1415, 0), (124, 3724, 0), (104, 932, 0)] := by
+  apply certificate (r := (2971, 0)) (s := (0, 4110))
+  decide +kernel
+
+#print axioms large_4111
+
+theorem large_4153 : Bound 4153 691 [(2, 2772, 1511), (7, 61, 2547), (252, 3489, 146), (219, 775, 429), (149, 1896, 3087), (35, 778, 2841), (27, 2688, 1898)] := by
+  apply certificate (r := (1569, 2374)) (s := (3863, 2412))
+  decide +kernel
+
+#print axioms large_4153
+
+theorem large_4201 : Bound 4201 699 [(1, 1363, 910), (18, 77, 652), (456, 636, 2263), (89, 4031, 1121), (73, 1859, 1459), (62, 436, 1997)] := by
+  apply certificate (r := (2419, 2646)) (s := (1482, 901))
+  decide +kernel
+
+#print axioms large_4201
+
+theorem large_4327 : Bound 4327 720 [(6, 1202, 631), (6, 1938, 1081), (708, 1187, 2615)] := by
+  apply certificate (r := (152, 3338)) (s := (3842, 149))
+  decide +kernel
+
+#print axioms large_4327
+
+theorem large_4363 : Bound 4363 726 [(2, 1093, 1677), (3, 3366, 3141), (472, 3068, 8), (199, 570, 2694), (50, 629, 1206)] := by
+  apply certificate (r := (4249, 3035)) (s := (1236, 2894))
+  decide +kernel
+
+#print axioms large_4363
+
+theorem large_4423 : Bound 4423 736 [(1, 1085, 634), (3, 4352, 4170), (601, 1721, 1414), (52, 2745, 501), (45, 4150, 458), (34, 3639, 1669)] := by
+  apply certificate (r := (780, 4309)) (s := (2077, 2494))
+  decide +kernel
+
+#print axioms large_4423
+
+theorem large_4513 : Bound 4513 751 [(13, 4297, 48), (18, 2182, 4459), (299, 3190, 1852), (215, 4127, 701), (206, 4256, 1966)] := by
+  apply certificate (r := (1576, 2673)) (s := (398, 1791))
+  decide +kernel
+
+#print axioms large_4513
+
+theorem large_4549 : Bound 4549 757 [(1, 2473, 3254), (31, 1132, 2504), (417, 2869, 1194), (167, 2346, 1866), (78, 2528, 1122), (63, 2299, 3707)] := by
+  apply certificate (r := (2184, 3707)) (s := (3077, 224))
+  decide +kernel
+
+#print axioms large_4549
+
+theorem large_4567 : Bound 4567 760 [(1, 3804, 2771), (4, 3354, 4257), (616, 479, 2829), (56, 4541, 1164), (49, 3255, 2733), (34, 2835, 4514)] := by
+  apply certificate (r := (350, 693)) (s := (1508, 2482))
+  decide +kernel
+
+#print axioms large_4567
+
+theorem large_4603 : Bound 4603 766 [(3, 4515, 423), (15, 2453, 970), (541, 563, 4563), (95, 1746, 1714), (91, 3228, 2163), (21, 1304, 3976)] := by
+  apply certificate (r := (114, 2483)) (s := (4335, 151))
+  decide +kernel
+
+#print axioms large_4603
+
+theorem large_4651 : Bound 4651 774 [(3, 1767, 1763), (6, 1548, 2089), (675, 1777, 659), (59, 1505, 1287), (31, 2705, 3504)] := by
+  apply certificate (r := (2073, 1307)) (s := (4460, 3096))
+  decide +kernel
+
+#print axioms large_4651
+
+theorem large_4729 : Bound 4729 787 [(7, 2330, 656), (60, 2365, 1899), (475, 4576, 1763), (150, 827, 537), (95, 4089, 4603)] := by
+  apply certificate (r := (2356, 4442)) (s := (1776, 3842))
+  decide +kernel
+
+#print axioms large_4729
+
+theorem large_4759 : Bound 4759 792 [(2, 3766, 3207), (3, 569, 1345), (522, 3767, 3171), (125, 1349, 1346), (108, 1028, 1050), (32, 3798, 4158)] := by
+  apply certificate (r := (2735, 1249)) (s := (3209, 2899))
+  decide +kernel
+
+#print axioms large_4759
+
 end FermatNinth

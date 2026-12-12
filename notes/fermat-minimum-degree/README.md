@@ -1,6 +1,6 @@
 # Low-degree points on Fermat curves
 
-**Current status.** The proof drafts give the predicted minimum $D(p)=p-5$ for $p\equiv5\pmod6$ and $D(p)=p-7$ for $p\equiv1\pmod6$ at **all 164 primes from 11 through 997**. The [latest 49 cases](exponent-logarithms/thousand.md) use the fourth or eighth kernel. The [sixth and eighth descent](exponent-logarithms/higher.md#finite-results) previously added 26 cases. At 311 a fourth congruence rules out the last possible pattern of specialization multiplicities. [Lean verifies the finite bounds](exponent-logarithms/HigherCertificates.lean) given the reduced matrices. The arithmetic geometry, the weight calculations and the rank tests require independent verification. The general minimum remains open.
+**Current status.** The proof drafts give the predicted minimum $D(p)=p-5$ for $p\equiv5\pmod6$ and $D(p)=p-7$ for $p\equiv1\pmod6$ at **all 164 primes from 11 through 997** and at [70 further primes between 1000 and 5000](exponent-logarithms/cauchy.md#finite-results). The [latest 49 cases](exponent-logarithms/thousand.md) use the fourth or eighth kernel. The [sixth and eighth descent](exponent-logarithms/higher.md#finite-results) previously added 26 cases. At 311 a fourth congruence rules out the last possible pattern of specialization multiplicities. [Lean verifies the finite bounds](exponent-logarithms/HigherCertificates.lean) given the reduced matrices. The arithmetic geometry, the weight calculations and the rank tests require independent verification. The general minimum remains open.
 
 The [permutation symmetry computation](exponent-logarithms/irregular-table.md) treats all primes $11\le p<2^{31}$ through degree $p-1$. It checks 41,346,444 irregular primes using the Hart–Harvey–Ong table. Permutation symmetry of the reductions is one necessary condition for low-degree points. The coverage of the exact minimum remains as above.
 
@@ -8,7 +8,7 @@ The [single irregular index argument](exponent-logarithms/irregular-index.md) ex
 
 The [rational function argument](exponent-logarithms/poles.md) removes the standard-disk rank hypotheses at every regular $p\equiv1\bmod6$. At regular $p\equiv5\bmod6$ the [two-end calculation](exponent-logarithms/edges.md) gives this conclusion when each sixth-root cluster has at most **18 points**, and under a separate degree inequality for larger clusters. These results address the standard disks only.
 
-The remaining 89 primes comprise the following groups.
+The remaining 89 primes through 997 comprise the following groups.
 
 - [17 irregular cases](exponent-logarithms/irregular-four.md#finite-results) use a bound on the increase of depth under localization.
 - The [fourth descent](exponent-logarithms/ninth.md#finite-results) uses cyclic and Coleman dilogarithms. It adds 25 cases and gives an independent test at 61. [Lean verifies the two-congruence implications](exponent-logarithms/NinthCertificates.lean) given the block data.

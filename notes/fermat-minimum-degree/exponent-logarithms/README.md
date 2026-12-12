@@ -1,6 +1,8 @@
 # Three logarithm coordinates at the exponent prime
 
-The [latest 49 cases](thousand.md) give computer-assisted proof drafts covering **all 164 primes from 11 through 997**. The [coverage audit](thousand.py) checks the tables against the prime list. The geometric and arithmetic arguments require independent review.
+The [two calibrated equations](cauchy.md) give computer-assisted proof drafts for 70 more primes between 1000 and 5000, all congruent to one modulo six. At 14 of them the first equation suffices. Two calculations reproduce the inputs to the [Lean bounds](NinthCertificates.lean).
+
+The [49 cases above 601 through 997](thousand.md) give computer-assisted proof drafts covering **all 164 primes from 11 through 997**. The [coverage audit](thousand.py) checks the tables against the prime list. The geometric and arithmetic arguments require independent review.
 
 The [rank test for several missing characters](irregular-table.md) gives permutation symmetry of the noncuspidal reductions through degree $p-1$ at every prime $11\le p<2^{31}$. It uses the published irregular indices and at most nine matrix rows per prime. This addresses the symmetry step alone.
 
