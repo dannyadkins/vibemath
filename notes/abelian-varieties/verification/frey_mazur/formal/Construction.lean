@@ -115,13 +115,13 @@ theorem Inputs.polarization {g : ℕ} (h : Inputs g) : Polarization.Inputs g := 
     exact ⟨E.initial A,Generated.Good.base (S := E.seed t) A,(E.quotient A).cover⟩
   exact fun A a => Generated.principal (E.seed t) E.compatible a
 
-theorem coleman {g : ℕ} (input : Count) (h : Inputs g) (deg : ℕ) :
+theorem coleman {g : ℕ} (input : Coleman.Charts.FixedCount) (h : Inputs g) (deg : ℕ) :
     ∃ t : Set RingType, t.Finite ∧ ∀ (K : Type) [Field K] [NumberField K],
       finrank ℚ K ≤ deg → ∀ A : AV K, A.dim ≤ g →
         represented t A.EndRing ∧ represented t A.geometric.EndRing :=
   Polarization.coleman input h.polarization deg
 
-theorem tate {g : ℕ} (input : Count) (h : Inputs (3*g)) (deg : ℕ) :
+theorem tate {g : ℕ} (input : Coleman.Charts.FixedCount) (h : Inputs (3*g)) (deg : ℕ) :
     ∃ D : ℕ, 0 < D ∧ ∀ (K : Type) [Field K] [NumberField K],
       finrank ℚ K ≤ deg → ∀ A B : AV K, A.dim ≤ g → B.dim ≤ g →
       ∀ n : ℕ, 0 < n → SchemeTateAt D n A B :=

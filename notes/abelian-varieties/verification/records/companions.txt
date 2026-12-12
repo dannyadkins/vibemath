@@ -22,6 +22,15 @@ Checking decision/PeriodIdeal.lean
 'PeriodDecision.first_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying decision.PeriodIdeal
 Kernel replay passed for decision.PeriodIdeal
+Checking decision/Elimination.lean
+'PeriodDecision.generator_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodDecision.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodDecision.first_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodDecision.denominators' depends on axioms: [propext, Quot.sound]
+'PeriodDecision.localized_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodDecision.rational_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying decision.Elimination
+Kernel replay passed for decision.Elimination
 Checking kisin/Specialization.lean
 'IntegralFrobenius.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntegralFrobenius.negativeWeightVanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -49,3 +58,22 @@ Checking kisin/Filtered.lean
 'IntegralFrobenius.Filtered.excludeFiltered' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying kisin.Filtered
 Kernel replay passed for kisin.Filtered
+Checking kisin/Weights.lean
+'IntegralFrobenius.Filtered.gradeSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralFrobenius.Filtered.zeroStep_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralFrobenius.Filtered.oneStep_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralFrobenius.Filtered.respects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralFrobenius.Filtered.compatibleOfWeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralFrobenius.Filtered.oppositeUnits' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying kisin.Weights
+Kernel replay passed for kisin.Weights
+Checking kisin/Cycle.lean
+'IntegralFrobenius.FrobeniusCycle.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralFrobenius.FrobeniusCycle.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralFrobenius.FrobeniusCycle.firstReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying kisin.Cycle
+Kernel replay passed for kisin.Cycle
+Checking kisin/Surface.lean
+'IntegralFrobenius.Surface.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying kisin.Surface
+Kernel replay passed for kisin.Surface

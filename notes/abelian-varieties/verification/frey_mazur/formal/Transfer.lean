@@ -10,12 +10,12 @@ import Mathlib.NumberTheory.NumberField.Basic
 /-!
 # From marked quotient data to integral Tate maps and Coleman finiteness
 
-Conditional on the supplied Count statement, plus hypotheses specified below.
+The finite point bound is carried by the marked quotient data.
 
 * `AV.transfer` uses `AV.Geometry`. It gives the integral finite-level Tate
   statements, the isogeny implication, and bounded trace discriminants.
 * `finite_principal` classifies the integral rings by bounded tables and residues.
-* `AV.coleman` only uses Count, Covers and the idempotent theorem proved
+* `AV.coleman` uses the covers and the idempotent theorem proved
   here using `Orders.from_dual`.
 * `AV.geometric_coleman` additionally uses `AV.Descent` and the same geometry
   at the enlarged field degree. The finite-image size bound is proved here.
@@ -386,7 +386,7 @@ inductive Quotients (e : R →+ X) (h : R → ℕ) (radius energy : ℕ) : Prop 
     (point : Module.End (ZMod p) V → (ZMod p)ˣ → Fin N → K)
     (block : Fin 16 → X →+ Module.End ℝ W)
     (scale : (∀ k (t : ℚ) y, block k (t • y) = (t : ℝ) • block k y))
-    (large : ack 23 (σ + 1) < p - 1)
+    (large : ∃ v : ℕ, (points (data.field : Set K) data.X).encard ≤ v ∧ v < p - 1)
     (proper : Fintype.card J < Module.finrank (ZMod p) E)
     (sep : (∀ y, (∀ i, φ i y = 0) → y = 0))
     (unit : (1 : Module.End (ZMod p) V) ∈ Submodule.span (ZMod p) (Set.range b))
@@ -412,14 +412,14 @@ inductive Quotients (e : R →+ X) (h : R → ℕ) (radius energy : ℕ) : Prop 
         ∀ x ∈ ambient, ∃ y ∈ base, den • (u x - x) = (m : ℤ) • y) :
     Quotients e h radius energy
 
-theorem new_block (input : Count) {radius energy : ℕ} (d : Quotients e h radius energy) :
+theorem new_block {radius energy : ℕ} (d : Quotients e h radius energy) :
     ∃ y ∈ ball e h energy, y ∉ small e h radius := by
   obtain ⟨K,field,algClosed,charZero,N,σ,data,p,prime,V,J,I,W,addV,modV,fint,dec,addW,modW,
     E,fd,τ,b,φ,adj,ambient,base,red,B,m,den,r,q,test,L,point,block,
     scale,large,proper,sep,unit,good,adjOrth,positive,spans,finite,hm,bezout,surj,zero,stable,
     compatible,comm,model,rational,transport⟩ := d
   obtain ⟨_,_,_,_,_,_,_,_,u,⟨a,ha,hu⟩,failure⟩ :=
-    trace_collision input data large E proper τ b φ sep unit good adj adjOrth
+    trace_collision data large E proper τ b φ sep unit good adj adjOrth
       ambient base red B positive spans finite m hm den r q bezout surj zero
       (fun i v => test i v) stable compatible L model point rational
       (fun _ _ _ u => ∃ a : Fin 16 → R, (∑ k, h (a k)) ≤ energy ∧
@@ -470,7 +470,7 @@ def LocalModels (P : Budget) : Prop :=
 
 variable [FiniteDimensional ℚ X]
 
-theorem full_ball (input : Count) (P : Budget) (dim : finrank ℚ X ≤ P.rank)
+theorem full_ball (P : Budget) (dim : finrank ℚ X ≤ P.rank)
     (submul : ∀ x y, h (x*y) ≤ h x * h y) (models : LocalModels e h P) :
     small e h P.last = ⊤ := by
   let F := fun n => ball e h (P.start+n)
@@ -485,7 +485,7 @@ theorem full_ball (input : Count) (P : Budget) (dim : finrank ℚ X ≤ P.rank)
     le_trans (le_max_right _ _) (Nat.le_add_left _ _)
   by_cases closed : ∀ x y, h x ≤ b → h y ≤ b → e (x*y) ∈ small e h b
   · obtain ⟨_,⟨x,hx,rfl⟩,outside⟩ :=
-      new_block e h input (models b (Nat.le_add_right _ _) hn closed)
+      new_block e h (models b (Nat.le_add_right _ _) hn closed)
     exact ⟨_,⟨x,le_trans hx (le_trans (le_max_right _ _) bound),rfl⟩,outside⟩
   · push Not at closed
     obtain ⟨x,y,hx,hy,ho⟩ := closed
@@ -502,11 +502,11 @@ def Principal (P : Budget) (T : R →+ ℤ) : Prop :=
     (∀ b x y, norm x ≤ b → norm y ≤ b → |T (x*y)| ≤ (b : ℤ)) ∧
     LocalModels j norm P
 
-theorem Principal.dual (input : Count) {P : Budget} {T : R →+ ℤ}
+theorem Principal.dual {P : Budget} {T : R →+ ℤ}
     (d : Principal P T) : DualBound T P.D := by
   obtain ⟨sep,Y,addY,modY,fin,j,norm,inj,dim,submul,cs,models⟩ := d
   exact short_dual j inj T sep {x | norm x ≤ P.last} P.rank P.last dim
-    (fun x hx y hy => cs _ x y hx hy) (full_ball j norm input P dim submul models)
+    (fun x hx y hy => cs _ x y hx hy) (full_ball j norm P dim submul models)
 
 #print axioms new_block
 #print axioms full_ball
@@ -695,7 +695,7 @@ def GraphModel (P : Budget) (f : A.torsion n →+ B.torsion n) : Prop :=
     (∀ x : A.torsion n, pts a x.val + pts k (f x).val = 0) ∧
     Function.Injective (pts k)
 
-theorem graph_tate (input : Count) {P : Budget} {f : A.torsion n →+ B.torsion n}
+theorem graph_tate {P : Budget} {f : A.torsion n →+ B.torsion n}
     (g : GraphModel P f) : ∃ u : A.Hom B, ∀ x : A.torsion n, pts u x.val = P.D • (f x).val := by
   obtain ⟨Z,a,k,j,l,ρ,pr,factor,lj,graph,inj⟩ := g
   obtain ⟨r,⟨basis⟩⟩ := matrix_basis ρ.toAddMonoidHom (faithful_trace ρ pr.1)
@@ -710,7 +710,7 @@ theorem graph_tate (input : Count) {P : Budget} {f : A.torsion n →+ B.torsion 
     have hz := inj (he.trans (map_zero (pts k)).symm)
     change pts (comp (comp j l) x) t.val = 0
     rw [pts_comp,pts_comp,hz,map_zero]
-  obtain ⟨w,hw⟩ := (Principal.dual input pr).divide pr.1 basis (comp k l) (comp j l) div
+  obtain ⟨w,hw⟩ := (Principal.dual pr).divide pr.1 basis (comp k l) (comp j l) div
   have ret (y : B.Points) : pts l (pts w (pts k y)) = P.D • y := by
     have he := congrArg (fun v : Z.EndRing => pts v (pts j y)) hw
     change pts (comp w (comp k l)) (pts j y) = pts (P.D • comp j l) (pts j y) at he
@@ -822,10 +822,10 @@ def ProductModel (P : Budget) (ρ : Realization A) : Prop :=
     (∀ w, ρ (sandwich l j w) = L * τ w * J) ∧
     (∀ x, τ (sandwich j l x) = J * ρ x * L)
 
-theorem product_dual (input : Count) {P : Budget} {ρ : Realization A}
+theorem product_dual {P : Budget} {ρ : Realization A}
     (model : ProductModel P ρ) : DualBound (traceOf ρ) P.D := by
   obtain ⟨inj,Z,l,j,τ,L,J,pr,lj,left,right⟩ := model
-  apply (Principal.dual input pr).corner _ (sandwich l j) (sandwich j l)
+  apply (Principal.dual pr).corner _ (sandwich l j) (sandwich j l)
   · intro x
     apply inj
     rw [left,right,← Matrix.mul_assoc,← Matrix.mul_assoc,lj,Matrix.one_mul,
@@ -853,7 +853,7 @@ def TateAt (D n : ℕ) (A B : AV K) : Prop :=
     (D.Coprime n → ∃ u : A.Hom B, restrict n u = f) ∧
     (¬n ∣ D → Function.Bijective f → ∃ u : A.Hom B, IsIsogeny u)
 
-theorem tate_at (input : Count) (P : Budget)
+theorem tate_at (P : Budget)
     (fac : Factors A B) (aa : Factors A A) (bb : Factors B B)
     (a : Multiplication A) (b : Multiplication B)
     {r s : ℕ} (ba : Basis (Fin r) ℤ A.EndRing) (bb' : Basis (Fin s) ℤ B.EndRing)
@@ -874,7 +874,7 @@ theorem tate_at (input : Count) (P : Budget)
       change pts (n • v) x.val = 0
       rw [pts_nsmul,← map_nsmul,show n • x.val = 0 from x.property,map_zero]
   · intro f hf
-    obtain ⟨u,hu⟩ := graph_tate input (models f hf)
+    obtain ⟨u,hu⟩ := graph_tate (models f hf)
     have twice (x : A.torsion n) : pts (P.D • u) x.val = (P.D * P.D) • (f x).val := by
       rw [pts_nsmul,hu x,mul_smul]
     refine ⟨⟨P.D • u,?_⟩,fun cop => coprime_lift cop _ twice,?_⟩
@@ -885,7 +885,7 @@ theorem tate_at (input : Count) (P : Budget)
       exact twice x
     · intro large bij
       let e := AddEquiv.ofBijective f bij
-      obtain ⟨v,hv⟩ := graph_tate input (reverse _ (inverse_equivariant e hf))
+      obtain ⟨v,hv⟩ := graph_tate (reverse _ (inverse_equivariant e hf))
       have left := scalar_isogeny ba aa a hn large (comp v u) (composite_scalar e u v hu hv)
       have right := scalar_isogeny bb' bb b hn large (comp u v) (composite_scalar e.symm v u hv hu)
       refine ⟨u,?_,left.2.subset ?_⟩
@@ -899,7 +899,7 @@ theorem tate_at (input : Count) (P : Budget)
 
 /-- A single integer works for all fields, pairs and torsion levels. The
 discriminant bound is independent of the integral basis. -/
-theorem transfer (H : Homology) (input : Count) (geometry : ∃ P, Geometry H g d P) :
+theorem transfer (H : Homology) (geometry : ∃ P, Geometry H g d P) :
     ∃ D C : ℕ, 0 < D ∧ ∀ (K : Type) [Field K] [NumberField K], finrank ℚ K ≤ d →
       ∀ (A B : AV K), A.dim ≤ g → B.dim ≤ g →
       (∀ n, 0 < n → TateAt D n A B) ∧
@@ -915,10 +915,10 @@ theorem transfer (H : Homology) (input : Count) (geometry : ∃ P, Geometry H g 
   obtain ⟨a⟩ := basis
   have aa := (models K degree A A ha ha).1.2
   have bb := (models K degree B B hb hb).1.2
-  refine ⟨fun n hn => tate_at input P basic.2 aa bb basic.1 basicB.1 a b hn (graphs n hn)
+  refine ⟨fun n hn => tate_at P basic.2 aa bb basic.1 basicB.1 a b hn (graphs n hn)
     (rev n hn),r,product.1,⟨a⟩,?_⟩
   intro a
-  have h := (product_dual input product).discriminant a
+  have h := (product_dual product).discriminant a
   rw [Fintype.card_fin] at h
   have div := Int.natAbs_dvd_natAbs.mpr h
   rw [Int.natAbs_pow,Int.natAbs_natCast] at div
@@ -950,12 +950,12 @@ def Budget.width (P : Budget) := P.last * P.last + P.last
 
 variable {D B r : ℕ} {R S : Type*} [Ring R] [Ring S]
 
-theorem Principal.frame (input : Count) {P : Budget} {T : R →+ ℤ}
+theorem Principal.frame {P : Budget} {T : R →+ ℤ}
     (d : Principal P T) :
     ∃ r ≤ P.rank, Nonempty (Frame R P.D P.width r) := by
   classical
   obtain ⟨sep,Y,addY,modY,fin,j,norm,inj,dim,submul,cs,models⟩ := d
-  have full := full_ball j norm input P dim submul models
+  have full := full_ball j norm P dim submul models
   obtain ⟨b,hb,hspan,hli⟩ := exists_linearIndependent ℚ (ball j norm P.last)
   let _ : Fintype b := hli.set_finite_of_isNoetherian.fintype
   let r := Fintype.card b
@@ -1119,13 +1119,13 @@ theorem finite_frames (D B r : ℕ) (hp : 0 < D) :
   let c : codes := ⟨H.code,⟨⟨R⟩,H,rfl⟩⟩
   exact ⟨O c,⟨c,rfl⟩,H.equivalent (F c) (he c).symm⟩
 
-theorem finite_principal (input : Count) (P : Budget) :
+theorem finite_principal (P : Budget) :
     ∃ s : Set RingType, s.Finite ∧ ∀ (R : Type) [Ring R] (T : R →+ ℤ),
     Principal P T → represented s R := by
   choose s hs cover using fun r => finite_frames P.D P.width r P.pos
   refine ⟨⋃ i : Fin (P.rank+1), s i.val, Set.finite_iUnion fun i => hs i.val, ?_⟩
   intro R _ T pr
-  obtain ⟨r,hr,⟨F⟩⟩ := pr.frame input
+  obtain ⟨r,hr,⟨F⟩⟩ := pr.frame
   obtain ⟨O,ho,iso⟩ := cover r R F
   exact ⟨O, Set.mem_iUnion.mpr ⟨⟨r, Nat.lt_succ_of_le hr⟩,ho⟩,iso⟩
 
@@ -1337,7 +1337,7 @@ theorem Covers.graph {B : AV K} {g d n : ℕ} {P : Budget} (cov : Covers (3*g) d
 
 /-- This version of the Tate theorem makes no hypothesis about uniform
 trace discriminants, simultaneous choices of homology, or torsion sizes. -/
-theorem uniform_tate (input : Count) (law : QuotientLaw) {g d : ℕ}
+theorem uniform_tate (law : QuotientLaw) {g d : ℕ}
     (geo : ∃ P, Covers (3*g) d P) :
     ∃ D : ℕ, 0 < D ∧ ∀ (K : Type) [Field K] [NumberField K],
       Module.finrank ℚ K ≤ d → ∀ A B : AV K, A.dim ≤ g → B.dim ≤ g →
@@ -1347,19 +1347,19 @@ theorem uniform_tate (input : Count) (law : QuotientLaw) {g d : ℕ}
   intro K _ _ degree A B ha hb n hn
   obtain ⟨_,⟨a⟩⟩ := cov.basis degree (A := A) (by omega)
   obtain ⟨_,⟨b⟩⟩ := cov.basis degree (A := B) (by omega)
-  exact tate_at input P (law K A B).2.1 (law K A A).2.1 (law K B B).2.1
+  exact tate_at P (law K A B).2.1 (law K A A).2.1 (law K B B).2.1
     (law K A B).1 (law K B A).1 a b hn (cov.graph law degree ha hb hn)
     (cov.graph law degree hb ha hn)
 
 #print axioms Covers.graph
 #print axioms uniform_tate
 
-theorem coleman (input : Count)
+theorem coleman
     {g d : ℕ} (geo : ∃ P, Covers g d P) :
     ∃ t : Set RingType, t.Finite ∧ ∀ (K : Type) [Field K] [NumberField K],
       Module.finrank ℚ K ≤ d → ∀ A : AV K, A.dim ≤ g → represented t A.EndRing := by
   obtain ⟨P,models⟩ := geo
-  obtain ⟨s,hs,cover⟩ := finite_principal input P
+  obtain ⟨s,hs,cover⟩ := finite_principal P
   choose c hc useC using fun O : RingType => finite_corners O.carrier
   refine ⟨⋃ O ∈ s, c O,hs.biUnion (fun O _ => hc O),?_⟩
   intro K _ _ degree A ha
@@ -1543,11 +1543,11 @@ def Descent : Prop :=
 
 def enlargedDegree (g d : ℕ) := d * (3 ^ (4*g^2)) ^ (4*g^2)
 
-theorem geometric_coleman (input : Count)
+theorem geometric_coleman
     (descent : Descent) {g d : ℕ} (geo : ∃ P, Covers g (enlargedDegree g d) P) :
     ∃ t : Set RingType, t.Finite ∧ ∀ (K : Type) [Field K] [NumberField K],
       finrank ℚ K ≤ d → ∀ A : AV K, A.dim ≤ g → represented t A.geometric.EndRing := by
-  obtain ⟨t,ht,cover⟩ := coleman input geo
+  obtain ⟨t,ht,cover⟩ := coleman geo
   refine ⟨t,ht,?_⟩
   intro K _ _ degree A ha
   obtain ⟨L,field,nf,i,G,group,fint,α,r,inj,hr,⟨b⟩,hl,dim,⟨e⟩⟩ := descent K A
@@ -1570,13 +1570,13 @@ open Module UniformBombieriLang.UniformPoints.PointBounds
 
 /-- An explicit statement of the existence-of-a-cutoff consequence.
 The same threshold works for arbitrary composite levels. -/
-theorem frey_mazur (input : Count) (law : QuotientLaw) {g d : ℕ}
+theorem frey_mazur (law : QuotientLaw) {g d : ℕ}
     (geo : ∃ P, Covers (3*g) d P) :
     ∃ D : ℕ, 0 < D ∧ ∀ (K : Type) [Field K] [NumberField K],
       finrank ℚ K ≤ d → ∀ A B : AV K, A.dim ≤ g → B.dim ≤ g →
       ∀ n : ℕ, D < n → ∀ f : A.torsion n →+ B.torsion n,
       Equivariant f → Function.Bijective f → ∃ u : A.Hom B, IsIsogeny u := by
-  obtain ⟨D,pos,uniform⟩ := uniform_tate input law geo
+  obtain ⟨D,pos,uniform⟩ := uniform_tate law geo
   refine ⟨D,pos,?_⟩
   intro K _ _ degree A B ha hb n large f hf bij
   have t := uniform K degree A B ha hb n (pos.trans large)

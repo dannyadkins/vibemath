@@ -577,12 +577,12 @@ theorem mult_cover [CharZero K] (A : AV K) (n : ℕ) (hn : 0 < n) :
   exact ⟨⟨fin,sur⟩,inferInstance,geom_reduced_unram _⟩
 
 open UniformBombieriLang.UniformPoints.PointBounds Module
-theorem tate_of_finite_quotients (input : Count) {g d : ℕ} (data : Local.Family (3*g) d)
+theorem tate_of_finite_quotients {g d : ℕ} (data : Local.Family (3*g) d)
     (quot : ∀ (K : Type) [Field K] [NumberField K] (A : AV K), HasQuotients A) :
     ∃ D : ℕ, 0 < D ∧ ∀ (K : Type) [Field K] [NumberField K],
       finrank ℚ K ≤ d → ∀ A B : AV K, A.dim ≤ g → B.dim ≤ g →
       ∀ n : ℕ, 0 < n → SchemeTateAt D n A B :=
-  tate_of_quotients input data (fun _ _ _ => mult_cover) quot
+  tate_of_quotients data (fun _ _ _ => mult_cover) quot
 
 #print axioms smooth_hom
 #print axioms mult_cover

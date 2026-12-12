@@ -140,31 +140,32 @@ theorem Principal.realization {m : ℕ} (B : Principal D A m) :
 open AV.Power.Zarhin UniformBombieriLang.UniformPoints.PointBounds MvPolynomial
 
 def Inputs (g : ℕ) : Prop :=
-  ∃ m N σ : ℕ, 2 < m ∧ ∀ (K : Type) [Field K] [NumberField K],
+  ∃ (m N σ : ℕ) (Bnd : ℕ → ℕ), 2 < m ∧ ∀ (K : Type) [Field K] [NumberField K],
     ∃ (D : Adjoint K) (T : Set (MvPolynomial (Fin N) (AlgebraicClosure K)))
       (bound : N ≤ σ) (degree : ∀ f ∈ T, f.totalDegree ≤ σ) (h : Forms.Hyperbolic T),
+      Coleman.Level.Capped Bnd {x | ∀ f ∈ T, eval x f = 0} ∧
       (∀ n, n ≤ (m ^ (16*g))^4 → Nonempty (Fine D (Forms.chart T bound degree h) g m n)) ∧
       (∀ A : AV K, Nonempty (Polarizable D A)) ∧
       (∀ Z : AV K, Nonempty (D.Pol Z) → Nonempty (Principal D Z m))
 
 theorem Inputs.forms {g : ℕ} (h : Inputs g) : Forms.Inputs g := by
-  obtain ⟨m,N,σ,hm,all⟩ := h
-  refine ⟨m,N,σ,hm,?_⟩
+  obtain ⟨m,N,σ,Bnd,hm,all⟩ := h
+  refine ⟨m,N,σ,Bnd,hm,?_⟩
   intro K _ _
-  obtain ⟨D,T,b,d,c,f,pol,pp⟩ := all K
-  exact ⟨D,T,b,d,c,f,pol,fun Z hZ => (pp Z hZ).some.realization⟩
+  obtain ⟨D,T,b,d,c,cap,f,pol,pp⟩ := all K
+  exact ⟨D,T,b,d,c,cap,f,pol,fun Z hZ => (pp Z hZ).some.realization⟩
 
-theorem coleman {g : ℕ} (input : Count) (h : Inputs g) (deg : ℕ) :
+theorem coleman {g : ℕ} (h : Inputs g) (deg : ℕ) :
     ∃ t : Set RingType, t.Finite ∧ ∀ (K : Type) [Field K] [NumberField K],
       finrank ℚ K ≤ deg → ∀ A : AV K, A.dim ≤ g →
         represented t A.EndRing ∧ represented t A.geometric.EndRing :=
-  Forms.coleman input h.forms deg
+  Forms.coleman h.forms deg
 
-theorem tate {g : ℕ} (input : Count) (h : Inputs (3*g)) (deg : ℕ) :
+theorem tate {g : ℕ} (h : Inputs (3*g)) (deg : ℕ) :
     ∃ D : ℕ, 0 < D ∧ ∀ (K : Type) [Field K] [NumberField K],
       finrank ℚ K ≤ deg → ∀ A B : AV K, A.dim ≤ g → B.dim ≤ g →
       ∀ n : ℕ, 0 < n → SchemeTateAt D n A B :=
-  Forms.tate input h.forms deg
+  Forms.tate h.forms deg
 
 #print axioms Inputs.forms
 #print axioms coleman

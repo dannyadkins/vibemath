@@ -178,11 +178,11 @@ theorem IsogenyData.basic (h : IsogenyData) : BasicGeometry where
 
 open UniformBombieriLang.UniformPoints.PointBounds Module
 
-theorem scheme_tate (input : Count) (h : IsogenyData) {g d : ℕ} (data : Local.Family (3*g) d) :
+theorem scheme_tate (h : IsogenyData) {g d : ℕ} (data : Local.Family (3*g) d) :
     ∃ D : ℕ, 0 < D ∧ ∀ (K : Type) [Field K] [NumberField K],
       finrank ℚ K ≤ d → ∀ A B : AV K, A.dim ≤ g → B.dim ≤ g →
       ∀ n : ℕ, 0 < n → SchemeTateAt D n A B :=
-  Local.scheme_tate input h.basic data
+  Local.scheme_tate h.basic data
 
 #print axioms scheme_tate
 end Coleman.AV

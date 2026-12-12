@@ -200,11 +200,11 @@ theorem has_quotients [CharZero K] (A : AV K) : HasQuotients A := by
 
 open UniformBombieriLang.UniformPoints.PointBounds Module
 
-theorem uniform_scheme_tate (input : Count) {g d : ℕ} (data : Local.Family (3*g) d) :
+theorem uniform_scheme_tate {g d : ℕ} (data : Local.Family (3*g) d) :
     ∃ D : ℕ, 0 < D ∧ ∀ (K : Type) [Field K] [NumberField K],
       finrank ℚ K ≤ d → ∀ A B : AV K, A.dim ≤ g → B.dim ≤ g →
       ∀ n : ℕ, 0 < n → SchemeTateAt D n A B :=
-  tate_of_finite_quotients input data (fun _ _ _ => has_quotients)
+  tate_of_finite_quotients data (fun _ _ _ => has_quotients)
 
 #print axioms uniform_scheme_tate
 end Coleman.AV

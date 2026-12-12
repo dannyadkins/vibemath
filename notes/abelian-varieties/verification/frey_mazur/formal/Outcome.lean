@@ -87,8 +87,8 @@ theorem System.field [NumberField K] (s : System g) (a : A.dim ≤ g)
     ∃ (L : Type) (_ : Field L) (_ : NumberField L) (i : K →+* L),
       finrank ℚ L ≤ enlargedDegree (8*g) deg ∧ (A.extendField i).dim ≤ g ∧
       Nonempty (A.geometric.EndRing ≃+* (A.extendField i).EndRing) := by
-  obtain ⟨_,_,_,_,datas⟩ := s
-  obtain ⟨_,all⟩ := datas K
+  obtain ⟨_,_,_,_,_,datas⟩ := s
+  obtain ⟨_,_,all⟩ := datas K
   obtain ⟨Z,l,j,D,e,hZ,_⟩ := all A a
   obtain ⟨r,rank,⟨b⟩⟩ := rank_retract l j e D.t D.faithful
   have hr : r ≤ 4*(8*g)^2 := by
@@ -102,11 +102,11 @@ theorem System.field [NumberField K] (s : System g) (a : A.dim ≤ g)
     (Nat.pow_le_pow_right (pow_pos (by decide : 0 < 3) _) hr)
 
 /-- One finite list works over the ground field and the algebraic closure. -/
-theorem coleman (input : Count) (s : System g) (deg : ℕ) :
+theorem coleman (s : System g) (deg : ℕ) :
     ∃ t : Set RingType, t.Finite ∧ ∀ (K : Type) [Field K] [NumberField K],
       finrank ℚ K ≤ deg → ∀ A : AV K, A.dim ≤ g →
         represented t A.EndRing ∧ represented t A.geometric.EndRing := by
-  obtain ⟨t,ft,h⟩ := Local.coleman input (s.family (deg := enlargedDegree (8*g) deg))
+  obtain ⟨t,ft,h⟩ := Local.coleman (s.family (deg := enlargedDegree (8*g) deg))
   refine ⟨t,ft,?_⟩
   intro F _ _ hd A ha
   have le : deg ≤ enlargedDegree (8*g) deg :=
@@ -115,11 +115,11 @@ theorem coleman (input : Count) (s : System g) (deg : ℕ) :
   obtain ⟨O,ho,⟨k⟩⟩ := h L dL (A.extendField i) dim
   exact ⟨h F (hd.trans le) A ha,O,ho,⟨e.trans k⟩⟩
 
-theorem tate (input : Count) (s : System (3*g)) (deg : ℕ) :
+theorem tate (s : System (3*g)) (deg : ℕ) :
     ∃ D : ℕ, 0 < D ∧ ∀ (K : Type) [Field K] [NumberField K],
       finrank ℚ K ≤ deg → ∀ A B : AV K, A.dim ≤ g → B.dim ≤ g →
       ∀ n : ℕ, 0 < n → SchemeTateAt D n A B :=
-  uniform_scheme_tate input s.family
+  uniform_scheme_tate s.family
 
 #print axioms System.family
 #print axioms System.field

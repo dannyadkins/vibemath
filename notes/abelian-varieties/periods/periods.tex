@@ -559,8 +559,11 @@ The coheight of a prime is the dimension of its closed locus.
 Given a sound and exhaustive enumeration for $T$, valid lower
 bounds eventually attaining $\dim T$, and the genericity bound
 for evaluation, the first successful test returns a radical equal
-to the evaluation kernel. Construction of these inputs, execution
-of the finite tests and elimination remain outside Lean.
+to the evaluation kernel. In \texttt{Elimination.lean}, localization
+at the tested denominators and contraction give exactly the relations
+among the fractions. The zero ideal characterizes algebraic
+independence. Constructing the inputs and implementing the tests
+and Gr\"obner basis computations remain outside Lean.
 
 \medskip
 {\small\textbf{Provenance.} This research manuscript and its supporting

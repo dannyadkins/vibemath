@@ -753,7 +753,7 @@ inductive Realized (e : R →+ X) (h : R → ℕ) (T : R →+ ℤ) (star : R →
     (adjE : ∀ f ∈ E, adj f ∈ E)
     (block : Fin 16 → X →+ Module.End ℝ W)
     (scale : (∀ k (t : ℚ) y, block k (t • y) = (t : ℝ) • block k y))
-    (size : ack 23 (σ + 1) ≤ U)
+    (size : (points (data.field : Set K) data.X).encard ≤ U)
     (kill : ∀ x, ρ x = 0 → ∃ y, x = p • y)
     (sub : ∀ x, ρ x ∈ E)
     (compat : ∀ x, τ (ρ x) = (T x : ZMod p))
@@ -810,7 +810,7 @@ theorem Realized.quotients [Fact p.Prime] (H : Positive e h T star)
   obtain ⟨r',q,bezout⟩ := (cop.pow_left : IsCoprime ((p : ℤ)^2) (m : ℤ))
   refine Quotients.build K field algClosed charZero N σ data p inferInstance V J I W addV modV
     inferInstance inferInstance addW modW E fd τ (ρ ∘ a) φ adj ambient base red B m ((p : ℤ)^2) r' q
-    (fun i v => test i v) L (fun f t => point (graph f (adj f) t)) block scale (by omega)
+    (fun i v => test i v) L (fun f t => point (graph f (adj f) t)) block scale ⟨U,size,by omega⟩
     ((residual_rank e h s proper).trans_le (reduction_rank ρ basis kill E sub))
     sep hi nz (fun f hf => reduction_adj e h T ρ τ H s unit f (adj f) (starTrace f hf))
     positive spans finite hm bezout surj zero stable compatible comm
@@ -869,16 +869,16 @@ theorem Family.covers {g d : ℕ} (data : Family g d) : ∃ P, Covers g d P := b
   obtain ⟨Z,τ,l,j,id,X,add,mod,fd,e,h,star,H,dim,⟨basis⟩,one,all⟩ := datas K degree A ha
   exact ⟨Z,τ,l,j,id,principal e h (traceOf τ) H dim basis one all⟩
 
-theorem coleman (input : Count) {g d : ℕ} (data : Family g d) :
+theorem coleman {g d : ℕ} (data : Family g d) :
     ∃ t : Set RingType, t.Finite ∧ ∀ (K : Type) [Field K] [NumberField K],
       finrank ℚ K ≤ d → ∀ A : AV K, A.dim ≤ g → represented t A.EndRing :=
-  AV.coleman input data.covers
+  AV.coleman data.covers
 
-theorem tate (input : Count) (law : QuotientLaw) {g d : ℕ} (data : Family (3*g) d) :
+theorem tate (law : QuotientLaw) {g d : ℕ} (data : Family (3*g) d) :
     ∃ D : ℕ, 0 < D ∧ ∀ (K : Type) [Field K] [NumberField K],
       finrank ℚ K ≤ d → ∀ A B : AV K, A.dim ≤ g → B.dim ≤ g →
       ∀ n : ℕ, 0 < n → TateAt D n A B :=
-  AV.uniform_tate input law data.covers
+  AV.uniform_tate law data.covers
 
 #print axioms Family.covers
 #print axioms coleman

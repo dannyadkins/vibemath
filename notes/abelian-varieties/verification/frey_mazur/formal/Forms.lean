@@ -182,32 +182,33 @@ open AV AV.Power AV.Power.Zarhin Module UniformBombieriLang.UniformPoints.PointB
 /-- A finite presentation of the marked moduli problem, with the geometric
 condition expressed for domain quotients of the polynomial algebra. -/
 def Inputs (g : ℕ) : Prop :=
-  ∃ m N σ : ℕ, 2 < m ∧ ∀ (K : Type) [Field K] [NumberField K],
+  ∃ (m N σ : ℕ) (Bnd : ℕ → ℕ), 2 < m ∧ ∀ (K : Type) [Field K] [NumberField K],
     ∃ (D : Adjoint K) (T : Set (MvPolynomial (Fin N) (AlgebraicClosure K)))
       (bound : N ≤ σ) (degree : ∀ f ∈ T, f.totalDegree ≤ σ) (h : Hyperbolic T),
+      Coleman.Level.Capped Bnd {x | ∀ f ∈ T, eval x f = 0} ∧
       (∀ n, n ≤ (m ^ (16*g))^4 → Nonempty (Fine D (chart T bound degree h) g m n)) ∧
       (∀ A : AV K, Nonempty (Polarizable D A)) ∧
       (∀ Z : AV K, Nonempty (D.Pol Z) → ∃ T : Model.Polar Z,
         ∀ p : ℕ, ∀ [Fact p.Prime], m < p → Nonempty (Polarized D T p))
 
 theorem Inputs.classical_geometry {g : ℕ} (h : Inputs g) : ClassicalGeometry g := by
-  obtain ⟨m,N,σ,hm,all⟩ := h
-  refine ⟨m,N,σ,hm,?_⟩
+  obtain ⟨m,N,σ,Bnd,hm,all⟩ := h
+  refine ⟨m,N,σ,Bnd,hm,?_⟩
   intro K _ _
-  obtain ⟨D,T,b,d,c,fine,pol,pp⟩ := all K
-  exact ⟨D,chart T b d c,fine,pol,pp⟩
+  obtain ⟨D,T,b,d,c,cap,fine,pol,pp⟩ := all K
+  exact ⟨D,chart T b d c,cap,fine,pol,pp⟩
 
-theorem coleman {g : ℕ} (input : Count) (h : Inputs g) (deg : ℕ) :
+theorem coleman {g : ℕ} (h : Inputs g) (deg : ℕ) :
     ∃ t : Set RingType, t.Finite ∧ ∀ (K : Type) [Field K] [NumberField K],
       finrank ℚ K ≤ deg → ∀ A : AV K, A.dim ≤ g →
         represented t A.EndRing ∧ represented t A.geometric.EndRing :=
-  Zarhin.coleman input h.classical_geometry deg
+  Zarhin.coleman h.classical_geometry deg
 
-theorem tate {g : ℕ} (input : Count) (h : Inputs (3*g)) (deg : ℕ) :
+theorem tate {g : ℕ} (h : Inputs (3*g)) (deg : ℕ) :
     ∃ D : ℕ, 0 < D ∧ ∀ (K : Type) [Field K] [NumberField K],
       finrank ℚ K ≤ deg → ∀ A B : AV K, A.dim ≤ g → B.dim ≤ g →
       ∀ n : ℕ, 0 < n → SchemeTateAt D n A B :=
-  Zarhin.tate input h.classical_geometry deg
+  Zarhin.tate h.classical_geometry deg
 
 #print axioms Inputs.classical_geometry
 #print axioms coleman

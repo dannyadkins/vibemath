@@ -401,11 +401,11 @@ theorem descent_of_rank (rank : IntegralRank) : Descent := by
 
 #print axioms descent_of_rank
 
-theorem coleman_over_closure (input : Count) (rank : IntegralRank) {g d : ℕ}
+theorem coleman_over_closure (rank : IntegralRank) {g d : ℕ}
     (data : Local.Family g (enlargedDegree g d)) :
     ∃ t : Set RingType, t.Finite ∧ ∀ (K : Type) [Field K] [NumberField K],
       finrank ℚ K ≤ d → ∀ A : AV K, A.dim ≤ g → represented t A.geometric.EndRing :=
-  geometric_coleman input (descent_of_rank rank) data.covers
+  geometric_coleman (descent_of_rank rank) data.covers
 
 #print axioms coleman_over_closure
 end Coleman.AV.Change

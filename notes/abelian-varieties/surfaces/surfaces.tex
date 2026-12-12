@@ -106,8 +106,9 @@ here come from primitive polarizations.
 \end{theorem}
 
 No restriction on the discriminant of $K$, the places of bad reduction,
-or the polarization types is imposed. For a single surface over $\Q$
-the residual group is therefore $\GSp_4(\F_p)$ above a uniform cutoff.
+or the polarization types is imposed. For a surface over $\Q$ with
+$\End_{\ov\Q} A=\Z$ the residual group is therefore $\GSp_4(\F_p)$
+above a uniform cutoff.
 The argument gives no practical value for that cutoff.
 
 \section{An integral Frobenius equation}
@@ -783,9 +784,10 @@ rational endomorphism algebra over this field. Clearing denominators
 gives maps with absolutely simple images. Addition from the product
 of those images is an isogeny. All geometric homomorphisms between
 the images are defined over $K_{\rm end}$, by composing them with
-the rational projections and inclusions. By \cite[Thm.~1.1]{Rem}
-there is such an isogeny of bounded degree over this field.
-For repeated isogeny classes take powers of a single representative. Repetition leaves the rational Mumford--Tate
+the rational projections and inclusions. For repeated isogeny classes take powers of a single representative.
+By \cite[Thm.~1.1]{Rem} the resulting product admits an isogeny
+of bounded degree to $X$ over this field. The bound is for a choice
+of isogeny and need not hold for the original addition map. Repetition leaves the rational Mumford--Tate
 group unchanged, acting diagonally in these coordinates.
 
 By the classification of geometric endomorphism algebras in
@@ -955,8 +957,13 @@ cubic identity block by block over a field, and derives the traceless
 centralizer assertion from the cubic identity for the contraction.
 The file \texttt{Filtered.lean} proves the direct argument from
 the polynomial identities, the two filtration inclusions and the
-condition on pairs of matrix units. The identification of the
-coordinate blocks with the contraction is made above. The script \texttt{casimir.py}
+condition on pairs of matrix units. The files \texttt{Weights.lean}
+and \texttt{Cycle.lean} derive the inclusions from the entrywise
+Frobenius and diagonal equations. The theorem in \texttt{Surface.lean}
+uses the four-dimensional trace and all sixteen matrix-unit pairs.
+It takes the equations and the identities of the reduced operator
+as hypotheses. The identification of the blocks with the contraction
+is made above. The script \texttt{casimir.py}
 computes the determinant in sixteen matrix units using exact rational
 arithmetic. It also checks the bilinear identities on basis vectors
 and the quartic by polynomial interpolation, and matches the seven diagonal blocks to the contraction. These checks do not formalize

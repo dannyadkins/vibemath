@@ -175,14 +175,14 @@ namespace AV
 
 /-- The two remaining qualitative inputs for the uniform Tate argument
 in addition to those used to bound endomorphism rings. -/
-theorem tate_of_quotients (input : Count) {g d : ℕ} (data : Local.Family (3*g) d)
+theorem tate_of_quotients {g d : ℕ} (data : Local.Family (3*g) d)
     (mult : ∀ (K : Type) [Field K] [NumberField K] (A : AV K) (m : ℕ), 0 < m →
       Cover (m • ident A))
     (quot : ∀ (K : Type) [Field K] [NumberField K] (A : AV K), HasQuotients A) :
     ∃ D : ℕ, 0 < D ∧ ∀ (K : Type) [Field K] [NumberField K],
       finrank ℚ K ≤ d → ∀ A B : AV K, A.dim ≤ g → B.dim ≤ g →
       ∀ n : ℕ, 0 < n → SchemeTateAt D n A B :=
-  scheme_tate input ⟨mult,quot,fun _ _ _ => product_dim_le⟩ data
+  scheme_tate ⟨mult,quot,fun _ _ _ => product_dim_le⟩ data
 
 #print axioms tate_of_quotients
 end AV

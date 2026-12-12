@@ -100,6 +100,13 @@ theorem bounded [NumberField K] (A : AV K) (m : ℕ) [Finite (A.torsion m)]
 open UniformBombieriLang UniformBombieriLang.UniformBounds.GeneralPosition
 open UniformBombieriLang.BirationalTypes MvPolynomial
 
+/-- A degree bound counts the points in each individual field. -/
+def Capped {Ω : Type} [Field Ω] [CharZero Ω] {N : ℕ}
+    (B : ℕ → ℕ) (X : Set (Fin N → Ω)) : Prop :=
+  ∀ s : ℕ, ∀ E : IntermediateField (adjoin ℚ (∅ : Set Ω)) Ω,
+    Module.rank (adjoin ℚ (∅ : Set Ω)) E ≤ s →
+      (points (E : Set Ω) X).encard ≤ B s
+
 /-- An affine chart, independent of the field where a marking is defined. -/
 structure Chart (Ω : Type) [Field Ω] (N σ : ℕ) where
   size : N ≤ σ

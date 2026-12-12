@@ -563,7 +563,7 @@ def SchemeTateAt {K : Type} [Field K] (D n : ℕ) (A B : AV K) : Prop :=
   ∀ f : A.torsion n →+ B.torsion n, Equivariant f → Function.Bijective f →
     ¬n ∣ D → ∀ u : A.Hom B, restrict n u = D • f → SchemeIsogeny u
 
-theorem strong_tate (input : Count) (h : BasicGeometry) {g d : ℕ} {P : Budget}
+theorem strong_tate (h : BasicGeometry) {g d : ℕ} {P : Budget}
     (cov : Covers (3*g) d P) (K : Type) [Field K] [NumberField K] (degree : finrank ℚ K ≤ d)
     (A B : AV K) (ha : A.dim ≤ g) (hb : B.dim ≤ g) (n : ℕ) (hn : 0 < n) :
     SchemeTateAt P.D n A B := by
@@ -573,7 +573,7 @@ theorem strong_tate (input : Count) (h : BasicGeometry) {g d : ℕ} {P : Budget}
       ¬n ∣ P.D → ∀ u : A.Hom B, restrict n u = P.D • f → SchemeIsogeny u := by
     intro f hf bij hd u eq
     let e := AddEquiv.ofBijective f bij
-    obtain ⟨v,hv⟩ := graph_tate input (cov.graph h.law degree hb ha hn _ (inverse_equivariant e hf))
+    obtain ⟨v,hv⟩ := graph_tate (cov.graph h.law degree hb ha hn _ (inverse_equivariant e hf))
     have hu (x : A.torsion n) : pts u x.val = P.D • (e x).val := by
       have hx := DFunLike.congr_fun eq x
       rw [AddMonoidHom.smul_apply] at hx
@@ -593,7 +593,7 @@ theorem strong_tate (input : Count) (h : BasicGeometry) {g d : ℕ} {P : Budget}
       change pts (n • v) x.val = 0
       rw [pts_nsmul,← map_nsmul,show n • x.val = 0 from x.property,map_zero]
   · intro f hf
-    obtain ⟨u,hu⟩ := graph_tate input (cov.graph h.law degree ha hb hn f hf)
+    obtain ⟨u,hu⟩ := graph_tate (cov.graph h.law degree ha hb hn f hf)
     have eq : restrict n u = P.D • f := by
       apply AddMonoidHom.ext
       intro x
@@ -610,18 +610,18 @@ end AV
 namespace Local
 open AV
 
-theorem scheme_tate (input : Count) (h : BasicGeometry) {g d : ℕ} (data : Family (3*g) d) :
+theorem scheme_tate (h : BasicGeometry) {g d : ℕ} (data : Family (3*g) d) :
     ∃ D : ℕ, 0 < D ∧ ∀ (K : Type) [Field K] [NumberField K],
       finrank ℚ K ≤ d → ∀ A B : AV K, A.dim ≤ g → B.dim ≤ g →
       ∀ n : ℕ, 0 < n → SchemeTateAt D n A B := by
   obtain ⟨P,cov⟩ := data.covers
-  exact ⟨P.D,P.pos,strong_tate input h cov⟩
+  exact ⟨P.D,P.pos,strong_tate h cov⟩
 
-theorem geometric (input : Count) (h : FieldData) {g d : ℕ}
+theorem geometric (h : FieldData) {g d : ℕ}
     (data : Family g (enlargedDegree g d)) :
     ∃ t : Set RingType, t.Finite ∧ ∀ (K : Type) [Field K] [NumberField K],
       finrank ℚ K ≤ d → ∀ A : AV K, A.dim ≤ g → represented t A.geometric.EndRing :=
-  AV.geometric_coleman input h.descent data.covers
+  AV.geometric_coleman h.descent data.covers
 
 #print axioms scheme_tate
 #print axioms geometric

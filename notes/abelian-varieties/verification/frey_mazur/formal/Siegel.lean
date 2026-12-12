@@ -112,13 +112,13 @@ theorem Inputs.harmony {g : ℕ} (h : Inputs g) : Harmony.Inputs g := by
   exact ⟨alg,U,fun n _ => ⟨(convert U L).select n⟩⟩
 
 #print axioms convert
-theorem coleman {g : ℕ} (input : Count) (h : Inputs g) (deg : ℕ) :
+theorem coleman {g : ℕ} (input : Coleman.Charts.FixedCount) (h : Inputs g) (deg : ℕ) :
     ∃ t : Set RingType, t.Finite ∧ ∀ (K : Type) [Field K] [NumberField K],
       finrank ℚ K ≤ deg → ∀ A : AV K, A.dim ≤ g →
         represented t A.EndRing ∧ represented t A.geometric.EndRing :=
   Harmony.coleman input h.harmony deg
 
-theorem tate {g : ℕ} (input : Count) (h : Inputs (3*g)) (deg : ℕ) :
+theorem tate {g : ℕ} (input : Coleman.Charts.FixedCount) (h : Inputs (3*g)) (deg : ℕ) :
     ∃ D : ℕ, 0 < D ∧ ∀ (K : Type) [Field K] [NumberField K],
       finrank ℚ K ≤ deg → ∀ A B : AV K, A.dim ≤ g → B.dim ≤ g →
       ∀ n : ℕ, 0 < n → SchemeTateAt D n A B :=
@@ -129,3 +129,23 @@ theorem tate {g : ℕ} (input : Count) (h : Inputs (3*g)) (deg : ℕ) :
 #print axioms tate
 end Coleman.Siegel
 end
+
+namespace Coleman.Siegel
+open AV Module UniformBombieriLang.UniformPoints.PointBounds
+
+/-- Specialization to the quantitative point count of Appendix A. -/
+theorem colemanOfCount {g : ℕ} (input : Count) (h : Inputs g) (deg : ℕ) :
+    ∃ t : Set RingType, t.Finite ∧ ∀ (K : Type) [Field K] [NumberField K],
+      finrank ℚ K ≤ deg → ∀ A : AV K, A.dim ≤ g →
+        represented t A.EndRing ∧ represented t A.geometric.EndRing :=
+  coleman (Charts.FixedCount.ofCount input) h deg
+
+theorem tateOfCount {g : ℕ} (input : Count) (h : Inputs (3*g)) (deg : ℕ) :
+    ∃ D : ℕ, 0 < D ∧ ∀ (K : Type) [Field K] [NumberField K],
+      finrank ℚ K ≤ deg → ∀ A B : AV K, A.dim ≤ g → B.dim ≤ g →
+      ∀ n : ℕ, 0 < n → SchemeTateAt D n A B :=
+  tate (Charts.FixedCount.ofCount input) h deg
+
+#print axioms colemanOfCount
+#print axioms tateOfCount
+end Coleman.Siegel

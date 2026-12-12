@@ -526,8 +526,9 @@ theorem marking {T : Model.Polar A} (F : Fine D C g m n) (L : Polarized D T p)
 /-- Classical inputs stated independently for products, principal objects,
 and moduli with full markings. -/
 def Geometry (g : ℕ) : Prop :=
-  ∃ m N σ : ℕ, 2 < m ∧ ∀ (K : Type) [Field K] [NumberField K],
+  ∃ (m N σ : ℕ) (Bnd : ℕ → ℕ), 2 < m ∧ ∀ (K : Type) [Field K] [NumberField K],
     ∃ (D : Adjoint K) (C : Coleman.Level.Chart (AlgebraicClosure K) N σ),
+      Coleman.Level.Capped Bnd C.X ∧
       (∀ n, n ≤ (m ^ (16*g))^4 → Nonempty (Fine D C g m n)) ∧
       (∀ A : AV K, ∃ (Z : AV K) (l : Z.Hom A) (j : A.Hom Z),
         comp l j = ident A ∧ Z.dim ≤ 8*A.dim ∧ Nonempty (D.Pol Z)) ∧
@@ -535,11 +536,11 @@ def Geometry (g : ℕ) : Prop :=
         ∀ p : ℕ, ∀ [Fact p.Prime], m < p → Nonempty (Polarized D T p))
 
 theorem Geometry.system (hyp : Geometry g) : Model.System g := by
-  obtain ⟨m,N,σ,hm,alg⟩ := hyp
-  refine ⟨m,N,σ,hm,?_⟩
+  obtain ⟨m,N,σ,Bnd,hm,alg⟩ := hyp
+  refine ⟨m,N,σ,Bnd,hm,?_⟩
   intro F _ _
-  obtain ⟨D,C,fine,zar,principal⟩ := alg F
-  refine ⟨C,?_⟩
+  obtain ⟨D,C,cap,fine,zar,principal⟩ := alg F
+  refine ⟨C,cap,?_⟩
   intro A hd
   obtain ⟨Z,l,j,id,hZ,pp⟩ := zar A
   have dim : Z.dim ≤ 8*g := hZ.trans (Nat.mul_le_mul_left _ hd)
@@ -809,8 +810,9 @@ theorem quaternion_exists (four : ∀ n : ℕ, ∃ a b c d : ℕ, a^2+b^2+c^2+d^
 /-- The external ingredients involve polarizations and their adjunctions,
 periods and moduli. No retractions or transports are supplied. -/
 def ClassicalGeometry (g : ℕ) : Prop :=
-  ∃ m N σ : ℕ, 2 < m ∧ ∀ (K : Type) [Field K] [NumberField K],
+  ∃ (m N σ : ℕ) (Bnd : ℕ → ℕ), 2 < m ∧ ∀ (K : Type) [Field K] [NumberField K],
     ∃ (D : Adjoint K) (C : Coleman.Level.Chart (AlgebraicClosure K) N σ),
+      Coleman.Level.Capped Bnd C.X ∧
       (∀ n, n ≤ (m ^ (16*g))^4 → Nonempty (Fine D C g m n)) ∧
       (∀ A : AV K, Nonempty (Polarizable D A)) ∧
       (∀ Z : AV K, Nonempty (D.Pol Z) → ∃ T : Model.Polar Z,
@@ -820,11 +822,11 @@ theorem ClassicalGeometry.reduce {g : ℕ} (c : ClassicalGeometry g)
     (four : ∀ n : ℕ, ∃ a b c d : ℕ, a^2+b^2+c^2+d^2 = n) :
     Model.System g := by
   apply Geometry.system
-  obtain ⟨m,N,σ,hm,data⟩ := c
-  refine ⟨m,N,σ,hm,?_⟩
+  obtain ⟨m,N,σ,Bnd,hm,data⟩ := c
+  refine ⟨m,N,σ,Bnd,hm,?_⟩
   intro F _ _
-  obtain ⟨D,C,fine,z,pol⟩ := data F
-  refine ⟨D,C,fine,?_,pol⟩
+  obtain ⟨D,C,cap,fine,z,pol⟩ := data F
+  refine ⟨D,C,cap,fine,?_,pol⟩
   intro A
   obtain ⟨a⟩ := z A
   let _ := a.fin
@@ -839,17 +841,17 @@ open Module UniformBombieriLang.UniformPoints.PointBounds
 theorem ClassicalGeometry.system {g : ℕ} (c : ClassicalGeometry g) :
     Model.System g := c.reduce Nat.sum_four_squares
 
-theorem coleman {g : ℕ} (input : Count) (c : ClassicalGeometry g) (deg : ℕ) :
+theorem coleman {g : ℕ} (c : ClassicalGeometry g) (deg : ℕ) :
     ∃ t : Set RingType, t.Finite ∧ ∀ (K : Type) [Field K] [NumberField K],
       finrank ℚ K ≤ deg → ∀ A : AV K, A.dim ≤ g →
         represented t A.EndRing ∧ represented t A.geometric.EndRing :=
-  Model.coleman input c.system deg
+  Model.coleman c.system deg
 
-theorem tate {g : ℕ} (input : Count) (c : ClassicalGeometry (3*g)) (deg : ℕ) :
+theorem tate {g : ℕ} (c : ClassicalGeometry (3*g)) (deg : ℕ) :
     ∃ D : ℕ, 0 < D ∧ ∀ (K : Type) [Field K] [NumberField K],
       finrank ℚ K ≤ deg → ∀ A B : AV K, A.dim ≤ g → B.dim ≤ g →
       ∀ n : ℕ, 0 < n → SchemeTateAt D n A B :=
-  Model.tate input c.system deg
+  Model.tate c.system deg
 
 #print axioms ClassicalGeometry.system
 #print axioms coleman

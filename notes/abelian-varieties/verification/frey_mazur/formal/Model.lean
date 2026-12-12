@@ -268,7 +268,8 @@ theorem realized [NumberField K] [Fact p.Prime]
     {deg s coeff U : ℕ} (hd : finrank ℚ K ≤ deg)
     (C : Coleman.Level.Chart (AlgebraicClosure K) N σ) (hs : σ ≤ s)
     (hdeg : deg * (m ^ d A).factorial ≤ s)
-    (hc : 4*d A ≤ coeff) (hm : 2 < m) (hU : m ≤ U) (hu : ack 23 (s+1) ≤ U)
+    (hc : 4*d A ≤ coeff) (hm : 2 < m) (hU : m ≤ U) {Bnd : ℕ → ℕ}
+    (cap : Coleman.Level.Capped Bnd C.X) (hu : Bnd s ≤ U)
     (hp : 0 < p) (i : ZMod p) (hi : i^2 = -1) (ht : (2 : ZMod p) ≠ 0)
     (M : Marking D m p C) :
     Local.Realized (rat b) (norm2 (traceOf D.toBetti.matrix) D.dag)
@@ -280,7 +281,17 @@ theorem realized [NumberField K] [Fact p.Prime]
   have degbound : deg * (Nat.card (A.torsion m)).factorial ≤ s := by
     rw [D.toBetti.degreeT]
     exact hdeg
-  obtain ⟨data,hdata⟩ := Coleman.Level.affine A m hd degbound (larger C hs)
+  obtain ⟨E₀,hE₀,he⟩ := Coleman.Level.bounded A m hd degbound
+  let J := larger C hs
+  let data : AffineData (AlgebraicClosure K) N s :=
+    ⟨J.size, ∅, algebraicIndependent_empty_type, E₀, hE₀, J.X, J.equations, J.general⟩
+  have hdata (x) (hx : x ∈ C.X)
+      (hg : ∀ g : Gal K, (∀ y : A.torsion m, AV.act g y = y) → ∀ j, g (x j) = x j) :
+      x ∈ UniformBombieriLang.UniformBounds.GeneralPosition.points (data.field : Set _) data.X :=
+    ⟨hx,fun j => he (x j) (fun g h => hg g h j)⟩
+  have capU : (UniformBombieriLang.UniformBounds.GeneralPosition.points
+      (data.field : Set (AlgebraicClosure K)) data.X).encard ≤ U :=
+    (cap s E₀ hE₀).trans (by exact_mod_cast hu)
   obtain ⟨weil,alt,nd,hdag,point,mem,fixed,sep⟩ := M
   obtain ⟨adj,pair,closed,starTrace⟩ :=
     Reduction.adjoint (t := D.toBetti.matrix) D.orth weil hdag
@@ -291,7 +302,7 @@ theorem realized [NumberField K] [Fact p.Prime]
     (E p D.toBetti.matrix) inferInstance (trp (d A) p) (Reduction.act p D.toBetti.matrix)
     (phi (d A) p) adj (ambient D.P) (Period.base D.P p) (red D.P i) (B (d A)) m
     weil (Set.range (galois c)) (fun H => point (standard i H))
-    alt nd pair (central c) closed (block b D.w) (scale b D.w) hu
+    alt nd pair (central c) closed (block b D.w) (scale b D.w) capU
     (kill c hp) (Reduction.mem p _) (compat p _) starTrace
     (fun _ e => funext e) Blocks.positive (spans D.P hp) (Period.finite D.P)
     hm hU (scaled D.P p) (metric b D.w D.orth hc) (Coordinates.surj D.P i hi ht)
@@ -308,8 +319,8 @@ theorem realized [NumberField K] [Fact p.Prime]
 finite presentation works at every auxiliary prime. The fixed marking
 level and the presentation are independent of the degree bound. -/
 def System (g : ℕ) : Prop :=
-  ∃ m N σ : ℕ, 2 < m ∧ ∀ (K : Type) [Field K] [NumberField K],
-    ∃ C : Coleman.Level.Chart (AlgebraicClosure K) N σ, ∀ A : AV K, A.dim ≤ g →
+  ∃ (m N σ : ℕ) (Bnd : ℕ → ℕ), 2 < m ∧ ∀ (K : Type) [Field K] [NumberField K],
+    ∃ C : Coleman.Level.Chart (AlgebraicClosure K) N σ, Coleman.Level.Capped Bnd C.X ∧ ∀ A : AV K, A.dim ≤ g →
       ∃ (Z : AV K) (l : Z.Hom A) (j : A.Hom Z) (D : Polar Z),
         comp l j = ident A ∧ Z.dim ≤ 8*g ∧
         ∀ p : ℕ, ∀ [Fact p.Prime], m < p → Marking D m p C
@@ -318,13 +329,13 @@ set_option maxHeartbeats 600000 in
 theorem family_aux {g deg : ℕ} (h : System g)
     (root : ∀ p : ℕ, ∀ [Fact p.Prime], p ≡ 1 [MOD 4] → 2 < p →
       (∃ i : ZMod p, i^2 = -1) ∧ (2 : ZMod p) ≠ 0) : Local.Family g deg := by
-  obtain ⟨m,N,σ,hm,datas⟩ := h
+  obtain ⟨m,N,σ,Bnd,hm,datas⟩ := h
   let a := 2*(8*g)
   let s := max σ (deg * (m^a).factorial)
-  let U := max m (ack 23 (s+1))
+  let U := max m (Bnd s)
   refine ⟨a^2,a,4*a,U,?_⟩
   intro F _ _ degree A ha
-  obtain ⟨C,all⟩ := datas F
+  obtain ⟨C,cap,all⟩ := datas F
   obtain ⟨Z,l,j,D,id,hZ,level⟩ := all A ha
   obtain ⟨r,hr,⟨b⟩⟩ := rank_basis D.toBetti.matrix D.toBetti.faithful_matrix
   have dim : d Z ≤ a := Nat.mul_le_mul_left _ hZ
@@ -338,7 +349,7 @@ theorem family_aux {g deg : ℕ} (h : System g)
     (Nat.mul_le_mul_left deg (Nat.factorial_le (Nat.pow_le_pow_right (by omega : 0 < m) dim))).trans
       (le_max_right _ _)
   exact realized D b degree C (le_max_left _ _) bound (Nat.mul_le_mul_left 4 dim) hm
-    le (le_max_right _ _) (by omega) i hi ht (level p hp')
+    le cap (le_max_right _ _) (by omega) i hi ht (level p hp')
 
 #print axioms family_aux
 end Coleman.Model

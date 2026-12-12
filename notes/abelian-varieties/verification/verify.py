@@ -47,34 +47,37 @@ def reports(s):
 def proof_checks():
     main=sorted(formal.rglob("*.lean"))
     extras=sorted(p for name in ("descent","decision","kisin") for p in (here/name).glob("*.lean"))
-    assert len(main)==100 and len(extras)==6
+    assert len(main)==123 and len(extras)==10
     for p in main+extras:
         assert not re.search(r"\b(sorry|admit|axiom|unsafe|native_decide|run_tac|implemented_by)\b",p.read_text()),p
     combined=(logs/"coleman.txt").read_text()
     a=reports(combined)
-    assert len(a)==631==sum(len(re.findall(r"^#print axioms ",p.read_text(),re.M)) for p in main)
-    assert "Combined 100 sources" in combined
+    assert len(a)==713==sum(len(re.findall(r"^#print axioms ",p.read_text(),re.M)) for p in main)
+    assert "Combined 123 sources" in combined
     assert combined.endswith("replaying ColemanVerification\nKernel replay passed for ColemanVerification\n")
-    for key in ["Coleman.Siegel.coleman","Coleman.Siegel.tate"]:
+    for key in ["Coleman.Siegel.coleman","Coleman.Siegel.tate","Coleman.Charts.FixedCount.ofCount",
+                "Coleman.Siegel.colemanOfCount","Coleman.Siegel.tateOfCount",
+                "Coleman.Criterion.coleman","Coleman.Criterion.tate"]:
         assert key in dict(a)
     sides=(logs/"companions.txt").read_text()
     b=reports(sides)
-    assert len(b)==32==sum(len(re.findall(r"^#print axioms ",p.read_text(),re.M)) for p in extras)
+    assert len(b)==48==sum(len(re.findall(r"^#print axioms ",p.read_text(),re.M)) for p in extras)
     def modules(body,paths):
         for p in paths:
             key=".".join(p.relative_to(here).with_suffix("").parts)
             assert "replaying "+key+"\nKernel replay passed for "+key+"\n" in body,p
     modules(sides,extras)
     for key in ("PolarizationDescent.fixesHom","PeriodDecision.first_correct",
-                "IntegralFrobenius.Filtered.excludeFiltered"):
+                "PeriodDecision.first_independent",
+                "IntegralFrobenius.Filtered.excludeFiltered","IntegralFrobenius.Surface.exclusion"):
         assert key in dict(b),key
     modular=logs/"modular.txt"
     if modular.exists():
         s=modular.read_text()
         modules(s,main)
         assert sorted(a)==sorted(reports(s))
-        print("The separate 100-module replay agrees with the combined proof.")
-    print("Recorded Lean checks cover 100 Coleman sources and six companion modules.")
+        print("The separate 123-module replay agrees with the combined proof.")
+    print("Recorded Lean checks cover 123 Coleman sources and ten companion modules.")
     print(len(a)+len(b),"dependency reports use only the standard axiom allowlist.")
 
 def documents():

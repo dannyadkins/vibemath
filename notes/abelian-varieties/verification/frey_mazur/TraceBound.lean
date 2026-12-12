@@ -2,7 +2,7 @@ import frey_mazur.Collision
 import frey_mazur.TraceCollision
 import frey_mazur.TraceWitness
 
-/-! The only external point-count assumption is the Count conjunct.
+/-! The point bound is used only for the specified field and affine chart.
 The geometric hypotheses encode test reduction, the definition of the
 homology lattices, rational marked quotients and their transports.
 Neither a primitive corner nor a residual commutant lift is assumed. -/
@@ -16,8 +16,8 @@ variable {p : ℕ} [Fact p.Prime] {V J I W : Type*}
   {K : Type} [Field K] [IsAlgClosed K] [CharZero K] {N σ : ℕ}
 
 theorem trace_collision
-    (input : Count) (data : AffineData K N σ)
-    (large : ack 23 (σ + 1) < p - 1)
+    (data : AffineData K N σ)
+    (large : ∃ v : ℕ, (points (data.field : Set K) data.X).encard ≤ v ∧ v < p - 1)
     (E : Submodule (ZMod p) (Module.End (ZMod p) V)) [FiniteDimensional (ZMod p) E]
     (proper : Fintype.card J < Module.finrank (ZMod p) E)
     (τ : Module.End (ZMod p) V →ₗ[ZMod p] ZMod p)
@@ -54,13 +54,12 @@ theorem trace_collision
   obtain ⟨f,hf,nf,orth⟩ := perpendicular_witness E τ b proper
   have hinj : ¬ Function.Injective (point f) := by
     intro inj
-    have h := input K σ N data.size data.t data.independent data.field data.degree
-      data.X data.equations data.general
+    obtain ⟨v,h,hv⟩ := large
     have h' := Set.encard_le_encard_of_injOn (s := Set.univ)
       (f := point f) (t := points (data.field : Set K) data.X)
       (fun i _ => rational f hf i) inj.injOn
     rw [Set.encard_univ, ENat.card_eq_coe_fintype_card, Fintype.card_units, ZMod.card] at h'
-    exact (Nat.not_le.mpr large) (ENat.natCast_le_natCast.mp (h'.trans h))
+    exact (Nat.not_le.mpr hv) (ENat.natCast_le_natCast.mp (h'.trans h))
   unfold Function.Injective at hinj
   push Not at hinj
   obtain ⟨s,t,eq,ne⟩ := hinj
