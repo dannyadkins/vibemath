@@ -6,6 +6,8 @@
 
 The [local degree test](exponent-logarithms/local-degrees.md) applies through degree $p-2$ for regular $p\equiv1\bmod6$. For example if there are at most two places above $p$, a point outside the standard list requires exactly two places with equal local degrees and both residue degrees divisible by three. The same test works for $p\equiv5\bmod6$ under the stated bound on the contribution of places with even residue degree.
 
+The [sixth-root test](exponent-logarithms/edge-gcd.md) excludes nonstandard points over fields with one place above a regular $p$ through degree $p-2$ for $p\le48005$ or field degree at most 32003. For larger regular primes with $p-16003<d\le p-2$, a nonstandard point generating a one-place field of degree $d$ would have even degree and local coordinate order of index divisible by $p^{d/2-1}$.
+
 The [concentration argument](exponent-logarithms/concentration.md) gives a test through degree $13p/20$ at regular primes. If the Galois orbit misses a coordinate permutation then more than $3p/100$ conjugates reduce to a set of at most $7\sqrt p/12$ nodes outside the prime field. The maximum multiplicity outside the prime field must exceed $\sqrt p/7$, or $\sqrt p/4$ through degree $5p/8$.
 
 The [line calculation](exponent-logarithms/line-jets.md) excludes logarithm digits given by arbitrary jets through order four along the entire reduction line at regular primes from 17. This excludes a space of dimension $5p-20$ except for zero. Through order three the first four zero moments suffice. The [higher equations](exponent-logarithms/jet-minors.md) extend this to order seven for all 721 regular primes from 41 through 9973, using a determinant of size three.

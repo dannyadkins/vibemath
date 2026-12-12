@@ -9,7 +9,7 @@ from flint import fmpz, fmpz_mat
 
 
 @lru_cache(4)
-def block(m):
+def block(m, four=False):
     L = m + 10
     w = Poly([0, 1])
     one = 1 + 0 * w
@@ -20,17 +20,21 @@ def block(m):
     powers = [one]
     for _ in range(L):
         powers.append((powers[-1] * G).truncate(L))
-    # store nonzero rows at 3..m+7-2t
+    # Indices before the first possible reflected column.
+    rows = {
+        t: range(6 if t == -3 else 3, m + (4 if four else 8) - 2 * t)
+        for t in ((-3, -1, 0, 1) if four else (-1, 0, 1))
+    }
     cols = []
     for s in range(m + 9):
         col = []
-        for t in (-1, 0, 1):
+        for t, indices in rows.items():
             e = s + t
             raw = [Q(0)] * L
             if e >= 0:
                 for k in range(min(e, L - 1 - s) + 1):
                     raw[s + k] = factorial(e) * comb(e + k, k) * powers[k][e + k]
-            col.extend(raw[j] - raw[j - 3] for j in range(3, m + 8 - 2 * t))
+            col.extend(raw[j] - raw[j - 3] for j in indices)
         if any(col):
             cols.append(col)
 
@@ -53,12 +57,15 @@ def block(m):
         assert b.degree() <= a - 1
         col = []
         phi = []
-        for t in (-1, 0, 1):
+        for t, indices in rows.items():
             # Q_{a,t}=Z/(1-Z) times (-a)^t * P_a / (1-Z)^(a+t)
-            den = Poly([0] + [comb(k + a + t, k) for k in range(L - 1)])
+            if a + t + 1 <= 0:
+                den = w * (1 - w) ** (-(a + t + 1))
+            else:
+                den = Poly([0] + [comb(k + a + t, k) for k in range(L - 1)])
             f = b * den * Q(-a) ** t
-            col.extend(f[j] - f[j - 3] for j in range(3, m + 8 - 2 * t))
-            phi.extend((1 + t - j) % 3 for j in range(3, m + 8 - 2 * t))
+            col.extend(f[j] - f[j - 3] for j in indices)
+            phi.extend((1 + t - j) % 3 for j in indices)
         cusp.append(clear(col))
     return [clear(col) for col in cols], cusp, phi
 
