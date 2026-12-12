@@ -25,18 +25,18 @@ def families(p, depths):
     return syms, q
 
 
-def equations(p, n, syms, cup):
+def equations(p, n, syms, cup, extra=()):
     P = p - 1
     m = P + 2 - n
     cols = [(a, (m - a) % P) for a in range(0, P, 2) if a < (m - a) % P]
     rows = []
-    for X, Y, L, T in syms:
+    for X, Y, L, T, *add in syms + list(extra):
         W = [(X[a] * Y[b] - X[b] * Y[a]) % p for a, b in cols]
         if not cup:
             j = m // 2
             t = p // 2 + j
             R = reg(p, n - 4, L, T, False)[1] + X[0] * T[t] * (inv(t, p) - inv(j, p))
-            W.append(R % p)
+            W.append((R + sum(add)) % p)
         rows.append(W)
     B = M(rows, p)
     if cup:
@@ -94,11 +94,11 @@ def equations(p, n, syms, cup):
     return out, 0
 
 
-def check(p):
+def check(p, complete=False):
     P = p - 1
     depths = exceptional(p)
     missing = [P - k for k in depths]
-    assert missing
+    assert complete or missing
     syms, q = families(p, depths)
     T, A = table(p)
     S = T // T.gcd(T.derivative())
@@ -106,7 +106,13 @@ def check(p):
     rows = []
     omitted = []
     for n in range(6, P, 2):
-        row, k = equations(p, n, syms, n in missing)
+        extra = []
+        if complete and 2 * n == p + 1:
+            from quadratic import CASES, supplements
+
+            if p in CASES:
+                extra = list(supplements(p, CASES[p]))
+        row, k = equations(p, n, syms, n in missing, extra)
         if row is None:
             omitted.append((n, k))
         else:
@@ -144,7 +150,7 @@ def check(p):
         ],
         p,
     )
-    assert omitted == ([(142, 1)] if p == 283 else [])
+    assert omitted == ([(142, 1)] if p == 283 and not complete else [])
     return p, missing, q, len(rows), U.rank(), size, d, omitted
 
 
