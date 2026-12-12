@@ -2,6 +2,8 @@
 
 The [latest 49 cases](thousand.md) give computer-assisted proof drafts covering **all 164 primes from 11 through 997**. The [coverage audit](thousand.py) checks the tables against the prime list. The geometric and arithmetic arguments require independent review.
 
+The [full-Jacobian division argument](plane.md) gives another proof draft for the first three equations at regular primes. It derives further relations for odd moments from [polynomial interpolation on the reduction line](plane.md#the-interpolation-space).
+
 The [coordinate-symbol argument](full.md) gives a proposed extension of the derivative equations to **all even indices through $p-3$** at regular primes. The [comparison with the moment formula](full.py) checks 2,013 rows through 229, with two omitted rows. This approach uses [pairs of symbols and exterior products](pairs.md) to account for ramified points. The arguments require independent review.
 
 The [moment transform](moments.md) expresses all the derivative equations using one polynomial in the permutation invariant. It gives a reconstruction theorem for the multiplicities from centered moments. [Lean checks the reconstruction](Moments.lean) given the degree and leading coefficient calculation. The general rank question remains open.
