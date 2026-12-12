@@ -45,6 +45,8 @@ The proof assumes the **dyadic Mumford–Tate equality for the indicated 1-motiv
 
 The global hypothesis **(D)** bounds ordinary homology trace discriminants in every bounded dimension and field degree. Paper I derives (D) from weak Bombieri–Lang. The local symmetric-cube exclusion in Theorem 2 is independent of (D).
 
+[Theorem 8](surfaces/surfaces.pdf#page=13) gives a separate proof and a higher-dimensional version. Let $A/E$ be semistable of dimension $g\ge 2$ over a finite extension of $\mathbb Q_p$ of absolute ramification index $e$. For $p>2g+1$ and $p-1>2e$, the action on $A[p]$ cannot normalize a conjugate of $d\operatorname{Sym}^{2g-1}(\mathfrak{sl}_2)$, even on the subgroup fixing a compatible tower of $p$-power roots of a uniformizer. The proof uses the trace pairing to split the lattice. It gives a local restriction in all these dimensions. The global index theorem concerns surfaces.
+
 For a surface $A/K$, put $K_{\rm end}$ equal to the field of definition of all geometric endomorphisms. On the actual integral homology lattice the claim is
 
 $$

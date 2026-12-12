@@ -77,6 +77,21 @@ Checking kisin/Surface.lean
 'IntegralFrobenius.Surface.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying kisin.Surface
 Kernel replay passed for kisin.Surface
+Checking kisin/Symmetric.lean
+'IntegralFrobenius.Symmetric.arrowOrders' depends on axioms: [propext, Quot.sound]
+'IntegralFrobenius.Symmetric.scalarInertia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralFrobenius.Symmetric.positiveSolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralFrobenius.Symmetric.traceObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying kisin.Symmetric
+Kernel replay passed for kisin.Symmetric
+Checking kisin/Cube.lean
+'IntegralFrobenius.Cube.noSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralFrobenius.Cube.irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralFrobenius.Cube.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralFrobenius.Cube.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegralFrobenius.Cube.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying kisin.Cube
+Kernel replay passed for kisin.Cube
 Checking interpolation/Projection.lean
 'Interpolation.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Interpolation.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
