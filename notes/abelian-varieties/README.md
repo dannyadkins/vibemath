@@ -35,9 +35,11 @@ For $A,B$ over the same $K$, one positive integer $D=D(g,d)$ works for every $n\
 
 [Paper](periods/periods.pdf) · [LaTeX](periods/periods.tex) · [Example](verification/decision/example.py)
 
-The input consists of exact algebraic and topological data for marked open curves and abelian varieties, as specified in §1. Formal period identities bound the dimension of the comparison torsor from above. Consecutive finite Galois images give lower bounds. When an irreducible candidate meets the lower bound, elimination produces a Gröbner basis for the requested relations. The example with $2\pi i,\log 2,\log 3$ illustrates why a single early congruence layer can underestimate dimension.
+The input consists of exact algebraic and topological data for marked smooth curves and abelian varieties, as specified in §1. Formal period identities bound the dimension of the comparison torsor from above. Consecutive finite Galois images give lower bounds. When an irreducible candidate meets the lower bound, elimination produces a Gröbner basis for the requested relations. The example with $2\pi i,\log 2,\log 3$ illustrates why a single early congruence layer can underestimate dimension.
 
-The proof assumes the **dyadic Mumford–Tate equality for the indicated 1-motives** and the **period orbit lower bound**. It proves termination under those hypotheses. The accompanying program implements the worked example. No practical runtime bound is claimed for the general algorithm.
+The proof assumes the **dyadic Mumford–Tate equality for the indicated 1-motives** and the **period orbit lower bound**. It proves termination under those hypotheses. The accompanying programs implement the finite examples. No practical runtime bound is claimed for the general algorithm.
+
+[Theorem 2](periods/periods.pdf#page=2) gives an arithmetic application. Under the dyadic Mumford–Tate equality one can compute the group in the given Betti basis and the least field $E$ giving connected monodromy. For a prescribed finite set of primes satisfying the same equality, the exact joint image is determined by algebraic equations and one joint congruence table. This calculation uses only Betti diagrams and finite Galois actions. With the period lower bound, $E$ also equals $K(P)\cap\overline{\mathbb Q}$ for the **full** comparison matrix $P$. In [the example at 2 and 13](periods/periods.pdf#page=11), the two projections are full and the joint image has index 12 in their product.
 
 ## III. Adelic uniformity for abelian surfaces
 

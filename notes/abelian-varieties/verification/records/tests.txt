@@ -22,6 +22,10 @@ n=3, modulus=16, order=1024, layer dimension=3
 n=4, modulus=32, order=8192, layer dimension=3
 n=5, modulus=64, order=65536, layer dimension=3
 First full dyadic layer at n=3. All finite image tests passed.
+decision/diagrams.py
+Sorting and the support-preserving chain homotopy checked on 5460 lists.
+Tensor and shifted cone signs agree on 46422 differential terms.
+The two projections have orders 24 and 72. The joint order is 144, of index 12.
 kisin/casimir.py
 Idempotence, zero trace and bracket identities passed on all basis inputs.
 det L = 8916100448256/30517578125
@@ -37,4 +41,4 @@ n=2, 15 stable subgroups, 116 fits, 80 with nonequivariant input
 n=3, 36 stable subgroups, 900 fits, 756 with nonequivariant input
 n=4, 159 stable subgroups, 8784 fits, 8000 with nonequivariant input
 Possible scalars on the diagonal at level 4: [0, 2]
-All seven calculations passed.
+All eight calculations passed.

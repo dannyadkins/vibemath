@@ -37,15 +37,13 @@
 \end{center}
 
 \textbf{Abstract.}
-Under two comparison hypotheses, the full ideal of polynomial relations
-over $\al$ among a finite list of 1-periods is computable.
-Two searches give the stopping criterion. Formal period identities
-give a decreasing sequence of algebraic sets containing the
-comparison torsor. Consecutive reductions of the Galois image
-give increasing lower bounds for its dimension. Once an
-irreducible set meets the lower bound, elimination recovers the
-requested relations. Termination and correctness use the two
-statements on monodromy and periods specified below.
+Under two comparison hypotheses, the ideal of all polynomial relations
+over $\al$ among given 1-periods is computable. Formal identities
+give upper bounds for the dimension of the comparison torsor.
+Consecutive finite Galois images give lower bounds. A finite diagram
+of Betti spaces also determines the connected monodromy field and
+the exact joint image at any prescribed finite set of primes under
+the monodromy hypotheses alone.
 
 \section{Problem and hypotheses}
 Let $K\subset\al\subset\C$ be a number field with a specified embedding.
@@ -94,13 +92,38 @@ that computes a Gr\"obner basis of
 \[
           \I_P=\{f\in\al[X_{ij}]: f(P)=0\}.
 \]
-It also computes the ideal of relations among any finite list
-of rational expressions in the entries with algebraic coefficients
-and defined denominators. It decides whether denominators vanish.
-In particular it computes the transcendence degree of any such
-list. The list is algebraically independent precisely when the
-eliminated ideal is zero.
+For any finite list of rational expressions over $\al$ in the entries,
+it tests denominators for vanishing. For a defined list it computes
+the relation ideal and the transcendence degree, hence decides
+algebraic independence.
 \end{theorem}
+
+\begin{theorem}[Arithmetic output]\label{arith}
+Assume (M) at $2$. One can compute the marked group $M$ over $\Q$
+and a finite Galois extension $E/K$ which, at every prime satisfying
+(M), is the least extension giving connected algebraic monodromy.
+For any specified finite set of primes satisfying (M), one can
+compute the exact joint image by rational equations for the algebraic
+components and one joint congruence table. These computations use
+only rational Betti diagrams and finite Galois actions. They do not
+require (P).
+
+One can also compute the comparison torsor over $\al$ by evaluating
+the de Rham diagram at the successful finite stage. If (P) holds,
+the field of constants of the full period matrix satisfies
+\[
+                         K(P)\cap\al=E.
+\]
+\end{theorem}
+
+The joint image includes the relations between different primes
+in the given set. The theorem supplies no cutoff for primes outside
+that set. The field statement concerns the full matrix in the
+bases specified above. A selection of its entries may give fewer
+constants. For related results on abelian varieties see Zywina
+\cite{Zmon} on recovering monodromy data from Frobenius polynomials
+and Gallese--Lombardo \cite{GL} on computing the connected
+monodromy field of Jacobians with potential complex multiplication.
 
 \textbf{Input convention.} A 1-period is specified here by its
 algebraic data and Betti class. The algorithm takes exact inputs,
@@ -371,52 +394,98 @@ with singular homology and uses only real algebraic parameters
 here, by triangulation and transfer. This also computes boundary
 and exterior product matrices.
 
-\item \emph{Smooth diagrams.} For algebraic de Rham cohomology
-use proper cohomological descent in characteristic zero
-\cite{Deligne,HMSbook}. Resolve a variety by a proper smooth-term
-hypercover, and use the cone for a closed subvariety. Only levels
-through total degree $d+1$ are needed for degree $d$. Concretely,
-take a proper surjective resolution at level zero, and at each
-next stage resolve the reduced matching variety of compatible
-faces. Split degeneracies can be included as copies of the
-earlier terms. For maps choose a resolution of the target first,
-then resolve on the source with its matching varieties pulled
-back along the target matching maps. More precisely at degree
-$j$ one covers the fiber product of the source matching variety
-and the target term over the target matching variety. This
-projects properly and surjectively to the source matching variety.
-The same construction for a common target of a span of refinements
-compares choices. For example two covers of one base are dominated
-by resolving their levelwise fiber product over the base.
-For a chain of closed inclusions choose these resolutions from
-the largest to the smallest. Use projective
-surjections from smooth quasi-projective terms, by Chow's lemma
-and resolution of singularities applied componentwise. Even if
-a matching scheme is not quasi-projective, one can enumerate
-closed subschemes of its product with projective space,
-checking smoothness of the source and surjectivity by elimination
-in charts. No smoothness of the target is required. Varieties
-here can be encoded by finite affine gluings with principal
-refinements on overlaps. Coverage, equality and the cocycle
-conditions are finite algebraic tests, and separatedness is
-tested by the diagonal. All these constructions are over $\al$.
+\item \emph{Smooth affine resolutions.}
+Use augmented simplicial varieties. Write $M_j U$ for the matching
+variety of compatible faces of a $j$-simplex of $U$ over its base
+$X$, with $M_0 U=X$. Take reductions in these finite limits.
+Call a map a cover here if on complex points it is universally of
+cohomological descent. The covers used below are constructed from
+proper surjections and finite open covers by base change, composition
+and adding summands in the source. These operations preserve the
+property \cite[Thms.~7.2, 7.5 and 7.7]{Conrad}. By
+\cite[Thm.~7.10]{Conrad}, if every $U_j\to M_j U$ is a cover,
+the augmentation computes cohomology. All analytic spaces in the
+diagram are locally contractible and paracompact, so one can use
+singular cochains. A resolution below means such a hypercover.
 
-\item \emph{Cochains and a basis test.} On each smooth term take
-the alternating \v Cech complex for a finite affine cover with
-the ordinary algebraic de Rham complex on intersections. These
-are affine by separatedness. Covers can be made compatible with
-the finitely many faces by refinement. For example index the
-refined opens by a choice of a chart for every face, intersect
-the inverse images and take an affine refinement, requiring
-also choices of the refined charts at lower levels. Use the
-alternating face complex or the unnormalized ordered \v Cech
-complex, with the usual total signs. Equivalently first take
-a simplicial open cover of each smooth term by disjoint unions
-of affines and refine it along face maps. The total complexes
-in the required finite range have enumerable cochains and
-decidable equality and differential, by finite polynomial module
-computations on affines. Their vector spaces of cochains need
-not have finite dimension.
+To resolve a variety choose a smooth affine cover in this sense
+of each successive matching variety. There is a projective
+surjection from a smooth variety by Chow's lemma and resolution
+in characteristic zero. Follow it on the source by the disjoint
+union of a finite affine open cover. Use these affines for the new
+simplices and add copies of earlier terms for degeneracies
+\cite[Thm.~4.12]{Conrad}. The new summand already covers the
+matching variety. Thus the terms are smooth affine even for a
+singular, non-quasi-projective base.
+
+All these choices can be made over $\al$ by search. Encode separated
+varieties by finite affine gluings with principal refinements on
+overlaps. Coverage, equality, the cocycle laws and closedness of the
+diagonal are finite algebraic checks. For the projective surjection,
+enumerate closed subschemes in a product with projective space.
+Smoothness and surjectivity are testable in charts by the Jacobian
+criterion and elimination. There is no test for cohomological descent
+of an arbitrary morphism in this procedure. To compute degree $d$
+one needs only simplicial degrees through $d+1$, by the cochain
+complex in degrees $d-1,d,d+1$. Each construction extends to
+all degrees by the same rule.
+
+\item \emph{Strict maps of pairs.}
+For a map $Y\to X$ and a resolution $U$ of $X$, construct a
+resolution $V$ of $Y$ mapping to $U$ by covering at each step
+\[
+                  M_j V\times_{M_j U}U_j .
+\]
+The projection to $M_j V$ is a cover by base change. On degenerate
+summands the map is prescribed by lower degrees. Call a map of
+resolutions \emph{relative} if its maps to these fiber products are
+covers. Relative maps compose by base change and composition.
+This gives compatible resolutions for triples of closed inclusions.
+
+For a map of pairs $(X,Y)\to(X',Y')$, first resolve $X'$ by $U'$.
+Over $U'$ construct $V'$ for $Y'$ and $U$ for $X$ by the preceding
+rule. In constructing $V$ for $Y$ now cover
+\[
+ M_j V\times_{M_j U\,\times_{M_j U'} M_j V'}
+                   (U_j\times_{U'_j} V'_j).
+\]
+Indeed, starting with a matching family in $V$, first choose a
+lift in $U_j$, then one in $V'_j$ over its prescribed image in
+$U'_j$. Both choices are covers, since $V'\to U'$ is relative.
+The resulting square commutes strictly and $V\to U$ is relative.
+A map to one fixed resolution of the ambient variety alone would
+not enforce this square.
+
+For two resolutions of the same pair with relative vertical maps,
+take levelwise products over the two bases. Matching objects commute
+with those products, so the product is again a resolution with
+relative vertical map. Its terms can be singular. Refine the
+ambient product by the single-map construction above, then apply
+the square construction to refine the closed part. This gives a
+common smooth affine refinement. Thus each arrow can be calculated
+on a fresh square and compared with stored bases. No simultaneous
+resolution of a diagram with endomorphisms is required.
+
+\item \emph{Cochains and a basis test.}
+Take global algebraic forms on the smooth affine terms, alternating
+face pullbacks in simplicial degree $j$ and $(-1)^j$ times the
+de Rham differential. Use a shifted cone for the pair. Cochains
+are enumerable and equality and differential are decidable by
+polynomial module calculations. The spaces of cochains need not be
+finite-dimensional.
+
+To compare with the usual definition by proper resolutions
+with smooth terms \cite{Deligne,HMSbook}, take a common refinement
+as above. On nonaffine smooth terms use de Rham hypercohomology,
+computed by derived global sections, in place of global forms.
+On affines these agree by acyclicity. The natural comparison on
+smooth terms after extension to $\C$ identifies the resulting
+total cohomology with analytic cohomology by descent. In particular
+the refinement pullbacks become isomorphisms over $\C$, since on
+the base they induce the identity. They are therefore isomorphisms
+over $\al$. The same argument applies to cones, maps and connecting
+morphisms. It uses only the smooth comparison and descent, without
+having to calculate an inverse to integration.
 
 On the dual diagram use semialgebraic singular simplices over
 the real algebraic numbers admitting a semialgebraic $C^1$
@@ -496,38 +565,289 @@ connecting map from $(Y,Z)$ to $(X,Y)$ is represented, up to
 the common choice of boundary sign, by $(b,c)\mapsto(0,b)$.
 Use the dual convention on chains.
 
-The products actually used in Lemma~\ref{enum} have smooth
-factors $X_i$ and smooth closed parts $Y_i$ (possibly empty).
-The boundary in $\prod X_i$ is the union of the inverse images
-of $Y_i$. Resolve this finite closed union by its alternating
-intersection complex, which computes its cohomology by proper
-descent or repeated Mayer--Vietoris. Include the ambient term in
-degree zero. The resulting cube has at $J$ the product of $Y_i$
-for $i\in J$ and $X_i$ otherwise. It is precisely the expansion
-of the tensor product of the relative complexes, using product
-covers with one \v Cech direction per factor. On affine products
-the de Rham complexes are tensor products by exterior product.
-The differential in factor $i$ carries the sign
-$(-1)^{\sum_{j<i}d_j}$ for preceding total degrees $d_j$.
-The dual Betti external product uses the oriented simplex
-shuffle. Equivalently triangulate each product of oriented
-simplices with the product orientation. Naturality and
-integration on products give the same sign convention.
-To compare with a previously chosen diagram use a common
-refinement of the closed cover and its resolutions. A multiple
-simplicial resolution may be passed to its diagonal by the
-Eilenberg--Zilber maps, which in any given degree use only
-finite sums of face and degeneracy maps.
-Thus products can be expressed in the chosen bases. On smooth
-input pairs one may start with their ordinary complexes and
-pull the prescribed de Rham basis to the resolution.
+The only products needed in Lemma~\ref{enum} have smooth factors
+$X_i$ and smooth closed parts $Y_i$ (possibly empty), including
+$(\G_m,\{1\})$. For each factor take a finite affine open cover
+$W_i\to X_i$ and its restriction to $Y_i$. Set $X=\prod X_i$,
+$W=\prod W_i$, $B_i=\operatorname{pr}_i^{-1}Y_i$ and
+$B=\bigcup B_i$. Use the two \v Cech nerves of
+\[
+             W\longrightarrow X,\qquad
+             \coprod_i (W\times_X B_i)\longrightarrow B.
+\]
+The second map is a finite closed cover followed on the source by
+open covers. The terms of both nerves are smooth affine, since they
+are disjoint unions of products of open chart intersections or
+their restrictions to $Y_i$. The map of nerves is relative.
+In degree zero the required cover is the closed cover pulled back
+to $W\times_X B$, and in positive degrees it is an isomorphism on
+relative matching objects. Thus this pair can be compared with any
+stored resolution by the same rule.
+
+Explicitly the boundary nerve is the diagonal of the open-cover
+and closed-cover directions. Use the Eilenberg--Zilber maps to
+separate these and the individual open-cover directions. In the
+closed direction restrict to strictly increasing index lists.
+This restriction is a quasi-isomorphism. On index chains a retraction
+to increasing lists is given by sorting with signs, sending repeats
+to zero. Inclusion followed by sorting is the identity. The reverse composite is homotopic to the
+identity by induction on the length of a list, filling each resulting
+cycle by coning to its least index. This only uses indices of the
+original list, so the same homotopy works with the restriction
+maps on intersections by duality.
+
+With the ambient term in degree zero the resulting complex has
+one term for each subset $J$ of factors, with $Y_i$ in place of
+$X_i$ for $i\in J$. This is the expansion of the tensor product of
+the relative complexes, since on affine products differential
+forms multiply by exterior product. Use the usual tensor differential,
+with sign $(-1)^{\sum_{j<i}d_j}$ on the $i$th factor for preceding
+total degrees $d_j$. Moving the membership degrees
+$\mathbf 1_{i\in J}$ to the front uses the Koszul signs.
+For the cone convention above the closed-cover face differential
+has a minus sign after the ambient term. Pass to the usual
+alternating cube by multiplying the summand of size $r>0$ by
+$(-1)^{r-1}$. On Betti chains use the oriented shuffle of simplices.
+Integration on products and naturality give the same exterior
+product under comparison. All these maps are finite in each degree.
+On the original smooth pairs pull the prescribed algebraic cocycles
+to their chosen covers.
 \end{enumerate}
 
 These details are one route to the finite formal computations.
 No oracle for vanishing of a complex approximation or for
 algebraicity of an arbitrary Hodge class enters the algorithm.
 
-\section{An example with two logarithms}
+\section{Betti diagrams and joint images}\label{images}
+
+The arithmetic output can be obtained before any computation of
+algebraic de Rham cohomology on auxiliary pairs. The first step is
+to recognize a finite diagram that determines the group.
+
+\subsection*{A finite diagram for the group}
+Enumerate increasing finite diagrams $\mathcal D$ over $\al$.
+A vertex $v=(X,Y,i)$ carries the rational Betti cohomology $B_v$
+of the pair in degree $i$. Include the input summands, the unit
+and the Tate vertex $(\G_m,\{1\},1)$. Allow the arrows of
+Lemma~\ref{enum}, including connecting maps. Also include exterior
+product maps from tensor words in the input summands and the Tate
+vertex to the associated product pairs in the sum of the degrees.
+Every finite list of such data eventually occurs. Use fixed
+presentations of the input pairs over $K$, with the chosen
+markings. The Betti part of Section~\ref{implementation} computes
+the matrices. This requires arbitrary intermediate pairs even
+though the product maps only use the specified factors.
+
+Let $A_{\mathcal D}$ be the algebraic group of tuples
+$(a_v)$ of invertible matrices on the $B_v$ commuting with the
+listed arrows, fixing the unit and respecting the listed product
+maps. Write $J_{\mathcal D}$ for its image on $V_B$, using the
+direct sum of the input matrices. It is a closed algebraic subgroup
+over $\Q$, computable by elimination in invertible matrix coordinates.
+Indeed the image is a constructible subgroup, hence closed. The
+groups decrease as the diagrams grow.
+
+\begin{lemma}\label{betti}
+Under (M) at $2$ one has $M\subseteq J_{\mathcal D}$ at every stage,
+with equality at all sufficiently large stages.
+\end{lemma}
+\begin{proof}
+Choose a finite normal extension $L/K$ defining the diagram.
+By Betti--\'etale comparison the action of $\operatorname{Gal}(\al/L)$
+gives tuples in $A_{\mathcal D}(\Q_2)$, since all arrows and products
+are natural. Restriction to a finite-index subgroup preserves the
+identity component of the Zariski closure. Thus (M) gives the first
+inclusion after extension to $\Q_2$, hence over $\Q$.
+
+For the reverse inclusion it suffices to work over $\C$. Write
+$P_v$ for the actual comparison at a vertex. Take a polynomial
+$f$ vanishing on $M$. Then $f(ZP^{-1})$ vanishes on $T_{\C}$.
+Its coefficients may be complex, but the ideal of $T_{\C}$ is
+the extension of the ideal over $\al$. Thus the polynomial is a
+finite $\C$-linear combination of equations over $\al$ vanishing
+on $T$, by scalar extension of the polynomial ideal. The proof
+of Lemma~\ref{enum} supplies finitely many witnesses for those
+equations, including all required powers of the Tate period.
+
+Once the diagram contains the witnesses, replace each $P_v$ by
+$a_vP_v$ for a tuple in $A_{\mathcal D}(\C)$. Every linear relation
+used in the witnesses still holds, since the tuple respects the
+arrows. Products of the prescribed factors still evaluate as
+products, and the Tate entry remains nonzero. It follows that
+$f((aP)P^{-1})=f(a)=0$ for the induced matrix $a$ on $V_B$.
+Use a finite defining list for $M$, clearing inverse determinants.
+The comparisons $P_v$ were used only to prove eventual equality.
+\end{proof}
+
+Compute $J_{\mathcal D}$ while increasing $n\ge2$ and stop when
+it is geometrically irreducible and
+$\dim J_{\mathcal D}=\dim_{\F_2}D_n(\Gamma_2)$.
+Lemmas~\ref{local}, \ref{open} and \ref{betti} prove termination.
+At a hit $J_{\mathcal D}=M$ by the dimension test.
+
+\subsection*{Conjugating a finite diagram}
+Fix this one diagram and a finite Galois field of definition $L/K$
+for it. For $\tau\in\operatorname{Gal}(L/K)$ compute the Betti
+diagram of the conjugated algebraic data. Require invertible maps
+$B_v\to B_{v^\tau}$ carrying the original arrows, unit and products
+to their conjugate counterparts. On the input vertices the target
+is again the original marked space, since these data are over $K$.
+Let $C_\tau$ be the closure of the projection of these solutions
+to the input matrices. Its equations are rational, by elimination
+on rational Betti matrices.
+
+For any extension $\sigma$ of $\tau$ to $\al$, transport in
+\'etale cohomology gives one such tuple over $\Q_p$, for every
+$p$. On the input its matrix is $g_{\sigma,p}=\rho_p(\sigma)$.
+Composition with the inverse tuple identifies all solutions with
+$A_{\mathcal D}$ after scalar extension. Therefore
+\[
+                     (C_\tau)_{\Q_p}=g_{\sigma,p}M_{\Q_p}.
+\]
+This calculation needs no comparison of individual transcendental
+entries. At primes satisfying (M), the right side is a component
+of $G_p$. Indeed the image over $L$ lies in $M_{\Q_p}$ and is
+Zariski dense in it by (M). Translating by representatives for
+$\operatorname{Gal}(L/K)$ gives all components.
+
+Compute $E$ as the fixed field in $L$ of those $\tau$ with
+$C_\tau=M$. This is the kernel of the component action at $2$,
+viewed in $\operatorname{Gal}(L/K)$. The same test works at every
+prime with (M), since the equations are rational. The kernel is
+normal. Over a finite extension the connected component is unchanged,
+so the new closure is connected exactly when the extension contains
+$E$.
+
+\subsection*{The exact joint image}
+Let $H$ be the joint image for the finite set $S$ and write
+$U(n)=\prod_{p\in S} U_{p,n}$ for the level groups of
+Section~\ref{layer}, with $n\ge 2$. A closed subgroup of a finite
+product of pro-$p$ groups for distinct $p$ splits as the product of
+its projections. For any element, isolate its $p$-component by
+taking powers with exponents tending to one at $p$ and zero at
+the other primes, using the Chinese remainder theorem.
+Apply this to $H\cap U(2)$. Each projection $H'_p$ has finite
+index in $\Gamma_p$, and
+\[
+             H\cap U(n)=\prod_{p\in S}(H'_p\cap U_{p,n}).
+\]
+Use a common finite table modulo $\prod_{p\in S}p^{n+1}$ to
+compute the digits of this kernel at every $p$. Increase $n$
+until all digit dimensions are $\dim M$. Lemmas~\ref{local}
+and \ref{open} on the open subgroups $H'_p$ give termination and
+\[
+             H\cap U(n)=
+             \prod_{p\in S}\bigl(G_p(\Q_p)\cap U_{p,n}\bigr).
+\]
+An integral tuple in the indicated algebraic groups belongs to $H$
+exactly when its reduction lies in the joint table at level $n$.
+In fact divide it by a lift of that reduction in $H$ and apply
+the displayed equality. This proves the image assertion even when
+the projections to separate primes do not determine the joint image.
+
+\subsection*{The comparison and its field of definition}
+On the successful diagram use Section~\ref{implementation} to
+compute the algebraic de Rham spaces and maps. Require invertible
+maps from de Rham to Betti respecting the listed arrows, unit and
+products. The solution space is nonempty over $\C$ by actual
+comparison. Any two solutions differ by an element of
+$A_{\mathcal D}$ acting on the left. The projected locus in the
+input matrices is therefore $M_{\C}P=T_{\C}$. Elimination over
+$\al$ recovers $T$ itself. This is a second construction of $T$,
+using de Rham calculations only on the finite diagram selected by
+the Betti test.
+
+For $\tau\in\operatorname{Gal}(L/K)$ the conjugate diagram also has
+projected automorphism group $M$. Indeed it is conjugate to $M$
+via any tuple over $\Q_2$ supplied by \'etale transport, and
+$g_{\sigma,2}$ normalizes $M_{\Q_2}$ by (M). Its comparison
+locus on the input is therefore again $T$.
+
+Now fix $\sigma\in\operatorname{Gal}(\al/K)$ restricting to $\tau$.
+Conjugating coefficients in the original comparison equations
+changes the de Rham matrices to those of the conjugate varieties
+in conjugate bases. The rational Betti matrices remain those of the
+original diagram. Composing on the left with an isomorphism to
+the conjugate Betti diagram gives exactly the comparison equations
+for that diagram. This operation is reversible. In the chosen
+$K$-bases on the input, it gives
+\[
+                       c\,{}^\sigma T=T
+                  \qquad(c\in C_\tau(\al)).
+\]
+Indeed the projected isomorphisms fill the coset. After choosing
+one solution over $\al$, every other solution is obtained by
+composition with a tuple of $A_{\mathcal D}$. Since the left
+stabilizer of $T$ is $M$, it follows that $\,{}^\sigma T=T$ exactly
+when $C_\tau=M$. Thus $E$ is the field of definition of $T$ over
+$K$, equivalently the field generated over $K$ by the coefficients
+of its reduced Gr\"obner basis in a fixed term order.
+
+The last step is a general field calculation. For a tuple $u$ in
+$\C$ let $I_u$ be its ideal of polynomial relations over $\al$.
+Then
+\[
+ K(u)\cap\al=
+ \{b\in\al:\sigma b=b\text{ for every }\sigma\in
+ \operatorname{Gal}(\al/K)\text{ with }\,{}^\sigma I_u=I_u\}.
+\]
+Indeed if $b=r(u)/s(u)$ with $r,s$ over $K$ and $s(u)\ne0$, apply
+such a $\sigma$ to the coefficients of $b s-r\in I_u$ to obtain
+$\sigma b=b$. Conversely, $\al(u)/K(u)$ is Galois by base change.
+Each automorphism restricts to an automorphism of $\al$ over $K$
+preserving $I_u$, since it fixes every coordinate of $u$. Hence
+any $b$ on the right is fixed by the Galois group of this extension
+and lies in $K(u)$. Under (P) the tuple of entries of $P$ is generic
+in $T$. Its polynomial relations define $T$ inside $\GL_N$,
+so their stabilizer is exactly $\operatorname{Gal}(\al/E)$.
+This proves Theorem~\ref{arith}.
+\hfill$\square$
+
+\section{Two examples}
+
+\subsection*{A relation between primes invisible in either projection}
+Let $f(t)=t^3-t-2$. Mark $0$ and the three roots
+$\alpha_1,\alpha_2,\alpha_3$ on $\mathbb A^1$ over $\Q$.
+Take the relative first cohomology and add $H^1(\G_m)$.
+In the relative summand use paths from zero to the three roots.
+De Rham classes are functions on the marked points modulo constants.
+Use the three functions vanishing at zero and equal to $1,t,t^2$
+on the roots, with the sign fixed by endpoint minus starting point.
+The comparison matrix has blocks
+\[
+       (\alpha_i^{\,j})_{1\le i\le3,\ 0\le j\le2}
+                \qquad\text{and}\qquad (2\pi i).
+\]
+Since $f$ has no rational root and has discriminant $-104$,
+its splitting field $L$ has group $S_3$. This is the connectedness
+field. The full matrix generates $L(2\pi i)$, whose algebraic
+constants are $L$ by transcendence of $\pi$. The first row alone
+generates a nonnormal cubic field.
+
+Write $u_p$ for the scalar on the second summand, the inverse
+cyclotomic character. For $p=2,13$ jointly the image consists
+exactly of a common permutation $s\in S_3$ on the two copies of
+the first summand and units satisfying
+\[
+ \operatorname{sgn}(s)=\epsilon_8(u_2)
+                   \left(\frac{u_{13}}{13}\right),\qquad
+ \epsilon_8(a)=
+ \begin{cases}1 & a\equiv1,3\pmod8,\\ -1 & a\equiv5,7\pmod8.\end{cases}
+\]
+Indeed $L$ meets the joint cyclotomic tower in
+$\Q(\sqrt{-26})$. The intersection is abelian, hence at most the
+quadratic subfield. This subfield occurs since $\sqrt{-2}$ is
+given by $\zeta_8+\zeta_8^3$ for a suitable sign and $\sqrt{13}$
+by a quadratic Gauss sum. Their characters are the two displayed
+factors, unchanged by inversion. Matching on the intersection is
+sufficient by Galois theory. Each individual projection is full
+in $S_3\times\Z_p^\times$ since the omitted factor takes both signs.
+Modulo $8$ and $13$ the joint image has $144$ elements, of index
+$12$ in the product of the two projections. Thus even recording
+the common permutation would miss a factor of two. These
+calculations are unconditional.
+
+\subsection*{Two logarithms}
 The finite calculation in this example detects the first level at
 which the dimension bound is sharp. Take the pairs $(\G_m,\{1,2\})$, $(\G_m,\{1,3\})$ with the positive
 paths and the oriented unit circle. In adapted bases the nonconstant
@@ -561,7 +881,9 @@ independent. Adding a path to $6$ introduces exactly the relation
 $\log 6=\log 2+\log 3$, alongside the block identities.
 
 \medskip
-\textbf{Verification.} The program \texttt{example.py} checks the
+\clearpage
+\section*{Verification}
+The program \texttt{example.py} checks the
 finite Kummer tables and their successive dimensions. The file
 \texttt{Stop.lean} verifies abstract implications about the
 dimension test, consecutive layers and lifting.
@@ -577,6 +899,17 @@ at the tested denominators and contraction give exactly the relations
 among the fractions. The zero ideal characterizes algebraic
 independence. Constructing the inputs and implementing the tests
 and Gr\"obner basis computations remain outside Lean.
+
+For Theorem~\ref{arith}, \texttt{Diagrams.lean} checks the coset
+and stabilizer arguments for a group acting on diagrams with a
+homomorphism recording the input matrices. The file
+\texttt{Constants.lean} proves the field calculation for any tuple
+in an extension Galois over the field generated by the tuple, with
+a normal coefficient field over the ground field. The program
+\texttt{diagrams.py} checks the two-prime example, the homotopy
+on lists through length six over four indices and the cone signs
+through six factors. Construction of the diagrams and the arithmetic
+comparisons remain mathematical inputs.
 
 \medskip
 {\small\textbf{Provenance.} This research manuscript and its supporting
@@ -604,8 +937,15 @@ Chapters 5 and 12--13.
 \bibitem{Hub} A.~Huber,
 \href{https://arxiv.org/abs/1811.06268}{Galois theory of periods},
 \S\S3--5 and Thm.~7.11.
+\bibitem{Conrad} B.~Conrad,
+\href{https://math.stanford.edu/~conrad/papers/hypercover.pdf}{Cohomological descent},
+Thms.~4.12, 7.2, 7.5, 7.7 and 7.10.
 \bibitem{Deligne} P.~Deligne,
 \href{https://www.numdam.org/article/PMIHES_1974__44__5_0.pdf}{Th\'eorie de Hodge III}, \S\S5--9.
+\bibitem{Zmon} D.~Zywina,
+\href{https://arxiv.org/abs/2009.07441}{Determining monodromy groups of abelian varieties}.
+\bibitem{GL} A.~Gallese and D.~Lombardo,
+\href{https://arxiv.org/abs/2510.21247}{Connected monodromy fields of Jacobians with complex multiplication}.
 \bibitem{Zywina} D.~Zywina,
 \href{https://pi.math.cornell.edu/~zywina/papers/EffectiveOpenImage.pdf}{An effective open image theorem for abelian varieties},
 p.~1 for the openness theorem of Bogomolov.

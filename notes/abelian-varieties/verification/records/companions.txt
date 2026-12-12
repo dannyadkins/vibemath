@@ -31,6 +31,21 @@ Checking decision/Elimination.lean
 'PeriodDecision.rational_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying decision.Elimination
 Kernel replay passed for decision.Elimination
+Checking decision/Constants.lean
+'PeriodDecision.fixesConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodDecision.respectsOfFixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodDecision.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying decision.Constants
+Kernel replay passed for decision.Constants
+Checking decision/Diagrams.lean
+'PeriodDecision.Diagrams.compose' does not depend on any axioms
+'PeriodDecision.Diagrams.reverse' depends on axioms: [propext]
+'PeriodDecision.Diagrams.coset' depends on axioms: [propext]
+'PeriodDecision.Diagrams.transport' depends on axioms: [propext]
+'PeriodDecision.Diagrams.sameComponent' depends on axioms: [propext, Quot.sound]
+'PeriodDecision.Diagrams.fieldCriterion' depends on axioms: [propext, Quot.sound]
+replaying decision.Diagrams
+Kernel replay passed for decision.Diagrams
 Checking kisin/Specialization.lean
 'IntegralFrobenius.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntegralFrobenius.negativeWeightVanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
