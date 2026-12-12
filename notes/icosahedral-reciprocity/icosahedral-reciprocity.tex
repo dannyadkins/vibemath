@@ -17,7 +17,7 @@
 \[
        \rec_v((\Pi_V)_v)\;\simeq\; V|_{W_{\Q_v}}\qquad\text{for every place }v.
 \]
-Here $V$ is inflated to $G_\Q$. We use the local Langlands normalization matching Artin and standard Euler factors. At a finite place the right side is a Frobenius-semisimple Weil--Deligne parameter with zero monodromy. The assertion includes every ramified prime and the real place. In degree one we use the usual convention that Hecke characters are cuspidal.
+Here $V$ is inflated to $G_\Q$. The local Langlands normalization matches Artin and standard Euler factors. At a finite place the right side is a Frobenius-semisimple Weil--Deligne parameter with zero monodromy. The assertion includes every ramified prime and the real place. In degree one Hecke characters are cuspidal by convention.
 
 \sect{1. From an icosahedral field to two cusp forms}
 Choose a surjection $q:G_\Q\twoheadrightarrow A_5$ with fixed field $L$. Let $B=2.A_5\cong\mathrm{SL}_2(\mathbb F_5)$ be the binary icosahedral group, with defining representation $U:B\hookrightarrow\mathrm{SL}_2(\C)$. The rotation group of the icosahedron supplies the corresponding $A_5\hookrightarrow\mathrm{PGL}_2(\C)$. Write $U'$ for the two-dimensional representation obtained by conjugating the character of $U$ under $\sqrt5\mapsto-\sqrt5$. For instance one may realize $U$ over $\overline{\Q}$ and apply a field automorphism. Both determinants are one and the central involution acts by $-I$ on both spaces [1, 2].
@@ -59,7 +59,7 @@ $V_5$ & 5 & 1 & $-1$ & 0 & 0\\\bottomrule
 There are $5\cdot3=15$ double transpositions and $\binom53\cdot 2=20$ three-cycles. The 24 five-cycles split into two classes since their centralizer has order five and lies in $A_5$. The displayed weights give Gram matrix $I_5$ after division by $60$, using $\phi+\bar\phi=1$ and $\phi\bar\phi=-1$. Thus the five representations are irreducible and pairwise inequivalent. Their squared dimensions sum to $60=|A_5|$, proving exhaustiveness.
 
 \sect{3. Parameters at the bad places}
-Apply the symmetric-square transfer of Gelbart--Jacquet, the tensor product of Ramakrishnan, and the symmetric fourth of Kim. Explicit all-place statements are in [5, Prop.~5.1.5, Cor.~5.1.7, Thm.~7.3.2]. The last theorem concerns the normalized symmetric fourth $\Sym^4\pi\otimes\omega^{-2}$ itself. They compare full local parameters, including wild inertia at 2 and 3. Compatibility of local Langlands with character twists gives the displayed normalization in the other rows. Together with the all-place comparison in rank two, this proves the asserted local identity for each isobaric transfer.
+For the square and tensor product use [5, Cor.~5.1.7, Prop.~5.1.5]. Neither $\pi$ nor $\Ad(\pi)$ admits a nontrivial self-twist. Its character would have finite order by determinants, hence twist $r$ or $V_3$ into itself by Chebotarev. Both are scalar on $\ker q$, so the character factors through the perfect group $A_5$. Thus the symmetric cube is cuspidal [5, Thm.~7.1]. Kim's Theorem~7.3.2 gives $A_4(\pi)=\Sym^4\pi\otimes\omega^{-1}$ at every place, including at 2 and 3. One more twist by $\omega^{-1}$ gives the last row. Local Langlands respects these twists.
 
 \newpage
 \sect{4. Why each transfer is cuspidal}
@@ -98,7 +98,7 @@ Let $K=L^{A_4}$ for a point stabilizer. Its signature is $(5,0)$ or $(1,2)$. The
 
 \newpage
 \sect{Provenance and scope}
-The supplied file \texttt{ArtinHolomorphy.lean} defines a statement about the existence of an entire continuation of the Artin Euler product. Its final declaration uses \texttt{sorry}. We use the statement as a hypothesis. For each finite lift, take the fixed field of its kernel, the base field $\Q$, and its complex representation space. The Frobenius determinant on inertia invariants is the usual Artin factor, so entireness in the supplied statement supplies precisely the input to [3]. No quantitative bound, Riemann hypothesis, or holomorphy for symmetric powers is required.
+The supplied file \texttt{ArtinHolomorphy.lean} defines a statement about the existence of an entire continuation of the Artin Euler product. Its final declaration uses \texttt{sorry}. The statement is an assumption here. For each finite lift, take the fixed field of its kernel, the base field $\Q$, and its complex representation space. The Frobenius determinant on inertia invariants is the usual Artin factor, so entireness in the supplied statement supplies precisely the input to [3]. No quantitative bound, Riemann hypothesis, or holomorphy for symmetric powers is required.
 
 There is an established precedent for the reconstruction in Section 2. Kim [7] treats automorphic induction and symmetric powers of icosahedral type, and Calegari [8] explicitly describes reconstruction of the $A_5$ representations in the odd case. The additional reach of the present deduction under the hypothesis is the systematic inclusion of the totally real fields, for which the auxiliary lifts are even. The conditional deduction uses these established transfers.
 
