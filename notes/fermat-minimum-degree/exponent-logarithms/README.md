@@ -2,6 +2,8 @@
 
 The [latest 49 cases](thousand.md) give computer-assisted proof drafts covering **all 164 primes from 11 through 997**. The [coverage audit](thousand.py) checks the tables against the prime list. The geometric and arithmetic arguments require independent review.
 
+The [single irregular index argument](irregular-index.md) recovers permutation symmetry of all noncuspidal reductions through degree $p-1$ at every prime of irregularity one. This is a uniform restriction on the specialization, with the logarithm and multiplicity problems still separate.
+
 The [shifted regulator test](shifted.md) gives a second necessary condition on a first surviving sixth-root index in the absence of cusp terms. It rules out 951 of 952 tested indices on its own. The series test rules out the remaining one.
 
 The [homogeneous equations](homogeneous.md) remove the additive term of the higher plane relations by one more division. In the absence of cusp terms, the first surviving sixth-root index in each residue class modulo three must be even. The least index also forces the coefficient in (82).
