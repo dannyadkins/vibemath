@@ -1,4 +1,4 @@
-"""Join the three finite calculation records, independently checking irregular indices."""
+"""Join the finite calculation records, independently checking irregular indices."""
 
 from ast import literal_eval
 from math import isqrt
@@ -62,20 +62,28 @@ def records():
             totals[p % 6][i] += c
     for residue in (1, 5):
         print(residue, *totals[residue], flush=True)
-    covered = []
+    covered = [p for p in P if p % 6 == 5]
     for flag, name, end, start in [
         ("--full", "wide.txt", 7700, 11),
-        ("--pencil", "pencil_high.txt", 10000, 7700),
+        ("--pencil", "pencil.txt", 10000, 11),
     ]:
         subprocess.run(
             [sys.executable, "direct.py", flag, "audit", name, str(end), str(start)],
             cwd=root,
             check=True,
         )
-        covered.extend(
-            int(line.split()[0]) for line in (root / name).read_text().splitlines()
-        )
-    assert covered == [p for p in P if p % 6 == 5]
+        seen = [int(line.split()[0]) for line in (root / name).read_text().splitlines()]
+        assert seen == [p for p in covered if start <= p <= end]
+    subprocess.run(
+        [sys.executable, "slope.py", "audit", "slope.txt", "10000"],
+        cwd=root,
+        check=True,
+    )
+    slopes = [
+        list(map(int, s.split())) for s in (root / "slope.txt").read_text().splitlines()
+    ]
+    assert [r[0] for r in slopes] == P
+    assert [sum(v) for v in zip(*slopes, strict=True)][1:] == [5733929, 5731277, 1215]
     assert len(P) == 1225 and len(covered) == 615
     print(len(P), max(P))
 
