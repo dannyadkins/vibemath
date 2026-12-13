@@ -1,0 +1,1260 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.04in,right=1.04in,top=0.97in,bottom=0.99in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\definecolor{deep}{HTML}{135460}
+\usepackage[colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep]{hyperref}
+\hypersetup{pdftitle={Hyperbolic volume multiplicities and the dilogarithm}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2.5pt}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\kk}{\overline{\Q}}
+\newcommand{\PE}{\mathcal P_{\mathrm{eff}}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\B}{\mathrm B}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\gp}{\mathfrak g}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\mathrm{id}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Zl}{\Z_\ell}
+\newcommand{\Ql}{\Q_\ell}
+\newcommand{\fl}{\mathbb F_\ell}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\scov}{\mathrm{sc}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\F}{\mathbb F}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Hyperbolic volume multiplicities\\[3pt]and the dilogarithm\\[3pt]}
+\vspace{3pt}
+{\small\color{deep}Periods and transcendence \enspace$\cdot$\enspace 14 December 2026}
+\end{center}
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\U}{\mathbb U}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Zc}{\mathfrak z}
+\newcommand{\Hh}{\mathbb H}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\CS}{\operatorname{CS}}
+\newcommand{\impart}{\operatorname{Im}}
+\newcommand{\repart}{\operatorname{Re}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\trace}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\co}{\overline}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\Hol}{\operatorname{Hol}}
+
+\begin{abstract}
+How many hyperbolic three-manifolds can have the same volume?
+Under the point comparison and finiteness hypotheses (P) and (F)
+of Section~\ref{inputs}, the multiplicity is uniformly bounded
+on every bounded volume interval. More generally, a bound depending
+only on $V$ and $r$ limits the number of manifolds of volume at most $V$ whose
+volumes belong to any one field of transcendence degree at most $r$.
+The field can vary. The proof bounds positive decompositions into
+volumes of algebraic ideal tetrahedra by combining the last Lie
+coordinate of the dilogarithm with the sign of its complex Hessian.
+The appendix derives the required finite list directly from the
+specified comparison inputs of OpenAI in setting U.
+With (P) and the separate group comparison (G), the five-term and
+mirror relations suffice for Bloch--Wigner values at algebraic
+arguments, and the complex Bloch regulator over the algebraic
+numbers is injective.
+\end{abstract}
+
+\section{The two questions}
+Write $k=\kk\subset\C$, $\theta=2\pi i$, $U=\mathbb A^1-\{0,1\}$ and
+$\Hh=\{z\in\C:\impart z>0\}$. Put
+\[
+ D(z)=\impart\Li_2(z)+\log|z|\arg(1-z).
+\]
+The branches are continued together from $0<z<1$. This is
+single-valued. It is the signed volume of the ideal hyperbolic
+tetrahedron of shape $z$, positive on $\Hh$ \cite[Theorem 3.1]{H}.
+Manifolds are connected, complete, of curvature $-1$, of finite
+volume and without boundary, counted up to isometry.
+
+In the Bourbaki lecture \cite[\S1]{Gr}, Gromov asked whether the
+number $N(v)$ of hyperbolic three-manifolds of volume $v$ is locally
+bounded, and whether two such volumes can have irrational ratio.
+For the single-volume
+question compare Hodgson--Masai \cite[\S9]{HM} and
+Jeon \cite[Questions 1--2 and Theorem 1.4]{J}, who gave a uniform
+bound on a one-cusped parent with quadratic cusp shape.
+For nonquadratic cusp shape see the subpower estimate
+of Jeon and Oh \cite[Theorem 1.13]{JO}. For the irrationality of
+individual volumes, the September manuscript \cite[Section 8]{Cat}
+deduces examples over $\Q(i)$ from its assertion about Catalan's
+constant. The argument below is independent of that assertion. Counting
+all volumes in an interval would give an infinite set even on one
+cusped parent with its long fillings.
+
+Section~\ref{inputs} states three hypotheses \textup{(P)}, \textup{(F)}
+and \textup{(G)} and relates them to OpenAI's manuscript \cite{Z}.
+The comparison results used here are external assumptions.
+For the simplest form of the next result take $\K=k$. One may also
+take $\K$ generated over $k$ by the comparison matrices of all
+path-geometric systems at algebraic points whose weights lie in an
+interval of length at most three \emph{for each system separately}.
+This larger field includes $\pi$, logarithms of algebraic numbers
+and periods of smooth projective varieties over $k$.
+
+\begin{theorem}\label{main}
+Assume \textup{(P)} and \textup{(F)}. For each real $V>0$ and integer
+$r\ge0$ there is a finite $B(V,r)$ such that, for any subfield $E$
+of $\C$ with $\trd_{\K}(\K E)\le r$,
+\[
+ \#\{M:\ \dim M=3,\ \vol(M)\le V,\ \vol(M)\in E\}\le B(V,r).
+\]
+This includes nonorientable manifolds. In particular $N(v)$ is
+bounded on $(0,V]$. If this interval contains infinitely many
+manifold volumes, they have infinite transcendence degree over $\K$.
+\end{theorem}
+
+For fixed $v$ use $E=\Q(v)$. For the last assertion use the field
+generated by the volumes. In particular one may take the volumes
+of the long fillings of a one-cusped parent and an upper bound
+given by its complete volume. The same proof works for any subset
+of the spectrum. The per-parent conclusion here counts isometry
+classes. Where every filled slope is long, the bound also counts
+slope tuples.
+
+\begin{theorem}\label{analytic}
+Assume \textup{(P)}. On any finite tuple of values $D(z)$ for $z\in U(k)$
+all polynomial relations over $\K$ are generated by homogeneous
+rational linear relations. If \textup{(F)} also holds, then
+\begin{enumerate}
+\item in every fixed length only finitely many rational spaces of
+linear relations occur,
+\item for fixed $m$ and $r$, the number of ordered tuples
+$(z_1,\ldots,z_m)$ in $(\Hh\cap k)^m$ with
+$\sum_i c_i D(z_i)\in E$ is uniformly bounded as $E$ varies as in
+Theorem~\ref{main} and $c_i$ vary over positive rationals.
+Even the union over all such coefficient choices for a fixed $E$
+obeys the bound.
+\end{enumerate}
+\end{theorem}
+
+The positivity condition in the second assertion is necessary.
+Pairs with equal shapes and opposite coefficients give infinitely
+many presentations of zero. Even with positive coefficients,
+passing to arbitrary complex arguments would fail by the real
+level curves of $D$. The proof uses a product of
+\emph{independent} complex variables for the shapes and their
+conjugates. Algebraicity enters in the comparison step.
+
+For a field $L\subset\C$ write $\mathcal P(L)$ for the rational
+pre-Bloch group of $L$, generated by $[x]$ for $x\in U(L)$ with
+the relations
+\begin{equation}\label{five}
+ [x]-[y]+[y/x]-[(1-x^{-1})/(1-y^{-1})]+[(1-x)/(1-y)]=0
+ \qquad (x\ne y).
+\end{equation}
+Write $\mathcal B(L)$ for the kernel of $[x]\mapsto x\wedge(1-x)$
+in $\bigwedge^2_\Q (L^\times\otimes_\Z\Q)$. Superscripts $+$ and $-$
+refer to complex conjugation when defined.
+
+\begin{theorem}\label{zag}
+Assume \textup{(P)} and \textup{(G)}.
+\begin{enumerate}
+\item $D$ is injective on $\mathcal P(k)^-$. Thus every rational
+linear relation among $D$ at algebraic arguments follows from
+\eqref{five} and $D(\bar z)=-D(z)$. Any values independent modulo
+these rules are algebraically independent over $\K$.
+\item The complex Bloch regulator on $\mathcal B(k)$ with target
+$\C/\pi^2\Q$ is injective. In particular the complex volume of a
+finite-volume oriented hyperbolic three-manifold modulo $i\pi^2\Q$
+determines its Bloch invariant.
+\item Volume alone determines the ordinary scissors class of
+hyperbolic three-dimensional polyhedra with algebraic vertices in
+the Klein ball, allowing ideal vertices. It determines the ordinary
+scissors class of any such manifold, closed or cusped.
+\end{enumerate}
+\end{theorem}
+
+Part 1 is the conjecture of Zagier recorded in
+\cite[pp.~394--395]{N}. Part 2 concerns the algebraic-argument case
+of the regulator conjecture discussed there and implies the
+Ramakrishnan statement in \cite[Conjecture 1.15]{JO}. The result leaves open rigidity of $\mathcal B(\C)$ over $k$. Real vertices of
+arbitrary transcendence degree are excluded from part 3. In
+particular the general non-Euclidean scissors problem is left open.
+
+
+\section{Precise arithmetic inputs}\label{inputs}
+In the terminology of \cite[Definitions 6.4--6.7]{Z}, a path-geometric (PG)
+system has a Betti variation, an algebraic filtered connection with
+comparison, and a compatible arithmetic dyadic sheaf. Generically
+after finite cover the presentation uses subquotients of sums of
+twisted top cohomologies of smooth affine families with permitted
+coefficients. The dilogarithm construction uses only unit coefficients.
+Each application includes a separate Tate line and uses level modulo four. All presentations have ground
+field $k$, with models over number fields.
+
+Here are sufficient inputs in ordinary mathematics. They also
+isolate the assumptions if a stated application of the comparison
+manuscript is contested.
+
+\paragraph{(P) Point comparison.}
+For the sum of the dilogarithm systems below at any finite tuple of
+algebraic arguments, together with any finite list of the systems
+used in $\K$, write $c$ for its comparison matrices from Betti to
+de Rham in rational and $k$-bases and $M$ for the Mumford--Tate
+group. In the locus $W$ of $c$ over $k$ in the frame space require
+\[
+                         c\,\Lie(M)_\C\subset T_c W.
+\]
+Equivalently, each polynomial over $k$ vanishing at
+the frame has zero derivative there along all these directions.
+For the versions with $\K=k$ the additional systems are unnecessary.
+An inverse frame coordinate can always be included.
+
+This is the point case of \cite[Theorem 7.6(ii)]{Z} in its
+ordinary elementary enlargement U. To spell out the implication,
+use a point as base with no auxiliary coordinates. The comparison
+graph is a singleton in its frame chart. Its gap representative on
+the graph in that theorem is the same point. Each ordinary
+$k$-polynomial vanishing on $c$ is low and vanishes on the
+residue low locus. In (7.3) of that source the form is $c^{-1}\dd\sigma$
+on frames at $c$. Apply it to this locus, and descend the resulting
+linear equalities of directional derivatives on ordinary vectors.
+For a system specified only by a PG presentation on an ambient
+base, its algebraic argument might lie outside the open on which
+the cohomological presentation is given. In this case apply the
+same theorem to the direct sum on the product of the original
+smooth bases, taking algebraic lifts to level. The equations
+fixing all base coordinates are low. The residue base locus
+is therefore that one point, and the graph representative has
+the same base and the same continued frame. The tangent vectors
+to the residue locus are vertical, so the same formula
+$c^{-1}\dd\sigma$ applies. The group in (7.3) is the group
+of the joint fiber. This proves the indicated implication
+without needing a new PG presentation on that exceptional fiber.
+
+\paragraph{(F) Finiteness.}
+Take the direct sum of the coordinate dilogarithm variations on
+each fixed power $U^m$, with the level and Tate conventions above.
+For an irreducible relatively closed $A$ on the level cover put
+\[
+ b(A)=\dim_\C M_A(\C)\cdot F-\dim A,
+\]
+using the very general group and flag on $A$. Assume finiteness
+of the $k$-defined $A$ for which $b(A)<b(B)$ for every strict
+irreducible relatively closed enlargement $B$. This condition is
+on the whole cover.
+
+The direct argument in Appendix~\ref{pureU} gives the precise
+finite list used below from \cite[Theorem 7.6(i),(ii)]{Z} in setting U
+with the tensor, chart and low-locus inputs stated there. Those
+assumptions can replace \textup{(F)} in every result citing it.
+This route avoids a scope question about \cite[Proposition 8.1]{Z}.
+If its degree, Chow-field degree and height bounds apply to these
+presentations with flag-orbit defect $b$, Northcott gives \textup{(F)}.
+The Shimura application in that source identifies flag dimension
+with special-closure dimension. The present system has a
+$(-2,-2)$ direction, so this identification is not assumed here.
+Only algebraic optima are needed.
+
+\paragraph{(G) Group comparison at a point.}
+For the sums of dilogarithm systems at algebraic points, after
+extension of the number field, use \cite[Theorem 15.3]{Z}, identifying
+the connected dyadic algebraic Galois group with $M_{\Q_2}$ in
+Betti coordinates. Only its consequence on the weight $-4$ Lie
+space is needed. It is used for Theorems~\ref{zag} and~\ref{reg}.
+
+The geometric comparison for smooth projective systems included
+in $\K$ can be presented using the unit anchor. For example
+$H^j$ injects into $H^j$ of a smooth projective section of
+dimension $j$ when $j$ is below the middle degree, by weak
+Lefschetz. Restrict to the complement of a general hyperplane
+\emph{after} taking the primitive part for that polarization.
+The kernel of restriction is the Lefschetz summand by Gysin
+and weak Lefschetz. For the initial restriction to the section
+a primitive class stays primitive, since the Gysin from the
+section is injective above its middle degree and the pushforward
+is cup product with the section class. The remaining summands
+are treated by Lefschetz decomposition and twists. Hard
+Lefschetz handles degrees above the middle. All these operations
+are compatible in the three realizations by kernels, cup product
+and inversion of isomorphisms. Logarithms use relative $H^1$
+of the multiplicative group with two marked points, or the
+two-step subquotients below.
+
+\section{The geometric comparison matrix}\label{matrix}
+Put $a=\log z$, $b=\log(1-z)$ and $L=\Li_2(z)$ in compatible
+branches. Use the matrix
+\begin{equation}\label{P}
+ P(z)=\begin{pmatrix}
+  1&0&0\\
+  -b&\theta&0\\
+  L&\theta a&\theta^2
+ \end{pmatrix}.
+\end{equation}
+This is the transpose of Hain's matrix \cite[\S\S2,7]{H}.
+The weights in the order of the basis are $0,-2,-4$, the
+filtration $F^{-j}$ in de Rham coordinates is the span of the
+first $j+1$ vectors for $0\le j\le2$, and the graded lines are
+constant Tate. The presentation below specifies the
+arithmetic scope and the rational normalizations of the outer
+graded lines.
+
+\begin{lemma}\label{pg}
+Matrix \eqref{P} is Betti-to-de Rham comparison for a PG system
+on $U$. The comparison bases on the outer graded lines use a
+single algebraic convention over all arguments.
+\end{lemma}
+\begin{proof}
+Use relative homology, dual to $H^2(X,B_z)$, for
+\[
+ X=\{(u,t)\in\mathbb A^2: ut\ne 1\},\qquad
+ B_z=\{u(u-1)t(t-z)=0\}\cap X .
+\]
+The four components form a square. The sides $u=1$ and $t=z$ each have a puncture. The normalization
+sequence gives $H^1(B_z)$ with a graph line in weight zero and
+two $\Q(-1)$ lines in weight two. Gysin for the deleted hyperbola
+gives $H^1(X)=\Q(-1)$ and $H^2(X)=\Q(-2)$. The generator
+$\dd\log(1-ut)$ restricts nontrivially on each punctured side.
+Since $H^2(B_z)=0$ this gives precisely the three indicated dual
+grades.
+
+On cohomology use the graph class evaluating to one on the
+oriented square, the class from $\dd t/(1-t)$ on $u=1$ extended
+by zero on the other sides in the normalization complex, and
+the relative form
+\[
+ \omega=\frac{\dd u\wedge\dd t}{1-ut}
+       =\frac{\dd s}{1-s}\wedge\frac{\dd t}{t},\qquad s=ut.
+\]
+Boundary classes are taken with the sign evaluating on the oriented
+boundary. The one-form has filtration at least one and $\omega$
+has filtration at least two. Indeed on $(\mathbb P^1)^2$ its poles on
+the hyperbola and the two infinity lines are logarithmic. At
+the triple intersections with a square side on the boundary,
+blow up the point. Pullback of a logarithmic two-form has at
+most a logarithmic pole on the exceptional line. Its restriction
+to each strict transform of a side vanishes, giving the stated
+relative lift in the logarithmic cone. Strictness and the three
+graded dimensions now give the claimed dual filtration.
+
+For $0<z<1$ the rectangle $[0,1]\times[0,z]$, oriented by
+$\dd u\wedge\dd t$, gives the first column, by integrating first
+in $u$. For the next column let $s$ go clockwise on a small circle
+about $1$ and, for each $s$, let $t$ go from $s$ to $z$ in the
+right half-plane. Use this order for the orientation and put
+$u=s/t$. The starting boundary is the oriented circle on $u=1$.
+The graph evaluation is zero, the one-form gives $\theta$, and
+the two-form gives
+\[
+       \oint\frac{\dd s}{1-s}\,(\log z-\log s)=\theta\log z.
+\]
+For the last column take the product of the clockwise $s$-circle
+and a positive $t$-circle around zero. Its two-form integral is
+$\theta^2$. The determinant proves the basis assertion. Continuing
+the cycles gives \eqref{P}. On the graph and top lines these
+choices agree with the rational cycle of the labeled square
+and the successive residue convention for the hyperbola and
+$\Gm$, respectively. In particular no independent rescaling is
+needed at different embeddings of $z$.
+
+For the top affine presentation adapt the
+suspension of \cite[Lemma 3.3]{O} to the four functions
+$f_i=u,u-1,t,t-z$. Impose $r_i s_i=f_i$ over $X$ and call
+the resulting smooth affine sixfold $A_z$. Smoothness follows
+from independence of the differentials of any vanishing
+subcollection. With $e_i$ setting $(r_i,s_i)=(1,f_i)$, put
+$\epsilon=\prod_i(1-e_i^*)$. Then
+\[
+        \epsilon H^6(A_z)=H^2(X,B_z)(-4).
+\]
+Indeed on the preimage of any nonempty face intersection one of
+these retractions is homotopic to the identity by contraction
+through the origin on the cross $r_i s_i=0$. The closed-cover
+sequence kills the whole inverse image of $B_z$ after applying
+$\epsilon$, allowing passage to relative cohomology. Removing all
+$r_i=0$ from this pair preserves relative cohomology. Over small
+polydisks at $B_z$ contract the vanishing $f_i$ simultaneously by
+$\lambda^2$ and their two factors by $\lambda$, $0\le\lambda\le1$.
+For nonvanishing functions keep $r_i$ fixed. On the open with
+all $r_i\ne0$ keep every $r_i$ fixed instead. Both relative
+direct images thus have zero cohomology stalks along $B_z$.
+Off $B_z$ the pairs already agree. On the open, K\"unneth and
+the retractions select the four $H^1(\Gm)$ factors, as claimed.
+
+These are maps of pairs and exterior products, so the Betti
+isomorphisms identify filtered de Rham and \'etale realizations
+by comparison. The construction varies over $U$, using smooth
+families of pairs after the stated compactification. For the
+affine generator a relative normal crossings compactification
+on a dense open suffices. Duality uses the second exterior
+power and the inverse of the determinant, which is Tate by
+the graded calculation. One may take the relative integral
+lattice modulo torsion, then pass to level. For admissibility, differentiation gives
+\[
+   \dd P\,P^{-1}=-\dd b\,E_{21}+\dd a\,E_{32}
+\]
+in matrix units. This is logarithmic at $0,1,\infty$ with
+nilpotent residues. The coordinate flags extend by subbundles
+and satisfy transversality. Each local monodromy logarithm lowers
+weights by two, so the original weight filtration itself is the
+relative monodromy filtration, with unchanged Tate gradeds.
+See also \cite[Theorem 7.1]{H}. This gives the
+presentation with the unit anchor. The finite record of
+\cite[\S6.3]{Z} exists by algebraic compactification, semialgebraic
+trivialization, and choices of de Rham bases and Betti cycles
+at algebraic samples. Only existence is needed.
+\end{proof}
+
+
+\section{The bottom entry}\label{bottom}
+For $x=(z_1,\ldots,z_m)$ take \eqref{P} on the direct sum, with
+a separate Tate line. Use $M_x$ for the rational Mumford--Tate
+group. It lies in $\Gm\ltimes N$ with the common diagonal
+$\lambda(t)=\diag(1,t,t^2)$ in each block and $N$ the product of
+lower unitriangular groups. Its kernel on the graded is unipotent.
+In the Lie algebra of $N$ write
+\[
+ (p,q,r)=\begin{pmatrix}0&0&0\\p&0&0\\r&q&0\end{pmatrix},
+ \qquad [(p,q,r),(p',q',r')]=(0,0,qp'-q'p),
+\]
+componentwise. Denote by $L_x\subset\Q^{2m}$ the image of this
+unipotent Lie algebra on the first two entries $(p,q)$, and by
+$\Zc_x\subset\Q^m$ its intersection with the last entry alone.
+Thus $\Zc_x=W_{-4}\Lie M_x$ in the indicated coordinates.
+Neither space requires a choice of continuation since conjugating
+by $N$ acts trivially on the two grades.
+
+The Hodge grading at $x$ is
+$R\lambda R^{-1}$ with
+\begin{equation}\label{R}
+ R=P^{-1}\diag(1,\theta,\theta^2)=
+ \begin{pmatrix}
+ 1&0&0\\ b/\theta&1&0\\
+ -(L+ab)/\theta^2&-a/\theta&1
+ \end{pmatrix}
+\end{equation}
+blockwise. Indeed this splits the Hodge filtration against the
+weights, which is canonical for a mixed Hodge--Tate structure.
+The group is the smallest rational algebraic group containing this
+complex cocharacter, by the tensor description of the Mumford--Tate
+group. One can see this directly since a rational subspace in any
+tensor construction is a substructure exactly when its
+complexification is graded for this splitting. In the grading
+given by $R$ the unipotent Lie algebra is the direct sum of its
+two grades. Thus
+\begin{equation}\label{grades}
+ \Ad(R^{-1})\Lie R_{\rm u} M_{x,\C}
+             =(L_x)_\C\oplus(\Zc_x)_\C,\qquad
+       d(x):=\dim M_x(\C)F_x=\dim L_x+\dim\Zc_x.
+\end{equation}
+Here and below $R_{\rm u}$ denotes the unipotent radical. The last
+assertion uses that the stabilizer of the split flag in $N$ is
+trivial.
+
+\begin{lemma}\label{bottomlemma}
+Unconditionally, for $x\in U(\C)^m$,
+\begin{enumerate}
+\item $L_x^\perp$ consists of the rational relations among the
+entries $(1-z_i,z_i^{-1})_i$ in $\C^\times\otimes_\Z\Q$,
+\item $(D(z_i))_i$ belongs to $(\Zc_x)_\R$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In the quotient by the last coordinates the grading is the
+diagonal conjugated by $w=(b_i/\theta,-a_i/\theta)_i$ in the
+additive group. For a rational linear form $\ell$, project to
+the affine group of a line through $\ell$. If $\ell(w)$ is rational
+the cocharacter in this group fixes a rational point, so the
+projected unipotent radical is trivial. Conversely if that radical
+is trivial the image is a torus with a unique fixed point on the
+line, necessarily rational by descent. The point is $\ell(w)$.
+Exponentiating after clearing denominators proves the first claim.
+
+Both $R$ and $\bar R$ express the same weight-graded vector space
+in the Betti coordinates. To justify that $R^{-1}\bar R$ belongs
+to the group in the graded basis, observe that both cocharacters
+$R\lambda R^{-1}$ and $\bar R\lambda\bar R^{-1}$ are in $M_{x,\C}$
+by rationality. In the $R$-basis put $h=R^{-1}\bar R$. Then
+$h\lambda(t)h^{-1}\lambda(t)^{-1}$ is in the conjugated group.
+Let $t$ tend to zero. The positive degrees on $N$ give the limit
+$h$, still in that algebraic group. Its logarithm lies in the
+unipotent Lie algebra. Project to degree two using \eqref{grades}.
+
+For the three subdiagonal entries $p,q,r$ of $R$ in the above
+order, this coordinate of the logarithm is
+\[
+ \bar r-r-\tfrac12(q+\bar q)(\bar p-p)
+ =\frac{L-\bar L+\tfrac12(a+\bar a)(b-\bar b)}{\theta^2}
+ =\frac{2iD(z)}{\theta^2}.
+\]
+In this computation $\bar\theta=-\theta$. The projection has
+the same outer coordinates in the original basis. Cancel the
+common scalar and use rationality of $\Zc_x$.
+\end{proof}
+
+\begin{proposition}\label{linear}
+Assume \textup{(P)}. For $z\in U(k)^m$ take $x=(z,\bar z)$
+and let
+\[
+             J_z=\{v-v':(v,v')\in\Zc_x\}\subset\Q^m .
+\]
+Then for any rational matrix $A$ with $m$ columns,
+\[
+       \trd_\K \K\big(A(D(z_i))_i\big)=\dim_\Q A J_z.
+\]
+The full ideal of relations is the linear ideal of $(A J_z)_\C$
+over $\K$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{bottomlemma}, $(D(z),-D(z))\in(\Zc_x)_\R$, in
+vector notation. Thus $D(z)\in(J_z)_\R$. To get the reverse
+dimension take a set of rows of $A$ independent on $J_z$.
+Suppose the corresponding values satisfy a nonzero polynomial
+over $\K$ and choose one of least total degree.
+
+Retain a finite list of additional comparisons supplying the
+coefficients. The Mumford--Tate group of the joint sum projects
+onto $M_x$. Its Lie algebra projects strictly for the weight
+filtration, since this is a surjection of mixed Hodge structures
+under the adjoint action. Consequently every $(v,v')\in\Zc_x$
+lifts to weight at most $-4$ there, and the lift acts by zero
+on every added comparison space. Indeed each such space has
+weight width at most three, and the action is blockwise.
+The Tate line is fixed as well.
+
+Choose the conjugate branches for the second half of the tuple.
+These can be used in rational comparison frames by continuation
+from real arguments, keeping $\theta$ in both halves. In these
+entries the polynomial expression for $2iD(z)$ is
+\[
+             L-L'+\tfrac12(a+a')(b-b').
+\]
+Here $a$ is read by dividing the $(3,2)$ entry by $\theta$.
+The prime denotes the separate conjugate block. There is no
+complex conjugation operation on the frame variables. Under
+right multiplication infinitesimally by the indicated Lie lift,
+$L,L'$ change by $\theta^2 v,\theta^2 v'$ with all the logarithms
+fixed. Thus the chosen rows have arbitrary simultaneous derivatives
+over $\C$ with coefficients stationary. Clear the nonzero
+denominators of the relation and apply \textup{(P)}. Every
+partial derivative of the original polynomial vanishes at these
+numbers, contradicting minimality in characteristic zero. This
+proves independence. The remaining rows are rational combinations
+on $J_z$, proving both assertions.
+\end{proof}
+
+\section{Finiteness for the last Lie coordinate}\label{finite}
+For an irreducible algebraic subset $A$ of $U^m$ use the same
+notation with subscript $A$ for a very general point. In a local
+marking the condition that the grading cocharacter belong to
+a fixed rational algebraic subgroup is closed analytic. There are
+only countably many such subgroups. On a connected smooth locus,
+continue the generic containments along paths using the identity
+theorem. They persist by limits at singular points on each continued
+branch. This proves, for $A\subset B$,
+\[
+                L_A\subset L_B,\qquad \Zc_A\subset\Zc_B.
+\]
+It also proves the assertions for point specializations, since
+these spaces are independent of the marking.
+
+\begin{lemma}\label{logcut}
+Given $A\subset B$ as above, there is an irreducible closed
+$A\subset C\subset B$ with
+\[
+ \Zc_C=\Zc_A,\quad L_C=L_A,\qquad
+ \dim C\ge\dim B-\dim L_B+\dim L_A .
+\]
+If $B$ is defined over $k$, $C$ can be taken over $k$.
+\end{lemma}
+\begin{proof}
+Extend a basis for $L_B^\perp$ to one for $L_A^\perp$. By
+Lemma~\ref{bottomlemma} each additional form gives a monomial
+in $1-z_i,z_i^{-1}$, after clearing denominators, that is a
+constant root of unity on $A$. Indeed a nonconstant algebraic
+function cannot have a root of unity value at very general
+points. Impose just these additional equations in $B$ and
+take any irreducible component containing $A$. This gives the
+dimension and field claims and $L_C=L_A$.
+
+It remains to check the last coordinate. Start
+at a very general $a_0$ of $A$. Along paths in $C$ the continued
+matrix satisfies
+\[
+ R^{-1}\dd R=
+ \begin{pmatrix}0&0&0\\
+ \dd b/\theta&0&0\\ 0&-\dd a/\theta&0
+ \end{pmatrix}
+ \in (L_A)_\C\oplus 0,
+\]
+since $\dd L=-b\,\dd a$ and all monomial conditions persist.
+By \eqref{grades} this lies in the Lie algebra of the fixed
+group $R(a_0)^{-1}M_{a_0,\C}R(a_0)$. Integrating the equation
+gives $R(a_0)^{-1}R(y)$ in this group. Equivalently the new
+grading lies in $M_{a_0,\C}$ in the continued marking. This
+reasoning reaches a smooth open even when $C$ is singular
+along $A$, by starting on a resolution through a point over
+$a_0$ and using piecewise smooth paths there. Minimality of
+the rational group at $y$ gives $\Zc_C\subset\Zc_A$.
+Specialization gives equality.
+\end{proof}
+
+\begin{theorem}\label{list}
+Under \textup{(F)}, for each $m$ there is a finite list of
+irreducible subvarieties of $U^m$ over $k$ such that every
+$x\in U(\C)^m$ belongs to a member $A$ with $\Zc_A=\Zc_x$.
+For each rational subspace $J\subset\Q^m$ the locus
+$\Zc_x\subset J$ is a union of members of this list.
+\end{theorem}
+\begin{proof}
+Enlarge $x$ to a maximal irreducible closed $A$ preserving
+$\Zc_x$, by dimension. Apply Lemma~\ref{logcut} to every strict
+enlargement $B$. Necessarily $C=A$, so
+\[
+ \dim B-\dim A\le\dim L_B-\dim L_A,\qquad
+ \dim\Zc_B>\dim\Zc_A .
+\]
+Using \eqref{grades} this gives $b(B)>b(A)$. Applying the lemma
+with $B=U^m$ also proves that $A$ is defined over $k$. On a
+finite \'etale level cover any irreducible component over $A$
+is still optimal, by finiteness, dimension preservation and
+invariance of the generic flag dimension under dominant finite
+pullback. Thus \textup{(F)} gives a finite list on descent.
+The last assertion follows by specialization.
+\end{proof}
+
+This proof uses a property specific to the dilogarithm.
+Fixing the multiplicative relations prevents any new direction
+in degree two along the resulting connected family. The
+converse implication, that fixing the last coordinates fixes the
+multiplicative relations, would be false. In particular no
+finiteness of the list of multiplicative relations is being
+asserted.
+
+
+\section{Positivity and finite fibers}
+\begin{lemma}\label{levi}
+If $(z_i)$ are holomorphic in a disk with values in $\Hh$,
+then $\sum_i c_i D(z_i)$, $c_i>0$, cannot be constant unless
+every $z_i$ is constant. The same holds with any of the
+coordinates in the lower half-plane and its coefficient negative.
+\end{lemma}
+\begin{proof}
+In local holomorphic branches the imaginary part of $L$ is
+harmonic, and
+\[
+ \partial_z\partial_{\bar z}D
+ =\frac{b'\co{a'}-a'\co{b'}}{4i}
+ =-\frac{\impart z}{2|z|^2|1-z|^2}.
+\]
+Pullback by a holomorphic function multiplies this expression by
+the squared absolute value of its derivative. Every summand is
+nonpositive, and is strictly negative wherever the corresponding
+derivative is nonzero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{analytic}]
+Proposition~\ref{linear} and Theorem~\ref{list} applied to doubled
+tuples give the assertion on ideals and finite relation spaces.
+For the uniform bound take all the positive sums in $E$ and
+choose a maximal algebraically independent subset over $\K$.
+Its size $s$ is at most $r$. Fix one presentation of each chosen
+sum. For any further presentation, apply Proposition~\ref{linear}
+to the $s+1$ sums. There is a rational linear relation between
+them with last coefficient one, including when $s=0$ and the
+last value is algebraic over $\K$. In particular, on the doubled
+tuple of all arguments, some linear form $\ell$ on the original
+coordinates, with coefficients strictly positive on the last
+$m$ coordinates, satisfies
+\[
+                    (\ell,-\ell)|_{\Zc_x}=0.
+\]
+Each point is on a member $A$ of the fixed list of
+Theorem~\ref{list} with this same annihilation. By specialization
+and Lemma~\ref{bottomlemma} the identity
+\begin{equation}\label{whole}
+            \ell(D(y))-\ell(D(y'))=0
+                    \qquad ((y,y')\in A(\C))
+\end{equation}
+holds on the entire complex variety, with no conjugation
+restriction on $y'$.
+
+Fix the coordinates of the $s$ presentations and their conjugates.
+On the resulting fiber of $A$, at the point under consideration,
+the last $m$ coordinates of $y$ lie in $\Hh$ and those of $y'$
+in the opposite half-plane. If the fiber germ were of positive
+dimension, an analytic curve through the point, parametrized
+on a disk, would contradict Lemma~\ref{levi} and \eqref{whole}.
+Thus the point is an isolated component of the complex fiber.
+In the affine coordinates $z_i,z_i'$ the number of such points
+is at most the degree of the closure of $A$, by successive
+hyperplane sections, retaining components contained in a cutting
+hyperplane. This bound is independent of the fixed coordinates
+and of the form. Sum over the list and take the maximum for
+$0\le s\le r$. An empty family of presentations causes no problem.
+\end{proof}
+
+\begin{remark}
+A real level set of the positive sum need not be discrete.
+The proof needs the relation on a \emph{complex} variety through the
+doubled point. The lower half-plane variables carry the opposite
+sign, giving the same strict sign in the Hessian. Neither positivity
+on the original real slice nor the transcendence of individual
+volumes would by itself give this conclusion.
+\end{remark}
+
+\section{From tetrahedra to manifolds}
+The finite presentation
+here concerns sums of tetrahedral \emph{volumes}. A closed filling
+does not acquire an ideal triangulation as a cusped manifold.
+
+\begin{lemma}\label{parent}
+Let $M$ be an oriented cusped hyperbolic three-manifold. There are
+integers $d,m>0$ and a length threshold so that for all partial or
+full Dehn fillings $N$ with every filled slope beyond this threshold
+there is an ordered tuple $z\in(\Hh\cap k)^m$ with
+\begin{equation}\label{sum}
+                    d\,\vol(N)=\sum_{i=1}^m D(z_i).
+\end{equation}
+For a fixed choice of the construction on $M$, the tuple determines
+the slope choices, counted without signs. No choices of the
+decoration at the filled cusps can introduce a collision of
+different slope tuples.
+\end{lemma}
+\begin{proof}
+Choose a finite regular cover $M'\to M$ of degree $d$ with an
+embedded geodesic ideal triangulation by Luo--Schleimer--Tillmann
+\cite[Theorem 1]{LST}. Order and orient its $m$ tetrahedra once,
+with the shape convention giving upper half-plane parameters for
+the complete structure. Work in the oriented group $\PSL_2(\C)$.
+By hyperbolic Dehn surgery the holonomy of the filling pulled back
+along $\pi_1 M\twoheadrightarrow\pi_1 N$ tends up to conjugation
+to the complete holonomy as all filled slopes become long.
+The cores of filled solid tori are loxodromic. This uses the
+geometric form of the theorem, including marked convergence,
+as in \cite[Chs.~5--6]{Th}. See also \cite{PP,Lack}. There are
+only finitely many choices of the subset filled.
+
+Restrict this representation to $\pi_1 M'$. For each lifted cusp
+choose a common fixed point of its peripheral image on the
+sphere at infinity, equivariantly, and take the cross ratios of
+the vertices. On each peripheral subgroup a fixed nonidentity
+element at the limit is parabolic. Any choice of the fixed
+points for nearby representations converges to its unique
+fixed point by compactness. Only finitely many lifted vertices
+are required to compute the tuple. Thus every shape stays in
+$\Hh$ after increasing the threshold. The filling holonomy is
+conjugate to one with algebraic entries by the number-field
+theorem for finite-covolume Kleinian groups
+\cite[\S2]{Snap}, \cite[proof of Theorem 1.2]{NY}.
+One can also see the field issue from the character variety.
+The discrete faithful character is isolated among nearby
+characters with the peripheral parabolic equations imposed,
+by local rigidity relative to the cusps (absolute local
+rigidity for a closed manifold). An isolated point of these
+algebraic equations over $k$ is algebraic. The corresponding
+irreducible representation can be chosen over $k$, by the
+Nullstellensatz and uniqueness up to conjugacy.
+The fixed points of nonidentity peripheral elements in those
+coordinates are algebraic, so the shapes belong to $k$.
+
+Use the representation volume with these choices of endpoints.
+An equivariant developing map conical at the cusps can be made
+with the chosen endpoints by extending over a compact truncation
+and coning on the ends. Francaviglia's straightening theorem
+\cite[Theorems 4.9--4.10 and Corollary 4.16]{Fr} computes the
+volume on $M'$ by the right side of \eqref{sum}. The volume of
+the representation on $M$ equals $\vol(N)$ by
+\cite[Corollary 4.15 and Proposition 4.20]{Fr}. Pulling back a
+pseudo-developing map multiplies its integral by $d$. Independence
+of the choices gives \eqref{sum}. This applies to partial fillings
+as well, or one can fill one torus at a time. No cover of the
+filled manifold is required.
+
+Suppose the ordered shapes coincide for two such representations.
+Identify three vertices of one tetrahedron by a M\"obius map.
+The fourth agrees by the shape. Propagate to adjacent tetrahedra
+through the connected dual graph in the universal cover, using
+the prescribed face identifications. The two equivariant
+configurations agree. For each deck transformation, its images
+on three distinct vertices determine the transformation, so
+the restricted representations are conjugate. Their kernels on
+each peripheral sublattice of $\pi_1 M'$ therefore agree. This
+sublattice has finite index in the peripheral lattice downstairs.
+On an unfilled torus the kernel is zero. On a filled one it is
+the intersection with the primitive slope line, since the core
+is loxodromic. Taking the rational span recovers the slope
+downstairs up to sign.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply Theorem~\ref{analytic} with all coefficients $1/d$ in
+Lemma~\ref{parent}. This gives the desired bound on the indicated
+long fillings of each $M$, uniformly in $E$.
+
+For clarity, the bounded volume form of J{\o}rgensen--Thurston
+compactness used here is that every sequence of pairwise distinct
+orientable manifolds of bounded volume has a subsequence obtained
+by long fillings of a fixed cusped manifold, with all filled slopes
+escaping finite sets. See \cite[Proposition 6.7]{Lack} for
+this precise subsequence formulation and \cite[\S\S3--5]{Gr},
+\cite[Chs.~5--6]{Th} for the compactness theorem. In the
+subsequence formulation each filled cusp has pairwise distinct
+slopes, which eventually avoid any fixed finite set. At least
+one cusp is filled because the manifolds are distinct.
+This gives a finite covering of the bounded range by the above
+long-filling sets and finitely many individual manifolds.
+Indeed enumerate the countably many parents, with the threshold
+already prescribed for each, and also all singletons. If there
+is no finite covering, choose distinct manifolds missing
+successively longer initial segments. The compactness conclusion
+contradicts avoidance of the resulting parent. Sum the finitely
+many bounds. Counting orientations changes the bound by at most
+two.
+
+For a nonorientable manifold use its orientation double cover,
+of volume at most $2V$ and still with volume in $E$. Each such
+cover admits a bounded number of isometries in terms of $V$.
+Indeed its orientation-preserving isometry group is finite, and
+the quotient orbifold has volume bounded below by the
+Kazhdan--Margulis lattice covolume theorem. The full group has
+index factor at most two. Each possible involution determines at
+most one quotient up to isometry. This completes the proof.
+\end{proof}
+
+\begin{corollary}\label{ratios}
+Assume \textup{(P)} and \textup{(F)}. In a bounded volume range every fixed-length tuple of oriented
+hyperbolic manifold volumes has one of finitely many rational
+linear relation spaces. In particular the rational ratios form
+a finite set, and any nonrational ratio is transcendental over
+$\K$. For each $m$ there are $m$ closed orientable manifolds of
+bounded volume, with a common upper bound independent of $m$,
+whose volumes are algebraically independent over $\K$.
+\end{corollary}
+\begin{proof}
+Use the finite covering in the preceding proof. For the finitely
+many singletons, the Bloch invariant has a presentation over
+a number field and its volume is the corresponding signed sum
+of dilogarithms by \cite[Theorems 1.2--1.3 and \S7]{NY}.
+In each fixed length only finitely many rational matrices are
+needed to pass from the $D$-values to the volumes. Apply
+Theorem~\ref{analytic}. For the last claim take the long fillings
+of a one-cusped manifold. Their volumes converge to the parent's
+volume strictly from below, hence give infinitely many values.
+Apply Theorem~\ref{main}.
+\end{proof}
+
+
+\section{Passage to the Bloch group}
+Only this section uses \textup{(G)}.
+
+\begin{lemma}\label{5term}
+Assume \textup{(G)}. For $x=(z_i)\in U(k)^m$ and
+$\ell\in\Q^m$ one has
+\[
+            \ell|_{\Zc_x}=0\quad\Longrightarrow\quad
+            \sum_i\ell_i[z_i]=0\quad\text{in }\mathcal P(k).
+\]
+\end{lemma}
+\begin{proof}
+Let $F$ be a common number field of the arguments. By
+Lemma~\ref{bottomlemma}, $L_x$ consists of all evaluations
+\[
+       p_i=\phi(1-z_i),\qquad q_i=-\phi(z_i)
+\]
+with $\phi$ a rational linear functional on $F^\times\otimes\Q$.
+Indeed this is the dual of the linear map sending basis vectors
+to the indicated units, and scalar extension of the field from
+$F$ to $\C$ does not introduce a new multiplicative relation.
+Take two such functionals. The bracket of any lifts of these
+two vectors in the unipotent Lie algebra belongs to $\Zc_x$.
+Evaluation by $\ell$ therefore gives, by duality on the finite
+span of the units,
+\[
+                   \sum_i \ell_i z_i\wedge(1-z_i)=0.
+\]
+Thus the sum of symbols gives an element of $\mathcal B(F)$.
+
+Let $\sigma:F\to\C$ be an embedding. Extend to an automorphism
+of $k$. The key equality is $\Zc_{\sigma x}=\Zc_x$. In the arithmetic
+realization compare the geometric points by this automorphism,
+enlarging number fields for level. The connected Galois images
+are conjugate by the induced map. The comparison preserves
+the summands and their weight filtrations, and on the two
+outer grades uses the fixed trivial line and the same Tate
+square in each summand, by Lemma~\ref{pg}. Hence on the space of
+maps from the top weight to the bottom within each summand it
+is multiplication by one common nonzero scalar. Changing the
+splittings of the weight filtration has no effect on that space.
+By \textup{(G)} the weight $-4$ Lie spaces are the scalar extensions
+of the stated rational spaces. Equality over $\Q_2$ therefore
+gives equality over $\Q$. This argument does not transport
+individual complex period integrals by $\sigma$.
+
+It follows from Lemma~\ref{bottomlemma} that
+$\sum_i\ell_i D(\sigma z_i)=0$ at every embedding. Borel's
+regulator theorem in the Bloch group formulation
+\cite[Theorem 9.1]{NY} now gives zero in $\mathcal B(F)$ with
+rational coefficients. The symbol conventions agree over
+$\Q$ by \cite[Definition 2.1 and Lemma 2.2]{NY}. Mapping to $k$
+proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{zag}, part 1]
+If $\ell D(z)=0$, Proposition~\ref{linear} says that $(\ell,-\ell)$
+kills $\Zc_{(z,\bar z)}$. Apply Lemma~\ref{5term} on that tuple.
+The anti-invariant projection of the original symbol sum is zero.
+The invariant projection is killed by the mirror relation.
+Conversely \eqref{five} is the five-term functional equation of
+$D$, and the mirror relation holds. The assertion about algebraic
+independence follows from Proposition~\ref{linear}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{zag}, part 2]
+Use the normalization of \cite[\S7]{NY}, with target $\C/\Q$
+after division by $2\pi^2$. On symbols the map takes values in
+$\bigwedge_\Q^2\C$ and is
+\[
+ [z]\longmapsto
+  \frac{a}{\theta}\wedge\frac{b}{\theta}+
+  1\wedge\frac{L+ab/2}{2\pi^2}.
+\]
+On the Bloch group this represents the regulator under
+$\C/\Q\to\bigwedge_\Q^2\C$, $u\mapsto1\wedge u$.
+Suppose $\sum_i\ell_i[z_i]\in\mathcal B(k)$ has zero regulator.
+The sum of the logarithm wedges belongs to $1\wedge V$ where
+$V$ is the rational span of $1,a_i/\theta,b_i/\theta$.
+Indeed the displayed formula gives membership in $1\wedge\C$,
+and the intersection with $\bigwedge^2 V$ is $1\wedge V$ by a
+basis extension. It follows that
+\[
+     \sum_i\ell_i(L_i+a_ib_i/2)\ \in\
+          \theta^2\Q+\sum_i\theta(\Q a_i+\Q b_i).
+\]
+Use \textup{(P)} at this undoubled tuple on that polynomial
+equality with its actual rational coefficients. Weight $-4$
+moves $L$ by $\theta^2 v$ for $v\in\Zc_x$ with the other
+terms fixed. Hence $\ell|_{\Zc_x}=0$ and Lemma~\ref{5term}
+proves injectivity. For manifolds use the number-field origin
+of the invariant and its regulator formula in
+\cite[Theorems 1.2--1.3]{NY}. The Bloch group of $\C$ is uniquely
+divisible \cite[Theorem 2.10]{N}, so the conclusion there loses no
+torsion information.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{zag}, part 3]
+The ordinary scissors group allows orientation reversal. Its ideal presentation is the quotient
+by the mirror relation, and the group is uniquely divisible
+\cite[Theorems 1.6 and 2.4]{N}. Algebraic ideal shapes therefore
+give classes determined by volume by part 1. The manifold
+assertion follows also from the fact that its ordinary scissors
+class is the image of its Bloch invariant
+\cite[\S2 and Theorem 2.4]{N}, which has a presentation over
+a number field as just recalled. For a nonorientable manifold
+its ordinary class doubles on passage to the orientation cover,
+by lifting a decomposition. Unique divisibility gives the
+same assertion downstairs.
+
+For other polyhedra the key point is control of the field of vertices.
+Use Dupont--Sah generation \cite[Proposition 2.3]{N} in the
+finite-volume scissors group allowing ideal vertices, with its
+identification with the ordinary group. For a polyhedron with
+algebraic vertices a particular expression by ideal tetrahedra
+uses a finite witness in the generators and relations presentation.
+Fix the integer coefficients, subdivisions, incidence data
+and numbers of auxiliary vertices of such a witness. Its
+existence is first-order over the real algebraic numbers.
+Indeed Klein simplices have affine faces, membership and
+partition into pieces with disjoint interiors can be expressed
+by ordered field formulas, and isometries are projectivized
+Lorentz transformations preserving the positive time cone.
+All auxiliary convex subdivisions may be triangulated first.
+Ideal vertices satisfy the unit sphere equation. Transfer to
+the real algebraic numbers therefore gives such a witness with
+algebraic ideal vertices, whose cross ratios are in $k$.
+Apply the ideal case to the difference. This argument asserts
+equality in the scissors group and does not supply a bound on
+the number of pieces.
+\end{proof}
+
+
+\begin{theorem}\label{reg}
+Assume \textup{(P)} and \textup{(G)}. For a rationally independent
+list in $\mathcal B(k)$, arbitrary lifts of the complex regulator
+values are algebraically independent over $\K(\pi)$.
+For any fixed embedding $F\hookrightarrow\C$ of a number field,
+the kernel of $D$ on $\mathcal B(F)$ is exactly
+$\mathcal B(F\cap\R)$. In particular Milnor's values $D(\zeta)$ for the primitive roots of a fixed
+order at least three in the upper half-plane are algebraically independent over
+$\K(\pi)$.
+
+For an oriented hyperbolic three-manifold $M$,
+$\CS(M)/\pi^2$ is rational exactly when its Bloch invariant is
+anti-invariant under conjugation. Otherwise $\vol(M)$ and
+$\CS(M)/\pi^2$ are algebraically independent over $\K(\pi)$.
+The latter conclusion holds whenever its invariant trace field
+$F$ satisfies $F\cap\bar F\subset\R$.
+\end{theorem}
+\begin{proof}
+Present the list on one tuple of arguments and write $A$ for
+the matrix of rational coefficients of the symbols. Then
+$A\Zc_x$ is the whole target by Lemma~\ref{5term}. Each
+normalized regulator lift is a sum of the corresponding
+$\Li_2$ entries divided by $2\pi^2$, plus terms in $\theta$
+and the logarithms as in part 2 above. The same derivative
+argument as in Proposition~\ref{linear} proves independence,
+using these undoubled directions. One can always adjoin
+$\pi$ through the separate Tate line in \textup{(P)}.
+
+The kernel of $D$ on $\mathcal B(F)$ consists of those elements
+invariant in $\mathcal B(k)$ by Theorem~\ref{zag}. This equals
+$\mathcal B(F\cap\R)$ by \cite[Theorem 3.1]{CS}. This includes
+\cite[Conjecture 4.1]{CS} with rational coefficients. For
+$F=\Q(\zeta_m)$ the symbols of primitive $m$-th roots of unity
+in the upper half-plane are a basis by Bloch's result recalled
+in \cite[\S4]{CS}. The real subfield is totally real, so its
+Bloch group vanishes rationally by Borel. Apply
+Theorem~\ref{zag} and Proposition~\ref{linear}, including $\pi$.
+
+Let $\beta$ be the manifold invariant over $k$. Conjugating the
+regulator gives the regulator of $\bar\beta$ by its formula.
+The anti-invariant part of $\beta$ is nonzero by positive volume.
+The normalized real part of its regulator modulo $\Q$ detects
+the invariant part by Theorem~\ref{zag}. By
+\cite[Theorem 1.3]{NY} this real part is a nonzero rational
+multiple of $\CS(M)/\pi^2$ modulo $\Q$. When both parts
+are nonzero they are independent, and applying the first
+assertion to the two parts gives the claimed independence.
+The invariant trace field contains a presentation of $\beta$
+over $\Q$ in the sense of \cite[Theorem 1.2]{NY}. For the
+last assertion use \cite[Corollary 3.2]{CS}, which rules out
+a nonzero anti-invariant element of $\mathcal B(F)$ under
+the stated intersection hypothesis.
+\end{proof}
+
+This last application answers the irrationality question posed
+in the introduction of \cite{CS} under the two comparison
+inputs. It uses their field calculation. It does not require
+a restriction to long Dehn fillings.
+
+\section{Independence of the two arguments}
+The strict sign argument for local boundedness uses neither
+Borel's theorem nor a five-term presentation. It only uses
+\textup{(P)} and finiteness \textup{(F)}. Conversely the two
+regulator injectivity results use no unlikely-intersection
+bound. Neither deduction establishes the comparison statements
+of \cite{Z}. The rational class in Lemma~\ref{5term} lives over a
+number field before using Borel's theorem. Applying Borel directly
+to $\mathcal B(\C)$ would not justify the same conclusion.
+
+
+\appendix
+\section{A direct comparison proof of the finite list}\label{pureU}
+For this proof of Theorem~\ref{list}, in place of
+\textup{(F)}, assume \cite[Theorem 7.6(i),(ii)]{Z} on the fixed
+dilogarithm powers in the ordinary elementary enlargement
+setting U, together with tensor detection in Lemma 6.1,
+the low-locus calculus of \S7 and
+fixed chart bounds of Lemma 10.3 there. This includes the
+point comparison for dilogarithms. This route has no need
+of an interpretation of the scope of Proposition 8.1, the
+proof-search setting R, or the derivative selection of Lemma
+8.3 of that source. It shares the crucial comparison input,
+so does not independently verify it.
+
+The argument directly bounds irreducible subvarieties maximal
+for their last Lie space $\Zc_A$. Work on one fixed finite
+\'etale level cover. The spaces and maximality used here
+pull back to components on this cover, and the varieties are
+defined over $k$ by the log cut. Suppose there were infinitely
+many such varieties. Take a sequence with unbounded Chow
+complexity tending to infinity, possible by Northcott, and
+pass to a countably saturated ultrapower. Write $A$ for its
+internal member, and $B$ for the maximum of two, degree,
+normalized Chow-field degree and rounded-up logarithmic Chow
+height. These are measured in one fixed embedding.
+Here $B$ is infinite. Maximality transfers as a statement
+about irreducible algebraic enlargements with the same last Lie
+space. In particular it holds against internal enlargements.
+
+At a smooth algebraic sample on $A$ of field degree and
+logarithmic height $B^{O(1)}$ choose a sector marking. Take
+the fixed tensor list detecting the group in
+\cite[Lemma 6.1]{Z}. Let $H\ge2$ be the smallest integer
+bounding the entries in integral bases over $\Q$ of all
+the generic Hodge spaces in that list in this marking.
+Use the scale $u=\max(B,H)$. A low equation has degree, common
+coefficient-field degree and logarithmic height at most
+$u^{o(1)}$, meaning bounded by $u^\delta$ for every positive
+standard $\delta$. Thus equations for $M_A$ are low in the
+chosen marking, since the entries of the basis vectors have
+\emph{logarithmic} height $O(\log u)$ and the representations
+are fixed. Fix a sufficiently large standard $g$. Moderate
+coordinates have positive logarithmic size at most
+$u^{g+o(1)}$, and negligible errors are zero or have
+nonmoderate inverses.
+
+The choice of the initial sample and the
+following second sample are the algebraic part of
+\cite[\S8.1 and Lemma 8.2]{Z}. In generically \'etale coordinates
+on $A$ take a sheet at the initial sample, using independent
+projected coordinates and the minimal equations for the
+remaining coordinates, off the leading coefficients and
+discriminants. Fixed-dimensional elimination and sampling give
+the initial data of complexity $B^{O(1)}$. The product formula
+and an implicit function chart on that sheet give a parameter
+polydisk in the same marked sector of radius at least
+$\exp(-u^{O(1)})$. Include chart and frame denominators.
+The sector margins may be imposed by real algebraic sampling.
+There the comparison coordinates and inverses have size
+$\le\exp(u^{O(1)})$ by the fixed logarithmic charts.
+
+There is a point $p=(x,c(x))$ on this patch such that every low
+base polynomial not identically zero on $A$ has value of modulus
+$\ge\exp(-u^C)$ at $x$ for one standard $C$. Indeed enumerate
+internally the polynomials of degree at most $u$ with individual
+coefficient degrees and logarithmic heights at most $u$. There
+are at most $\exp(u^{O(1)})$. Project the proper zero sets
+on the sheet to parameter space, and avoid hypersurfaces
+containing their closures by a rectangular grid of rational
+offsets of logarithmic height $u^{O(1)}$ and size greater
+in each coordinate than the sum of the degrees. For dimension
+zero use the initial sample. The lift has field degree and
+logarithmic height $u^{O(1)}$ by the finite equations. For
+each low polynomial use its own common coefficient field and
+the product formula, obtaining the uniform exponent. It is
+unnecessary to take the compositum for all polynomials. All
+these exponents are fixed before choosing $g$ larger than all of them.
+
+Let $T$ be the residue low locus in the frame space and $Y$
+the base residue low locus of $p$. Take closures in the
+level base when required. By the gap lift of Theorem 7.6(ii)
+there is a negligibly close gap representative $q$ on the
+comparison graph, with
+\[
+                \Omega_q(T_q T)=\Lie(M_Y)_\C,\qquad
+                   \Omega=\sigma^{-1}\nabla\sigma
+\]
+in the enlargement. Each low equation of $Y$ vanishes
+negligibly on the base of $p$, so $A\subset Y$ by the sample.
+Conversely, every low polynomial equation holding at $p$
+holds on $T$, by gap at $q$ and low genericity. These uses
+of negligibility are stable under low polynomial evaluation
+on moderate data by the height bound. The same holds for
+rational equations with included inverse coordinates.
+
+Pass by the fixed algebraic de Rham frame change to the frame
+of \eqref{P}, and use the fixed sector choices for the Betti
+basis, with continuation on a slightly larger chart as in
+\cite[\S6.2]{Z}. In these coordinates every frame $\sigma$
+on $T$ locally has the block triangular shape of \eqref{P}
+with common diagonal $(1,t,t^2)$, where $t$ is the Tate
+coordinate. These are fixed equations at $p$. For such a frame
+let $R_\sigma=\sigma^{-1}\lambda(t)$, including the Tate slot
+by the same convention. Another low equation holding at $p$ is
+\[
+             R_\sigma\lambda(2)R_\sigma^{-1}\in M_A .
+\]
+Indeed the grading is in the generic group on the marked
+patch. This equation too holds on $T$. Write $R=R_{\sigma(q)}$
+and $M'=R^{-1}M_A R$. For any $w\in T_q T$ let
+$X=R^{-1}\dd R_\sigma(w)$. Differentiating the last inclusion,
+using right logarithmic derivative, gives
+\[
+                     X-\Ad(\lambda(2))X\in\Lie M'.
+\]
+The Lie algebra is graded under $\lambda(2)$ and $X$ is
+strictly lower triangular. On the last coordinate the factor
+is $1-4$, so the last coordinate of $X$, by itself, belongs
+to $\Zc_A\otimes\C$. Conjugation by $R$ fixes this whole
+coordinate space.
+
+For $z\in\Zc_Y$ take $w$ with $\Omega_q(w)=z$ and base
+projection $\xi$. Use $R_c=c^{-1}\lambda(\theta)$ for the
+actual comparison. Since $q$ is on the graph, differentiating
+the two definitions of $R$ gives
+\[
+ \Ad(R^{-1})\Omega_q(w)
+      =R^{-1}\dd R_c(\xi)-X+
+                 \dd\lambda(t)(w)\lambda(t)^{-1}.
+\]
+Here $\dd\lambda(t)(w)$ denotes the differential of the
+diagonal matrix as the frame varies. The last summand is
+diagonal. The first has zero last entry by the explicit
+differential in Lemma~\ref{logcut}. On the left, conjugation
+fixes $z$. Thus $z=-X_{\rm last}\in\Zc_A\otimes\C$.
+This proves $\Zc_Y\subset\Zc_A$ by testing individual
+directions, with no tangent selection on $A$. The reverse
+inclusion follows by specialization. Maximality gives $Y=A$.
+
+Low elimination now gives $B\le u^{o(1)}$. Theorem 7.6(i)
+at the original marked point of this low $A$ gives
+$H\le u^{o(1)}$ after clearing a fixed number of rational
+denominators. This contradicts the definition of the infinite
+$u$. The finite list follows by descent from level.
+
+\paragraph{Attribution.}
+Danny Adkins directs the project. OpenAI Codex developed the
+argument and prepared and checked the manuscript. The proof
+uses the comparison statements of \cite{Z} as hypotheses.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{Cat} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Catalans-constant-is-irrational-September-24-2026/paper.pdf}{\emph{Catalan's constant is irrational}}, 24 September 2026 manuscript.
+\bibitem{Lack} M. Lackenby, \href{https://people.maths.ox.ac.uk/lackenby/dehn-surgery-icerm-28dec2020.pdf}{\emph{Dehn surgery from a hyperbolic perspective}}, ICERM lectures, Proposition 6.7.
+\bibitem{Snap} D. Coulson, O. Goodman, C. Hodgson and W. Neumann, \href{https://www.math.columbia.edu/department/neumann/preprints/snappaper3.pdf}{\emph{Computing arithmetic invariants of 3-manifolds}}.
+\bibitem{Fr} S. Francaviglia, \href{https://arxiv.org/abs/math/0305275}{\emph{Hyperbolic volume of representations of fundamental groups of cusped 3-manifolds}}.
+\bibitem{Gr} M. Gromov, \href{https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/129-1.pdf}{\emph{Hyperbolic manifolds according to Thurston and J{\o}rgensen}}, Bourbaki, exp. 546, 1979--80.
+\bibitem{H} R. Hain, \href{https://arxiv.org/abs/alg-geom/9202022}{\emph{Classical polylogarithms}}.
+\bibitem{HM} C. Hodgson and H. Masai, \href{https://arxiv.org/abs/1203.6551}{\emph{On the number of hyperbolic 3-manifolds of a given volume}}.
+\bibitem{J} B. Jeon, \href{https://arxiv.org/abs/1812.04788}{\emph{On the number of hyperbolic Dehn fillings of a given volume}}.
+\bibitem{JO} B. Jeon and S. Oh, \href{https://arxiv.org/abs/2308.11574}{\emph{Hyperbolic Dehn filling, volume, and transcendentality}}, version 2, 2025.
+\bibitem{LST} F. Luo, S. Schleimer and S. Tillmann, \href{https://arxiv.org/abs/math/0701431}{\emph{Geodesic ideal triangulations exist virtually}}.
+\bibitem{N} W. Neumann, \href{https://arxiv.org/abs/math/9712226}{\emph{Hilbert's 3rd problem and invariants of 3-manifolds}}, Geometry and Topology Monographs 1 (1998), 383--411.
+\bibitem{NY} W. Neumann and J. Yang, \href{https://www.math.columbia.edu/department/neumann/preprints/bloch9.pdf}{\emph{Bloch invariants of hyperbolic 3-manifolds}}.
+\bibitem{CS} W. Neumann and J. Yang, \href{https://www.math.columbia.edu/department/neumann/preprints/cs2.pdf}{\emph{Rationality problems for K-theory and Chern--Simons invariants of hyperbolic 3-manifolds}}.
+\bibitem{O} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf}{\emph{Algebraic independence of odd zeta values}}, December 2026 manuscript.
+\bibitem{Z} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}{\emph{Effective Zilber--Pink for mixed Shimura varieties}}, 11 December 2026 manuscript.
+\bibitem{PP} C. Petronio and J. Porti, \href{https://arxiv.org/abs/math/9901045}{\emph{Negatively oriented ideal triangulations and a proof of Thurston's hyperbolic Dehn filling theorem}}.
+\bibitem{Th} W. Thurston, \href{https://library2.msri.org/nonmsri/gt3m/PDF/Thurston-gt3m.pdf}{\emph{The geometry and topology of three-manifolds}}, Princeton lecture notes.
+\end{thebibliography}
+\end{document}

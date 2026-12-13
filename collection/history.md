@@ -4,6 +4,8 @@
 
 ## 14 December 2026
 
+[Hyperbolic volume multiplicities and the dilogarithm](ii/volumes/) gives conditional answers to both volume questions of Gromov. The appendix proves the required finite list from the stated setting U comparison inputs. The regulator theorem uses a separate group comparison.
+
 [Detecting small Galois images by Frobenius](iii/frobenius/) adds the simultaneous group bound under the full symplectic similitude hypothesis. Corollary 14 states the common-set extension in Pink’s numerical range. The Lean checks include the second-moment deduction for one conjugate at both auxiliary primes.
 
 [Sparse exceptions to uniform Galois orders](iii/sparse-orders/) proves the counting results for torsion maps, including a single exceptional set across degree bounds. The proof specifies the fixed polarization and the rational normalizer argument in Lemma 15. Lean checks the common deletion step from the separate counts.

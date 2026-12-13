@@ -31,6 +31,8 @@ The contents below include earlier papers under their original hypotheses. A lin
 
 ## II. Periods and Transcendence
 
+**Hyperbolic volume multiplicities and the dilogarithm.** Under point comparison (P) and finiteness (F), a bound depending only on $V,r$ counts the hyperbolic three-manifolds of volume at most $V$ whose volumes lie in any one field of transcendence degree at most $r$. In a bounded interval there are arbitrarily large algebraically independent sets of closed manifold volumes. [Paper](ii/volumes/volumes.pdf) · [Source](ii/volumes/volumes.tex) · [Hypotheses and proof guide](ii/volumes/)
+
 **Five arguments for the polylogarithm.** For $u^5-2u-47=0$, put $z=u/(2(u-1))$. Under [the joint period orbit hypothesis](ii/conjugate-paths/), the classical polylogarithms of all orders at least two at these five arguments are jointly algebraically independent, even over logarithms of algebraic numbers and multiple polylogarithms at solvable algebraic data. [Paper](ii/conjugate-paths/words.pdf) · [Source](ii/conjugate-paths/words.tex) · [Exact tests and Lean](ii/conjugate-paths/)
 
 **Specializing geometric period torsors.** Under the pencil and action hypotheses the joint path translations on all conjugates form exactly the kernel of the sum in the abelianization. The relative Nori group follows without an orbit hypothesis. The numerical locus needs the orbit hypothesis. [Paper](ii/conjugate-paths/specialization.pdf) · [Source](ii/conjugate-paths/specialization.tex) · [Scope and checks](ii/conjugate-paths/)
