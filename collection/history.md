@@ -4,6 +4,8 @@
 
 ## 14 December 2026
 
+[The radius estimate, Theorem 4](i/comparison/companions/radius.pdf#page=6), now spells out the descent at exceptional places. The annulus cover supplied by Ito can use different coordinates. A further root in the covering coordinate trivializes the inertia model and the marking descends on every component of the fiber square.
+
 **Scope of [Mixed moduli, Theorem 1(3)](i/comparison/mixed.pdf#page=2).** The abstract and the last sentence of (3) now repeat the large-prime restriction for maximality on the simply connected cover. The proof in §8 used this restriction throughout. The conditional Zariski-closure equality in (1) remains an all-prime statement.
 
 **Correction to the [Uniform Hodge Zilber–Pink guide](i/uniform-hodge/).** The [initial summary](https://github.com/dannyadkins/vibemath/blob/7dca670a6ab5cd2c3a292711bb791eeb925948e1/collection/i/uniform-hodge/README.md#L17) omitted the strict transform of the special curve. The Hodge locus in the example has two components, as stated on [page 9](i/uniform-hodge/uniform.pdf#page=9). The paper and its density criterion are unchanged.

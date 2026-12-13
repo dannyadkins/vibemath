@@ -63,7 +63,7 @@
 \begin{center}
 {\LARGE\bfseries A radius bound for geometric frame covers\\[2pt]at a degeneration\\[3pt]}
 \vspace{4pt}
-{\small\color{deep}OpenAI Codex \quad Hodge Classes, Periods, and Arithmetic \enspace / \enspace I \quad 13 December 2026}
+{\small\color{deep}OpenAI Codex \quad Hodge Classes, Periods, and Arithmetic \enspace / \enspace I \quad 14 December 2026}
 \end{center}
 
 \begin{abstract}
@@ -448,35 +448,35 @@ branches lift over the open unit disk. The radius one costs
 nothing under the root changes.
 
 At the fixed exceptional places omit their residue characteristics
-from the primes $\ell$ considered. Use Ito's uniform theorem
-\cite[Theorem 1.4]{Ito}. For clarity one can make a proper
-model of the algebraic family over the parameter line locally
-by taking closure, using a smaller base open and extending the
-map to the parameter line when needed. More explicitly for a
-curve chart take a finite map from its smooth compactification
-to the parameter line defined by the parameter function.
-Over sufficiently small punctured disks the chosen inverse
-sheet is a component. Extend the total space properly over
-the other points of the curve, and over the integral base by
-projective closure, or by compactification. Near the finitely
-many points over zero all maps on the punctured disk are
-smooth after decreasing the fixed radius. For the composite
-with the finite map this also follows on removing its other
-branch values. The chosen summand of higher direct image is
-therefore covered by Ito's theorem, using properness to
-identify direct image with direct image with proper support.
-The base field for this step is the completed algebraic
-closure, of characteristic zero. Thus on each closed
-subannulus of a punctured disk of \emph{fixed} radius the
-local system becomes constant under a power map, whose
-degree may depend on the coefficients and annulus.
-To extend the marking to any fixed smaller outer radius,
-include an inner subannulus where it is already known.
-After a further common power map both torsors are trivial.
-The marking is then a constant bijection, extending throughout
-the connected covering annulus. Equivariance holds by checking
-on its inner part. Descend and exhaust the punctured disk.
-This uses no uniform bound on the degree of the final power map.
+from the primes $\ell$ considered. Use the chart $z=t^h$ above and
+Ito's uniform theorem \cite[Theorem 1.4]{Ito} over the completed
+algebraic closure. The parameter $t$ defines a finite map from
+the smooth compactified curve to the projective line. Extend the
+family properly over the curve and take a proper model over the
+integral parameter line by projective closure. Shrink the disk
+to exclude the other branch values and images of bad fibers.
+On the punctured disk the rigid map is smooth and the chosen
+inverse sheet is a component. Properness identifies direct image
+with direct image with proper support. Ito's theorem thus applies
+to the summand on that sheet, with a radius independent of $\ell$.
+
+Take a closed subannulus containing an inner subannulus where
+the marking is known. In characteristic zero Ito gives a finite
+\'etale cover by an annulus trivializing the local system.
+No particular choice of annulus coordinates is required. In a
+coordinate $T$ on the cover, $t=cT^a(1+u)$ with $\|u\|<1$ by the
+Laurent unit criterion, and $a\ne0$ by surjectivity. Indeed two
+dominant terms at a radius would give a zero by the Newton polygon.
+After $T=S^\ell$ the function $t$ has an $\ell$-th root by the
+binomial series since $\ell$ is a unit. This kills the inertia
+model too, since unipotent monodromy has order dividing $\ell$
+modulo $\ell$ in fixed rank for large $\ell$. The inner annulus
+has connected inverse image by the formula for $|t|$. Its marking
+extends as a constant bijection. Every component of the fiber
+square of the cover surjects onto the base annulus by finite
+\'etaleness, so descent can be checked on the inner part. Exhaust
+the punctured disk and descend through $z=t^h$ by uniqueness.
+No uniform bound on the covering degree enters.
 
 These three estimates prove \eqref{sum}. The same proof
 with trivial horizontal inertia works at a smooth center.
@@ -502,14 +502,12 @@ as in \eqref{out}. Finally a cyclic equation $T^p=z(1+z)$
 illustrates the need to compare the degree-$p$ component
 with the marked model, since the unit factor still needs a root.
 
-No bound is asserted here for a moving family of degenerations
-of unbounded arithmetic complexity. For a fixed finite list one
-takes the worst radii. In applications with several primes at
-once, splitting on a covering disk is tested on each factor,
-which avoids replacing a largest prime by a product in the
-exponent of a local radius. The file \texttt{Slope.lean}
-checks the numerical consequences of the genus and ramification
-inequalities. It does not formalize the geometric inputs.
+For a fixed finite list take the smallest radii. The proof gives
+no uniformity for degenerations of unbounded complexity. Testing
+each factor separately keeps the largest prime in the radius
+exponent instead of a product. The file \texttt{Slope.lean} checks
+numerical consequences of the genus and ramification inequalities
+only.
 
 \small
 \begin{thebibliography}{99}

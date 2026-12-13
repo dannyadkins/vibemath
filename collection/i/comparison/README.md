@@ -36,7 +36,7 @@ The two finite tests in §2 have different jobs. A lower bound on evaluation spa
 ### Supporting proofs
 
 * [Finite lattice quotients of binary Hodge measurements](companions/finite-bands.pdf) · [LaTeX](companions/finite-bands.tex). Theorem 1 constructs restriction to arbitrary integral moduli from the binary inputs in A and Z. The signed surface energy requires its own comparison in §7.
-* [A radius bound for geometric frame covers at a degeneration](companions/radius.pdf) · [LaTeX](companions/radius.tex). Theorem 4 is for fixed geometric families over curves. The proof uses classical ramification, semistable comparison and uniform local constancy. A bound for the covering degree alone would not recover the prescribed marking.
+* [A radius bound for geometric frame covers at a degeneration](companions/radius.pdf) · [LaTeX](companions/radius.tex). Theorem 4 is for fixed geometric families over curves. The proof uses classical ramification, semistable comparison and uniform local constancy. At exceptional places the proof uses [Ito, Theorem 1.4 and §6](https://arxiv.org/pdf/2008.07794v2#page=4). It checks descent of the marking after an annulus coordinate change. A bound for the covering degree alone would not recover the prescribed marking.
 
 ## Reproduction and scope
 
