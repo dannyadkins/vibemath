@@ -1,6 +1,6 @@
 # Editions and credits
 
-[Hodge Classes, Periods, and Arithmetic](README.md)
+[Hodge Classes, Periods, and Arithmetic](README.md) · [Ten results and their hypotheses](status.md)
 
 ## 14 December 2026
 

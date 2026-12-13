@@ -4,7 +4,7 @@
 
 Can a single algebraic point preserve a family’s full Galois image? How large can a Brauer group become when the field grows? When do two integrals give exactly the same number?
 
-[Reader’s guide](collection/guide.md) · [Full contents and sources](collection/) · [Editions and credits](collection/history.md) · [Download](https://github.com/dannyadkins/vibemath/archive/refs/heads/main.zip)
+[Reader’s guide](collection/guide.md) · [Ten results and their hypotheses](collection/status.md) · [Full contents and sources](collection/) · [Editions and credits](collection/history.md) · [Download](https://github.com/dannyadkins/vibemath/archive/refs/heads/main.zip)
 
 | Selected papers | Main result |
 |---|---|

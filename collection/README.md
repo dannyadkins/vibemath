@@ -2,7 +2,7 @@
 
 An integral can be approximated to a million places without settling whether it vanishes. A family of equations can have symmetries that disappear as soon as a parameter is assigned a value. These papers ask when finite data suffice to decide an exact question.
 
-[Reader’s guide](guide.md) · [Editions and credits](history.md) · [Download the repository](https://github.com/dannyadkins/vibemath/archive/refs/heads/main.zip)
+[Reader’s guide](guide.md) · [Ten results and their hypotheses](status.md) · [Editions and credits](history.md) · [Download the repository](https://github.com/dannyadkins/vibemath/archive/refs/heads/main.zip)
 
 | Start here | What to look for |
 |---|---|
