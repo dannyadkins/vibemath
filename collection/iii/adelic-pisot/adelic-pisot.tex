@@ -1,0 +1,659 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=26mm,bottom=25mm,left=26mm,right=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163951}
+\definecolor{accent}{HTML}{086967}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Pisot units with full adelic image},bookmarksopen=true,pdfdisplaydoctitle=true]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.07}\raggedbottom
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\End}{\operatorname{End}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\GL}{\operatorname{GL}}\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Oa}{\mathcal O}\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\fr}{^{[p]}}\newcommand{\HH}{\mathcal H}\newcommand{\M}{\mathfrak M}
+\newcommand{\lead}[1]{\smallskip\par{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\subt}[1]{\section*{\color{ink}#1}\addcontentsline{toc}{section}{#1}}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\color{accent}Hodge Classes, Periods, and Arithmetic \quad / \quad III}
+\fancyhead[R]{\footnotesize\color{ink}13 December 2026}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\Cp}{\mathbf C_p}\newcommand{\Ocp}{\mathcal O}
+\newcommand{\wh}{\widehat{\Z}}\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\SL}{\operatorname{SL}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\A}{\mathbf A_f}
+\newtheorem{prop}{Proposition}
+\newcommand{\PP}{\mathbf P}\newcommand{\GQ}{G_{\Q}}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\ZZ}{\widehat\Z}\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Frob}{\operatorname{Frob}}\newcommand{\N}{\mathbf N}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{ink}Pisot units with full adelic image}\\[6pt]
+{\large Simultaneous specialization in every large degree}
+\end{center}
+
+Let $h$ be the absolute logarithmic Weil height. For an abelian
+scheme over a connected variety, its arithmetic image is the image of
+the fundamental group on the product of all integral Tate modules.
+A Pisot unit is a real algebraic unit greater than one whose other
+conjugates are all strictly inside the unit circle.
+A path identifies the fiber modules with the generic ones. The assertion
+that specialization has full image is independent of this choice.
+
+\begin{theorem}\label{finite}
+There is a computable sequence of Pisot units $z_d>1$,
+$d\ge2$, such that
+\[
+               [\Q(z_d):\Q]=d,\qquad
+               h(z_d)\ll\frac{\log(2d)\log\log(3d)}{d}.
+\]
+For each nonempty open $U\subset\PP^1_\Q$ and each fixed connected
+finite \'etale cover of $U$, the fiber at $z_d$ is connected over
+$\Q(z_d)$ for all sufficiently large $d$.
+\end{theorem}
+
+\begin{theorem}\label{all}
+For this same sequence and each fixed abelian scheme $A/U$, the
+specialization at $z_d$ has full arithmetic image over $\Q(z_d)$ for
+every sufficiently large $d$.
+\end{theorem}
+
+The sequence is fixed before the choice of scheme. The initial
+exceptional range can depend on the scheme and is not asserted to
+be computable. Finite products include all relations among any fixed
+finite list of families.
+
+\lead{The main point}
+Impose simple roots at all nonzero residues of every fixed prime
+above three, eventually. This gives the finite-cover theorem by
+Hilbert irreducibility and Chebotarev. At a separate large prime the
+conjugates come in ramified pairs. A determinant using long jets
+then bounds the index at polynomially growing levels by four.
+This is enough to recover the perfect factors. Two Frobenius
+evaluations over the same rational prime finish the argument
+in the virtually abelian quotient.
+
+\lead{Height and quantifiers}
+More precisely, choose integers $2\le a_d\le\lceil\log_2 d\rceil$
+for $d\ge3$ with $a_d\to\infty$. The construction is effective from
+$d,a_d$ and gives both conclusions on specialization with
+\[
+             d\,h(z_d)=\log z_d=(1+o(1))a_d\log d .
+\]
+Thus the factor $\log\log(3d)$ can be replaced by any prescribed
+divergent positive function $\omega(d)$, by taking
+$a_d=\max(2,\min(\lceil\log_2 d\rceil,\lfloor\omega(d)/2\rfloor))$.
+For computability one needs a computable choice of the integers.
+The companion note \href{https://github.com/dannyadkins/vibemath/tree/main/collection/iii/pisot}{\emph{Hilbert irreducibility along a sequence of Pisot units}} gives smaller Pisot
+units for tests at fixed finite sets of primes. Here it matters that
+one can also treat primes that grow with the degree.
+
+\lead{Context}
+For adelic specialization see Cadoret [C], Landesman, Swaminathan,
+Tao and Xu [L] and Zywina [F]. In particular [F] gives bounded
+index on a density-one set on a rational base. For Hilbert
+irreducibility on algebraic groups compare Zannier [Za].
+The aim here is exact equality on a single sequence of prescribed
+degrees and small height. Sections 3--5 give the determinant
+estimate. Sections 6--8 pass from bounded index to equality using
+the unconditional Frobenius-dependent theorem of [Z].
+
+\subt{1. A polynomial with three kinds of reduction}
+
+For $d=2$ take the larger root of $X^2-3X+1$. For $d\ge3$ write
+\[
+ m=\lfloor d/2\rfloor,\quad \epsilon=d-2m,\quad
+ l=\lceil\log_2 d\rceil,\quad b=l a_d.
+\]
+The default $a_d=\lceil\log_2(l+1)\rceil$ gives the displayed bound in
+Theorem~\ref{finite}. Choose a prime $2^b<q<2^{b+1}$ by the rule
+in Section~9. Put
+\[
+       G=(X^m-1)^2(X-1)^\epsilon,\qquad B=G+qC.
+\]
+The perturbation $C$ has only terms of degrees $1,\ldots,d-1$.
+Thus $B$ is monic with constant coefficient $s=(-1)^d$.
+
+\lead{Two cycle types}
+Modulo 2 prescribe a monic irreducible of degree $d$. Modulo 3 choose
+a monic irreducible $P$ of degree $d-1$ and prescribe
+$(X+s/P(0))P$. These have the required constant terms. Use the first
+irreducible with nonzero constant in order of the integer whose
+base-$p$ digits from least significant upwards are the coefficients
+below the leading term. Existence follows from finite field theory.
+
+\lead{All nonzero residues}
+For each prime $5\le t\le l$ set $V=X^{t-1}-1$ and prescribe
+\[
+           B\equiv V+(s+1)V^2+X^{d-2(t-1)}V^2 \pmod t.
+\]
+The exponent is positive. The polynomial has the prescribed degree
+and constant, and every nonzero residue is a simple root.
+
+\lead{Ramified pairs}
+Let $M$ be the product of $2,3$ and the primes $5\le t\le l$.
+The Chinese remainder theorem determines the intermediate coefficients
+of $C$ modulo $M$ because $q>d$. Choose each in $[-M,-1]$.
+Subtract $3dM X^{d-1}$ from $C$. Then subtract $jMX$, using
+the first $0\le j\le m$ for which
+the resulting polynomial is coprime to $X^m-1$ modulo $q$.
+Each of its $m$ distinct nonzero roots in $\overline{\F}_q$
+excludes at most one choice of $j$, even when the root is not rational.
+Use $C$ for the adjusted polynomial.
+
+\lead{One exterior root}
+On $|X|=1$ the term $q C_{d-1}X^{d-1}$ dominates the remainder, since
+\[
+ q(3dM+1)>8+q(d-2+j)M,\qquad \|G\|_1\le8 .
+\]
+Rouch\'e's theorem places $d-1$ roots in the open unit disk.
+As $B(1)<0$, the last root $z_d$ is real and greater than one.
+Irreducibility modulo 2 and the constant term give a Pisot unit
+of degree $d$. Taking the sum of the roots for the lower bound and
+the coefficient norm for the upper bound gives
+\[
+ 3dMq-8-(d-1) < z_d \le \|B\|_1\le 8+5dMq.
+\]
+Chebyshev's estimate gives $\log M=O(l)$. Consequently
+$d\,h(z_d)=\log z_d=\log q+O(\log d)$ and
+$\log q\sim a_d\log d$. In particular $q$ eventually exceeds
+every fixed power of $d$. The simple roots at any fixed prime
+above three persist from some degree onwards.
+
+\subt{2. Fixed quotients and the local pairs}
+
+\lead{A fixed quotient}
+Shrink $U$ to omit zero and infinity. The inclusion induces a
+surjection on fundamental groups. Eventually $z_d$ lies in this open
+by its degree. Write $K=\Q(z_d)$. For a fixed finite quotient
+$\pi_1(U)\twoheadrightarrow A_0$ choose a rational point $y\in U$
+with full image in $A_0$ by Hilbert irreducibility [S].
+For each conjugacy class choose a prime $t>3$ realizing it at $y$
+by Chebotarev. Avoid the finitely many primes of bad reduction of
+the cover, the open and the section, and those where $y$ reduces to zero or infinity.
+
+Eventually $l$ exceeds all the chosen primes. Each prescribed simple
+root $y\bmod t$ yields an embedding $K\hookrightarrow\Q_t$ with
+this reduction of $z_d$. The \'etale model identifies the Frobenius
+classes. Thus the specialized image meets every class of $A_0$.
+A proper subgroup cannot do so. In the action on its cosets the
+average number of fixed points is one, while the identity has more
+than one. Some element fixes no coset. This proves eventual surjectivity
+on every fixed quotient. Apply it to the permutation action of a
+connected cover to prove Theorem~\ref{finite}. \hfill$\square$
+
+\lead{Double transitivity}
+The reduction at 3 is squarefree and has degrees $1,d-1$. Its
+Frobenius fixes one letter and is transitive on all the others.
+The global action on the $d$ embeddings of $K$ is transitive by
+irreducibility, hence doubly transitive.
+
+\lead{The large prime}
+Over an unramified extension at $q$ split all $m$th roots of unity.
+Apart from the possible triple root at $1$, the reduction of $B$
+has only double roots. Hensel factorization at any double root
+$\bar a$ gives a monic quadratic. At the corresponding root of unity
+$a$ in characteristic zero, $B(a)=qC(a)$ has valuation one, while
+all other factors have unit value. After shifting by $a$ the
+quadratic is Eisenstein. Its two roots have distance of valuation
+$1/2$ since $q$ is odd. Inertia interchanges them.
+
+For any fixed boundary omit the pairs reducing into that boundary.
+At least $d/2-O_U(1)$ disjoint pairs remain. Suppose $z_d$ lifts
+over $K$ to a finite \'etale cover extending \'etale over the integral
+open at $q$. The lifted points in each such pair reduce to the
+same geometric point because the lifts are conjugate under inertia.
+Their common reduction lies above an interior point.
+After unramified extension the completed local ring there identifies
+with that of the base by \'etaleness. On that residue disk every
+regular integral function upstairs has
+one common integral series expansion in the base parameter for
+both lifts. The assertion is made separately at each residue point.
+
+\lead{The difficulty}
+The finite test has no prescribed common starting degree as the
+quotient grows. The next estimate treats many levels at once.
+
+
+
+\subt{3. A bounded index at moving levels}
+
+Fix $A/U$ of relative dimension $g>0$, with arithmetic image
+$\Gamma$ and specialized image $H\subset\Gamma$. Use $[N]$ for
+reduction modulo $N$. After shrinking, the affine base has the form
+$f(z)\ne0$ for a fixed primitive squarefree polynomial $f\in\Z[z]$
+of degree $s\ge1$.
+
+\begin{lemma}\label{level}
+For each fixed $a>0$, eventually
+$[\Gamma[N]:H[N]]\le4$ simultaneously for all $N\le d^a$.
+\end{lemma}
+
+Let $n$ be this index, $M_N=|\Gamma[N]|\le N^{4g^2}$.
+The connected cover on the cosets of $H[N]$ has degree $n$ and
+a lift of $z_d$ over $K$. Let $Y$ be its smooth projective completion.
+Away from a fixed finite set and primes dividing $N$, this cover
+extends \'etale over the integral open. Indeed the level frame torsor
+there is finite \'etale. The generic permutation quotient factors
+through the fundamental group of that model by normality and
+surjectivity from the generic open. Thus Section~2 applies at $q$
+for all these $N$ once $d$ is large.
+
+\lead{Rows}
+Keep $d,N,Y$ fixed for the next construction. Let $r$ tend to infinity,
+write $J=r(r-1)/2$ and set
+\[
+                  b_r=\lceil dr/n\rceil+C_Y
+\]
+with $C_Y$ sufficiently large. Use sections of the pullback of
+$\Oa(b_r)$ on $Y$. Evaluation through order $r-1$ at all $d$ conjugate
+lifts is surjective by Riemann--Roch. Indeed if there are $a_0$ geometric
+components, each has degree $n/a_0$ over the line and contains $d/a_0$
+of the points by transitivity. On each component the degree after
+subtracting the jets exceeds twice its genus minus two.
+
+The pushforward to the line is a coherent sheaf, so its graded
+module of sections is finitely generated in nonnegative degrees.
+Select $dr$ rows from a fixed finite set of homogeneous generators
+times base monomials of complementary degree, with nonzero determinant.
+In the affine frame such a row is $z^i$ times a generator.
+After one fixed integer scaling, the generators are integral on
+the normalization of the affine integral line in the cover.
+This follows by clearing the denominators in monic equations over
+$\Q[z]$.
+
+\lead{Columns}
+At each $z_i$ conjugate to $z_d$ use the $r$ columns given on
+a row $u$ by
+\[
+              f(z_i)^j [T^j]u(z_i+T),\qquad 0\le j<r ,
+\]
+on the branch of the chosen lift. Let $D_r$ be the resulting
+determinant. It remains nonzero. Use the product formula with local
+degrees normalized in any common number field.
+
+
+\subt{4. The finite terms of the product formula}
+
+\lead{An integral trace estimate}
+Consider a completed Gauss field $L$ above a rational prime $p$,
+with valuation ring $S$ and $v(p)=1$. Let $L'/L$ be a field factor of
+the cover, of degree $e$, with valuation ring $V$. Then $e\mid M_N$
+because the factors are orbits under a subgroup of the level group.
+The derivation $\partial=f(z)d/dz$ preserves $S$ by continuity and
+extends uniquely to $L'$. In an integral basis of $V/S$ write $M_x$
+for multiplication by $x$ and $C$ for the columns of the derivatives
+of the basis. Differentiation of the multiplication equations gives
+\[
+  M_{\partial x}+M_x C=\partial M_x+C M_x,\qquad
+  \Tr_{L'/L}(y\partial x)=\tr(M_y\partial M_x).
+\]
+For the second equality take traces after left multiplication by $M_y$.
+The connection terms cancel since $M_x$ and $M_y$ commute.
+For $x,y\in V$ the right side is integral.
+
+Set $c=p^{1+v_p(M_N)}$. If $c\partial x$ were nonintegral for
+$x\in V$, take $y=(c\partial x)^{-1}\in V$. The left side would equal
+$e/c\notin S$. Thus $c\partial V\subset V$, and $c^j\partial^j V\subset V$
+since $\partial c=0$. This uses no separability of the residue extension.
+
+\lead{At the exceptional primes}
+Let $\mathcal T$ consist of the fixed exceptions and the divisors of
+$N$. Use the columns $\partial^j/j!$ instead. Indeed $\partial^j=f^j(d/dz)^j$ plus a combination
+of lower derivatives. The resulting triangular change of columns
+has diagonal one and preserves $D_r$. At vertical height one the
+estimate just proved, together with $v_p(j!)\le j/(p-1)$, costs at most $j(1+v_p(M_N)+1/(p-1))$ in units of
+$p$. At every horizontal point $\partial$ is regular on the affine
+normalization. Away from the zeros of $f$ this is \'etaleness.
+Over a zero, its vanishing cancels the pole from differentiating in
+a ramified parameter in characteristic zero. Normality gives the
+estimate on the entire chart. Each point used in evaluation is integral
+since its base coordinate is integral.
+
+\lead{Other primes}
+Use the original divided Taylor operators $f^j(d/dz)^j/j!$.
+At vertical height one the substitution $z\mapsto z+T$ lifts by
+formal \'etaleness on the integral open. At horizontal points use the
+recursion
+$f^{j+1}(d/dz)^{j+1}=(\partial-jf')f^j(d/dz)^j$. Thus the entries are integral everywhere at these primes,
+including columns over the omitted residues at $q$.
+The total weighted log norm away from $q$ at finite places is at most
+\[
+        dr^2 Z/2,\qquad
+        Z=\sum_{p\in\mathcal T}
+           (1+v_p(M_N)+1/(p-1))\log p\ll_A\log(2N).
+\]
+
+
+\subt{5. The pairs and the archimedean estimate}
+
+\lead{At the collision prime}
+Take $k\ge d/2-O_U(1)$ pairs from Section~2. The factors $f(z_i)$ are
+units on them. In an integral parameter the $r$ jet columns for each
+of two arguments $u,v$ on the same disk give a determinant divisible
+by $(u-v)^{r^2}$. Indeed for polynomial rows evaluate first on $r$
+independent variables per argument. Divide the alternating determinant
+by each within-argument Vandermonde before coalescing the variables.
+The Taylor coefficients result and every cross difference remains.
+These divisions can be performed for all the pairs at once. Integral
+columns outside the pairs can be held constant, and the expansions
+can differ between disks. Truncation gives the power series assertion.
+
+Equivalently, work modulo a high uniformizer power. Each expansion
+needs only a finite polynomial there, since the arguments relative
+to the disk center have positive valuation. Place the unused column
+groups at auxiliary, distinct residues, with arbitrary Taylor data.
+There are enough residues since $q>d$. The Chinese remainder theorem
+combines the local polynomials modulo the products of $(X-u)^r$
+on each disk. The calculation then follows from the ordinary confluent
+Vandermonde divisibility, as in the Lean proof. Thus the normalized
+log norm at $q$ is at most $-kr^2\log q/2$.
+
+\lead{At infinity}
+Put $R_i=\max(1,|z_i|)$ and $h_*=d h(z_d)=\sum_i\log R_i$.
+On a complex sheet use a disk of radius
+$|f(z_i)|/(C_f d R_i^{s-1})$. A sufficiently large fixed $C_f$
+makes the radius at most $R_i/d$ and the disk misses the boundary,
+by bounding $|f'|$ on $|z|\le2R_i$. A generator of degree $v$
+has growth at most $C'_Y\max(1,|z|)^v$ on every sheet by compactness.
+Cauchy's estimate bounds the $(i,j)$ entry by
+\[
+           C'_Y e^{b_r/d} R_i^{b_r}
+                          (C_f d R_i^{s-1})^j .
+\]
+Thus the archimedean log norm is at most
+\[
+ r b_r(h_*+1)+J\big(d\log(C_f d)+(s-1)h_*\big)
+                   +dr\log C'_Y+\log((dr)!).
+\]
+
+\lead{The index}
+Divide the product formula by $dr^2/2$ and let $r\to\infty$.
+The generator costs disappear before $N$ varies. This gives
+\[
+ \frac{k}{d}\log q\le
+       \frac{2(h_*+1)}{n}+\log(C_f d)+(s-1)h_*/d+Z .
+\]
+The left side is at least $(1/2-o(1))\log q$. If $n\ge5$ the right
+side is at most $(2/5+o(1))\log q$, uniformly for $N\le d^a$.
+This proves Lemma~\ref{level}. \hfill$\square$
+
+
+
+\subt{6. Connected monodromy and one Frobenius}
+
+Use a subscript $p$ for the full projection at a coefficient prime,
+and let $M_p$ be the identity component of the Zariski closure of
+$\Gamma_p$ on the rational Tate module. Group commutators below are
+closed. No identification with a Hodge group is required.
+
+\lead{Fixed tests}
+For any fixed finite block of primes, surjectivity onto the compact
+projection of $\Gamma$ is detected by a finite quotient.
+Intersect with deep congruence kernels to obtain an open normal
+subgroup. It splits across the distinct primes by coprimality
+of the pro-orders. Each factor is a finitely generated pro-$p$
+group by compact $p$-adic Lie theory. The product of their Frattini
+subgroups is open and normal. Surjectivity modulo this product forces
+surjectivity on each factor of the open subgroup and hence on their
+product, then on the full block. Equivalently, for each prime the
+successive congruence layers, starting at depth two, inject
+into the next layer by powering with the same leading matrix.
+Once these subspaces of the matrix space stabilize, surjectivity
+through one more level forces all higher layers by successive
+correction. This gives the finite test directly.
+
+By [S] fix a rational point $y\in U$ with full projection at 2.
+For any prime $p$ some rational fiber has full joint projection
+at $2,p$. Comparing these two primes on one abelian variety shows that
+$M_p$ are reductive of common rank and common commutant dimension
+[Z, Props.~2.3, 2.8]. Every number-field fiber with full projection
+at 2 thus has these same connected groups at every prime. Indeed
+the inclusions have equal ranks and equal commutant dimensions by
+the same prime independence for that fiber. The commutants coincide
+by inclusion. Their common center is semisimple by complete reducibility
+in characteristic zero. The equal-rank criterion [F, Lemma~2.6]
+now gives equality of the connected groups.
+This applies to $y$ and eventually to $z_d$ by Theorem~\ref{finite}.
+
+\lead{The component kernel}
+Let $F=\{\gamma\in\Gamma:\gamma_2\in M_2(\Q_2)\}$ and $J=F\cap H$.
+The open normal subgroup $F$ is detected by a fixed level $2^v$.
+Serre's independence of the connectedness field [Z, Prop.~2.1]
+on the joint fiber at $2,p$ gives $F_p\subset M_p(\Q_p)$.
+On $y$ and $z_d$, intersection with $F$ gives precisely the image
+over the corresponding connectedness field. Use schematic closures
+on the chosen lattice when taking integral points.
+
+\lead{A polynomial cutoff}
+Choose a fixed good prime $t>3$ at $y$ where the Frobenius eigenvalues
+generate a free abelian group of the common rank [Z, Lemma~2.7].
+Avoid the fixed integral exceptions and primes where $y$ reduces to zero or infinity.
+The prescribed residue at $t$ realizes the same reduction over $\F_t$
+for every large $d$. The stable Faltings height stays bounded above
+by height comparison [H] on fixed moduli, using Zarhin's trick
+if necessary. Indeed a fixed moduli map on the base curve bounds
+the projective height by $O_A(1+h(z_d))$. For example, pass to the principally
+polarized family $(A\times A^\vee)^4$ after shrinking and mark a
+fixed theta level on a finite cover. Its theta height is bounded
+at these points by comparison with the pullback of the ample height
+on the completed line. Indeed a sufficiently large fixed multiple of the pulled-back
+ample divisor minus the theta height divisor has positive degree
+on each component of that completed curve. Its height is bounded
+below. Now apply [H, Cor.~1.3(1)], using a symmetric bundle
+for the principal polarization after finite extension.
+Duality preserves stable Faltings height and taking the indicated
+product multiplies it by eight.
+Theorem~1.2(c),(d) of [Z] has a cutoff polynomial in the field degree,
+the height and the norm $t$. Hence for some fixed $b_0>0$,
+\[
+                  J_p'=M_p(\Z_p)'=:D_p\qquad(p>d^{b_0}).
+\]
+
+
+\subt{7. From four cosets to the simultaneous commutator}
+
+\lead{The fixed comparison fiber}
+Applying the same theorem to $A_y$ gives $F_p'=D_p$ off a fixed
+finite set $T$ containing 2, 3 and 5. Indeed the connected image of
+that fiber lies in $F_p$, which lies in $M_p(\Z_p)$.
+Enlarge $T$ for [Z, Lemmas~4.22--4.24, Prop.~4.25] applied to this
+fixed variety over its connectedness field. At $p\notin T$ the group
+$D_p$ and its reduction are perfect, the latter generated by elements
+of order $p$. The finite simple quotients of $D_p$ are of Lie type
+in characteristic $p$. A closed subgroup of $D_p$ surjecting on
+$D_p[p]$ is all of $D_p$. This last test works also at every finite
+depth by taking the full preimage in $D_p$.
+
+\lead{Intermediate primes}
+Suppose $p\le d^{b_0}$ and $p\notin T$. Take $N=2^v p$ in
+Lemma~\ref{level} with $a=b_0+1$. An element $x\in D_p[p]$ of order $p$ has a lift
+$u\in F[N]$. Acting on the cosets of $H[N]$, some power $u^j$
+with $1\le j\le4$ fixes the identity coset. Thus $x^j\in J[p]$
+because the level detects $F$. Since $p>4$, $x\in J[p]$.
+It follows that $J[p]$ contains the perfect group $D_p[p]$,
+hence its commutator contains it too. The reverse inclusion follows
+from $J\subset F$. Lifting gives $J_p'=D_p$.
+
+\lead{Independence}
+On the fixed block $T$ the finite test gives $H_T=\Gamma_T$
+and $J_T=F_T$. The block $F_T'$ is virtually prosolvable and has
+only finitely many nonabelian finite simple quotients. Outside finitely
+many small characteristics the simple groups of Lie type in distinct
+characteristics are disjoint [I, Thm.~5]. Thus $T$ may be enlarged so the block
+and the remaining $D_p$ have pairwise disjoint nonabelian simple quotients.
+Adding factors introduces no further types. In a two-factor subdirect
+product the projection kernels commute, so every nonabelian simple
+quotient factors through one projection.
+
+Work at finite depth. For each good factor, the kernel of any other
+projection on $J'$ surjects onto that factor. Otherwise quotienting
+the factor by the image of that kernel gives a nontrivial quotient
+common to the two projections. It has a simple quotient, necessarily
+nonabelian by perfectness. Intersecting finitely many such kernels
+preserves surjectivity, since their intersection contains their
+iterated commutator. Thus one can first match the exceptional block
+and then each good factor independently. The same argument works
+in every finite subproduct and depth. By compactness,
+\[
+                              J'=F'\subset H .
+\]
+
+
+\subt{8. Two Frobenius elements over one rational prime}
+
+Let $R=\Gamma/F'$, $W$ be the image of $H$ and $E$ the image in $R$
+of the geometric fundamental group. A rational point $y_0\in U$
+splits the arithmetic sequence. Write $\theta:\GQ\to R$ for its section
+followed by projection, so $R=E\theta(\GQ)$.
+
+\lead{A finite geometric group}
+The connected cover defined by $F$ has a geometric subgroup mapping
+to $F/F'$ through the arithmetic coinvariants of its geometric
+abelianization over its constant field. These coinvariants are finite.
+To see this, extend the constant field so that the punctures of
+the completed covering curve are rational. Finiteness of coinvariants
+after this change suffices. The abelianized geometric group maps onto
+the adelic Tate module of the Jacobian of the completion. Its kernel
+is generated by the inertia circles around the punctures with the
+one relation that their sum vanishes. This follows by comparison
+with the homology sequence of a punctured compact Riemann surface
+and the Abel--Jacobi isomorphism on first homology. The inertia
+circles carry the cyclotomic action by the local power maps.
+
+Choose a good finite place of residue cardinality $Q$. Away from
+its residue characteristic the determinant of arithmetic Frobenius
+minus identity is, up to sign, the number of points of the reduced
+Jacobian times $(Q-1)^{r-1}$, with $r$ the number of punctures.
+Here $r\ge1$ since the base was shrunk. This fixed nonzero integer
+bounds the order of the product of the corresponding coinvariants
+by the elementary divisors of Frobenius minus identity. A second
+place of different residue characteristic controls the omitted prime.
+The geometric subgroup of the covering curve has finite index in the
+original geometric group, so $E$ is finite.
+
+Choose $k_1/\Q$ finite Galois with $\theta(G_{k_1})\subset F/F'$
+centralizing $E$. Put $A_1=\Gal(k_1/\Q)$. On the $d$ letters, for
+$d>|A_1|+1$, an element of $G_{k_1}$ fixes the first letter and moves
+the second. Indeed take $d-1$ elements in the stabilizer with distinct
+images of the second letter and compare two agreeing in $A_1$. A normal
+subgroup moving one letter acts transitively by double transitivity.
+Thus $G_{k_1}$ acts transitively, and so does $\ker\theta$. Otherwise
+$G_{k_1}$ would act through an abelian permutation group, whose
+transitive action admits no nonidentity permutation fixing a letter.
+Consequently $\theta(G_K)=\theta(\GQ)$.
+
+\lead{Paired reductions}
+The splitting gives a fixed finite quotient onto $E\rtimes A_1$
+recording the geometric component and the projection to $A_1$.
+In detail, the element $(u,\gamma)$ in the split fundamental group
+maps to $(\bar u,\bar\gamma)$ in this finite quotient and to
+$\bar u\theta(\gamma)$ in $R$. The action on $E$ factors through
+$A_1$ by the choice of $k_1$. Consequently conjugation on elements
+$(a,1)$ in the finite quotient is precisely $R$-conjugation on $a$.
+Fix a second rational point $y_1$ specializing onto this quotient by
+[S]. For each $a\in E$ choose a prime $t>3$ with Frobenius at $y_1$
+conjugate to $(a,1)$, by Chebotarev. Then $t$ splits in $k_1$ and
+the value at $y_0$ is trivial. Avoid bad primes of the cover and
+sections, and require distinct nonzero residues of the two points.
+
+Eventually the two simple roots modulo $t$ yield two letters fixed
+by the same decomposition group, taking the first letter to be the
+chosen embedding by a suitable choice of place above $t$.
+For a Frobenius lift $\tau$ there, choose $\sigma\in G_{k_1}$ carrying
+the second letter to the first. The conjugated place gives the reduction
+$y_0$ of the chosen root, since $\sigma^{-1}$ sends it to the second
+root. Both $\tau$ and $\sigma\tau\sigma^{-1}$
+lie in $G_K$. Their evaluations in $W$ are $a'\theta(\tau)$ and
+$\theta(\sigma\tau\sigma^{-1})=\theta(\tau)$, with $a'$ conjugate to $a$
+in $R$. Indeed $\tau\in G_{k_1}$ by splitting, and
+$\theta(G_{k_1})$ is abelian. Only the finite quotient needs good reduction. Taking the ratio
+gives $a'\in W$. By Theorem~\ref{finite} on the conjugation action on
+$E$, this gives $a\in W$. Hence $E\subset W$ and $W=R$ by the equality
+of the constant images. The equality $J^{\prime}=F^{\prime}$ of Section~7 now proves Theorem~\ref{all}. \hfill$\square$
+
+
+
+\subt{9. Applications and verification}
+
+\lead{Curves}
+Let $C$ be a smooth geometrically integral curve over a number field
+$k$ with a nonconstant rational function $u$ of degree $e$.
+For all large $d$ the fiber above $z_d$ of the composite to
+$\PP^1_\Q$ gives a point $P_d$ of degree $ed$ over $k$.
+The value $u(P_d)$ is a Pisot unit with height tending to zero.
+Every fixed abelian scheme on an open of $C$ has eventual full
+arithmetic image at these points.
+
+Indeed shrink for a finite \'etale map of degree $e[k:\Q]$.
+Theorem~\ref{finite} gives a field of this degree over $K$.
+Apply Theorem~\ref{all} to the restriction of scalars. For positive
+relative dimension the direct sum on the sheets detects their
+permutation, and the stabilizer of the chosen sheet projects onto
+the original image on that summand. The same description after
+specialization uses the absolute Galois group of the point field.
+
+\lead{The elliptic case}
+For $z=z_d$ the curve
+\[
+                  Y^2=X^3-\frac{3z}{z-1728}X-\frac{2z}{z-1728}
+\]
+has $j$-invariant $z$ and, for all large $d$, image
+$\GL_2(\ZZ)$ over $K$. The generic geometric image is $\SL_2(\ZZ)$
+modulo simultaneous sign by connectedness of the complex modular
+curves with symplectic level, since $j$ is the parameter.
+A lift of the class of
+$\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ squares
+to $-I$. The sign therefore occurs, and the cyclotomic determinant
+gives the full arithmetic group. Apply Theorem~\ref{all}.
+
+\lead{Prime selection}
+In $(2^b,2^{b+1})$ try the first $10^4$ numbers $N=1+h2^v$ there with
+$v=\lfloor b/2\rfloor+1$ and $h$ odd in increasing order. Use the first
+with $w^{(N-1)/2}=-1\bmod N$ for some $2\le w\le31$. Every prime
+factor is then $1\bmod 2^v$ and exceeds $\sqrt N$. If none works, use
+the least prime by trial division, which exists by Bertrand's theorem.
+
+\lead{Scope}
+The Lean theorem \texttt{SmallPoints.fullImage} proves the group
+conclusion given local tests including a finite determinant estimate,
+large-prime input, and the two Frobenius evaluations. The trace bound
+and jet divisibility are separate formal lemmas. The number-field and
+geometric arguments that produce those inputs are written proofs.
+
+\lead{Acknowledgement}
+This paper belongs to the vibemath project directed by Danny Adkins.
+The proofs, exposition and computational checks were developed with
+OpenAI Codex. This text builds on the project drafts \emph{Jets on
+varying covers of arithmetic curves}, \emph{Exact commutators in
+adelic specialization}, \emph{A universal sequence for adelic
+specialization}, \emph{Small points with full adelic image},
+\emph{Algebraic units with full adelic image} and \emph{Hilbert
+irreducibility along a sequence of Pisot units}.
+
+\subt{References}
+\begingroup\small\raggedright
+[C] A.~Cadoret, \href{https://doi.org/10.1093/imrn/rnu259}{An open adelic image theorem for abelian schemes}.
+
+[F] D.~Zywina, \href{https://arxiv.org/abs/1910.14174}{Families of abelian varieties and large Galois images}, \S2 and Theorem~3.1.
+
+[H] F.~Pazuki, \href{https://arxiv.org/abs/0907.1458}{Theta height and Faltings height}, Corollary~1.3.
+
+[I] J.-P.~Serre, \href{https://arxiv.org/abs/1006.2442}{Un crit\`ere d'ind\'ependance pour une famille de repr\'esentations $\ell$-adiques}, \S\S5--6.
+
+[L] A.~Landesman, A.~Swaminathan, J.~Tao and Y.~Xu,
+\href{https://arxiv.org/abs/1608.05371}{Surjectivity of Galois representations in rational families of abelian varieties}.
+
+[S] J.-P.~Serre, \href{https://www.math.mcgill.ca/~darmon/pub/Articles/Serre/c.pdf}{\emph{Topics in Galois Theory}}, Prop.~3.3.1 and Thm.~3.4.1.
+
+[Z] D.~Zywina, \href{https://pi.math.cornell.edu/~zywina/papers/EffectiveOpenImage.pdf}{An effective open image theorem for abelian varieties},
+January 2022, Theorem~1.2 and \S\S2, 4.
+
+[Za] U.~Zannier, \href{https://arxiv.org/abs/1001.3079}{Hilbert irreducibility above algebraic groups}.
+\par\endgroup
+\end{document}

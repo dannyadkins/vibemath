@@ -2,13 +2,15 @@
 
 ## [Hodge Classes, Periods, and Arithmetic](collection/)
 
+[Pisot units with full adelic image](collection/iii/adelic-pisot/adelic-pisot.pdf) constructs a single sequence of height tending to zero. For each fixed abelian scheme over an open rational line over the rationals, specialization at every sufficiently late term preserves the full joint image at all primes. [Proof guide](collection/iii/adelic-pisot/) · [Lean scope](collection/iii/adelic-pisot/lean/)
+
 [Hilbert irreducibility along a sequence of Pisot units](collection/iii/pisot/pisot.pdf) gives a point of every degree $d\ge 2$, with height tending to zero. Each fixed connected finite étale cover of an open rational line over a number field eventually has connected fiber at these points. On curves the same construction preserves the joint Galois image at every power of any fixed finite set of primes.
 
 [Integral cycle descent on ninefolds](collection/iv/ninefold/ninefold.pdf) shows how a single étale double cover can eliminate arbitrarily many independent obstructions to representing integral cohomology classes by cycles.
 
 [Torsion outside the first Betti stratum](collection/iv/betti-torsion/torsion.pdf) answers the nontorsion question in Gao and Zhang’s Question 7.2 (v2) by constructing families with algebraic torsion specializations in every codimension.
 
-[Contents and sources](collection/) · [Pisot construction](collection/iii/pisot/) · [Cycle example](collection/iv/betti-torsion/) · [History](collection/history.md)
+[Contents and sources](collection/) · [Pisot construction](collection/iii/pisot/) · [Cycles](collection/iv/ninefold/) · [History](collection/history.md)
 
 ## [Abelian varieties and 1-periods](notes/abelian-varieties/)
 

@@ -2,11 +2,12 @@
 
 An algebraic point can remember a great deal about the family it belongs to. On a curve, for instance, it can retain the entire Galois action on a finite cover. Yet even when an algebraic cycle varies genuinely in a family, its value at a single point can have finite order.
 
-Two opening papers examine these possibilities through roots of polynomials modulo primes and local coordinates on a torus. A third asks how much information is lost by allowing rational coefficients. In its examples a single double cover removes arbitrarily many obstructions to an integral cycle class.
+The first two papers explain how to choose points in advance. Prescribing simple roots modulo small primes suffices for each fixed finite test. To capture the full adelic image of an abelian scheme, the second paper also arranges for pairs of conjugates to meet at a growing prime. The cycle papers show how much of the picture can change with integral coefficients.
 
 | Start here | Result |
 |---|---|
 | [Hilbert irreducibility along a sequence of Pisot units](iii/pisot/pisot.pdf) · 4 pages | One sequence in degrees $d\ge2$ works for every fixed cover, with height tending to zero. [Construction](iii/pisot/) |
+| [Pisot units with full adelic image](iii/adelic-pisot/adelic-pisot.pdf) · 9 pages | A different sequence preserves the full adelic image of every fixed abelian scheme over an open rational line over the rationals, eventually for each scheme. [Proof guide](iii/adelic-pisot/) |
 | [Torsion outside the first Betti stratum](iv/betti-torsion/torsion.pdf) · 2 pages | In every codimension, a varying family with an empty first stratum has torsion of every sufficiently large order. [Example](iv/betti-torsion/) |
 | [Integral cycle descent on ninefolds](iv/ninefold/ninefold.pdf) · 6 pages | A connected double cover eliminates an unbounded number of independent integral defects. [Construction](iv/ninefold/) |
 
@@ -25,6 +26,8 @@ Two opening papers examine these possibilities through roots of polynomials modu
 ## III. Uniformity in Arithmetic Geometry
 
 **Specialization in degrees $d\ge2$.** The Pisot units also give points on curves that eventually preserve the full joint image at any **fixed finite set of primes**, simultaneously at all depths. [Corollary 2](iii/pisot/pisot.pdf#page=4) · [Source](iii/pisot/pisot.tex) · [Exact checks](iii/pisot/check.py)
+
+**Simultaneous adelic specialization.** With the second sequence, the conclusion for abelian schemes is equality of the joint image at **all primes at once** over the point field. The starting degree depends on the scheme. [Theorem 2](iii/adelic-pisot/adelic-pisot.pdf) · [Source](iii/adelic-pisot/adelic-pisot.tex) · [Construction](iii/adelic-pisot/units.py) · [Lean scope](iii/adelic-pisot/lean/)
 
 **From Bombieri–Lang to Coleman's conjecture.** Assuming weak Bombieri–Lang over number fields, the paper derives finiteness of endomorphism rings in bounded dimension and field degree, with consequences for integral Tate maps and Frey–Mazur. [Paper](../notes/abelian-varieties/coleman/coleman.pdf) · [Source](../notes/abelian-varieties/coleman/coleman.tex) · [Formal scope](../notes/abelian-varieties/verification/)
 

@@ -4,6 +4,8 @@
 
 ## 13 December 2026
 
+[Pisot units with full adelic image](iii/adelic-pisot/) treats all primes simultaneously for each fixed abelian scheme. It uses a new sequence and a different height estimate. The earlier fixed-prime paper is unchanged.
+
 [A shuffle theorem for elliptic and higher genus integrals](ii/shuffle/) separates formal period independence from numerical independence under the joint orbit hypothesis. The repeated-endpoint construction uses the marked complex of Deligne and Goncharov.
 
 [Integral cycle descent on ninefolds](iv/ninefold/) constructs unbounded integral defects eliminated by a connected étale double cover. The single auxiliary fivefold replaces two auxiliary varieties in earlier versions.
