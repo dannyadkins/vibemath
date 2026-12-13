@@ -210,19 +210,29 @@ intersection, contained in $\Q(z)\cap\E$. Theorem 1 there
 gives at least $m-r$ additional degrees for $(z,\exp z)$ over
 $\E$. Hence $\trd_\Q\Q(z,\exp z)\ge m$.
 The theorem of Macintyre and Wilkie \cite{MW} therefore gives (B).
-\item Use the separate, model-uniform assumptions of
-\cite[Section 2]{Decision}. These include Z Theorem 7.6(i),(ii)
-at $g=0$ in setting R on the indicated fixed unit-anchor
-families, with the fixed model, level, calculus and chart
-hypotheses there. The assertions are required in every countably
-saturated model of one fixed finite theory with formats and
-parameters quantified. Corollary 2 of \cite{Decision} gives (E).
-For $(\mathrm{Eq})$ it suffices to use the computable separation
-bound in Theorem 1 there. Approximate the difference within
-one quarter of its lower bound for a nonzero value and compare
-the absolute approximation with half the bound. Separate
-existence of a bound for each format would not give a uniform
-procedure.
+\item For $(\mathrm{Eq})$ it suffices to use the point case of
+\cite[Sections 2 and 6]{Decision}. Use the graph representative
+with gap of Z Theorem 7.6(ii) at $g=0$ in setting R, with the
+fixed-data, level and model hypotheses there. Z Sections 7.1--7.3
+require one finite true theory for all standard presentations.
+Use the validity test below to replace invalid names by zero.
+Include uniform correctness of that test and of a fixed certified
+approximation program on valid codes. Ordinary finite traces
+then certify validity of each retained code and give the
+same enclosures in every model.
+
+Indeed, if an integral difference $w$ is actually zero, its
+internal value in any such countably saturated model is
+infinitesimal. A nonzero internal value would violate gap at
+$u=-\log_2|w|$ on the singleton comparison graph of the fixed
+point presentation. By elementary extension and completeness
+one can therefore enumerate the true equalities on valid codes
+by searching for proofs conditional on validity. The trace of
+the validity test discharges that premise for each retained
+code. Approximation detects inequality. This gives $(\mathrm{Eq})$ without the
+tangent image, the uniform power bound or the ideal algorithm.
+The latter, (E), follows separately from
+\cite[Corollary 2]{Decision} under its stronger hypotheses.
 \end{enumerate}
 These are sufficient inputs for Theorem~\ref{theory}. The proof
 below uses no arithmetic orbit hypothesis or computation of a
@@ -722,8 +732,8 @@ The decision statements are conditional mathematical algorithms. No implementati
 \href{https://github.com/dannyadkins/vibemath/blob/2dcb132d060b49f2442964806668059a723e6019/collection/ii/exponentials/exponentials.pdf}{\emph{Exponentials over the field of periods}},
 Section 1, Theorems 1 and 4, and Section 5, December 2026.
 \bibitem{Decision} D.~Adkins (project director), OpenAI Codex (mathematics and exposition),
-\href{https://github.com/dannyadkins/vibemath/blob/2dcb132d060b49f2442964806668059a723e6019/collection/ii/period-decision/decision.pdf}{\emph{Deciding equality and algebraic relations of Kontsevich--Zagier periods}},
-Theorem 1, Corollary 2 and Sections 2--3, December 2026.
+\href{https://github.com/dannyadkins/vibemath/blob/578617f0d6628ca5b05fad0648a1a8de2162d7e1/collection/ii/period-decision/decision.pdf}{\emph{Deciding equality and algebraic relations of Kontsevich--Zagier periods}},
+Theorem 1, Corollary 2 and Sections 2--3 and 6, December 2026.
 \bibitem{Wilkie} A.~J.~Wilkie, \emph{Model completeness results for expansions of the ordered field of real numbers by restricted Pfaffian functions and the exponential function},
 J. Amer. Math. Soc. 9 (1996), 1051--1094.
 \bibitem{Dries} L.~van den Dries, \emph{Tame Topology and O-minimal Structures}, Cambridge University Press, 1998, Chapter 3.
