@@ -4,6 +4,8 @@
 
 ## 13 December 2026
 
+[The shuffle paper](ii/shuffle/) now proves the full formal ideal in Corollary 5. The added argument uses a common relative boundary and subdivision of the product simplex. The numerical results still require the joint orbit hypothesis.
+
 [Subexponential Shafarevich bounds](iii/shafarevich/) treats arbitrary subsets of a prescribed set of places. Its Lean theorem proves the deletion argument from the high-point counts and support bound.
 
 [Uniform multiplicity for a prescribed set of bad primes](iii/exact-support/) treats simplicity over the ground field and includes the squarefree modular consequence. Section 10 gives a reduction from the truncated inequality to its empty-divisor case for the qualitative results.
