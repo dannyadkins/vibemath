@@ -4,6 +4,8 @@
 
 ## 14 December 2026
 
+[Defining periods in the real exponential field](ii/named-periods/) gives a conditional decision theorem for named periods and a separate definability algorithm under a joint orbit hypothesis. Section 4 bounds a field giving connected image using the discriminant. The [volume paper](ii/volumes/) now links to the SLMath copy of Thurston’s notes.
+
 [Hyperbolic volume multiplicities and the dilogarithm](ii/volumes/) gives conditional answers to both volume questions of Gromov. The appendix proves the required finite list from the stated setting U comparison inputs. The regulator theorem uses a separate group comparison.
 
 [Detecting small Galois images by Frobenius](iii/frobenius/) adds the simultaneous group bound under the full symplectic similitude hypothesis. Corollary 14 states the common-set extension in Pink’s numerical range. The Lean checks include the second-moment deduction for one conjugate at both auxiliary primes.

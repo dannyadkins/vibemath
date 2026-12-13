@@ -1,0 +1,745 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=27mm,right=27mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163951}
+\definecolor{deep}{HTML}{086967}
+\usepackage[colorlinks=true,linkcolor=deep,urlcolor=deep,citecolor=deep,
+  pdftitle={Defining periods in the real exponential field},pdfauthor={OpenAI Codex},pdfdisplaydoctitle=true,bookmarksopen=true]{hyperref}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\color{deep}Hodge Classes, Periods, and Arithmetic \quad / \quad II}
+\fancyhead[R]{\footnotesize\color{ink}14 December 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.4pt}
+\setlength{\emergencystretch}{2em}\linespread{1.05}\raggedbottom
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\kk}{\overline{\Q}}
+\newcommand{\PE}{\mathcal P_{\mathrm{eff}}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\B}{\mathrm B}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\gp}{\mathfrak g}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\mathrm{id}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Zl}{\Z_\ell}
+\newcommand{\Ql}{\Q_\ell}
+\newcommand{\fl}{\mathbb F_\ell}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\scov}{\mathrm{sc}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\F}{\mathbb F}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Defining periods in the real exponential field}\\[6pt]{\large Deciding the theory with named periods under comparison hypotheses}
+\end{center}
+
+\newcommand{\T}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Isom}{\operatorname{Isom}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\fru}{\mathfrak u}
+\newcommand{\GrW}{\operatorname{gr}^{W}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\cyc}{\chi_{\mathrm{cyc}}}
+\newcommand{\mQ}{\mathbb Q}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Det}{\operatorname{det}}
+
+\newcommand{\RE}{\mathbb R_{\exp}}
+\newcommand{\dcl}{\operatorname{dcl}}
+\newcommand{\ecl}{\operatorname{ecl}}
+\newcommand{\acl}{\operatorname{acl}}
+\newcommand{\df}{\operatorname{df}}
+\newcommand{\E}{\mathcal E}
+\begin{abstract}
+Assume the closure formula for real periods in the exponential
+field. Then deciding its theory with all real periods named by
+integral presentations is equivalent to two tasks, deciding
+the theory without the names and testing equality of integral
+presentations. In the decision procedure one searches for
+polynomial equations and a rational box on which the sentence
+has constant truth value. O-minimality proves termination even
+at tuples with algebraic dependencies. This also decides the
+theory with real algebraic elements over the period field named.
+Both conclusions use the comparison inputs specified in Section~1. A second algorithm, using additional arithmetic
+information, decides definability from given parameters in the
+original language, allowing the same real algebraic roots. It replaces an infinite space of logarithms by
+a finite list computed from a degree bound and primes of bad
+reduction.
+\end{abstract}
+
+\section{The language and the decision problem}
+
+Let $k=\kk\subset\C$ and $k_0=k\cap\R$. Let $\PE$ be the ring
+of ordinary Kontsevich--Zagier periods and $\E$ the algebraic
+closure of its fraction field inside $\C$. Put
+\[
+ \E_0=\E\cap\R,\qquad
+ \Lambda=\{x\in\R:\exp x\in k_0\},\qquad
+ \Lambda_\C=\{z\in\C:\exp z\in k\}.
+\]
+Write $\RE=(\R,0,1,+,-,\cdot,<,\exp)$ with the total real
+exponential. All occurrences of definable closure refer to
+this language \emph{before} adding names.
+
+\paragraph{Integral names.}
+Use a finite string for a dimension $n\ge1$, a Boolean
+combination of polynomial sign tests defining $D\subset\R^n$,
+and polynomials $f,g$. Coefficients are real algebraic numbers,
+each given by an integer polynomial and a rational open interval
+selecting a unique real root. Require $g$ not identically zero.
+The name denotes the Lebesgue integral
+\[
+                 \int_{D\cap\{g\ne0\}}\frac{f(x)}{g(x)}\,dx
+\]
+when it is absolutely convergent. Allow finite sums and
+real algebraic coefficients. Products can be formed on products
+of domains by Fubini. Write each term as a difference of two volumes
+by adjoining $0<t<\pm f/g$ on its positive or negative part,
+including the coefficient in the integrand. Sum the positive
+and negative volumes separately by padding dimensions with unit
+intervals and using disjoint unit intervals in a fresh variable
+for distinct summands. In particular
+any rational polynomial identity in the names can be tested by
+equality of two volume names. Algebraic constants are integrals
+on the unit interval.
+
+There is one constant symbol per code, with repetitions allowed.
+The input is a finite first-order sentence in this recursive
+language. Quantifiers range over reals. There is no quantifier
+over codes and no predicate for the set of periods. Use zero for malformed integral data or a divergent
+integral. One can instead restrict to valid names. The validity
+and approximation procedures below remove the need for a promise
+or an oracle for real numbers.
+
+\paragraph{Related work.}
+Under Schanuel's conjecture D'Aquino and Terzo \cite{DT} test
+equality of exponential polynomials in $\pi$ over $\R$.
+Jones and Servi \cite{JS} decide the theory of a generic real
+power function given the rational cut of its exponent.
+Long and Le Blanc \cite[Theorem 7.4 and Corollary 8.3]{LL}
+give related results on complex exponential algebraicity
+under their hypotheses. Here the sentence may involve any
+finite list of integral names with arbitrary dependencies.
+
+\paragraph{Hypotheses and conclusion.}
+Use the following separate statements.
+\begin{itemize}
+\item[(B)] $\operatorname{Th}(\RE)$ is decidable.
+\item[(X)] For every finite $A\subset\E_0$,
+\begin{equation}\label{X}
+ \dcl_{\RE}(A)\cap\E_0
+   =\{x\in\R:x\text{ is algebraic over }\Q(A,\Lambda)\}.
+\end{equation}
+\item[(E)] Given integral names, one can compute generators
+of the ideal of their polynomial relations over $k$.
+Write $(\mathrm{Eq})$ for the weaker assertion that equality
+of two integral names is decidable.
+\end{itemize}
+
+\begin{theorem}\label{theory}
+Assume (X). The theory of $\RE$ with all real periods named
+as above is decidable if and only if (B) and $(\mathrm{Eq})$
+hold. The same equivalence holds if one also names all of
+$\E_0$ by real algebraic roots over the resulting fraction
+field, with isolating data.
+\end{theorem}
+
+The conclusion is uniform in the sentence, its number of
+constants and their integral formats. Only the sufficiency
+direction uses (X). The test for definability from given
+parameters in Theorem~\ref{definability} is a separate problem.
+
+\paragraph{Sufficient comparison inputs.}
+Here are precise sources of the hypotheses for the sufficiency
+direction. All uses of the December comparison results are
+conditional. Write Z for \cite{Z}.
+\begin{enumerate}
+\item Use the hypothesis of \cite[Section 1]{Exp}, namely Z
+Theorem 7.6 in setting U with Lemmas 6.1, 6.3 and 7.2--7.5 for
+the joint constant geometric and moving Kummer systems there,
+with a Tate line and level four. Theorem 4 of \cite{Exp}
+gives (X), using \cite[Theorem 3.2]{JW} in the real case.
+To see the implication for (B), let a real tuple $z$ have
+rational rank $m$ and put $r=\dim_\Q(\Span_\Q(z)\cap\Lambda)$.
+The Kummer calculation in the proof of \cite[Theorem 5]{Exp}
+gives transcendence degree $r$ over $\Q$ for a basis of that
+intersection, contained in $\Q(z)\cap\E$. Theorem 1 there
+gives at least $m-r$ additional degrees for $(z,\exp z)$ over
+$\E$. Hence $\trd_\Q\Q(z,\exp z)\ge m$.
+The theorem of Macintyre and Wilkie \cite{MW} therefore gives (B).
+\item Use the separate, model-uniform assumptions of
+\cite[Section 2]{Decision}. These include Z Theorem 7.6(i),(ii)
+at $g=0$ in setting R on the indicated fixed unit-anchor
+families, with the fixed model, level, calculus and chart
+hypotheses there. The assertions are required in every countably
+saturated model of one fixed finite theory with formats and
+parameters quantified. Corollary 2 of \cite{Decision} gives (E).
+For $(\mathrm{Eq})$ it suffices to use the computable separation
+bound in Theorem 1 there. Approximate the difference within
+one quarter of its lower bound for a nonzero value and compare
+the absolute approximation with half the bound. Separate
+existence of a bound for each format would not give a uniform
+procedure.
+\end{enumerate}
+These are sufficient inputs for Theorem~\ref{theory}. The proof
+below uses no arithmetic orbit hypothesis or computation of a
+Galois representation.
+
+\paragraph{Validity and approximation.}
+Root isolation and polynomial identities are effective. For
+convergence, discard a zero integrand and ignore lower-dimensional
+sets. On a projective compactification resolve the union of
+infinity, the nonzero sign polynomials, the numerator and
+denominator, keeping track of the divisor of the pulled-back
+top form $(f/g)\,dx_1\wedge\cdots\wedge dx_n$. Use strict normal
+crossings over the real algebraic numbers. Such a resolution
+can be found by enumerating blowups in smooth centers and
+checking the smoothness, divisor and crossing conditions on
+affine charts by elimination. Existence follows from resolution
+in characteristic zero. Use centers over the indicated union,
+so its complement is unchanged.
+
+In real local coordinates each selected full-dimensional
+orthant has density a positive unit times a product of
+absolute coordinate powers with integral exponents. At real
+points a smooth divisor has a single local branch. After
+discarding empty sign cells the test is whether the closure
+of the selected open set meets a divisor of order $\le-1$.
+This incidence is decidable by real quantifier elimination.
+At any such meeting an entire adjacent orthant occurs locally,
+and integration in the offending coordinate diverges. Otherwise
+the density is bounded in finitely many compact charts. In the
+convergent case use the same charts to approximate the integral.
+For example cover the compact lifted support by finitely many
+bounded semialgebraic coordinate patches whose closures stay
+in larger coordinate patches avoiding the poles. One can find
+these by enumeration and real closed field tests, using coordinate
+projections with invertible differential and injective restriction.
+Partition overlaps by taking the first patch. The positive and
+negative subgraphs of the coordinate densities are bounded
+semialgebraic sets. Rational grid boxes contained in a subgraph and those
+meeting it give lower and upper sums converging to the same
+volume, since the boundary has measure zero. This yields any
+prescribed absolute error by search. The volume resolution in
+\cite[Section 3]{Decision} also gives this construction.
+
+\paragraph{Transfer to named constants.}
+The proof even permits an enumeration of true identities.
+
+\begin{lemma}\label{transfer}
+Let $D\subset\E_0$ have a recursive system of names with
+uniformly computable values. Assume that true rational polynomial
+equations between finite lists of these names and real logarithms
+of positive algebraic numbers are recursively enumerable uniformly
+in the names, with logarithms specified by their arguments.
+Under (B) and (X), $\operatorname{Th}(\RE,(d)_{d\in D})$
+is decidable.
+\end{lemma}
+\begin{proof}
+Given a sentence replace its distinct constant symbols by variables
+$x$ to obtain $\phi(x)$. Let $a$ be the corresponding tuple of
+values. Run the following two enumerations in parallel.
+\begin{enumerate}
+\item Enumerate all finite lists $P_i(a,\lambda)=0$ of true
+equations, including the empty list, where $\lambda$ ranges over
+finite tuples of the indicated logarithms. Repetitions and different
+names for equal values do not matter.
+\item Enumerate rational open boxes $B$ containing $a$. For each
+box, refine rational enclosures of the entries of $a$ until the
+enclosures lie inside it. Run all such searches by dovetailing.
+\end{enumerate}
+For every pair of outputs test both universal sentences
+\[
+ \forall x\,\bigl((x\in B\ \land\ \bigwedge_i P_i(x,\lambda)=0)
+                                \ \Longrightarrow\ \psi(x)\bigr),
+              \qquad \psi=\phi,\ \neg\phi .
+\]
+These are tests in (B). To eliminate $\lambda_j=\log\alpha_j$,
+specify $\alpha_j$ by its polynomial and isolating interval and
+$\lambda_j$ by $\exp(\lambda_j)=\alpha_j$. Quantify the auxiliary
+variables using these conditions. Each has a unique intended
+value. Test all pairs fairly, accepting or rejecting as soon as
+the corresponding sentence is true. The antecedent holds at $a$,
+so a wrong answer is impossible.
+
+For termination take a maximal subtuple $b$ of $a$ algebraically
+independent over $\Q(\Lambda)$. By \eqref{X} no coordinate of
+$b$ belongs to the definable closure of the preceding ones.
+Each remaining coordinate is algebraic over $\Q(b,\Lambda)$.
+Choose a polynomial with that simple root, clear denominators
+nonzero at $b$, and use only finitely many logarithms for all
+coefficients. Each equation uses its own remaining coordinate
+and $b$. The resulting diagonal Jacobian in the remaining
+coordinates is nonsingular at $a$.
+
+By the implicit function theorem the common zero set in a
+sufficiently small rational product box is the graph of a
+function over an open box about $b$. Indeed first isolate the
+dependent coordinates on one branch, then shrink the base box
+by continuity. This graph is definable without parameters,
+as are the subset where $\phi$ holds and its projection to the
+base. Use o-minimality of $\RE$ and cell decomposition over
+the empty parameter set \cite{Wilkie,Dries}. A cell containing
+$b$ in a decomposition of this box compatible with the projected
+truth set must be open. Otherwise some coordinate is the value
+of a definable function of the preceding coordinates. A smaller
+rational box around $b$ therefore makes truth constant on the
+graph. If $b$ is empty the equations isolate $a$ itself. Thus a
+successful pair occurs in the enumeration. Computing a basis or
+an effective cell decomposition is unnecessary.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{theory}]
+Necessity follows by using sentences without names and atomic
+equalities of names. Conversely the logarithms in
+Lemma~\ref{transfer} are integrals of $\dd x/x$ on positive
+intervals, reversing sign if necessary. Products and sums as
+above turn $(\mathrm{Eq})$ into the required enumeration.
+Apply the lemma.
+
+For the further names use a nonzero univariate polynomial with
+coefficients given by quotients of polynomial expressions in
+integral names and a rational open interval containing exactly
+one real root. Check the denominators, the nonzero polynomial
+condition and uniqueness in the already decided expansion.
+Give invalid codes value zero. Eliminate each valid root by
+its defining formula. These descriptions exhaust $\E_0$.
+Indeed complex periods have real and imaginary parts that are
+real periods. The fraction field is therefore the field generated
+by the real fractions and $i$. Multiplying an equation for a
+real algebraic element by the conjugate polynomial gives a
+nonzero equation over the real fraction field.
+\end{proof}
+
+\paragraph{An example of a successful test.}
+Suppose two names have values $a=\pi^2$ and $b=\pi$.
+With the nonnegative square root defined in the ordered field,
+the formula $\exp(y)=\exp(\sqrt x)$ takes both truth values
+in every open box about $(a,b)$. The equation $y^2=x$ and a rational
+box around the tuple with $y>0$ suffice for the universal
+test. The equations found in a successful search need only
+certify the given sentence.
+
+\section{Definability in the original language}
+
+Deciding truth after adding a family of constants does not directly
+decide whether a given one is definable from others. That asks for
+existence of a formula of unbounded complexity. The reduction below uses finitely many logarithms of algebraic numbers.
+Here (E) is used for transcendence degree as well as equality.
+The other inputs are (X) and the following orbit assertion. The algorithm
+does not require (B).
+
+\paragraph{Orbit hypothesis (O).}
+For each finite joint list of smooth geometric cohomologies,
+Kummer pairs and Tate twists used below, assume the assertion of
+\cite[Theorem 7.3]{M}. In the rational Betti marking the
+connected dyadic arithmetic group descends to a group $G$ over
+$\Q$, and every polynomial over $k$ vanishing on the integration
+matrix $P$ vanishes at every $gP$, $g\in G(\C)$.
+A finite extension of the base does not change the connected
+closure. Only the inclusion of this orbit in the locus is needed.
+The lists are smooth quasi-projective cohomologies and the
+pairs $(\Gm,\{1,u\})$ for $u\ne1$, with the compatible
+markings of \cite[Sections 7--8]{M}.
+
+Alternatively (O) for these lists follows from the point
+input in Section 1 of \cite{Exp} together with Z Theorem 15.3
+at algebraic points, also used under the level conventions
+in \cite[Section 2]{Decision}. Indeed the construction of
+\cite[Section 1]{Exp}, using
+an affine bundle and weak Lefschetz after the relative
+projector, realizes the lists as subquotients of smooth
+affine top cohomologies with twists in all three realizations.
+On a common sum the point submersion gives the Mumford--Tate
+orbit inclusion by inversion, and Theorem 15.3 identifies
+the arithmetic group on level with that group over $\Q_2$.
+Enlarge the number field to contain $i$ and the defining
+data and to trivialize the required actions modulo four.
+Passing to compatible subquotients carries the connected
+group onto its image and projects the matrices in adapted
+bases, giving (O). This alternative uses only fixed lists.
+
+\begin{theorem}\label{definability}
+Assume (O), (X) and (E). For any finite tuple $a$ of real
+periods or real algebraic roots over the period field, named
+as in Theorem~\ref{theory}, one can compute a finite set
+$T\subset\Lambda$ such that
+for every subtuple $b$ of $a$,
+\begin{equation}\label{rank}
+      \dim_{\dcl}(b/\varnothing)
+        =\trd_{\Q(\Lambda)}\Q(\Lambda,b)
+        =\trd_{\Q(T)}\Q(T,b).
+\end{equation}
+Consequently there is a terminating test for $x\in\dcl_{\RE}(b)$
+for these real inputs $x,b$. In the affirmative case one can
+supply a defining equation with a rational isolating interval
+and real logarithms of algebraic numbers. With the complex
+version of (X) there is an analogous rank algorithm for complex
+exponential algebraic closure.
+\end{theorem}
+
+\section{Bounding the logarithms by ramification}
+
+Let $V$ be a list as in (O) containing a Tate line. Work over
+a number field $F\subset\C$ on which its dyadic arithmetic
+image has connected Zariski closure. Let $S$ be a finite set
+of finite places containing those above two and those of
+ramification of $V$. Write $D=k(P_V)$, and put
+\[
+ U=\mathcal O_{F,S}^\times,\qquad
+ L_U=\{z\in\C:(e^z)^m\in U\text{ for some }m\ge1\}.
+\]
+Thus $L_U$ is spanned over $\Q$ by $2\pi i$ and any choice
+of logarithms of free generators of $U$ modulo torsion.
+
+\begin{lemma}\label{kummer}
+Assume (O). Any tuple in $\Lambda_\C$ rationally independent
+modulo $L_U$ is algebraically independent over $D(L_U)$.
+\end{lemma}
+\begin{proof}
+Enlarge $V$ by the Kummer pairs of the chosen generators,
+omitting any trivial class. The field of entries now contains
+$D(L_U)$ because the Kummer integration matrices can be
+written as
+\[
+ \begin{pmatrix}1&z\\0&2\pi i\end{pmatrix}
+               \qquad(e^z=u).
+\]
+These are the relative cohomologies of
+$(\Gm,\{1,u\})$ with the endpoint and loop coordinates.
+Their dual representations are extensions of $\Q_2$ by
+$\Q_2(1)$, with class the Kummer class of $u$, as seen by
+lifting paths through the power maps. At places outside $S$
+these representations are unramified since roots of units
+of order a power of two can be taken over the maximal unramified
+extension. Connectedness of the image closure persists. Its
+projection to the old group is onto with kernel contained
+in a vector group of translations, because the cyclotomic
+character is already present. All algebraic subgroups of
+a vector group in characteristic zero are connected.
+Write $G_0$ for this enlarged connected group.
+
+Adjoin now the Kummer pairs for the proposed logarithms $z_j$,
+$1\le j\le r$, and write $u_j=e^{z_j}$. Take a finite Galois
+extension $F'/F$ containing all $u_j$ and over which the
+joint arithmetic closure is connected. Denote this joint
+group by $G$ in the marking of (O). The projection
+$G\to G_0$ is onto, and its kernel is a rational subspace
+of the $r$-dimensional translation group. Indeed the
+coordinates in the displayed bases have rational Betti
+markings, and the unit and Tate diagonals are prescribed.
+
+If the kernel is proper, it is annihilated by a nonzero
+integer row $c$. On the dual Kummer extensions take the
+Baer combination with these coefficients. On matrices it
+retains the common cyclotomic diagonal and takes the indicated
+linear combination of translation entries. This representation
+of $G_{\Q_2}$ kills the kernel and so factors through
+$(G_0)_{\Q_2}$. Pull it back along the arithmetic representation
+over $F$ on the enlarged first list. This gives a class in
+$H^1(F,\Q_2(1))$, unramified outside $S$, whose restriction to
+$F'$ is the Kummer class of $u=\prod u_j^{c_j}$.
+The diagonals on $G_0$ are the required characters by
+surjectivity. This is where connectedness over $F$ matters.
+
+For descent, the restricted class
+is invariant under $\Gal(F'/F)$ by functoriality. Adding its
+conjugates gives
+\[
+ [F':F]\,[u]=[N_{F'/F}(u)]\quad\text{in }H^1(F',\Q_2(1)).
+\]
+The Kummer map of a number field to this rational cohomology
+has only roots of unity in its kernel. Indeed the integral
+Kummer sequences test divisibility by every power of two,
+and rationalization kills only torsion. A fixed element with
+all these divisibilities must have zero valuations and then
+lies in the corresponding intersection in the finitely
+generated unit group. Moreover at odd residue characteristic
+the valuation of an element is detected by its Kummer class
+on inertia, by taking roots of a uniformizer and using
+unramifiedness for units. Hence $u$ has zero valuations off
+the places above $S$, and its norm belongs to $U$. Some
+power of $u$ therefore belongs to $U$. This puts
+$\sum_j c_j z_j$ in $L_U$, contradicting the choice of the
+logarithms.
+
+Thus the kernel is the entire translation group. On the orbit
+these translations fix the first list and add arbitrary multiples
+of $2\pi i$ to the new upper right entries. A polynomial
+relation over $D(L_U)$, cleared of denominators with at least
+one nonzero specialized coefficient, would vanish on all these
+translates by (O). This is impossible.
+\end{proof}
+
+\section{An effective choice of field and places}
+
+\begin{proof}[Proof of Theorem~\ref{definability}]
+Collect the integral names, including all those occurring
+in the coefficients of any root descriptions. Apply the
+validity convention of Section~1 to the integrals first. Find a finite list
+of smooth absolute cohomologies whose comparison field contains
+the values of these integrals. Thus $a$ is algebraic over this
+field.
+Here it suffices to find the varieties, degrees and Tate twists.
+No computation of a de Rham basis is necessary. For clarity,
+take the positive and negative volumes and resolve the sign
+divisors, poles and infinity as in Section~1. The compact
+chain after removing poles is relative to a strict normal
+crossings divisor $D=\bigcup D_i$ on a smooth variety $B$.
+Over $B$ take $Z$ with equations $u_iv_i=s_i$ in
+$\mathcal O\oplus\mathcal O(D_i)$, where $s_i$ cuts out $D_i$.
+The projector calculation of \cite[Section 1]{Exp}
+puts $H^j(B,D)(-b)$ in $H^{j+b}(Z)$ for $b$ components.
+Consequently the latter cohomologies and a Tate line suffice.
+All varieties and maps can be found by finite algebraic
+calculations and resolution. Only containment is needed, so
+extra summands cause no problem.
+
+\paragraph{Computing a field and a set of places.}
+It suffices to compute a field over
+which the joint arithmetic closure is connected. A degree bound
+and a ramification bound suffice. In particular there is no
+need to compute the action on finite cohomology.
+
+Choose a number field $F_0$ containing $i$ and defining the list
+and its smooth projective compactifications with strict normal
+crossings boundary. Compute a finite set $S_0$ of rational
+primes containing two, the divisors of the discriminant of
+$F_0$, and primes below all places of bad reduction of these
+models. One can enlarge $S_0$ freely. Spread out the
+compactifications with their boundary strata and exclude the
+images of failures of smoothness or the specified intersection
+conditions by elimination. All checks are finite after clearing
+denominators on finite charts.
+
+Here is why the arithmetic cohomology is unramified outside
+$S_0$. Work over this good base with coefficients $\Z/2^a$.
+The relative complex of the proper compactification and its
+boundary has a finite closed-cover resolution using smooth proper
+intersections, including the compactification itself. Their
+higher direct images are finite locally constant by smooth proper
+base change. So are the cohomology sheaves of the total direct
+image by the finite spectral sequence. Indeed finite locally
+constant sheaves are closed under kernels, cokernels and
+extensions. For extensions, locally trivialize the outer
+sheaves and lift the finitely many sections of the quotient
+on a common refinement. The lifted sections and the kernel
+then give a finite constant set locally, with locally constant
+group law. Proper base change identifies the generic stalks
+with cohomology with compact support of the open. Passing
+to rational dyadic coefficients and using Poincar\'e duality
+gives unramifiedness for ordinary cohomology. The Tate twists
+are unramified here as well. In particular inertia acts trivially
+on any stable lattice.
+
+Compute the total Betti rank $n$ by semialgebraic triangulation.
+For an open set triangulate an algebraic compactification
+compatibly with the boundary and retract onto the subcomplex
+of the barycentric subdivision on retained faces, by deleting
+the other barycentric coordinates and renormalizing.
+Take the integral dyadic cohomology lattice modulo its torsion.
+The field $K$ cut out by its action modulo four has
+\[
+          [K:\Q]\le d=[F_0:\Q]\,4^{n^2}.
+\]
+It is unramified outside $S_0$. The field $K$ here is used
+only to prove that a certain finite construction works.
+
+For completeness, put
+\[
+       B_0=\prod_{p\in S_0}p^{d(1+\lfloor\log_p d\rfloor)} .
+\]
+Then $|\operatorname{disc} K|\le B_0$. Indeed over the maximal
+unramified subfield in a completion at $p$, a uniformizer has
+Eisenstein polynomial of degree $e$, the ramification index.
+The derivative generates the different. Its nonzero terms
+at the uniformizer have distinct valuations modulo $e$,
+so the different exponent is at most $e-1+e v_p(e)$
+from the leading term. Weight by residue degrees and sum.
+
+Every field of degree $m\le d$ and absolute discriminant at most
+$B_0$ has $m$ rationally independent integers all of whose
+conjugates have modulus at most $\sqrt{B_0}$. To see this
+use Minkowski's second theorem with the interval and disk
+unit balls in its $r_1$ real and $r_2$ complex coordinates.
+The lattice covolume is $2^{-r_2}\sqrt{|\operatorname{disc}|}$
+and the body has volume $2^{r_1}\pi^{r_2}$. Hence the product
+of the successive minima is at most
+$(2/\pi)^{r_2}\sqrt{B_0}$. Each minimum is at least one by
+the norm. The required integers therefore occur among the roots
+of monic integral polynomials of degree at most $d$ and coefficient
+size at most $2^d B_0^d$.
+
+Let $F$ be the splitting field of the product of all those
+polynomials, enlarged to contain the normal closure of $F_0$.
+It is computable and contains $K$ with the specified embedding.
+Take $S$ to consist of all places of $F$ over $S_0$. Unramifiedness
+outside $S$ persists on restriction, even if $F$ has other
+ramified primes.
+
+Every matrix in the image over $F$ has form $1+4A$ for an
+integral matrix $A$. Since the eigenvalues of $A$ are integral,
+those of $1+4A$ belong to $1+4\overline{\Z}_2$, a
+torsion-free group by the dyadic logarithm, where
+$\overline{\Z}_2$ denotes the valuation ring in an algebraic
+closure. Thus the cyclic algebraic closure of the semisimple
+part is connected, since its character group is the subgroup
+generated by the eigenvalues. The unipotent part also generates
+a connected algebraic group in characteristic zero. By Jordan
+decomposition both parts belong to the cyclic algebraic closure,
+so the matrix lies in its identity component. This proves
+connectedness of the joint closure.
+
+\paragraph{The finite logarithm list.}
+It suffices to find $S$-units $u_i$ generating a subgroup of
+finite index in $U$, since taking powers does not change $L_U$.
+By the $S$-unit theorem their required rank is
+$r_1(F)+r_2(F)-1+|S|$. Enumerate nonzero elements of $F$,
+testing the $S$-unit condition by ideal factorization.
+For tuples of the required size approximate the real vectors
+$(\log |u|_v)_{v\in S\cup S_\infty}$ in parallel, using all
+archimedean and indicated finite places with normalized
+absolute values, until a maximal minor is certified nonzero. The logarithmic lattice has the
+stated rank, so this terminates. Use the empty tuple at rank
+zero. Set
+\[
+                           T=\{\log|u_i|\}_i.
+\]
+Complex conjugation preserves $F,S$, so the real parts of
+$L_U$ lie in $L_U$ and $L_U\cap\R=\Span_\Q T$. In particular
+$T$ consists of real logarithms of positive algebraic numbers.
+For the proof only, choose a rational basis of $\Lambda$
+modulo this span. Each finite part is independent modulo $L_U$ and therefore
+algebraically independent over $D(L_U)$ by Lemma~\ref{kummer}.
+It follows that adjoining all of $\Lambda$ to $\Q(T)$
+does not lower the transcendence degree of any subtuple of
+$a$. Indeed the missing basis elements are algebraically
+independent even over $\Q(T,a)$, since adjoining algebraic
+elements to the base preserves algebraic independence. Every
+other logarithm is a rational linear combination. On finite
+lists in $\E_0$, (X) identifies dependence on preceding
+entries with algebraicity over those entries and $\Lambda$.
+This proves \eqref{rank}. For complex rank use $2\pi i$ and the logarithms
+of the $u_i$ instead. They have integral names by polygonal
+paths avoiding zero and integration of $\dd t/t$.
+
+\paragraph{Selecting roots and computing rank.}
+For integral names and $T$, use (E) directly. For root names
+the same input suffices, independently of (B).
+In the ordered field generated by the real integral names,
+zero tests use (E) and signs of nonzero quantities use
+approximation. By real closed field quantifier elimination
+this suffices to validate root data and approximate each
+selected real root by refining rational intervals.
+Replace invalid codes by zero.
+
+Use (E) on all the underlying integral names, including $T$,
+to present their $k$-algebra as a domain $R$. Localize at the
+nonvanishing denominators and leading coefficients of the
+root equations, dropping leading zeros first. Adjoin an
+indeterminate for each root and impose the corresponding monic
+equation. The resulting algebra is finite over the localization.
+The kernel of evaluation at the actual tuple is prime and
+contracts to zero in the localized domain. It is therefore
+minimal by incomparability for integral extensions. Compute the
+minimal primes by polynomial ideal decomposition over $k$,
+representing localizations by inverse variables. On each wrong
+component some defining polynomial is nonzero at the actual
+tuple. Eliminate these components in parallel by approximation
+until one remains. This also handles coincidences and repeated
+roots, since the selection concerns the reduced components.
+Elimination now gives the required relation ideals.
+
+Subtract the dimension for $T$ from the dimension for $(T,b)$.
+Replacing $\Q$ by $k$ does not change transcendence degree.
+Test whether adjoining $x$ to $b$ increases rank, using the list for $(b,x)$.
+In the dependent case enumerate relations with coefficients
+in $\Q[T,b]$ until finding one that remains a nonzero polynomial
+in $x$ with simple root at the given value. Such a relation
+exists by separability and the ideals just computed test both
+vanishing and nonvanishing. Enumerate rational intervals and
+approximation precisions together until one interval contains
+$x$ strictly, has opposite signs at its endpoints and admits a
+bound excluding zero for the derivative throughout. The simple
+root guarantees success. Replace the logarithms by their
+parameter-free definitions to obtain a formula over $b$.
+\end{proof}
+
+The finite list need not be minimal. Computing $F$ and $S$
+from the integral presentations requires no period conjecture.
+The passage from the translation kernel to algebraic independence uses (O). The transfer to
+definability uses (X). No complexity bound is claimed.
+
+\small
+\paragraph{Provenance.}
+Danny Adkins directs the project. OpenAI Codex developed the transfer and ramification arguments and prepared this manuscript.
+The decision statements are conditional mathematical algorithms. No implementation or Lean verification is claimed.
+\begin{thebibliography}{99}\raggedright
+\bibitem{Exp} D.~Adkins (project director), OpenAI Codex (mathematics and exposition),
+\href{https://github.com/dannyadkins/vibemath/blob/2dcb132d060b49f2442964806668059a723e6019/collection/ii/exponentials/exponentials.pdf}{\emph{Exponentials over the field of periods}},
+Section 1, Theorems 1 and 4, and Section 5, December 2026.
+\bibitem{Decision} D.~Adkins (project director), OpenAI Codex (mathematics and exposition),
+\href{https://github.com/dannyadkins/vibemath/blob/2dcb132d060b49f2442964806668059a723e6019/collection/ii/period-decision/decision.pdf}{\emph{Deciding equality and algebraic relations of Kontsevich--Zagier periods}},
+Theorem 1, Corollary 2 and Sections 2--3, December 2026.
+\bibitem{Wilkie} A.~J.~Wilkie, \emph{Model completeness results for expansions of the ordered field of real numbers by restricted Pfaffian functions and the exponential function},
+J. Amer. Math. Soc. 9 (1996), 1051--1094.
+\bibitem{Dries} L.~van den Dries, \emph{Tame Topology and O-minimal Structures}, Cambridge University Press, 1998, Chapter 3.
+\bibitem{MW} A.~Macintyre and A.~J.~Wilkie,
+\emph{On the decidability of the real exponential field},
+in P.~Odifreddi (ed.), \emph{Kreiseliana}, A~K Peters, 1996, 441--467.
+\bibitem{DT} P.~D'Aquino and G.~Terzo,
+\href{https://doi.org/10.1002/malq.200610047}{\emph{A note on the decidability of exponential terms}},
+Math. Logic Quart. 53 (2007), 306--310.
+\bibitem{JS} G.~Jones and T.~Servi,
+\href{https://modnet.imj-prg.fr/preprints/papers/archive/227.pdf}{\emph{On the decidability of the real field with a generic power function}}.
+\bibitem{LL} C.~D.~Long and A.-A.~Le Blanc,
+\href{https://hexagonmath.org/pdf/2612.01535v1}{\emph{A relative Schanuel theorem over fields of periods}},
+Hexagon 2612.01535v1, December 2026.
+\bibitem{M} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{\emph{Monodromy and algebraic relations among periods}}, Theorem 7.3.
+\bibitem{JW} G.~O.~Jones and A.~J.~Wilkie, \href{https://arxiv.org/abs/math/0701523}{\emph{Locally polynomially bounded structures}}, Theorem 3.2.
+\bibitem{Z} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}{\emph{Effective Zilber--Pink for mixed Shimura varieties}}, December 2026.
+\end{thebibliography}
+\end{document}
