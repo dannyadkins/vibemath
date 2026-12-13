@@ -4,6 +4,8 @@
 
 ## 14 December 2026
 
+**Stronger [Corollary 2 on Hodge loci](i/uniform-hodge/uniform.pdf#page=2).** One list now gives a uniform total-degree bound for maximal special subvarieties selected by either sign of the period-defect difference. Lemma 7 replaces the marked-component induction with a rank-stratum argument. The [Lean proof](i/uniform-hodge/Defects.lean) checks the final order argument assuming the geometric inequalities. Additional closed exceptional sets carry their own degree cost. The comparison hypotheses are unchanged.
+
 [Simultaneous selection in Lean](i/comparison/kernel/Selection.lean) checks how one sample sequence can satisfy countably many admissibility conditions and retain unboundedly many successful replica counts. The proof constructs the limiting law. The [guide](i/comparison/#one-sample-sequence-for-two-embeddings) lists the analytic inputs that remain outside Lean.
 
 **Bounded volume range.** The paragraph after [Theorem 1 in the volume paper](ii/volumes/volumes.pdf#page=2) now repeats the bounded-interval condition for subsets of the spectrum. Cyclic covers show why this condition is essential. The theorem already imposed the volume bound.
@@ -14,7 +16,7 @@
 
 **Scope of [Mixed moduli, Theorem 1(3)](i/comparison/mixed.pdf#page=2).** The abstract and the last sentence of (3) now repeat the large-prime restriction for maximality on the simply connected cover. The proof in §8 used this restriction throughout. The conditional Zariski-closure equality in (1) remains an all-prime statement.
 
-**Correction to the [Uniform Hodge Zilber–Pink guide](i/uniform-hodge/).** The [initial summary](https://github.com/dannyadkins/vibemath/blob/7dca670a6ab5cd2c3a292711bb791eeb925948e1/collection/i/uniform-hodge/README.md#L17) omitted the strict transform of the special curve. The Hodge locus in the example has two components, as stated on [page 9](i/uniform-hodge/uniform.pdf#page=9). The paper and its density criterion are unchanged.
+**Correction to the [Uniform Hodge Zilber–Pink guide](i/uniform-hodge/).** The [initial summary](https://github.com/dannyadkins/vibemath/blob/7dca670a6ab5cd2c3a292711bb791eeb925948e1/collection/i/uniform-hodge/README.md#L17) omitted the strict transform of the special curve. The Hodge locus in the example has two components, as stated on [page 9 of that edition](https://github.com/dannyadkins/vibemath/blob/7dca670a6ab5cd2c3a292711bb791eeb925948e1/collection/i/uniform-hodge/uniform.pdf#page=9). The paper and its density criterion are unchanged.
 
 [Uniform Hodge Zilber–Pink](i/uniform-hodge/) gives conditional degree bounds for both defects. A contracted divisor shows why equality of period defects needs a maximal-rank qualification in the density criterion. Theorem 20 gives a qualitative equivalence independently of the arithmetic comparison input. Theorem 22 uses an additional model-uniform hypothesis.
 

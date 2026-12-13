@@ -17,7 +17,7 @@ The contents below include earlier papers under their original hypotheses. A lin
 
 ## I. The Arithmetic of Hodge Classes
 
-**Uniform Hodge Zilber–Pink with arbitrary constant parameters.** Under [comparison (U) and the geometric hypothesis (G)](i/uniform-hodge/), one bound on the sum of degrees of optima works on a fixed embedded base at bounded rank and input degree. The constant summand needs only a bound on the dimension of its flag orbit. The theorem includes isolated points and treats the base and period defects separately. [Paper](i/uniform-hodge/uniform.pdf) · [Source](i/uniform-hodge/uniform.tex) · [Density criterion and proof guide](i/uniform-hodge/)
+**Uniform Hodge Zilber–Pink with arbitrary constant parameters.** Under [comparison (U) and the geometric hypothesis (G)](i/uniform-hodge/), one bound on the sum of degrees of optima works on a fixed embedded base at bounded rank and input degree. The constant summand needs only a bound on the dimension of its flag orbit. The theorem includes isolated points. Corollary 2 bounds the maximal special subvarieties for both signs of the period-defect difference. [Paper](i/uniform-hodge/uniform.pdf) · [Source](i/uniform-hodge/uniform.tex) · [Density criterion, proof guide and Lean scope](i/uniform-hodge/)
 
 **The first exceptional Hodge class.** Among simple complex abelian varieties of dimension at most $g$, the logarithm of the largest finite first power on which divisors fail to generate the rational Hodge ring is asymptotic to $\tfrac12\sqrt g\log g$. The same holds for the largest finite first exceptional codimension across all powers. [Paper](i/exceptional/index.pdf) · [Source](i/exceptional/index.tex) · [Examples and proof checks](i/exceptional/)
 

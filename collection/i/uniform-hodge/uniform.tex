@@ -194,15 +194,22 @@ in an irreducible $Y$ satisfying
 \begin{equation}\label{excess}
  r_L(Y)-r_L(Z)<d_L(Y)-d_L(Z)
 \end{equation}
-have finitely many maximal elements. Their sum of degrees is uniformly
-bounded as in Theorem~\ref{main}. Finiteness still holds for
-the condition $e_L(Z)\ne e_L(Y)$. For either list one may also
-include every special subvariety contained in a fixed proper
-closed subset of $Y$ and retain finiteness of the maximal members.
+have maximal members of uniformly bounded total degree, as in
+Theorem~\ref{main}. The same bound works for $e_L(Z)\ne e_L(Y)$.
+
+More generally, form one list of the special subvarieties in $Y$
+which admit no strict special enlargement in $Y$ with the same pair
+$(b_L,e_L)$. This list has uniformly bounded sum of degrees.
+It contains the maximal members of every selection of specials
+by a set of defect pairs. Here $Y$ itself is eligible whenever
+its pair is selected.
+
+For either atypicality condition one may also include every special
+subvariety contained in a prescribed proper closed subset of $Y$.
+The maximal members of the union still have bounded total degree,
+allowing dependence also on the degree of that subset.
 \end{corollary}
-The last assertion concerns the union of the indicated conditions.
-The uniform degree bound asserted here is for strict excess
-in \eqref{excess}. In particular the result gives
+In particular the result gives
 the nondensity and finite-union statements of
 \cite[Conjecture 1.2]{KT} in the range \textup{(G)}, where
 atypicality includes both directions of inequality.
@@ -384,7 +391,8 @@ in $Y$. For clarity, finitely many Hodge tensors detecting the
 generic group of $A$ may be combined, after clearing denominators,
 in one integral vector. Each component of the space of such marked
 Hodge classes is algebraic and finite over the base
-\cite[Theorem 1 and Corollary 2]{BPS}. This also works on a locally
+\cite[Theorem 1 and Corollary 2]{BPS}, extending the pure result
+of \cite[Theorem 1.1]{CDK}. This also works on a locally
 closed subvariety by base change and passage to components. A
 marked branch through a general point of $A$ extends along an
 enlargement exactly when its tensors persist there in compatible
@@ -439,10 +447,12 @@ in $Y$ by Lemma~\ref{base}.
 \end{proof}
 
 \begin{lemma}[Passage to period dimension]\label{rankstratum}
-Stratify $Y$ into finitely many smooth locally closed pieces on
+Stratify $Y$ into finitely many smooth irreducible locally closed pieces on
 which the period map restricted to the piece has constant rank.
-If $Z$ is $e$-optimal and its general point lies in a piece $A$,
-then $Z\cap A$ is $b$-optimal in $A$.
+Let $Z$ be special in $Y$ with general point in a piece $A$.
+Then $\dim Z-r(Z)=\dim A-r(A)$. If $Z$ is $e$-optimal, or more
+generally admits no strict special enlargement in $Y$ with the
+same pair $(b,e)$, then $Z\cap A$ is $b$-optimal in $A$.
 \end{lemma}
 \begin{proof}
 The intersection is a nonempty open in $Z$ since the locally
@@ -450,74 +460,45 @@ closed piece contains its generic point. Both kinds of optimum
 are special, since an enlargement with unchanged group increases
 dimension and cannot decrease period rank. For the latter assertion
 one may resolve the enlargement, lift the smaller variety dominantly
-and use the rank bound on the smooth resolution. Locally at a general
-point of $Z$ the intersection with $A$ is saturated by the local
-period fibers on $A$. Indeed all its marking equations depend
-only on the flag and the flat weight filtration. Alternatively
-the inverse image of the local period image of this smooth piece
-of $Z$ is in the marked Hodge locus, so a larger germ would violate
-specialness. The constant rank theorem gives
+and use the rank bound on the smooth resolution. Choose a smooth general
+point of $Z$ in $A$ where the rank on $Z$ is locally constant.
+Use a local marking there. The inverse image in $A$ of the
+local period image of this germ of $Z$ is a smooth germ of
+dimension $\dim A-r(A)+r(Z)$ by the constant rank theorem.
+It contains the germ of $Z$ and satisfies its detecting tensor
+conditions, since these depend only on the flag and the flat
+weight filtration. Specialness in $Y$ forces equality of the
+germs, by the marked-locus argument in Lemma~\ref{base}.
+This proves $\dim Z-r(Z)=\dim A-r(A)$.
+
+Suppose a strict irreducible relatively closed enlargement of
+$Z\cap A$ in $A$ has no larger $b$. Its relative closure $B$ in
+$Y$ strictly contains $Z$ and satisfies $b(B)\le b(Z)$.
+Lemma~\ref{base} makes $B$ special in $Y$ with $b(B)=b(Z)$.
+Since $A$ is locally closed, it contains a dense open of $B$.
+The equality just proved for special subvarieties therefore gives
 \[
- \dim Z-r(Z)=\dim A-r(A)=f,\qquad \dim B-r(B)\le f
+  e(B)-b(B)=\dim A-r(A)=e(Z)-b(Z).
 \]
-for every irreducible $B\subset A$. For a strict enlargement $B$ of
-$Z\cap A$ in $A$, its closure in $Y$ strictly contains $Z$. Thus
-$b(B)\ge e(B)-f>e(Z)-f=b(Z)$.
+Thus $B$ has the same pair as $Z$, a contradiction in either case.
 \end{proof}
 
 \begin{proof}[Deduction of Corollary~\ref{atyp} from Theorem~\ref{main}]
-An irreducible subvariety with $e<e(Y)$ lies in one of maximal
-dimension containing it with no larger $e$. The latter is optimal
-and special. This proves the assertion for \eqref{excess} by
-item 2. Corollary~\ref{contained} handles a prescribed exceptional
-set by item 1.
+Use the uniformly bounded rank stratification constructed in the
+proof of Theorem~\ref{main}, item 2. One can stratify the relative
+closure of $Y$ and intersect the pieces with $Y$, since deleting
+a closed subset from a piece does not increase its degree.
+By Lemma~\ref{rankstratum} every member of the single list in
+the corollary gives a $b$-optimum in one piece. Its closure in $Y$
+recovers that member, with the same projective degree. Sum the
+bounds of item 1 over the pieces.
 
-Here are details for the convention $e\ne e(Y)$. Work by induction
-on $\dim Y$. Special subvarieties with $e>e(Y)$ are contained in
-the complement of a smooth open of constant maximal period rank,
-since otherwise $\dim Z-r(Z)\le\dim Y-r(Y)$, contrary to
-Lemma~\ref{base}. By Corollary~\ref{contained} finitely many special
-subvarieties of $Y$ in this proper closed complement cover all
-these $Z$. Consider a covering member $A$. If
-$e(A)\ne e(Y)$ retain $A$. Otherwise choose a dense open $A^0$
-on which every point admits a marking of the detecting tensors
-of $A$ whose common locus in $Y$ is locally just $A$. To construct it,
-take a component of the marked locus dominating $A$, and
-delete images of its intersections with other components and the
-exceptional sets for smoothness and generic finiteness. The map is
-finite and locally the projection of a single flat sheet. Only
-finitely many other components meet the chosen component. To see
-this, bound the polarization norm of the projection of the marking
-to $\Gr^W_0$ by its value on the chosen component. This norm is
-locally constant on the marked locus, so the bound includes every
-component that meets it. The pure marked space with this bound is
-algebraic and finite over $S$ by \cite[Theorem 1.1]{CDK}. Over a
-resolution of each of its components, pull back the extension of
-$\Gr^W_0$ by $W_{-1}$ along the tautological class. The class lifts
-precisely on the zero locus of this admissible generalized normal
-function. This locus is algebraic by \cite[Proposition 6 and proof of
-Theorem 1]{BPS}. Its image under the resolution is closed. The
-integral Hodge lift is unique since $W_{-1}$ has no Hodge vectors.
-As in \cite[proof of Theorem 1]{BPS}, this identifies the marked
-mixed locus with a closed subspace of the pure one, taking reduced
-structures. Locally, the map from the real part of $W_{-1}$ into its
-complexification modulo $F^0$ is injective with locally bounded
-inverse on its image. Thus the integral correction to a fixed local
-lift is locally bounded, and discreteness and uniqueness give a
-single sheet near a lifted point. The resulting finiteness of
-components persists on restriction to $Y$.
-
-Every special subvariety $T$ of $A$ meeting $A^0$ is special in $Y$.
-Indeed at a very general point of $T$ in $A^0$, the indicated tensors
-are fixed by the point group. An enlargement with that same group
-would locally preserve the tensors, hence would lie in $A$.
-Apply induction in $A$ and retain members meeting $A^0$. Any
-remaining ambient special $Z$ lies in $A\setminus A^0$. Cover these
-by maximal special subvarieties of $Y$ contained in that closed set,
-again using Corollary~\ref{contained}, and repeat the argument for
-each such covering member. Dimensions strictly decrease. This
-proves finiteness with both directions of inequality, without a
-purity assumption on period fibers.
+A strict special enlargement with the same pair preserves any
+condition on the pair, so every maximal selected member lies on
+this list. In particular this applies to both $e<e(Y)$ and
+$e\ne e(Y)$. For the extra closed subset use
+Corollary~\ref{contained} and item 1 on that subset. A maximal
+member of the union is maximal in each list to which it belongs.
 \end{proof}
 
 \subsection{Which special subvarieties force density?}
@@ -1447,7 +1428,10 @@ keep the fixed cover throughout.
 \begin{proof}[Completion of Theorem~\ref{main}]
 It remains to prove item 2. Work first with irreducible input and
 take its relative closure in $S$, as for item 1. Lift to the
-fixed cover of Lemma~\ref{inf} if needed. There is a stratification
+fixed cover of Lemma~\ref{inf} if needed. The tangent tests can
+also be used downstairs by projecting along the differential of
+this fixed finite \'etale map and eliminating the lift variables.
+There is a stratification
 as in Lemma~\ref{rankstratum} with uniformly bounded number and
 sum of degrees of the pieces. Here are details. In fixed charts
 take smooth loci of the irreducible components, removing mutual
@@ -1778,7 +1762,22 @@ algebraic constant-rank stratification using the connection and
 the flag, list the $b$-optima on each piece and take their relative
 closures. Lemma~\ref{rankstratum} ensures completeness. Calculate
 $r$ on each candidate by the differential and use the same
-enlargement test for $e$. For a fixed effective PG record the
+enlargement test for $e$.
+
+The same candidates also give the single list of
+Corollary~\ref{atyp} for this PG input. A candidate is special
+in the input exactly when no strict enlargement has smaller $b$.
+One direction is Lemma~\ref{base}. In the other direction,
+failure of specialness gives an enlargement with unchanged group
+and strictly smaller $b$. It suffices to test the already listed
+global $b$-optima, by maximal enlargement. Among the surviving
+special candidates retain the maximal ones for each pair $(b,e)$.
+Every true maximal member occurs by Lemma~\ref{rankstratum},
+so this also rules out spurious maxima. Filtering by either
+atypicality condition and taking maximal members now lists the
+two numerical loci, with no assumption on period fibers.
+
+For a fixed effective PG record the
 argument of Proposition~\ref{PG} also gives a recursive bound in
 $D,a$ for item 1, even if $C$ is not effectively presented.
 The universal equations and the number of copies are explicit.
@@ -2026,7 +2025,9 @@ Chow group of a fiber.
 Danny Adkins directs the project. OpenAI Codex developed the
 arguments and prepared the manuscript. A separate Codex reading
 identified the contracted-component issue and supplied the example
-and repair in Section~\ref{flags}. The checks concern the mathematical
+and repair in Section~\ref{flags}. A further Codex review gave
+the uniform bound for both directions of inequality in
+Corollary~\ref{atyp}. The checks concern the mathematical
 implications under the stated assumptions. No formal verification
 of these geometric arguments or the comparison theorem is claimed.
 
