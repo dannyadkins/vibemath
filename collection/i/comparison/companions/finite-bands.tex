@@ -1,0 +1,1011 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.04in,right=1.04in,top=0.97in,bottom=0.99in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\definecolor{deep}{HTML}{135460}
+\usepackage[colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep]{hyperref}
+\hypersetup{pdftitle={Finite lattice quotients of binary Hodge measurements}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2.5pt}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\kk}{\overline{\Q}}
+\newcommand{\PE}{\mathcal P_{\mathrm{eff}}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\B}{\mathrm B}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\gp}{\mathfrak g}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\mathrm{id}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Hot}{\mathsf H}
+\newcommand{\Cold}{\mathsf C}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\Len}{\mathcal L}
+\newcommand{\pad}{\mathcal X}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\st}{\operatorname{st}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\diag}{\operatorname{diag}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Finite lattice quotients of binary Hodge measurements\par}
+\vspace{7pt}
+{\large Reversible division, compatible restriction and surface energy\par}
+\vspace{8pt}
+{\small\color{deep}OpenAI Codex \quad Hodge Classes, Periods, and Arithmetic \enspace / \enspace I \quad 13 December 2026}
+\end{center}
+
+\begin{abstract}
+A single binary pad gives measurements on every integral modulus
+by a change of labels. The difficulty is to identify the high
+residue after inserting an odd cyclic factor. A permutation moving
+that factor from the high end to the low end implements division on
+the pad. Its proof pairs it with its inverse, which gives a
+determinant-one transformation with two extra finite coordinates.
+The existing binary real action then applies. The result gives
+compatibility with subbands, resolution of the measurement interval
+and an energy inequality for variations with integral monodromy.
+The construction uses the component theorems of the December
+manuscripts on adelic comparison and effective Zilber--Pink.
+No new thermal, theta or active-length estimate is needed.
+\end{abstract}
+
+\section{The assertion and its hypotheses}
+Denote \cite{A} by A and \cite{Z} by Z. Work in the fixed-rank
+setting of Z, regime U with multiplicity one. Put $r=\log K$, where
+$K$ is their scale $k$. Use A's \emph{label} convention. Thus a
+change of basis $g$ on wires acts on labels by $g^{-t}$, and a
+complex coordinate consists of two real wires with the pairing of
+Z p.~80. In a formula explicitly acting on labels write $L(g)$
+for the real action of A.E.6. Let $\pad$ denote the original binary
+pad on $d$ real coordinates, i.e.\ the localized completion of the
+space with arbitrarily many binary digits in either direction
+(A.E1). At fixed cap temperatures $l<u$, write $T=u-l$ and
+$\Cold,\Hot$ for the anchors $c_l,c_u$. For a finite group $E$
+put
+\[
+   \Len_E(x)=\ell(x)-l\log |E|.
+\]
+Lengths $\ell$ on the pad are measured from the step at zero.
+In order calculations divide lengths above cold and defects by
+$Tr$ and distances by $T\sqrt r$. All widths and ranks in a single
+calculation are fixed unless a limit is specified.
+
+For $\alpha>0$, $m\in\Z_{>0}$ put
+\[
+     E_{\alpha,m}=\alpha\Z^d/\alpha m\Z^d,\qquad
+     E_{\alpha,m}^{\vee}=(\alpha m)^{-1}\Z^d/\alpha^{-1}\Z^d .
+\]
+Use the ordinary product pairing modulo $\Z$. Identify the first
+group with $(\Z/m)^d$ by dividing by $\alpha$.
+A subband is $(\alpha m_1,m_0)$ for $m=m_1m_0m_2$.
+The low digits form a quotient on labels. The high digits form
+a subgroup. The two roles reverse on wires.
+
+\begin{theorem}[Finite restriction]\label{main}
+With the binary inputs specified below there are maps
+$\Res_{\alpha,m}$ from $\pad$ to the capped states on
+$E_{\alpha,m}$ with the following properties.
+\begin{enumerate}
+\item At fixed $K$ they are contractions, commute with products
+on separate coordinates and are equivariant for integral unimodular
+changes on a common band. On binary bands they are the canonical
+restrictions of A.E1.
+\item In macroscopic order they preserve objects and order.
+Restriction to a subband is grading the restriction to the larger
+band. The construction allows separate bands in different coordinates.
+A label dilation by $s>0$ replaces $(\alpha,m)$ by $(\alpha/s,m)$
+on the input.
+\item For $K$ tending to infinity, take the intervals of Z Lemma
+12.7 with fixed flag range and frame and inverse norms bounded by
+$K^c$. There is a standard $C$ depending only on these bounds such
+that $\alpha\le K^{-C}$, $\alpha m\ge K^C$ suffice for resolution.
+Suppose $\log m=O(r)$. For each object $x$ of such an
+interval,
+\begin{equation}\label{size}
+      \Len_{E_{\alpha,m}}(\Res_{\alpha,m} x)
+           =dT\log(\alpha m)+\ell(x)+o(r).
+\end{equation}
+Restriction preserves distances, shifted defects, meets and joins
+there and commutes in order with $W$-disk centers under the
+uniformity hypotheses of A.E8. The residue and marker rules of
+Z Section 12.5 hold on the resulting prime-power bands.
+\item Let $f$ be a variation field of A.G.12 in flat coordinates
+on a hyperbolic curve of finite type. For a common band,
+\[
+ \Lip(\Res_{\alpha,m} f)\le\Lip(f),\qquad
+ J(\Res_{\alpha,m} f)\le J(f)
+\]
+in the units of that theorem, with the actual reduced monodromy.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Inputs.}
+Assume the component results and constructions of A.B--C,
+in particular the origin component, tensor products, template
+theorem B.13 at admissible thermal data and the intrinsic disk
+and primitive theory including C.17, C.21. Use A.D--G in
+their binary setting, especially stabilization and the proofs
+of the finite calculus in D, the statements about the pad E.1--E.15,
+the Hodge grid G.9, its resolution G.11 and the field theorem G.12.
+For the flag application assume Z Sections 12.1--12.5
+\emph{on the binary pad}, including the active length theorem and
+the bracketing argument of Lemma 12.7.
+The finite-alphabet verification below uses the proofs of A.D and
+A.H.2--H.5. The new assertions concern applying those proofs to
+coded labels and relating the resulting restrictions to the original
+pad. They require more than an abstract existence statement about
+a Hodge grid. The arithmetic volume comparison on a varying
+frame torsor is a separate argument in the companion paper.
+
+\paragraph{Limit conventions.}
+At fixed $K$ make all the constructions of A.D1--D2 in their
+given order, including the cloud limit in block size $B$,
+the bottom tending to $-\infty$, replica doubling and spectator
+stabilization. Then let the auxiliary binary radius $j$ tend to
+infinity, with $m,\alpha$ fixed. Only then pass to macroscopic order
+as $K$ increases. Equivalently use the inner limits at fixed
+internal data as in Z Section 12.1. Constants in exponential
+estimates in $j$ can depend on these data. No
+estimate uniform in $m$ is needed before the inner limit.
+
+\section{Realizing finite labels in the binary system}\label{coding}
+\begin{lemma}\label{code}
+The same dyadic thermal data realize finite abelian labels with
+squared anchor speed $\log |E|$ at birth level one, with the
+permutations, readings, caps, grading and order calculus of A.D.
+The construction on binary labels can be kept unchanged.
+\end{lemma}
+
+\begin{proof}
+Take one subsequence of block sizes $B$ along which
+\[
+       s_p(B)=\lceil B\log_2 p\rceil,\qquad
+       s_p(B)-B\log_2p\longrightarrow0
+\]
+for every odd prime $p$. For any finite list, $1$ and the
+corresponding logarithms are linearly independent over $\Q$ by
+unique factorization. Kronecker's theorem gives simultaneous visits
+to the open box just below $1$ in each fractional part. Take a
+diagonal sequence, and set $s_2(B)=B$. Put
+\[
+       D_B(q)=2^{\sum_p v_p(q)s_p(B)} .
+\]
+It is exactly multiplicative and $q^B/D_B(q)\to1$. It suffices to
+take finitely many primes for any fixed finite diagram. The
+subsequence can be imposed before choosing admissible thermal
+data, since the dyadic tests have probability tending to one as
+in A.B10. The arithmetic applications also take the block limit
+along this subsequence.
+
+For a set $X$ of cardinality $q$, inject $X^B$ into a register of
+size $D_B(q)$. Use ordinary words on dyadic alphabets. Bijections
+act letter by letter on the images. Complete each to a permutation
+by a common numbering of the unused words for each size. This
+makes the action of any group of bijections exact, including
+on unused words. A change from joint coding to separate coding
+is implemented by matching the valid words and completing the
+bijection arbitrarily. The dimensions match exactly. Different
+completions differ by rank $o(D_B(q))$ from one another.
+The low-rank rule of A.B3 identifies the resulting isometries
+on the origin component. Indeed the errors here are unitary.
+Tensoring with an arbitrary spectator does not change a rank
+fraction. For each fixed number of factors or replicas a union
+bound suffices. In particular one may implement a controlled
+permutation as an actual controlled permutation by completing it
+separately over each valid control and taking identity elsewhere.
+The low-rank rule applies here only to bounded gates in the cloud
+limit. The matrices of analytic functions retain all their rows.
+
+The register has rate $\log q$. The metric of a single template
+and its two orthogonal directions follow from A.B.13(3).
+For a product in given coordinates use the tensor metric.
+Permutations with a containing interval as control are allowed by
+A.B.13(4). For different widths one uses the tap compensation
+proof of that assertion, putting a controlling tap at every target
+tap. Tensor splitting of an anchor follows by using common taps
+and factoring the uniform entangled tensor, then tap independence.
+The normalization $2/K^2$ and the common bottom limit give
+$d(c_s,c_t)^2=(s-t)^2\log q$. For a birth at replica level $n$
+divide the square by $n$. The completion, refolding and fixed point
+arguments in A.D1 are on lists of such registers. The prescribed
+spectator types may be included at every birth level. In particular
+old states embed by adjoining the new prescribed spectators.
+The embedding respects products and disk centers by construction.
+An old averaging calculation can use the same old pool, since its
+finite averages and limit embed isometrically. Alternatively one
+can choose all required dyadic block types at the outset. The
+binary constructions use the same coordinate gates and pools.
+
+Here are details of the reading argument, for which using equal
+fibers at the physical level matters. Give each unused word an
+arbitrary statistic block. The fraction of these words tends to
+zero, so the entropy of the statistic block is $BH(S)+o(B)$ by
+the finite-alphabet entropy continuity bound, or by conditioning
+on validity. The ordinary typical set has probability $1-o(1)$.
+At dyadic cell count of log size $BH(S)+o(B)$ exceeding the log
+typical count by a quantity tending to infinity, split each typical
+fiber into full equal cells and pool the rest. This is possible
+when $H(S)<\log q$. At equality take all singletons.
+For a resulting partition $P_S$, recovery and Fano give
+$H(P_S\mid S^B)=o(B)$. For two such choices, conditional on a
+typical joint statistic block, the pair of partitions belongs
+outside a set of vanishing total probability to a list of
+$\exp(o(B))$ possibilities, by Markov applied to conditional
+information. Repeating the construction for this list gives an
+approximate common refinement at the joint rate. For full joint
+rate again use singletons. Every physical count is dyadic.
+If one balanced partition approximately determines another,
+its number of cells is at least the other's for large $B$.
+Correct the fiber counts by changing a vanishing fraction of
+cells, since the output histogram is within $o(1)$ of uniform.
+The resulting balanced reading differs from the desired one by
+a permutation on a vanishing fraction. Thus A.D.2 gives
+\begin{equation}\label{read}
+ d(r_S(t),r_U(t))\le t\left(\sqrt{H(S\mid U)}+
+                                  \sqrt{H(U\mid S)}\right)
+\end{equation}
+also for the two flows from a common point. An actual split
+coordinate is one such partition by the product code. The
+trivial statistic has speed zero.
+
+
+For clarity, the remaining dependencies in A.D can be checked
+as follows.
+\begin{itemize}
+\item Busemann readings, defect subadditivity and the shear test
+use the product, parallel set, and invertible changes of joint
+coordinates. In the proof of the lower control rule, enlarge the
+target with a copy of the control group and extra bits.
+Controlled translation separates any two control values on the
+copy. The diagonal alternating group on the enlarged target,
+of degree at least eight, and its conjugates therefore generate
+the product of alternating groups over all values, by simplicity
+and triviality of the centralizer as in A.D4. Duplicate once to
+make the desired permutations even. Thus the lower cap depends
+only on the label set. The upper rule uses the commutator through
+a fresh hot copy and holds for the given finite abelian group.
+The upper Reynolds projection uses the decreasing fixed sets of
+translations controlled by finite hot pools. Its proof and
+tensorization use just these rules.
+\item Projection to split products uses permutations of replica
+indices, which are still binary, and the swap test A.D.1.
+For a sequence with kernel $H$ and quotient $Q$, choose any
+set section, flow toward the $Q$ reading, project to the split
+product and shift the $Q$ factor back, taking the limit of A.D6.
+In fixed coordinates this is a contraction even without caps,
+tensorizes, preserves total length and fixes split states.
+The proof of A.D.9 uses that changing the section translates
+$H$ by a function of $Q$. After time $T$ the latter controls
+such translations by the two cap rules. It gives independence
+for capped inputs, inherited caps, and equivariance for
+isomorphisms of flags. Using transported sections on a sheared
+pair gives the two contraction inequalities there, including
+\[
+ e_{f_H}(x_H\to y_H)+e_{f_Q}(x_Q\to y_Q)
+                          \le e_f(x\to y).
+\]
+Finite energy comparison follows by the same finite-cover proof.
+\item A.D7--D8 now use only these inequalities, the difference
+quotient and diagonal kernel on a pair, the length identities
+and convexity. In particular the universal arrow argument
+gives transitivity on a flag \emph{in order}. The argument needs no
+exact transitivity at finite radius. The interval conclusion
+of A.D.13 uses conservation of length and the two one-sided
+lattice rules, and so also applies here.
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Small supports]\label{small}
+On a capped product of a fixed number of cyclic groups of
+orders $2^{2j}$ and fixed finite groups, the displacement of a
+permutation supported on a fraction $\eps$ is at most
+$C(1+j)^C\eps^{1/4}$. One can let the permutation depend on
+a fresh hot control with the same support bound for each value.
+\end{lemma}
+\begin{proof}
+The matching proof of A.E.3 applies. Toggling a fresh bit at
+$l$ on an event of probability $\eps$ costs zero by lower control.
+Flowing the bit to $u$ gives cost $O(\eps^{1/4})$ by
+\eqref{read} and the entropy of the event. Conjugating by hot
+controlled translation gives edges between opposite sheets of
+a fixed-difference matching. The two vertical edges and this
+edge connect each four-point set, so a bounded number of these
+operations swaps the endpoints on both sheets.
+
+Use binary digits and a bounded number of additional fixed
+alphabet coordinates. Split cycles into two reflections on
+their supports. For each pair in one reflection choose a
+uniform intermediate word independently and route each endpoint
+to it by overwriting coordinates in order. At any vertex, side
+and step the expected load is at most one by comparison with
+using all starting points. The exponential moment at parameter
+one is at most $\exp(e-1)$. A union bound gives load $O(1+j)$
+simultaneously. Sum over the steps, erase loops and greedily
+color paths into polynomially many vertex-disjoint families.
+Swap along a path and back except for the last edge, grouping
+by length, step, position and ordered pair of symbols at a
+nonbinary position. Each simultaneous matching has fixed
+difference and moves no more than the original support size.
+For a control, use the same schedule padded by identities on
+each fiber. Apply the matching bound on the joint product.
+\end{proof}
+
+\section{Crossing without binary carries}
+Let $X[a,b]$ denote a finite-bottom template on a label $X$
+between the indicated temperatures, in the common normalization
+of A.H2. In a product written with changed coordinates the
+underlying variables remain $X,Y$.
+
+\begin{lemma}\label{cross}
+A.F.6 holds for any finite abelian group. Put $P=Y-X$.
+For $a\le b\le c$ the following is a geodesic:
+\[
+  \begin{cases}
+   X[a,h]\otimes Y[b,c] & a\le h\le c,\\
+   X[a,c]\otimes P[b,h] & c\le h .
+  \end{cases}
+\]
+For $a\le c\le d$ the following is also a geodesic:
+\[
+  \begin{cases}
+   P[h,c]\otimes Y[a,d] & h\le a,\\
+   X[a,c]\otimes Y[h,d] & a\le h\le d .
+  \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Use the following fact in a CAT(0) space. Move the ends $A,B$
+of a segment to $A',B'$. Write $a_0=d(A,B)^2$,
+$b_0=d(A,A')^2$, $c_0=d(B,B')^2$. Suppose for small $t>0$
+the point at fraction $t$ from $A$ toward $B$ has squared
+distance $b_0+t^2 a_0$ to $A'$, with the analogous statement
+at $B$. By squared convexity,
+\[
+ b_0+t^2a_0\le (1-t)b_0+t d(A',B)^2-t(1-t)a_0.
+\]
+Thus $d(A',B)^2\ge a_0+b_0$, and similarly
+$d(A,B')^2\ge a_0+c_0$. The quadrilateral inequality for the
+cycle $A,B,B',A'$ gives $d(A',B')^2\ge a_0$.
+
+In each display the pieces agree at the joint by controlled
+permutation and have the same speed. In the first, start at
+$b=a$. Both pieces then equal $P[a,h]\otimes Y[a,c]$,
+using $Y$ as control before the joint and $P$ after it.
+For endpoints strictly on opposite sides, increase $b$ to its
+prescribed value. Near the left endpoint the varying $X$ top
+is orthogonal to the change in the $Y$ bottom. Near the right
+endpoint the $P$ top is orthogonal to the $P$ bottom by
+A.B.13(3). These are exactly the two squared-distance identities
+in the preceding paragraph. Thus endpoint distance cannot
+decrease. The length of the two pieces has not changed.
+
+In the second display first take $a<c$. Start with $d=c$,
+when the formula on both sides is $X[a,c]\otimes P[h,c]$.
+Use endpoints $h_-<a<h_+<c$. Increase $d$. On the left
+the moving $P$ bottom is orthogonal to the change in the $Y$
+top, and on the right the $Y$ bottom is orthogonal to its top.
+This proves geodesicity across the joint locally. A local
+geodesic in a CAT(0) space is geodesic, also for $h_+>c$
+in the final interval. Take $c\downarrow a$ if $a=c<d$.
+The single-piece cases are immediate.
+\end{proof}
+
+\paragraph{Finite bottoms.}
+Consequently the recentering proof of A.H.2 applies to these
+labels. To specify the dependence, attach $P[0,T]$ and move
+toward the negative $X$ end as in that proof. Lemma~\ref{cross}
+computes the flow on anchors and the reverse comparison at
+finite bottoms. The two Busemann bounds use upper addition,
+lower control, entropy subadditivity and the swap test. All are
+available by Lemma~\ref{code}. Thus the same contraction is
+isometric on capped states, intertwines isomorphisms there and
+does not increase transport energy. The estimate on a step
+uses the split lower and upper coordinates, each an alphabet
+of the present kind. In particular there is no binary expansion
+of an odd group element in the group-theoretic part of the
+argument. The law bounds of A.H.3 apply to the actual dyadic
+templates. In A.H.4 the counts of balanced physical partitions
+are powers of two and the approximate refinements in its proof
+work by Lemma~\ref{code}. For the linear estimate A.H.5 one
+uses the Smith bound on the discarded low digits specified
+in the companion paper.
+
+\section{A middle band with a prescribed modulus}
+In the rest of the proof $D=2^{2j}$ and $\rho_j$ denotes binary
+restriction to radius $j$. An error described as exponential
+is $O(e^{-c_1 j})$ for some $c_1>0$ at fixed data.
+All assertions of this kind are uniform on families localized
+at a common scale in A.E.1, for $j$ sufficiently large compared
+with that scale. Use ordinary, least nonnegative representatives.
+
+For $y=L(\alpha^{-1}I)x$ form the raw state
+\begin{equation}\label{raw}
+    U_{m,j}(y)=\rho_j y\otimes\Hot_{m}^{\otimes d},
+      \qquad z=a+Dh,\quad 0\le a<D,\quad 0\le h<m
+\end{equation}
+coordinatewise. It is capped for the product law on $a,h$.
+Identify it by the displayed bijection with a state in the
+parallel set on $(\Z/Dm)^d$. The lower cap is unchanged.
+Write $V_{m,j}$ for its Reynolds projection at $u$ for this
+cyclic law.
+
+\begin{lemma}\label{carry}
+For localized $y$, $V_{m,j}(y)$ differs exponentially little
+from $U_{m,j}(y)$. For any fixed integral unimodular $g$ the
+cyclic action on the latter differs exponentially little from
+the product action of $g$ modulo $D$ and modulo $m$.
+\end{lemma}
+\begin{proof}
+A translation by $v+Dk$ adds $v$ modulo $D$ and adds
+$k+\lfloor(a+v)/D\rfloor$ modulo $m$ to $h$.
+Use a fresh hot pool to choose the translation. The update of
+$h$ may be done first. Predict the carry from $v$ and the top
+$p=\lfloor j/4\rfloor$ bits of $a$. Only one address cell per
+coordinate can be ambiguous for each $v$. The predicted
+permutation has exponentially small displacement since those
+bits split off hot with exponential accuracy by localization.
+The remaining correction is a permutation of the fixed $h$
+alphabet depending on the control and $a$, different from the
+identity on a fraction $O_d(2^{-p})$. On the original product
+this costs exponentially little by Lemma~\ref{small}. The
+low translation costs zero by the upper cap. All bounds are
+independent of pool size, so pass to the orbit barycenters and
+then the Reynolds limit.
+
+For $g$ the high update is
+$h\mapsto gh+\lfloor ga/D\rfloor\bmod m$.
+The prediction fails only on cells meeting finitely many
+hyperplanes, of mass $O_g(2^{-p})$. Apply the same argument
+before the low update, retaining the constant $g$ on the hot
+factor, which fixes it. The low action is exact by A.E.6.
+\end{proof}
+
+Grade on the ordinary mixed digits in order from low to high,
+\[
+                  2^j,\qquad m,\qquad 2^j.
+\]
+First retain the kernel of the low quotient, then quotient by
+the high subgroup. Denote this operation with ordinary sections
+by $R_j$. Define
+\begin{equation}\label{map}
+       \Res_{\alpha,m}x
+          =\lim_{j\to\infty}R_j U_{m,j}(L(\alpha^{-1}I)x).
+\end{equation}
+This limit exists. In increasing $j$ by one, $\rho_{j+1}y$ is
+exponentially close to $\rho_j y$ with a cold low bit and a
+hot high bit adjoined on each coordinate. Regroup the high
+bit with the hot $m$ by the integer digit bijection, moving
+the bit to the outer end. The hot product is unchanged. The
+extra low and high bits now pass unchanged through the two
+ordinary split-coordinate circuits and are discarded. Thus
+successive terms differ exponentially little by contraction,
+with a summable bound. By Lemma~\ref{carry} the same limit
+is obtained from $V_{m,j}$. It is capped, contractive and
+equivariant for $g$ by A.D.9 and the same lemma. Products
+commute with these circuits. This proves the assertions for
+localized inputs and gives extension by density.
+For a binary band at $\alpha=1$ the raw construction is the
+ordinary binary restriction with an extra fixed number of hot
+digits at the high end. A.E1 and the binary shift in A.E.6
+give equality at all binary endpoints. The dilation assertion
+is immediate from \eqref{map}. All arguments through this point
+also work with separate $\alpha_i,m_i$ on the coordinates,
+requiring common parameters on blocks for equivariance.
+
+
+\section{Division across a binary band}\label{transfer}
+The upper cut in $R_j$ is at $2^j m$. It need not be a binary
+cut. The next lemma identifies its entire outer residue, including
+the case of noncoprime factors. It also explains why a change in
+modulus does not require a new real action.
+
+\begin{lemma}[Transfer]\label{baker}
+Let $S$ denote the change of coordinates
+\[
+     (h,a)\longmapsto(q,r_0),\qquad
+     a+Dh=mq+r_0,\quad 0\le r_0<m,\quad 0\le q<D.
+\]
+Apply it on each coordinate of a localized input. In the resulting
+product coordinates,
+\begin{equation}\label{trans}
+ d\left(S U_{m,j}(y),\
+      \rho_j\big(L(m^{-1}I)y\big)\otimes\Cold_m^{\otimes d}
+    \right)=O(e^{-c_1 j}).
+\end{equation}
+One may use different fixed multipliers on different coordinates.
+\end{lemma}
+
+\begin{proof}
+Pair $y$ with any localized $y_*$ on $d$ additional coordinates
+and form the product of the two binary restrictions with hot
+$h$ and cold $c$ in $[0,m)$. Use $a,b$ for the binary words
+in the two blocks. The permutation to be analyzed acts separately
+on each pair by
+\begin{equation}\label{balanced}
+     a+Dh=mq+r_0,\qquad mb+c=Dg+w .
+\end{equation}
+Thus the second operation is exactly the inverse radix change.
+Put $D=mL+s$, $0\le s<m$ (take $j$ large enough for $L>0$).
+There is an ordinary binary grid permutation $J_0$ defined on
+$0\le a,b<mL$ by
+\[
+ a=mp+i,\qquad b=Lt+v,\qquad
+  J_0(a,b)=(p+Lt,mv+i)
+\]
+with $0\le p,v<L$, $0\le i,t<m$. Take identity on the
+complement. The block formula and its inverse are bijections of
+the square onto itself. It implements the piecewise affine map
+\[
+ (x,z)\longmapsto
+ \left((x+\lfloor mz\rfloor)/m,\ \{mz\}\right)
+                \quad\text{on }[0,1)^2 .
+\]
+Indeed $|L-D/m|<1$, so except within $O_m(1)$ grid units of
+the finitely many boundaries the branch is correct and the
+rounding error is $O_m(1)$ units. The complement of the block
+square has mass $O_m(D^{-1})$. Thus this is an implementation
+in the precise sense of A.E3. Its derivative is
+$\diag(m^{-1},m)$. A.E.5 and A.E.6 identify its action on
+the two binary blocks to exponential accuracy with the two
+opposite label dilations, even on entangled coordinates within
+each block.
+
+It remains to show that the finite symbols in \eqref{balanced}
+do not change this calculation. Follow \eqref{balanced} by
+$J_0^{-1}$ on $(q,w)$, putting $g$ back in the hot slot and
+$r_0$ in the cold slot. Call the resulting permutation $P$ and
+its binary outputs $a',b'$. Outside mass $O_m(D^{-1})$ one has
+$a+sh<mL$, $w<mL$, and then
+\[
+       Lh\le q<L(h+1),\qquad
+       a'=m(q-Lh)+i',\qquad b'=Lh+(w-i')/m,
+       \quad i'=w\bmod m .
+\]
+The first exceptional strip has bounded width for each $h$.
+The second estimate uses that $w$ is uniform. Direct substitution
+gives
+\begin{align}
+ a'-a&=sh+i'-r_0, \nonumber\\
+ m(b'-b)-D(h-g)&=-sh+c-i'. \label{resid}
+\end{align}
+Moreover $g=\lfloor mb/D\rfloor$ outside mass $O_m(D^{-1})$.
+Thus the binary displacement is within $O_m(1)$ grid units of
+a translation selected by the old hot symbol and a coarse
+address, with the new hot symbol also predicted by those data.
+The new cold symbol need not be predicted.
+
+Here are the details of the required extension of A.E.4. They
+are important since a permutation of the extra symbols alone
+could exchange hot and cold at positive cost.
+\begin{enumerate}
+\item In each binary coordinate use its top
+$k_0=\lfloor j/4\rfloor$ bits as address and the next $k_0$
+as buffer. The integer $g$ is predicted by the address of $b$
+off mass $O_m(2^{-k_0})$ including the preceding exceptions.
+For each complete old address together with $h$ choose the
+translation vector indicated by \eqref{resid}, rounded to the
+nearest integer. Use any choice on ambiguous cells. Translate
+the words below the address cyclically by the chosen offsets.
+This has exponentially small displacement. Split off the
+addresses as hot, with capped remainder to exponential accuracy
+by A.E1. The upper control rule permits these translations
+conditional on all the addresses and $h$.
+\item Predict the new addresses including $g$ from the old ones
+including $h$ and the \emph{new} buffer. If the length in
+values below one address is $M$, write an offset as $tM+u_0$
+with $0\le u_0<M$. For translated lower word $z'$ the increment
+is $t+\one_{z'<u_0}$ modulo the address size. Only one buffer
+cell can straddle $u_0$, and $z'$ is uniform conditional on
+the old addresses and $h$. The bounded rounding errors affect an
+address or buffer only within bounded distance of the corresponding
+boundaries on the good set. The true output is uniform. Hence,
+outside exponentially small mass, the prediction is correct and
+the translated buffer agrees with the true buffer.
+\item Conditional on the translated buffer, the old addresses
+including $h$ are uniform. The predicted output paired with that
+buffer is exponentially close in total variation to uniform,
+by the coupling just proved. For each buffer keep one preimage
+of every attained address tuple including the finite symbol,
+then send the remaining preimages bijectively to the missing
+tuples. The fraction changed, averaged over buffers, is exactly
+that total variation distance. This implements a permutation of
+the addresses including the hot slot conditional on the buffer.
+Its displacement is exponentially small by splitting off both
+layers and the hot symbols as hot.
+\item Compose $P$ on the right with the inverse of the two
+permutations now constructed. Off an exponentially small set
+the hot slot is fixed and all binary displacements are bounded
+modulo $D$. Uniformity again shows that all but the bottom
+$k_0$ bits are unchanged off exponentially small mass. Retain
+these partial bijections inside the blocks allowing the bottom
+bits \emph{and the cold slot} to vary. Complete within each
+block. This costs exponentially little by splitting the bottom
+bits off cold and using lower control by the capped remainder
+including the hot slot. The leftover permutation has exponentially
+small support, so Lemma~\ref{small} on the original capped
+product finishes the estimate.
+\end{enumerate}
+All displacement bounds here are on the original product. The
+triangle inequality for isometries adds the costs, with no
+invariance assumption on intermediate states. This proves that
+$P$ has exponentially small displacement. Undoing $J_0^{-1}$
+and using the binary implementation result proves the desired
+comparison on the two blocks together. On each side the
+result is a product in the grouping $(q,r_0)$ and $(w,g)$.
+Dropping the second factor by the product metric gives
+\eqref{trans}. The proof for a fixed list of multipliers uses
+the product grid map and the union of the exceptional sets.
+\end{proof}
+
+\section{The full band calculation}
+Consider the order and interval assertions of Theorem~\ref{main}.
+At each $K$ take an inner ultralimit over $j$ as in A.E8,
+using the capped $V_{m,j}$ as representatives. For a common
+choice of parameters on each wire, these representatives
+compute the same distances, length differences and shifted
+identity defects as their pad inputs. For distances this follows
+from \eqref{raw}, Lemma~\ref{carry} and A.E.6. For lengths
+use the same product and the bound $O(\sqrt{j+\log m})$ on
+the Lipschitz constant of length, at fixed $K$ and rank.
+For a defect one reads the target coordinate on a product and
+after an integral shear, subtracting the two entropies.
+Lemma~\ref{carry} applies on the pair and the product-law
+shear on the hot factors fixes their product. With the first
+entry shifted down by $s\ge0$ as in A.E.10 the extra hot
+defect is still zero by A.D.7. More explicitly, central shifts
+commute with label permutations on an entire register, and the
+carry correction acts on the \emph{target} high register.
+It is controlled by the hot address of the source and of the
+target before updating the low words. In the convention of
+A.D.7 the first entry of $D$ is the target, so its address and
+its high register have both been lowered by $s$, and the source
+address can still control that high register. For the rare
+correction use Lemma~\ref{small} in the enlarged cap interval.
+Equivalently one can recover all shifted defects after proving
+the unshifted assertion by the interval argument below. The
+entropy errors are exponentially small times
+$O(\sqrt{j+\log m})$. Negation uses the same permutation
+estimate. A.E.10 and A.E8 therefore identify the order on
+these representatives, including the two self-arrow tests.
+
+Grading to a prescribed finite band now preserves objects and
+order by A.D.9. It gives exactly \eqref{map} in order since
+the prescribed output group is fixed in the inner limit. To
+check compatibility for $m=m_1m_0m_2$, write the hot symbol
+in low-to-high order $m_1,m_0,m_2$. Move $m_1$ across $D$
+by Lemma~\ref{baker}. In the new coordinates the state is
+exponentially close to
+\[
+ \Cold_{m_1}^{\otimes d}\otimes
+ \rho_j\big(L((\alpha m_1)^{-1}I)x\big)\otimes
+ \Hot_{m_0}^{\otimes d}\otimes\Hot_{m_2}^{\otimes d}.
+\]
+The outside factors disappear upon taking the low quotient
+of order $(2^j m_1)^d$ and high subgroup of order
+$(2^j m_2)^d$ out of the band. This follows directly from
+the ordinary sections and tensorization. By the nested residue
+rule A.D7 the result agrees in order with the corresponding
+subband of \eqref{map}. Different coordinates can be treated
+at once by the last assertion of Lemma~\ref{baker}. This
+argument uses the transitivity rule only on the capped objects
+in the full band calculation.
+
+\paragraph{Resolution.}
+Write $A_0,B_0$ for the two constant endpoints of Z 12.7
+before the frame change. For such intervals in the binary pad
+there is a bound $C_0r$ on the absolute logarithmic positions
+outside of which the graded tails are cold and hot, respectively,
+in order. This is precisely the full band assertion of that lemma.
+It applies also after a scalar displacement of the cutoff.
+Indeed a positive scalar on labels factors into a dyadic power
+and a number in $[1,2]$. The latter can first be absorbed into
+the frame, increasing its polynomial exponent by at most one
+for large $K$. Then shift the binary digits. Thus the low
+$2^j$ quotient in \eqref{raw} is cold for $\alpha\le K^{-C}$
+and sufficiently large standard $C$, since it cuts the pad
+at label weight $\alpha$. Splitting off the high $m$ as a
+separate hot factor does not affect this computation with
+ordinary sections.
+
+For the high $2^j$ subgroup use Lemma~\ref{baker} with the
+whole multiplier $m$. It is the binary high half of
+$L((\alpha m)^{-1}I)x$ with an extra cold $m$ at the low
+end. It is hot in order when $\alpha m\ge K^C$.
+Section independence is used on $V$, and the estimates on
+the uncapped approximations use only contraction with fixed
+sections. The inner estimates still vanish after multiplication
+by the length Lipschitz constants. The nested residue rule
+identifies both outer factors in the three-piece grading.
+Before discarding the ends the length above cold is
+\[
+ dTj\log 2+\ell(x)+dT\log\alpha+dT\log m+o_j(1)
+\]
+by A.E.6 on labels. Subtracting the two outer lengths gives
+\eqref{size}. In particular the length difference of the
+endpoints is preserved. A.D.13 gives the interval assertions.
+For the disk assertion take continuous boundary data uniformly
+localized at fixed $K$ and with uniform object and interval
+conditions as in A.E8. The pad center has an exponentially
+accurate representative by A.E1 and disk comparison.
+Tensoring by the constant hot factor commutes with interpolation,
+and replacement by $V$ costs exponentially little uniformly.
+Thus the full band center represents the pad center in order,
+which is the other hypothesis needed for A.D.13.
+
+\paragraph{Coordinate residues.}
+Grading by whole coordinate blocks before cutting the band gives
+the corresponding full band representatives of the graded pad
+points. Indeed for the product law in \eqref{raw} this follows
+by tensorization, the ordinary split coordinates, A.E4a and
+the exponential approximation there. The coordinate split
+circuit is identical for the cyclic law in these coordinates.
+For a subspace in a nonorthogonal frame use A.E.7 on the
+pad as in Z pp.~94--95. Once the subgroup is coordinate, the
+meets and joins with the two-level flag of Z give precisely the
+induced assignments on the two blocks. To move restriction
+before coordinate grading, in wire order from subgroup to
+quotient the exchanges needed are
+\[
+  a_-a_0a_+b_-b_0b_+
+ \ \longrightarrow\ a_-b_-a_0a_+b_0b_+
+ \ \longrightarrow\ a_-b_-a_0b_0a_+b_+ .
+\]
+Here the subscripts denote low, middle and high. In each swap
+of adjacent pieces of distinct blocks the old subgroup maps
+to its new quotient and conversely for the other piece.
+If the old quotient is cold or the old subgroup hot, extremality
+forces equality on that piece and conservation forces equality
+on the other. Apply first to $b_-$ and then $a_+$, using the
+resolution just proved on the graded assignments. This proves
+the residue assertion under the same frame hypotheses as in Z.
+
+\paragraph{Markers.}
+On a real wire with generator norm $K^w$ the label action on
+the marker is dilation by $K^w$. Suppose the threshold is
+inside the band and $L_0\mid m$ satisfies
+$L_0\asymp K^w/\alpha$ with bounded ratio in both directions.
+This includes rounding on powers of a fixed prime. By A.E7--E8
+the binary marker is within bounded distance of the step and
+a bounded scalar acts trivially in order on the marker by the
+Maxwell defect formula. Thus one may work with the adjacent
+binary threshold $2^e\asymp L_0$ in the scaled coordinates.
+On the total group the corresponding raw reading has cells
+of width $2^{j+e}$ in integer representatives, including the
+hot $m$ coordinate in the reading. Compare it with the literal
+reading $\lfloor z/(2^j L_0)\rfloor$. The two partitions
+have bounded mutual conditional entropies since any interval
+of either partition meets a bounded number of the other.
+By \eqref{read} their distance is $O(1)$. The second is split
+on the ordinary mixed digits and grades to the reading
+$\lfloor z_{\rm mid}/L_0\rfloor$ on the middle. Thus the
+actual restricted marker agrees in signal distance with the
+literal reading. Thresholds outside a band are handled by
+restricting one containing the threshold.
+
+
+For completeness let $H$ be the annihilator of the wire
+subgroup to be divided out of a product of such bands,
+and put $M=\#\{x\in H: |x_i|_{\rm per}\le L_i\}$, with $L_i$
+the unread counts. The metric
+$\max_i |x_i|_{\rm per}/L_i$ on differences and the induced
+quotient metric give exactly the packing proof of Z 12.8.
+Take nearest cells of maximal one-separated sets in $H$ and
+in $E/H$. Subdividing the unit box into $O(1)^d$ boxes of
+diameter at most $1/3$ and subtracting a point of a most
+populated box gives between $e^{-O(d)}M$ and $M$ points
+per $H$ cell. The projected radius-$1/3$ ball has at least
+$e^{-O(d)}\prod_i L_i/M$ points by the fiber bound. Lift a
+quotient cell to within one unit of a lift of its center.
+With this section the pair of cell indices determines the
+literal box up to $e^{O(d)}$ possibilities. Cell size bounds
+give the reverse conditional entropy bound $O(d)$ as well.
+Use \eqref{read} followed by contraction of grading, with
+these fixed sections for the uncapped readings. The factor
+on $H$ reads a cell index of entropy
+$\log|H|-\log M+O(d)$. Since $\log|E|=O(r)$ the length
+error is $o(r)$. This gives quotient cosize $\st(\log M/r)$,
+including the short-character test, for every fixed prime.
+
+\section{Energy on a surface}\label{energy}
+It would be insufficient to compare the fiber metrics and
+then appeal to nonexpansion. The oriented term in the energy
+requires a separate argument. Use $J=E+\beta$ with the
+orientation convention of A.C, so $0\le J\le 2E$ on pieces.
+On finite groups of transition isometries choose an invariant
+primitive by averaging, and use the independence of total
+energy on finite covers from A.E9. First consider the local
+comparison used below.
+
+\begin{lemma}\label{patch}
+Let $P$ be a fixed compact coordinate piece with piecewise
+smooth boundary. Suppose $u_j,v_j$ are uniformly Lipschitz
+maps to the same parallel set at each $j$, whose primitives
+are chosen as in A.C. Suppose their uniform distance tends
+to zero, $u_j$ is a strong approximation in the sense of
+A.C.17 to a map $u$ in the pointed metric limit, and
+$\limsup E(v_j)\le E(u)$. Then
+$J(v_j)-J(u_j)\to0$ along this limit.
+\end{lemma}
+\begin{proof}
+Both maps have limit $u$. Lower semicontinuity forces convergence
+of the Dirichlet energies of $v_j$ to $E(u)$, so both are
+strong approximations. By A.C.17 the two limiting integrals
+of the primitive on $P$ coincide. One can equivalently glue
+the two pieces with opposite orientations by thin geodesic
+strips as in that proof.
+\end{proof}
+
+Work at fixed $K$ on a finite-type surface
+$C$. Put $y=L(\alpha^{-1}I)f$ in a flat frame. This common
+scalar action commutes with monodromy and preserves $J$ by
+A.E.15. The field $y$ has finite Lipschitz constant $L_f$ in
+the complete hyperbolic metric. In a fundamental strip of each
+cusp, with coordinates $(x,t)$, $t$ the upper half-plane height
+and $x$ in a bounded interval, it is localized at scale
+$O_K(1+\log t)$. Indeed the starting grid states are localized
+at fixed $K$. The frame and inverse have logarithmic norms
+$O_K(1+\log t)$ there. To see this, in the decomposition of
+the connection in A.G.12 the unitary part does not contribute
+to growth of the norm, and the remaining part is bounded in
+hyperbolic units by Lemma S as used there. Integrate on paths
+of length $O(1+\log t)$ and use A.E.6. Compact charts also have
+uniform localization. These bounds hold on the finitely many
+neighboring translates used below.
+
+The raw local formula $u_j=U_{m,j}(y)$ gives an exact field
+for the product monodromy, since $\rho_j$ is equivariant and
+the extra hot states are fixed. Its Lipschitz constant is at
+most $L_f$, and
+\begin{equation}\label{prod}
+     J_{\rm prod}(u_j)=J(\rho_j y)\le J(y).
+\end{equation}
+Here one can trivialize both finite actions on a common
+finite cover, use the product rule with a constant factor and
+divide by the degree, then use A.E.15. At each $j$ choose a
+single primitive invariant under the group of all permutations
+of the finite label set. Both monodromies preserve it.
+
+The holonomy needed for the graded output is the cyclic one
+modulo $Dm$. Next construct a field $v_j$ for this holonomy.
+Truncate the cusp strips at height $2j^3$. Take a fixed finite
+flat atlas on the compact body, continued along each cusp by a
+bounded number of overlapping strips of bounded horizontal
+width. Transitions on components of overlaps are from a fixed
+finite list of integral matrices. Use a subordinate smooth
+partition of unity, with derivatives bounded by $O(1+t)$ in
+hyperbolic units, taking fixed horizontal cutoff functions far
+out in each cusp. Transfer the raw values from these charts
+by the cyclic transition maps and take the metric barycenter
+with these weights. The result is intrinsically defined since
+the transitions act by isometries. Each of the transferred values
+differs from the raw value in the given chart by
+$\delta_j=O_K(e^{-c_1j})$ by Lemma~\ref{carry}, uniformly on
+the truncation since $1+\log(2j^3)=o(j)$. The lower cap holds
+by permutation invariance and convexity.
+
+For detail on the differential estimate, at fixed weights
+the barycenter distance is at most the mean of the corresponding
+distances by CAT(0) contraction. Changing the weights costs at
+most the diameter of the tuple times the total variation of
+the weights, by matching the common mass. On a fixed overlap
+each chart formula is a constant label permutation of $u_j$
+in any one trivialization, using exact product equivariance.
+Its metric directional speeds are thus the same as those of
+$u_j$. For every unit direction the resulting speed of the
+patched field is bounded almost everywhere by
+\[
+    |\partial u_j|+O((1+t)\delta_j)
+\]
+in that direction. This gives a uniform Lipschitz bound, and
+on each fixed compact chart piece $P$ the Dirichlet energy is
+at most $E(u_j|_P)+o(1)$.
+
+To apply Lemma~\ref{patch}, base the pointed spaces at the
+raw value at a fixed chart point. On $P$ the raw maps have
+pairwise distances converging uniformly to those of $y$ by
+A.E1 and the product metric. Their Dirichlet energies are
+bounded above by that of $y|_P$ by contraction. In every pointed
+ultralimit the limit map has the same metric differential as
+$y|_P$, so lower semicontinuity gives strong approximation.
+The lemma applies in every such limit. Summing over a finite
+partition into pieces on a fixed compact truncation gives
+agreement up to $o(1)$ for the oriented energies there.
+
+Finish $v_j$ by cutting the patched field off to the full hot
+anchor between heights $j^3$ and $2j^3$, and extending constantly
+above. The distance to this fixed point is $O_K(\sqrt{j+\log m})$.
+For instance compare $\rho_j y$ to the restriction of a fixed
+localized state, at cost $O_K(1+\log t)$ by the Lipschitz
+bound. Compare that fixed state to the step at bounded cost
+and the step to the anchor by the product metric. Take the
+cutoff affine in $\log t$. Its extra Dirichlet cost is
+$O_K((1+j+\log m)/j^3)$ since the affected area is $O(j^{-3})$.
+Between a fixed height $Y$ and $j^3$ the cost is $O_K(1/Y)$
+by the uniform Lipschitz bound. Use $0\le J\le2E$ and let $Y$
+increase after taking the upper limit. This proves
+\begin{equation}\label{cyc}
+     \limsup_j J_{\rm cyc}(v_j)
+              \le \limsup_j J_{\rm prod}(u_j)\le J(f).
+\end{equation}
+
+Project $v_j$ to the cyclic upper cap by Reynolds and apply
+$R_j$. Both operations are equivariant, the first because it is
+metric projection onto the invariant cap set, the second by
+A.D.9. They do not increase total $J$. For the first assertion
+about energy, pass to a finite cover trivializing the cyclic
+action and fill the constant ends. Adjoining constant hot pools
+does not change the energy. The finite orbit maps are isometric
+images, and their pointwise barycenter has at most the common
+total energy by the convexity and barycenter comparison used
+in A.D.8. Pass to the limit by lower semicontinuity in the
+spectator enlargement, in which the supported original space
+embeds isometrically with its disk structure. For grading use
+A.D6 on the same cover. The constant extensions have zero
+energy and the assertions descend by division by the degree.
+
+The resulting fields on the fixed group $(\Z/m)^d$ converge
+uniformly on compact sets to \eqref{map} applied to $f$, by
+contraction, Lemma~\ref{carry} and the uniform estimates there.
+Their local Lipschitz bounds on compact sets are uniform. Use
+A.C.21 on compact interiors with one invariant primitive for
+the fixed monodromy and exhaust $C$, using nonnegativity.
+Equation \eqref{cyc} gives the asserted energy inequality.
+The Lipschitz inequality follows directly from \eqref{map}.
+This proves Theorem~\ref{main}.
+
+\section{What the construction tests}
+The extra finite digit has two independent descriptions.
+By the low quotient the binary input is unchanged. By the high
+subgroup it is read after the label dilation $1/m$. A defect
+in the latter assertion would directly affect both the recovered
+length and its compatibility with nested subquotients. In
+particular it would be insufficient to replace division in
+\eqref{balanced} by an inverse modulo $D$. The construction
+works also for $m$ even. The proof does not ask for the unused
+physical words to be exponentially rare in $j$. They have
+already disappeared in a different limit.
+
+The arithmetic application still needs estimates for ramification,
+moving frames and simultaneous specialization. The proof gives
+no assertion uniform in a growing set of primes for those
+estimates. The Lean files \texttt{Baker.lean} and
+\texttt{Crossing.lean} check the integer bijections and interior
+identities in Section~\ref{transfer} and the numerical implication
+in Lemma~\ref{cross}, respectively. Neither formalizes the metric
+constructions or the analytic estimates.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{Z} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}{Effective Zilber--Pink for mixed Shimura varieties},
+Sections 10--15.
+\bibitem{A} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{Adelic comparison for tensors and Hodge filtrations},
+Sections A--H.
+\end{thebibliography}
+\end{document}

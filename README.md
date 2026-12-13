@@ -11,6 +11,7 @@ Can a single algebraic point preserve a family’s full Galois image? How large 
 | [Pisot units with full adelic image](collection/iii/adelic-pisot/adelic-pisot.pdf) | A sequence of algebraic units of degrees $d\ge2$ and height tending to zero eventually preserves the full joint image at every prime for each fixed abelian scheme on an open rational line over the rationals. |
 | [Brauer groups of K3 surfaces](collection/iii/brauer-growth/growth.pdf) | Matching growth bounds for a fixed projective K3 surface over a field finitely generated over the rationals, including all forms. |
 | [Simply connected varieties and algebraic correspondences](collection/iv/simply-connected/simply.pdf) | A reduction of the rational Hodge conjecture in each dimension $n\ge2$ to simply connected varieties with ample canonical bundle. |
+| [Comparison at a fixed Hodge fiber](collection/i/comparison/) | Under the stated December comparison assumptions, a Hodge class has a common rational conjugate at all primes. For a fixed system one finite extension gives connected Mumford–Tate comparison at every prime. |
 | [Deciding equality of periods](collection/ii/period-decision/decision.pdf) | Assuming [model-uniform comparison](collection/ii/period-decision/), a terminating procedure determines all algebraic relations among periods specified by absolutely convergent integrals. |
 
 Danny Adkins directs the project. OpenAI Codex developed arguments, manuscripts and checks. The paper guides describe the external assumptions and the scope of each formal proof.

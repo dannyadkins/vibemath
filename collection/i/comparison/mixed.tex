@@ -1,0 +1,1520 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.04in,right=1.04in,top=0.98in,bottom=0.98in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,array,xcolor,fancyhdr}
+\definecolor{deep}{HTML}{13485E}
+\usepackage[colorlinks,urlcolor=deep,citecolor=deep,linkcolor=deep]{hyperref}
+\hypersetup{pdftitle={Mixed moduli at a fixed Hodge fiber},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{deep}Mixed moduli at a fixed Hodge fiber}
+\fancyhead[R]{\small\thepage}
+\setlength{\emergencystretch}{3em}\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}\newcommand{\F}{\mathbb F}
+\newcommand{\kbar}{\overline{\mathbb Q}}\newcommand{\e}{\varepsilon}
+\newcommand{\dR}{\mathrm{dR}}\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\B}{\mathrm B}\newcommand{\MT}{\mathrm{MT}}
+\DeclareMathOperator{\Gal}{Gal}\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\soft}{soft}\DeclareMathOperator{\rk}{rank}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\GL}{\mathrm{GL}}\newcommand{\Zl}{\Z_\ell}
+\newcommand{\Ql}{\Q_\ell}\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Lie}{\operatorname{Lie}}\newcommand{\End}{\operatorname{End}}
+\newcommand{\calM}{\mathcal M}\newcommand{\calD}{\mathcal D}
+\newcommand{\Span}{\operatorname{span}}\newcommand{\hot}{\mathrm{hot}}
+\newcommand{\sat}{\mathrm{sat}}\newcommand{\st}{\operatorname{st}}
+\newcommand{\frg}{\mathfrak g}\newcommand{\frd}{\mathfrak d}
+\title{\color{deep}\bfseries Mixed moduli at a fixed Hodge fiber\\[3pt]
+\large A one-variable comparison and integral images}
+\author{OpenAI Codex\\[2pt]\small Hodge Classes, Periods, and Arithmetic \enspace / \enspace I}
+\date{13 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+This paper derives a conditional comparison on two coprime factors of a
+single cyclic group. At a fixed geometric point one can read the desired
+subquotient directly from two rays on the original product of seeds.
+Only the bridge variable remains. Moving-center transport on each fixed
+curve suffices, and the volume calculation needs no moving-disk or
+middle-window theorem. This gives one connectedness extension for all
+primes and the integral span of each bounded list of polynomial tests at
+all large primes. With classical group and CM inputs these give bounded
+local indices and maximality on the simply connected cover. The proof separates
+the fixed-prime and growing-prime hypotheses throughout.
+\end{abstract}
+
+\section{Statements and dependencies}
+Write $V$ for a finite sum of twists of top cohomologies of smooth affine
+varieties over a number field $F\subset\C$. Include the unit as needed.
+The results also apply to geometric subquotients with compatible rational Betti,
+Hodge and étale realizations. Transport across embeddings requires
+the simultaneous diagrams with de Rham realization of \S\ref{spread}.
+The case of finitely generated fields uses the spread argument there. Let $M$ be
+the Mumford--Tate group with the weight action included. Choose a full
+Betti lattice $\Lambda$, write $\calM$ for schematic closure in
+$\GL(\Lambda)$, and let $\Gamma_\ell(E)$ be the image of the absolute
+Galois group over $E$ on the corresponding $\Ql$-space. All assertions
+use the actual Betti--étale comparisons.
+
+\begin{theorem}\label{main}
+Under the inputs below there is one finite extension $E/F$ such that
+\begin{enumerate}
+\item The Zariski closure of $\Gamma_\ell(E)$ is $M_{\Ql}$ for every
+prime. For this assertion only the fixed-prime hypotheses are needed.
+\item For every fixed degree $b$ and index $c$ the following holds at
+all sufficiently large primes. Form a vector of all monomials of degree
+at most $b$ in matrix entries and inverse determinant. The $\Zl$-span
+of the evaluation vectors on any subgroup of $\Gamma_\ell(E)$ of index
+at most $c$ equals the completed saturated lattice of their rational
+span on $M$. In particular this identifies the equations at all powers
+of these primes.
+\item With the group inputs below,
+$\Gamma_\ell(E)\subset\calM(\Zl)$ with bounded index independently of
+$\ell$. Put $P=R_u M$, choose a rational Levi group $G$, and let
+$\iota:S\to G^{\rm der}$ be its simply connected cover. At large primes
+the closed commutator subgroup contains
+\[
+ \mathcal P(\Zl)\,\iota(\mathcal S(\Zl)),\qquad
+ \ker\bigl(\calD(\Zl)\to\calD(\F_\ell)\bigr),
+ \qquad D=M^{\rm der}.
+\]
+The inverse image of the projected arithmetic image in $S(\Ql)$
+over $G^{\rm ad}$ is exactly $\mathcal S(\Zl)$.
+\end{enumerate}
+\end{theorem}
+
+The preliminary result used in (2) is one-sided. It needs dyadic
+density, with no containment at the other prime. This distinction
+prevents circularity. It also permits a separate proof of (1) without
+comparing conjugate archimedean fibers. For abelian varieties, Cadoret and Moonen~\cite[Theorem A(i)]{CM} deduce bounded local index from Mumford--Tate. The proof of (3) uses their result for a CM auxiliary variety and treats the derived group by the equations in (2).
+
+\paragraph{External inputs.}
+Use the pinned OpenAI preprints A, M-periods and Z as in~\cite{A,M,Z}.
+The proof is conditional on the following results in their original
+settings.
+\begin{itemize}
+\item Use A.1, the presentation and template theorems of A \S B,
+including B.12--13 and the admissibility argument B10, the intrinsic
+energy and transport theory A \S C, in particular C.17, C.21, C.28--29,
+and the binary constructions A \S\S D--G. Use the finite-bottom,
+tail, swap and meromorphic estimates of A \S\S H2--H5 as detailed
+below. In those arguments the physical registers will always be dyadic.
+\item Use the single-point unit-anchor constructions Z \S10 through
+Theorem 10.8 and the limiting gauge and frame estimates 10.15--16,
+the binary grid and flag calculations of Z \S\S12.1--12.5, and Z 6.1
+and 15.3 at a point. Use the proofs of M-periods 10.3, \S11.4
+and \S13.1 concerning recentering, centered realization and replacing
+templates by wires. The changes of alphabet are detailed below.
+Only the tensor estimate in \cite[\S\S2--3]{One}, derived from A.1,
+is required from the conjugation argument for Theorem~\ref{main}.
+\item The finite restriction theorem of~\cite{Bands} is used with
+its indicated binary inputs. Section 3 verifies the steps needed
+for the two mixed tests. The growing-prime case uses, in addition,
+the marked radius theorem of~\cite{Radius} for a fixed finite list of
+smooth projective families over curves. Its proof uses semistable
+reduction and comparison, Hattori's mod-$p$ bound, the different
+formula for wide opens and Ito's uniform theorem. The fixed-prime
+case uses only the elementary marked lifting estimate proved below.
+\item For finitely generated fields use the additional assumptions
+on arithmetic returns and marked Hodge loci in \S\ref{spread}. For
+(3) use Jordan's theorem, generation of simply connected groups
+over finite fields by unipotents at large primes, CM realization of
+CM Hodge structures and uniform local index for CM abelian varieties.
+\end{itemize}
+These hypotheses contain no mixed-modulus arithmetic comparison.
+The comparison results used above are external hypotheses.
+In particular the proof does not apply Z 11.4 to a new
+modulus by a formal change of prime.
+
+\section{The precise finite tests}\label{tests}
+Use the ordinary enlargement U of Z, multiplicity one, $K$ its infinite
+scale, $r=\log K$. Work on labels
+$E_{\alpha,N}=\alpha\Z^d/(\alpha N)\Z^d$ with ordinary cyclic addition
+and their dual wires. There are two real copies in the calculation
+for a complex lattice, acted on in parallel. The notation $W[m]$ for
+$m\mid N$ means the lattice modulo $m$ embedded into $W[N]$ by $N/m$.
+Use the saturated lattice on a rational subspace. On the label side
+the low digits form a quotient. On wires they form a subgroup.
+The subband for $N=m_1 m_0 m_2$ has parameters $(\alpha m_1,m_0)$.
+
+Recall the order calculus in wire direction. Objects have sizes
+between zero and the standard part of log order divided by $r$.
+Cold and hot attain the extremes. Grading conserves size, products
+add it, and grading is transitive in order. A homomorphism $f$ is an
+arrow $x\to y$ precisely when
+\begin{equation}\label{arrow}
+                 |f_!x\vee y|=|y|,
+\end{equation}
+where bars denote size. The direct image is formed by quotient and
+an auxiliary cold factor as in Z (11.1). Arrows add and compose.
+An arrow factors through the quotient residue on its kernel and the
+subgroup residue on its image. All homomorphisms between hot objects
+are arrows. An arrow onto a cold object forces source size at most
+the hot size of the kernel. These are the universal rules of Z 11.1,
+or equivalently the label rules of A D6--D8 with direction reversed.
+In the Hodge gauges of Z (10.3), an integral map preserving the flags
+of norm at most $K^{o(1)}$ gives an arrow.
+
+Take either $Q=p^m$ at a fixed odd prime and $m\to\infty$, or $Q=\ell$
+a prime tending to infinity. Put
+\[
+      k=\lfloor\nu\log_2 Q\rfloor,\qquad K=2^k,\qquad \nu>0
+\]
+with $\nu$ fixed. Fix a field of presentation with the prescribed dyadic
+level before making a marking. Let $X_W$ be the Hodge measurement of
+$W$, with both flags the ordinary Hodge flag.
+\begin{proposition}\label{compare}
+Under the analytic and geometric inputs above the following pairs of
+sizes can be compared simultaneously at two arithmetic translates
+over the same complex fiber. Each test is prescribed before the
+measurement data are chosen.
+\begin{enumerate}
+\item Let $A<0<B$ be fixed integers, $N=2^{(B-A)k}Q$ and
+$\alpha=K^A$. For a stable $\Delta\subset W[Q]$ let $\pi$ be
+quotient by $\Delta$. If $R\subset W[2^{(B-A)k}]$ has arithmetic
+orbit of size at most $K^{1/3}$, compare the sizes in \eqref{arrow}
+for $\pi|_R:\hot_R\to\pi_!X_W$ at $R$ and $gR$.
+\item At fixed $p$ set $D_0=2^{\lfloor\log_2 Q\rfloor}$. On
+$(1/Q,D_0Q)$ compare the arrow test for a column from the unit to
+$X_W$ marked at this level with orbit at most $K^{1/3}$. The target
+on $W[Q]$ is cold. The unit on its order-$D_0$ subgroup per copy is
+cold, while its total size is $2/\nu$.
+\end{enumerate}
+The assertion also holds across a fixed pair of embeddings with
+conjugate ordinary presentations and the common checkpoint data of
+\cite[\S4]{One}, provided the indicated markings have packets of mass
+$\gg K^{-1/3}$.
+\end{proposition}
+
+\paragraph{Why use two different wide bands?}
+In the first test the unread count of a marker of length $K^w$ is
+$K^{w-A}$ for integral $A<w<B$. Its entire power of two divides
+the modulus. In the second test one must obtain the weight $1/Q$
+exactly. Discarding an integer divisor from $K^A$ cannot give
+$1/Q$ for odd $Q>1$. Use a different wide band
+\begin{equation}\label{padded}
+           \alpha=(L p^uQ)^{-1},\qquad
+           N=L p^u Q D_0 2^v ,
+\end{equation}
+where $L$ is fixed low padding supported on $2,p$ and $u,v$ are
+large enough multiples of $m$. Remove the first $L p^u$ and the
+last $2^v$. Both tests use the \emph{same object} on $(1/Q,D_0Q)$
+for the two subgroup restrictions in (2). No flag refining those
+two incomparable subgroups exists or is required.
+
+\section{Finite restriction and the energy check}\label{finite}
+This section verifies the changes to the binary arguments in \cite{Bands}
+and Z. Use temperature interval $[l,u]$ of width $T$, translated
+to $[0,T]$ when reading distances. Before normalization the length
+above cold is $\ell(x)-l\log|E|$ on a finite alphabet $E$, with
+$\ell$ the affine length of A \S D. Divide by $Tr$ for size, and by
+$\sqrt r$ for macroscopic distances. Signal distances divide again
+by $T$. All inner limits are at fixed arithmetic data.
+
+\paragraph{Coding and genuine group actions.}
+Choose a block subsequence such that
+$s_p(B)=\lceil B\log_2 p\rceil=B\log_2 p+o(1)$ for every odd
+prime needed. For any finite set this follows from density of the
+torus rotation, since unique factorization gives rational independence
+together with $1$. Use a diagonal subsequence if necessary and
+$s_2=B$. The physical dimensions
+\[
+        D_B(a)=2^{\sum_p v_p(a)s_p(B)}
+\]
+are exactly multiplicative. Valid words occupy fraction
+$a^B/D_B(a)\to1$. At every fixed replica level this remains true
+on all registers used together. A group on a label set acts by its
+word action on that set and by identity on the complement. This is
+a representation on the \emph{entire} physical register. Match valid
+words when changing product decompositions and complete by bijections.
+The completions of bounded permutations differ in rank fraction
+$o(1)$ and induce the same isometries in the cloud by A B3.
+For group-algebra frames and their inverses use the exact representation
+with its complement throughout. No small norm estimate on a
+meromorphic operator follows from ignoring the complement.
+
+A balanced reading is implemented by equal physical fibers, since
+dimensions multiply and the valid word counts on each valid fiber
+are equal. For a statistic $S$ split typical fibers into equal dyadic
+cells whose log count is $BH(S)+o(B)$, exceeding the log typical
+count by a quantity tending to infinity. Pool remainders. At full
+rate take singletons. Invalid words contribute $o(B)$ entropy by
+conditioning on validity. The cell index recovers the statistic
+except on $o(1)$ and has conditional entropy $o(B)$ given it. For
+a common refinement of two readings keep the lists of conditional
+probability at least $\exp(-o(B))$ outside mass $o(1)$, by Markov
+on conditional information. Apply the same splitting to these
+lists. If one balanced partition approximately determines another,
+the first has at least as many cells eventually, since otherwise the
+ratio is at most $1/2$. Correct the histogram on a vanishing fraction
+of cells using divisibility. Thus A D.2 applies, including its common
+starting point estimate
+\[
+ d(r_S(t),r_U(t))\le t\left(\sqrt{H(S\mid U)}+
+                                  \sqrt{H(U\mid S)}\right)
+\]
+in the original distance units. The speeds of the anchors are given
+by $\sqrt{\log a}$ at birth level one by A B.13.
+
+A B.13 permits arbitrary controlled permutations when the controlling
+interval contains the target interval. For unequal widths put a tap
+of the controlling label at each target tap and compensate there.
+This verifies the hypothesis for the control arguments A D4.
+For the lower cap, adding a copy of the control and extra bits makes
+the target size at least eight. Diagonal alternating permutations
+and conjugation by addition separate any two control values, since
+the alternating group has trivial centralizer. The subgroup of even
+actions surjects on every pair, and hence on the product by simplicity
+and induction. Duplication on a bit removes parity. The upper cap
+permits translated additions by a commutator through a fresh hot
+register. These proofs use only genuine finite permutations. Projection
+to products by replica swaps, the reading flow and the projection
+and inverse shift of A D6 are consequently unchanged. Before imposing
+caps one has a contraction fixing split states for each chosen section.
+After imposing caps the quotient label at time $T$ controls all changes
+of section by translations in the kernel. Thus D.9 and the order,
+conservation and interval arguments D7--D8 apply. In particular
+D.13 requires preservation of the difference of endpoint lengths.
+Binary pad constructions are unchanged in this enlarged system,
+using the original pools at their original birth levels.
+
+\paragraph{The middle factor.}
+The key permutation and limiting arguments below come from
+\cite[\S\S4--6]{Bands}. Write $L(g)$ for the real label action.
+At fixed $K,\alpha,N$, set $D=2^{2j}$ and $y=L(\alpha^{-1}I)x$
+for a localized pad point $x$. Append a hot label $h<N$ to its
+binary restriction $\rho_j y$ and identify the labels with
+$z=a+Dh$, $0\le a<D$. Project to the cyclic upper cap by the
+Reynolds operation. The change is $O_K(e^{-cj})$. Indeed a
+translation on $a$ changes the high slot by a carry predictable
+from the top $\lfloor j/4\rfloor$ bits off a fraction $O(2^{-j/4})$.
+These bits split off hot to exponential accuracy by A E1, uniformly
+over translations controlled by a fresh hot pool. For an integral
+unimodular matrix the exceptions meet only finitely many boundary
+hyperplanes, giving the same estimate for the difference between
+the product and cyclic actions.
+
+Here one needs the small-support estimate for a permutation on the
+original capped product, including fixed finite slots. Toggling a
+fresh bit conditional on an event of mass $\delta$ costs zero when
+cold and $O(\delta^{1/4})$ when hot by the reading bound. Conjugating
+by controlled translation gives a fixed-difference matching using a
+bounded number of toggles, as in A E.3. Split a permutation into two
+reflections on its support. Route each pair via an independent uniform
+intermediate word, overwriting coordinates successively. At a fixed
+vertex and step the load has mean at most one and exponential moment
+at most $\exp(\exp(1)-1)$ on each side. A union bound over the
+exponentially many vertices and a greedy coloring of intersecting paths
+allow polynomially many disjoint schedules. Subdivide by position and
+ordered symbols in fixed slots. A hot control can use padded schedules
+of the same length. Thus the cost is at most a polynomial in $j$ times
+$\delta^{1/4}$, sufficient also with the fixed slots.
+
+Grade out the low and high factors $2^j$ using ordinary digit
+sections. Increasing $j$ simply appends a cold and a hot bit up to
+exponentially small error. The outer hot pair may be regrouped
+arbitrarily. The extra bits pass through the split circuits and
+are discarded. This gives a summable Cauchy bound and defines the
+contractive, equivariant restriction at fixed $K$. Exact equivariance
+in the limit uses D.9 on the recapped states.
+
+To move a divisor $m$ of the hot factor to the low end, pair it with
+a fresh cold symbol and an independent binary block. Use the mutually
+inverse radix changes
+\[
+             a+Dh=mq+r_0,\qquad mb+c=Dg+w,\qquad h,c<m.
+\]
+Write $D=mL+s$, $0\le s<m$. On the square $a,b<mL$ use
+\[
+         (mp+i,Lt+v)\longmapsto(p+Lt,mv+i)
+\]
+with $i,t<m$ and $p,v<L$, and fix the complement. This is a permutation
+implementing the piecewise affine derivative
+$\operatorname{diag}(1/m,m)$ to bounded grid error away from bounded
+boundary strips. A E.5--6 identify its action on the binary pair.
+After applying its inverse to $(q,w)$ and setting $i'=w\bmod m$,
+the new pair satisfies, off mass $O_m(1/D)$,
+\[
+      a'-a=sh+i'-r_0,\qquad m(b'-b)-D(h-g)=-sh+c-i'.
+\]
+Indeed $Lh\le q<L(h+1)$ except on the strip $a+sh\ge mL$,
+and $w$ is uniform. Predict $g$ from the top address of $b$,
+translate lower words by the predicted integer offsets, and use a
+second hot block of the same width as buffer. For offset $tM+u_0$,
+$0\le u_0<M$ below an address, the new lower word $z'$ gives
+address increment $t+\mathbf1_{z'<u_0}$. It is uniform conditional on
+the old addresses and $h$. Only one buffer cell can straddle the threshold.
+The predicted new addresses and $g$ paired with the new buffer
+are exponentially close in total variation to uniform by coupling
+to the actual permutation. For each buffer keep one preimage of
+every attained tuple and match excess inputs to missing tuples.
+The average change is exactly that variation distance. The remaining
+permutation fixes the hot slot and changes only a cold low block
+and the cold symbol except on exponentially small mass, by bounded
+rounding error. Complete within these blocks, then apply the support
+estimate to the exception. All displacement bounds may be taken on
+the original product by the triangle inequality for isometries.
+Cancelling the independent second factor yields the desired first
+block $L(m^{-1}I)y$ with a cold symbol at the low end. This argument
+does not require coprimality.
+
+Consequently moving $m_1$ in $N=m_1m_0m_2$ produces exactly the
+restriction at $(\alpha m_1,m_0)$ in macroscopic order. Use D.9 and
+nesting only on the capped representatives. For the full inner
+limit the raw products preserve distances and length differences.
+They also preserve defects by applying the carry argument to the
+shear on the pair. For $D(x-s,y)$ in A D.3 it is the target $x$
+which is lowered. Its high slot and its address are both lowered,
+while the source can still control the high slot. Hence the extra
+high defect is zero by D.7. Errors multiplied by the reading speed
+$O_K(\sqrt{j+\log N})$ still vanish. This also handles negation.
+
+On a wide band, $\alpha\le K^{-C}$ and $\alpha N\ge K^C$ for large
+fixed $C$, the low outer quotient is cold by binary resolution Z 12.7.
+After the division by $N$ the high outer subgroup is hot by the same
+lemma at $\alpha N$. A scalar differs from a dyadic power by a bounded
+factor absorbed in the frame. The change in pad length under
+$L(\alpha^{-1}I)$ is $dT\log\alpha$ by A E.6. Subtracting the tails
+therefore gives length above cold
+\[
+                     dT\log(\alpha N)+\ell(x)+o(r).
+\]
+This gives the endpoint equality for D.13. For whole coordinate
+blocks the split circuit is unchanged by the code. To interchange
+coordinate and band gradings use Z pp.~94--95. When interchanging
+adjacent independent pieces, the old wire subgroup maps into its
+new quotient and conversely for the other piece. A hot old subgroup
+or cold old quotient forces equality on both by conservation. Move
+the cold tails first, then the hot tails. Together with the binary
+pad flag calculation this gives induced flags on coordinate subspaces
+and quotients also in nonorthogonal frames, by A E.7. A bounded
+integral shear in the sum gauge preserving both flags in both
+directions gives the maps rule. Fixed lattice denominator losses
+have bounded log order and disappear by grading and conservation.
+Here a norm bound for a shear and its inverse may also be
+$K^{o(1)}$ as in Z 11.2.
+
+\paragraph{The marker quotient.}
+At length $K^w$ with both jumps zero suppose $L_0\mid N$ is within
+a fixed factor of $K^w/\alpha$. The actual marker agrees in signal
+distance with the literal reading $\lfloor z/L_0\rfloor$ on the middle
+labels. Indeed the binary Maxwell marker is within bounded distance
+of a step by A E7--E8 and Z 12.5. At auxiliary radius $j$ its cells
+have width $2^j$ times the adjacent binary threshold. Their two
+conditional entropies with the partition of width $2^jL_0$ are bounded,
+since the widths have bounded ratio. Use the reading inequality and
+contraction of the fixed-section circuit. This argument allows the
+literal reading to be uncapped before grading.
+
+For the character subgroup $H$ annihilating the wire subgroup divided
+out, assume every nonzero member has periodic sup norm greater than
+$4L_0$. Use the quotient metric on $E/H$ from the normalized sup
+metric on labels divided by $L_0$. A maximal one-separated net has
+nearest cells of size $\gg_d L_0^d$, since a ball of radius $1/3$
+projects injectively. Choose lifts within one normalized unit of a lift
+of each cell center. The cell and the full $H$ coordinate determine
+the box up to bounded ambiguity. Their joint entropy is at most box
+entropy plus $O_d(1)$ by the cell size bound, so the reverse conditional
+entropy is bounded too. This split reading grades to full heat on $H$.
+Its distance error is $O(1)$ before normalization and $\log N=O(r)$,
+so the length loss is $o(r)$. This proves the required hot quotient.
+
+\paragraph{Signed energy.}
+An argument with the Lipschitz constant alone would lose the cancellation
+in $J=E+\beta$. Here $E$ is Dirichlet energy and $\beta$ the oriented
+primitive, with $0\le J\le2E$ on pieces. Consider the application of
+A C.17 and C.21 in \cite[\S7]{Bands}. At fixed $K$ and a fixed
+finite-type hyperbolic surface, use the field $f$ of A G.12.
+Set $y=L(\alpha^{-1}I)f$. This scalar action commutes with the
+monodromy and preserves $J$ by A E.15. In a cusp strip at upper
+half-plane height $t$, the frame and inverse have logarithmic norms
+$O_K(1+\log t)$ by integrating the nonunitary connection bound of
+A G.12 along paths of that length. A E.6 therefore gives localization
+on this scale. The raw product fields $u_j$ above have
+\[
+             J_{\rm prod}(u_j)=J(\rho_j y)\le J(f)
+\]
+by A E.15 and addition of a constant factor. These identities can be
+checked on a common trivializing cover with division by its degree.
+
+At each $j$ choose the same primitive for the two permutation actions
+by averaging over the finite permutation group. Up to height $2j^3$
+patch the raw formulas in fixed charts by the metric barycenter after
+transport by the cyclic transitions. The list of integral transitions
+is fixed, using bounded-width strips. The transferred copies differ
+by $O_K(e^{-cj})$ since $\log(2j^3)=o(j)$. Each copy is a constant
+permutation of the raw map on an overlap. With partition derivatives
+$O(1+t)$, barycentric contraction gives for each directional speed
+of the patched map the upper bound
+$|\partial u_j|+O_K((1+t)e^{-cj})$. Indeed changing the weights costs
+at most total variation times the diameter of the tuple.
+
+On each fixed compact chart piece the raw maps converge in any pointed
+ultralimit to a map with exactly the distances of $y$, by exhaustion
+of the pad. Their energies are at most that of $y$ by contraction,
+and at least that energy in the limit by lower semicontinuity. The
+patched maps have the same limit and upper bound. Both approximations
+are strong in the sense of A C.17. That result identifies the limiting
+primitive integrals on the piece. In particular no convergence of
+primitives for arbitrary weak approximations is used.
+
+Interpolate to the invariant hot point between $j^3$ and $2j^3$
+in log height. The squared distance to it is $O_K(j+\log N)$
+by comparison with the binary step and the cusp bound. The extra
+energy is $O_K((1+j+\log N)/j^3)$. Above a fixed height $Y$ before
+the cutoff the bound is $O_K(1/Y)$ by area and Lipschitz control.
+Use $0\le J\le2E$ and exhaust. The lower cap survives barycenters
+and the cutoff. Apply the cyclic upper Reynolds projection and
+the grading on the finite trivializing cover. Both decrease total
+$J$ by the finite orbit barycenter and split projection arguments
+A D4--D6, using convexity and lower semicontinuity on the closed
+surface with filled ends. Divide by the degree. On the fixed middle
+group these outputs converge on compacta by contraction and the carry
+bound. A C.21 with one invariant primitive gives
+\[
+       J(\operatorname{Res}_{\alpha,N} f)\le J(f).
+\]
+This verification uses $N$ fixed in the inner $j$ limit. It gives
+the original bound $o(r/K)$ of A G.12 on each shuttle and bridge,
+independently of the new level, and preserves the Lipschitz bound
+$\exp(O(K))$.
+
+\section{The two distances and their realization}\label{profile}
+Here are the finite-alphabet changes in A H2--H5. A
+finite-bottom template $X[a,b]$ has taps at $a,b$ with $a\le b$.
+Intermediate taps leave it unchanged. The following checks concern
+the label system after the block limit.
+
+\paragraph{Crossing.}
+Write $P=Y-X$ on two copies. For $a\le b\le c$ the path
+\[
+ X[a,h]\otimes Y[b,c]\ (a\le h\le c),\qquad
+ X[a,c]\otimes P[b,h]\ (h\ge c)
+\]
+is geodesic. For $a\le c\le d$ so is
+\[
+ P[h,c]\otimes Y[a,d]\ (h\le a),\qquad
+ X[a,c]\otimes Y[h,d]\ (a\le h\le d).
+\]
+At each joint the templates agree by control. Start respectively at
+$b=a$ and $d=c$, when controlled permutation gives one straight
+segment in the coordinates $(P,Y)$ and $(X,P)$ respectively. For
+endpoints on either side of the joint increase $b$ or $d$ to the
+desired value. In the second case first use $a<c$ and take the
+right endpoint below $c$. The new end $A'$ is orthogonal at $A$
+to the old segment $AB$ in the sense that for small $t>0$,
+\[
+ d(A',[A,B]_t)^2=d(A',A)^2+t^2 d(A,B)^2.
+\]
+This follows at one end by product geometry and at the other by
+orthogonality of top and bottom in A B.13(3). The analogous equality
+holds for $B'$. Squared convexity gives
+$d(A',B)^2\ge d(A',A)^2+d(A,B)^2$ and its counterpart.
+The CAT(0) quadrilateral inequality for $A,B,B',A'$ now precludes
+a decrease in endpoint distance. The lengths have not changed.
+Local geodesicity suffices, and $a=c$ follows by continuity.
+
+These are the two crossings used in A H.2. In its construction
+one appends a template on $Y-X$, flows toward the negative $X$
+end and takes the pointed limit. Energy decreases by convexity
+and the limiting argument on a finite cover. The opposite Busemann
+bounds in that proof use the upper addition and lower permutation
+controls, entropy subadditivity and the swap test on copies, all
+verified above or on the unchanged replica system of A D1. Thus
+recentering is isometric on capped points, takes the cold anchor to
+the origin, and intertwines group isomorphisms. For a cyclic section
+of a quotient choose lifts of generators and least nonnegative
+coefficients. The subtractions for the old law and the split product
+law determine each other up to one borrow per cyclic factor. The
+heating rays in the construction of A H.2 therefore differ by
+$O(T_*\sqrt{b/r})$ in macroscopic units for $b$ generators and
+fixed total width $T_*$. The initial additions cost zero for a
+lower-capped input by the commutator through an old cold copy.
+The subsequent negative flow contracts. This proves the change of law
+of M-periods 10.3 here whenever both caps hold, and the step version
+of A H.2 by comparing the split step initiated at cold. In the two tests
+$b$ is bounded by the sum of the ranks, independent of the number
+of digits.
+
+\paragraph{A tangent bound.}
+For balanced readings $S,S'$ and a common heating amplitude $T$, the
+squared tangent distance at the origin is at least
+\[
+          (T^2/r)\big(H(S\mid S')+H(S'\mid S)\big).
+\]
+Here is the coding check on A H.4. At block length times replica
+count $L_*$ choose a dyadic bin count at strict rate below
+$H(S\mid S')$, using one bin for zero entropy. Randomly assigning
+each genuine $S$ word to a bin gives asymptotic independence and
+uniformity relative to $S'$. Indeed, outside negligible mass,
+the retained conditional probabilities $p_i$ are at most
+$\exp(-L_*(H(S\mid S')-\e))$ by typicality. With $M$ bins the
+expected sum of absolute errors from equal splitting is at most
+$(M\sum p_i^2)^{1/2}$ by variance and Cauchy--Schwarz. The invalid
+part contributes $o(1)$. Rebalance the marginal exactly on the
+dyadic reading, changing a vanishing fraction of its labels. Repeat
+in the reverse direction. For each independent comparison correct
+the joint counts exactly at vanishing rank cost. The bin product
+divides the full physical count since the rate is strict, and all
+physical counts are dyadic. Corrections are only pairwise. For
+the two readings and their bins, nested squared distances subtract
+and independent ones add. The CAT(0) four-point pairing with the
+two bin readings is their squared distance, hence the original
+distance is at least that of the bins, at every common fraction of
+heating. Pass to tangents and increase the rates. This proof includes
+the hot baseline, where the two readings share many coordinates.
+
+\paragraph{Realization and transport.}
+Use the physical value $\lambda=(nB)^{-1/2}$, $R=K\sqrt r$ and
+macroscopic distance $\sqrt2\,d_{\rm raw}/R$. The finite comparisons
+of recentered states, including distances and energies of the hole
+data below, can be realized to arbitrary accuracy at every sufficiently
+large dyadic $n$. The two inputs are A H4c and M-periods
+\S11.4. At fixed arithmetic data the list of lifts is finite.
+Approximate first by a common finite flow time and then by finitely
+many spectators in the centered replica spaces. The old spectator
+permutations fix the recentered capped states by A H.2. Use disjoint
+extra spectators on product factors. Double in the centered completion,
+where B.12 and D1 double squared distances and energy before replica
+normalization. Only at the chosen $n$ return to a finite old bottom,
+taking shared representatives afresh. Continuity of the finite
+comparisons and of hole energies gives any prescribed tolerance.
+The active templates can be taken literally. Codes at this fixed
+$n$ implement all required products and permutations. No meromorphic
+matrix occurs in this list. In particular a finite approximation with
+a small nonzero center is never repeatedly doubled.
+
+For a bridge endpoint $w$ with $|w|=\exp(-CK)$ and checkpoint $1$,
+or either endpoint of a short shuttle step, take holes of radius
+$\exp(-C_3K)$ with $C_3$ sufficiently large. The Lipschitz bound
+and the cutoff of A H.9 make the field constant on each hole at
+negligible cost. Its oscillation there is bounded by the radius
+times $\exp(O(K))$ in raw units since the punctures are at distance
+at least $\exp(-O(K))$. Energy on the lifts divided by cover degree
+therefore satisfies
+\begin{equation}\label{holes}
+          J_{\rm holes}\le\e' K r,\qquad \e'=o(1)
+\end{equation}
+in raw units, by \S\ref{finite} and the conversion from signal units.
+The bound holds at every phase, including limiting phases. Stationary
+factors add zero. Use a connected component of the frame cover and
+adjust the lifts by deck permutations when necessary.
+
+Choose $d$ a power of two with $\eta\sqrt r\le\lambda d<2\eta\sqrt r$
+for transport amplitude $\eta>0$. With $F_*$ the represented frame
+and $p\to q$ the endpoints, extend a $d$-jet $V$ by
+\[
+         (z-p)^{-d} F_*[F_*^{-1}V]_{p,d}.
+\]
+The principal part is the prescribed $(z-p)^{-d}V$. Other poles are
+bounded by the fixed pole divisor of the frame since the polynomial
+divided by $(z-p)^d$ vanishes at infinity. Use $d$ output modes
+on bridges and $C_1d$ on shuttles. For fixed $K,n,\eta$ the mode
+counts times $\lambda$ lie in a compact positive interval. Cauchy
+on slightly larger disks gives bounded scaled log norm, since the
+frame bounds are independent of representation multiplicities.
+Apply A C.29 to these principal parts and Taylor modes, then multiply
+at $q$ by $(z-p)^d$, rescale and translate the mode coordinates.
+These scalar operations cost positive log norm $O(Kd)$.
+The per-mode estimate after replica normalization of A H.9 gives
+macroscopic leak
+\begin{equation}\label{leak}
+ O\left(\frac{\e'Kr}{R\lambda d}+\frac{K\lambda d}{R}\right)
+                = O(\e'/\eta+\eta).
+\end{equation}
+Here raw leak and $\lambda$ scale by $1/\sqrt n$ from block units,
+energy by $1/n$. The divisor, cover and hole metric are fixed before
+the block limit. This is where using separate gates for the finitely
+many seeds is convenient.
+
+Allow $w=w_B$ to converge along the block ultrafilter to a
+point $w_*$ on this circle with its chosen lift. Apply the moving-center
+clause of A C.29 on the \emph{fixed original curve}, with the original
+line coordinate and fixed hole radii at $w_*,1$. Changes to the
+normalized coordinate $(z-w_B)/(1-w_B)$ are among the scalar mode
+changes above. The shifts in unit disk coordinates tend to zero at
+fixed $K$. To recall the reason behind that clause, translating
+negative modes expands $(u-\delta)^{-l}$ in $u^{-j}$ with coefficients
+$\binom{j-1}{l-1}\delta^{j-l}$ for $j\ge l$. Positive modes use
+$\binom jm\delta^{j-m}$. Retain twice each cutoff. Discarded terms
+have exponent gap at least $j/2$, so their scaled log norm tends
+to $-\infty$ even without a rate of convergence. The retained
+column sums are bounded by $(1-|\delta|)^{-d}$ and
+$(1+|\delta|)^{2C_1d}$ up to polynomial factors. Their scaled
+positive log norms tend to zero. This uses the bounded old graph
+and scalar recovery argument in A C.29. Thus \eqref{leak} uses
+realized endpoint data at $w_*$, even when the matrices use $w_B$.
+No uniform operator-norm continuity of the gates as $B$ grows has
+been assumed.
+
+\paragraph{Calibration.}
+Use the fixed shuttle loops and the short steps of Z 13.3, with the
+arithmetic checkpoint addition, first into the seed and then out
+of it for the dual test. Form the doubled determinant-one gate
+of Z (13.3) from the two short approximations, using the actual
+inverses of the elementary shears. At the checkpoint the ideal
+operations are a permutation and its inverse on the two mode sectors,
+up to operator norm error $O_K(1)e^{-cd}$. The proof is the
+radius-four Taylor estimate in \cite[\S4]{One}. A H3 identifies the
+actions on the tangent cone at the origin since $\lambda d$ is
+bounded away from zero at fixed $K,\eta$. Indeed the error and the
+inverse error preserve a sufficiently small interval of raw shifts
+of the origin, and initial segments of bounded points are approximated
+there by lattice interpolation. The size of that interval may depend
+on $K,\eta$.
+
+Let $y$ be the seed, $x$ the matching upper-step reading on external
+coordinates, $b=(b_m,b_e)$ the common cold or hot baseline, $E=(b_m,x)$
+and $P=(y,x)$. Write $a=d(x,b_e)$ and $D_1=d(y,b_m)$.
+A generating Hodge vector or covector preserves the direct sum with
+the external marker under the corresponding shear and its inverse,
+by the maps rule and the bounded checkpoint gauge. Replace the marker
+by $x$ after recentering by the step estimate above. Thus the shear
+displaces $P$ by $o(1)$ and has $o(1)$ leak. It preserves the baseline
+anchor. Take realizations with error absorbed in $\e'$ in
+\eqref{holes}, and choose an infinitesimal $\eta$ with
+$\e'/\eta=o(1)$. Composition and the two elementary mode sectors
+cost only boundedly many applications of A C.28. By \eqref{leak}
+and determinant one, both directed gaps of $P$ and its image are
+$o(1)$, and the same holds for $b$. All quadratic tails needed for
+$b,E$ and their images are those of A H.3. The physical dimensions
+have log rates $O(r)$ and the scaled positive log norms in both
+directions are bounded.
+
+At the cold baseline the ideal gate replaces external labels $z$
+by $z\pm H^t x_m$ where $x_m$ are main labels and the integral
+matrix $H$ of translates has fixed nonzero determinant. Even given
+$z$, the new upper digits have entropy at least their log count
+minus $O(1)$, by Smith form bounding the whole kernel. At the hot
+baseline take the other shear. Given all main labels and external
+upper digits, the new main labels determine the missing external
+digits up to bounded ambiguity by the same argument. The tangent
+bound in either case gives $d(E,UE)^2\ge2a^2-o(1)$, averaging the
+two mode sectors. This argument tolerates any common threshold
+dividing $N$. It does not lose a whole odd digit when that digit
+is large. If one uses exact independent readings instead, retain
+a low divisor containing the bounded Smith losses at the fixed primes
+and discard just this divisor in the independence calculation. Such
+padding is available in \eqref{padded}. For the row test it may be
+appended below the low end, dividing the left weight accordingly.
+
+Here is why first-moment calibration suffices. In the notation
+$F_{xy}(s)=\E(\xi_{xy}-s)_+$ of Z \S13.1 for the directed gaps,
+\[
+ F_{P,UE}(s)-F_{P,b}(s)\le
+ F_{P,b}((1-\gamma)s)-F_{P,b}(s)+F_{b,UE}(\gamma s),\quad 0<\gamma<1/2.
+\]
+The first difference integrates to $O(\gamma)$ on the positive axis
+by the bounded distance to $b$. The final tail integral tends uniformly
+to zero for fixed $\gamma$. Exchange $b,UE$, reverse both orientations
+and repeat with $UP$. On bounded intervals the change under
+$P\mapsto UP$ is $o(1)$ by the two small gaps. This proves that the
+difference of the two squared distances is unchanged up to $o(1)$.
+Since $b$ is fixed in distance by its own tails, $d(P,UE)=D_1+o(1)$.
+This is A H.6 with no tail hypothesis on $P$.
+
+The quadrilateral inequality for $b,E,P,UE$ and the product formula
+$d(b,P)^2=a^2+D_1^2$ give $D_1^2\ge a^2-o(1)$. The lower bounds for
+the two baselines sum to the full squared anchor distance. The upper
+bounds of A D.12 are the size and cosize times $T^2$ in these units.
+They have the same sum. This proves both anchor distances at the
+checkpoint.
+
+For a bridge the scalar distances to the two parallel anchors have
+two-hole Dirichlet energy bounded by twice the two-hole transport
+energy by A C.11 (the symmetric comparison) as in A H.10. This scalar
+harmonic problem descends to the sphere since pullback of its solution
+is harmonic, with the degree removed. Cauchy--Schwarz in log radius
+controls the change in circular mean from a hole to a fixed small
+radius. The squared change costs $O(K)$ times the energy. The two
+fixed-radius means differ in square by $O(1)$ times energy by trace
+and Poincaré. Thus the squared displacement of each scalar value
+in macroscopic units is $O(K)o(1/K)=o(1)$. This proves both anchor
+distances on the bridge, with uniformity over the fixed finite list
+and phases.
+
+\paragraph{Extraction.}
+Take the unit-anchor incidence construction of Z 10.8 for the
+ordinary sums. After the reduction to a principal open of
+dimension $2a$ present $H^{2a}(U)(a)$ first. Its seed is the varying
+part of the middle cohomology of a smooth projective divisor in
+$\mathbb P^{2a}\times\mathbb P^1$, twisted by $a$. Its checkpoint
+vectors have weight zero. The ambient projector uses restriction,
+cup product and trace. The difference of restrictions to smooth
+pieces of the central fiber, Z (10.1), is a geometric map. The
+compatibility in Z 10.5 holds at level $p^b$ by the same comparison
+of finite coefficients, killing the residual inertia cohomology term
+on a further power cover of degree $p^b$ once the finite monodromy
+has been killed. The Betti surjection therefore gives the required
+arithmetic chain with inertia trivial on its quotient.
+
+To obtain $H^{2a}(U)(i)$ tensor this presentation with that of
+$\Q(i-a)$. Use $H^2(\mathbb G_m^2)(1)$ to present $\Q(-1)$.
+For $\Q(1)$ take the orthogonal annihilator chain under the seed
+pairing, as in Z p.~56. On the product of the seed bases the tensor
+products of the checkpoint vectors are still Hodge. Loops on shuttles
+in individual factors generate spanning translates, so one fixed
+maximal minor is nonzero after clearing denominators. Synchronize the
+bridge parameters by projective changes fixing zero and one, as in
+Z p.~53. The resulting changes of tangent scale preserve each chain
+and act trivially on its quotient, both for the limiting flag and for
+the ambiguity of the compatible roots. The individual frame covers on
+the fixed curves trivialize the tensor after pullback to their fiber
+product, so the radius costs in \S\ref{onevariable} can be summed
+over the original factors. Take saturated intersections and quotient
+lattices. Fixed isogenies lose bounded log order, and are invertible
+at all sufficiently large primes.
+For conjugate data use the common checkpoint and shuttle construction
+of \cite[\S5]{One}. Only ordinary flags occur here.
+
+Now apply Z 10.15 to replace the smooth gauge by the limiting
+$K$-gauge and the flags by $\exp(\tau N_{\rm mon})F_\infty$,
+$\tau=\log w/(2\pi i)$. The changes are by bounded factors and
+$O(e^{-cCK})$ for large fixed $C$. The stability calculation takes
+place on the binary pad before restriction. The adapted frames in
+the chain are polynomially conditioned, so the residue calculation
+of \S\ref{finite} applies at both stages. The exponential preserves
+the chain and acts trivially on the final quotient. The resulting
+object is the ordinary Hodge assignment. Further turns are integral
+changes, trivial on that quotient. In particular the assertion
+holds on all branches.
+
+Apply the two-distance calculation also to the bands below and above
+the zero cut. They give cold and hot, respectively. In the chain the
+weight-graded flags agree with the limit flags since $N_{\rm mon}$
+lowers weight. Hodge symmetry cancels the covolume term in the full
+size on each intermediate space as in Z pp.~97--98. Injection into
+the lower cold part forces coldness for a saturated subspace,
+and conservation forces hotness above. A quotient is hot above by
+surjection and cold below by conservation. This proves the profile
+throughout the chain. On \eqref{padded} the zero cut is after
+$L p^uQ$. Removing the padding leaves the order-$Q$ subgroup per
+coordinate cold. The unit has unread count $Q$, hence size
+$2\st(\log D_0/r)=2/\nu$. To test its order-$D_0$ subgroup, grade
+by the other divisor first. Since $D_0\le Q<2D_0$, replacing the
+threshold by $D_0$ changes the normalized reading distance by
+$o(1)$ by the marker calculation. The resulting lower subgroup
+is cold. These are two gradings of the same restricted unit.
+
+\section{Arithmetic at one sampling radius}\label{onevariable}
+It remains to prove the numerical comparison in Proposition~\ref{compare}.
+There is no moving arc parameter. Keep a fixed number of copies
+of every needed seed, including duplications, with separate gates
+and mode registers. The following proof uses the concentration theorem
+of~\cite{One} in one variable. In particular it does not require a
+version of the moving-disk theorem for the new alphabet.
+
+\paragraph{Reduction before recentering.}
+On each circle $|w|=\exp(-CK)$ the desired output is a single
+subquotient of the product $Y$ of the seed measurements and auxiliary
+anchors, up to equality in order. Indeed flatten consecutive residues
+by inverse images in the quotient maps and duplicate reused factors
+before taking products. The central Hodge assignment itself has just
+been extracted by a residue on the circle. This is the step using
+constancy of the arcs. On the dual labels let $U\subset V\subset X$
+give the final subquotient. Its length is the difference of lengths
+for $X/U$ and $X/V$ by conservation. Thus it suffices to recover the
+length of a quotient $Q'$ of the \emph{original} product label group.
+For a set section as above put $r_{Q'}(t)=c_t^{Q'}\otimes c_0^{\ker}$
+and $L_{Q'}=\log|Q'|/r$. With lengths above cold divided by $r$,
+the ray estimate Z (13.1) is
+\begin{equation}\label{ray}
+ 0\le \frac{d(Y,r_{Q'}(t))^2-t^2 L_{Q'}}{2t}+\ell(Y_{Q'})
+               \le \frac{d(Y,c_0)^2}{2t}.
+\end{equation}
+Indeed A D6 computes the scaled Busemann value as minus the quotient
+length. Its Lipschitz bound and squared convexity to a distant point
+of the ray give the two inequalities. The numerator on the right
+is bounded in normalized units. The upper cap $t$ of the ray for the
+original law follows directly by lifting a translation to $X$.
+In split coordinates it translates $Q'$ and translates the kernel
+by a function of that label and the hot controller. The latter act
+on a cold kernel, so the operation fixes the product. The lower
+cap is independent of the law. For fixed $t\ge T$, recenter with
+interval $[0,t]$. The quotient ray is consequently an explicit
+permuted template up to $o(1)$ by the change-of-law bound. The
+step reading used for each seed is compared by the split-step
+argument of A H.2 even when it lacks an upper cap.
+
+\paragraph{Arithmetic gates and slopes.}
+At the new levels the frame groups have log orders $O_\nu(r)$
+by the rank bound. Take a common cusp exponent $e$ divisible by the
+fixed preliminary powers and the finitely many group orders. Then
+$\log e=O_\nu(r)$. On a punctured line the associated vector bundles
+for a split group algebra are free over a localization of a polynomial
+ring. Choose equivariant frames and inverse frames over a common finite
+extension as in Z 13.2, the short matrices as in \S\ref{profile},
+and the bridge map $M=J_1J_0^{-1}$ in the coordinate $w+(1-w)z$.
+Use $U=M^{-1}U_cM$ with $U_c$ the doubled checkpoint operation.
+All lifts and roots in the arithmetic prescriptions can be fixed
+before $n,B$. A chosen subgroup or column with orbit at most $K^{1/3}$
+costs mass at least a fixed multiple of $K^{-1/3}$ per translate by
+using its stabilizer field. Taking all lifts keeps that mass. Stable
+subgroups add no cost. For conjugate fibers use the common algebraic
+prescriptions of \cite[\S4]{One}.
+
+The slope calculation differs in the two regimes. For a fixed prime
+$p$ the first frame cover is fixed, and a fixed root $z=\zeta^{e_0}$
+gives the initial étale charts. The implicit equations at a finite
+list of lifts give splitting disks with summable logarithmic losses.
+Above the first frame level the reduction kernel is a $p$-group of
+log order $O_p(r)$. On the root disk use induction on this group,
+factoring out a central subgroup of order $p$ at each step. Lifts of
+the prescribed quotient isomorphism to the inertia model form a cyclic
+torsor split on a smaller punctured disk. Glue in the marked trivial
+torsor at zero. On a smaller closed disk this is a $p$-th root of a unit,
+by the Kummer sequence and the principal ideal property of the
+one-variable Tate algebra. Normalize it to $1+u$, $u(0)=0$,
+$\|u\|<1$. Shrinking by $|p|_v^2$ permits the binomial root since
+$v_p\binom{1/p}{j}\ge-2j$, and at other residue characteristics the
+coefficients are integral. Choose the marked branch and exhaust.
+This proves the lifting estimate of A H.13 at any fixed prime.
+The first root has fixed degree so the total weighted cost in the
+original variable stays $O_p(1+r)$. Later roots merely parametrize
+the prescribed inertia model. Use this argument also at two.
+
+For growing $\ell$ only the first frame level at $\ell$ occurs.
+Use the marked radius theorem \cite[Theorem 4]{Radius} on the
+fixed smooth projective families giving the seeds and their
+subquotients. It gives $O(1+\log\ell)$ in the original variable.
+At smooth vertices use its smooth case. Fixed isogeny denominators
+are harmless for large $\ell$. Intersect with the binary disks.
+All curves and centers in this argument are fixed. In particular
+the bound never multiplies a growing initial ramification index by a
+higher-level lifting loss.
+
+At every place the logarithmic radius bounds give slopes for the
+group-algebra functions and inverses by Cauchy estimates after pole
+clearing. A root of order $e$ divides the log radius loss by $e$
+and multiplies the exponent by $e$. At fixed cover the coefficients
+are integral outside finitely many finite places by étale recursion.
+Shrink at the others by an additional summable amount and put the
+suprema in offsets. For normalized derivatives of order $a$, the
+extra loss from $\binom ja$ with $ej\in\Z$ is at most
+$2a\log|e|_v^{-1}$ at primes dividing $e$, zero at other finite
+places by continuity on the local integers. At infinity use Cauchy
+on radius $1/2$ for $(1+z)^j$. Polynomial translations and mode
+changes cost $O(d)$ in summed slopes times order, and a unit of
+archimedean slope pays for convolution on the shifted exponent
+lattice. The logarithm of its geometric sum enters the offsets.
+Thus for $U$ and its inverse, and for bounded sums and products
+of their matrices with fixed rational blocks and permutations,
+\[
+ \log^+\|[w^j]U^{\pm1}\|_v\le b_v+a_v(j+m_0),\quad
+ \sum n_v a_v=O_\nu(1+r),\quad m_0=O(d)+O_K(1).
+\]
+Here $m_0$ includes an extra $d$ beyond the pole, and the summable
+$b_v$ may depend on the cover but are independent of $n,B$. The
+short operations cost only fixed vertex scales. On the archimedean
+sampling circle the two positive log norms are $O(Kd)+O_K(1)$ by
+the puncture clearance, the fixed-order Taylor formulas and the
+frame offsets at fixed $K$. In particular the scaled log norms
+in units $\lambda/R$ are $O(\eta)+o_B(1)$.
+
+\paragraph{The square at the selected phase.}
+For each seed on the bridge use the cold baseline $o$, the external
+reading $E$, the unknown product $P$ and $v=UE$. In the block limit
+use data at the limiting phase $w_*$, with the chosen branch, and
+matrices at the actual phases $w_B$. The long step and its inverse
+have \eqref{leak} with these data. At each checkpoint use the local
+shear displacement already proved. Thus $UP$ agrees with $P$ in
+gap. The operator on the main register and modes normalized by
+$|\det M|^{-1/\dim M}$ moves their origin by $O(\eta)$ in macroscopic
+units, by the singular-value formula and the scaled norm bounds.
+The scalar cancels in $U$. Hence the tangent lower bound at the
+checkpoint gives $d(E,v)^2\ge2a^2-o(1)$ on the bridge. All the
+bounded tail estimates used above apply to the explicit points
+and their images. Here $D_1^2=a^2+o(1)$ by the two distances
+just proved. The gap argument now gives a square up to infinitesimal
+distance errors, with $d(P,v)=D_1+o(1)$.
+
+For a fixed integer $Z_0\ge2$ extend the template tops of $E$ by
+factor $Z_0$ to obtain $E(Z_0)$, and put $z=1/Z_0$. Squared
+convexity applied first to $P$ and $[v,E(Z_0)]_z$, then to $v$
+and $E=[o,E(Z_0)]_z$, gives
+\[
+ d(P,[v,E(Z_0)]_z)^2
+ \le D_1^2+(1-z)^2a^2-(1-z)d(v,E)^2+o(1)
+ \le z^2a^2+o(1).
+\]
+Here $d(P,E(Z_0))^2=D_1^2+(Z_0-1)^2a^2+o(1)$ by product geometry.
+Thus the unknown state together with its external reading is
+approximated by a prescribed expression to arbitrary fixed accuracy.
+Use a separate such expression for each seed and include the same
+external readings and mode origins on the reference ray. Tensoring
+one comparison at a time is isometric with a common factor, so the
+errors add. Passive factors do not enter the volume tests.
+
+\paragraph{Volume tests and simultaneous choice.}
+Here is the order of construction to justify the use of selected
+phases in the preceding paragraph. First prescribe the expressions
+for every fixed integer time, accuracy and replica and amplitude
+parameters, without the unknown states. To replace explicit templates
+by ordinary wires use M-periods \S13.1 as in Z pp.~120--121. A
+template is an apartment midpoint after adjoining its complementary
+template. Use an origin of the same dimension for stabilization.
+A successive geodesic mean of $m$ positions of the unwanted factor,
+the others at the origin, reduces its squared distance cost by $m$.
+Thus boundedly many wire products suffice. The law of a wire has
+bounded variance in macroscopic units and is Gaussian by A B.13.
+The tail estimate A H.3 for the resulting finite template list and
+its matrix images allows clipping to fixed shifts $\pm MR$. On
+this interval approximate a segment of fraction $z$ by the maximum
+of $\min(zu,\xi-(1-z)u)$ over a fixed mesh in relative coordinates.
+This realizes the required approximants using joins, meets and shifts.
+All choices are common before selecting arithmetic embeddings.
+
+Take the direct sum over all $e$ branches. Volume differences between
+a point and its join with the shifted reference now compute
+$R\,\E(X-t')_+$ at threshold $t'R$, where $X$ is the raw relative
+variable divided by $R$ and the law is averaged over branches.
+This follows by direct sum and the tag estimate of A B2, whose
+extra cost $O(\lambda K\log e)$ tends to zero at fixed data.
+The coefficients on the branch register have entries $\zeta^{ej}$
+at exponent $j$, $\zeta\in\mu_e$. A turn permutes the branches.
+Use the independent equations and output rows of A B2 and the
+scalar pivots of \cite[\S4]{One}. There are no frequency projections.
+Only boundedly many rows of blocks and temperatures occur, including
+the auxiliary origins. The product of independent mode dimensions
+is polynomial in $B$ at fixed data, so $\lambda^2\log d_0=O(r)$.
+The tensor series have exponent zero in the unused second variable.
+
+Apply \cite[Theorem 3]{One} with $\rho=r$, $S=K$ and these series.
+Its retained mean divided by $R$ is $O_\nu((1+r)/K)$ in the block
+limit, and the discarded mass obeys the same bound. Hence the
+failure probability in either packet at relative tolerance $\tau$
+is at most
+\[
+                  O_\nu\big((1+r)/(\tau K^{2/3})\big)
+\]
+after the block limit, uniformly in the replica number. No loss
+from a middle window occurs. Fix one sample of thermal data, places
+and phases for all tests at a given block length. Use the finite-list
+union bound for the countably many groups indexed by diagram,
+reading, standard time and accuracy, with rational thresholds of both
+signs and amplitudes $2^{-j}$. Exactly the internal selection argument
+of \cite[\S4]{One} gives a common infinitesimal tolerance and lists
+covering the standard choices and an infinite initial interval of $j$,
+with success probability at least $1/2$ in the block ultralimit
+for every dyadic $n$. A support point of the limiting success-bit law
+with infinitely many successes permits diagonalization together with
+the A B10 tests. The code subsequence is chosen before that ultrafilter.
+This gives admissible data and an internally unbounded set of successful
+replicas. The places stabilize. The sampled root coordinates converge
+along the block ultrafilter at fixed arithmetic data by compactness.
+Use a grid continuity exponent after the grid has been formed.
+All flags here are ordinary Hodge flags.
+
+For each fixed test, the limiting phases give an internally finite
+list of hole data on all $e$ branches. Take one sufficiently slowly
+vanishing amplitude from the list, then a successful replica above
+the realization thresholds at both embeddings. The upper bound
+\eqref{holes} is uniform over these phases. Thus the square argument
+does apply with the sampled matrices and these realizations. It
+gives the approximation on every branch separately. The bounded
+averaged laws have agreeing tail integrals at every standard rational
+threshold, so their second moments agree by integration. This
+compares the two root mean square distances up to the prescribed
+approximation errors. In \eqref{ray} all branches yield the same
+quotient length in standard part by extraction and the arithmetic
+choice of subquotients. The error bound in \eqref{ray} is uniform,
+so averaging the squared distances is sufficient. Send the fixed
+accuracy to zero, then the integer time to infinity. Subtract the
+two quotient lengths. This proves Proposition~\ref{compare}.
+\hfill$\square$
+
+\section{From two finite tests to equations}\label{groups}
+First prove Theorem~\ref{main}(1)--(2) over a number field.
+Adjoin Tate and take a finite detector as in Z 6.1, using positive
+tensor powers and Tate twists, and integral rational bases up to
+span of its Hodge spaces. Their pointwise stabilizer is the required
+joint group. Top affine cohomologies are closed under tensor by
+Künneth and affine vanishing. Choose a common finite presentation
+field and level at four for these finitely many systems. By Z 15.3
+each detector vector $v$ is fixed there at two. Lattices can first be
+taken from the geometric presentations. A prescribed lattice agrees
+away from finitely many primes, and its stabilizer is open at the
+remaining primes, so a fixed further finite extension suffices.
+
+\paragraph{Simultaneous containment.}
+Suppose $gv-v$ is nonzero at a fixed odd $p$ in a target $W$.
+Let $a$ be the least valuation of its entries. Use
+Proposition~\ref{compare}(2) with $\nu>3\dim W$. The orbit of the
+marked column costs at most $Q^{\dim W}$, since its dyadic part is
+fixed. The Hodge map $v$ is an arrow by functoriality of the real
+splitting in Z (10.3). The two compared sizes give the arrow for
+$gv$ in the second measurement. In the same complex fiber $v$ is
+again an arrow, so subtract. The difference has dyadic part zero and
+lands in the cold subgroup $W[Q]$. On each copy its kernel contains
+the order-$D_0$ subgroup with index $p^{\min(a,m)}$, by a coordinate
+of least valuation. The latter subgroup is cold, and the extra
+index costs zero normalized size. Grading the arrow therefore forces
+the entire unit to have size zero, contrary to $2/\nu$. This proves
+containment for every prime over the one field fixed in advance.
+
+\paragraph{One-sided row bound.}
+Let $e$ be a nonzero fixed integral row on an ordinary sum $W$,
+and write $A_e$ for the rational annihilator of $e M_W$. For $Q$
+as in \S\ref{tests} put
+\[
+ \Delta_*=\{x\in W[Q]\mid e\gamma x=0\bmod Q
+               \text{ for all }\gamma\in\Gamma_p\}
+\]
+where $p=\ell$ in the growing case. Here one needs only dyadic density
+in $M_W$ on level. Use a common twist to make all weights and Hodge
+indices nonnegative. This multiplies the action by scalar units
+and changes neither the stable subgroups nor the row annihilators.
+
+Over a nonprincipal ultrafilter choose a rational subspace
+$U\subset\ker e$ of least dimension having a basis of size $Q^{o(1)}$
+and containing
+\[
+         \Delta=p^b\Delta_*\subset U[Q].
+\]
+Here $b=0$ at growing primes, and $b=o(m)$ at a fixed prime.
+The saturated kernel of $e$ works initially, removing the fixed
+content at a fixed prime. Subpower adapted unimodular coordinates
+in both directions exist by successive two-coordinate extended gcd
+operations, using primitive vectors and then the quotient in fixed
+dimension. Any nonzero integral row on $U$ killing $\Delta$ modulo
+$Q$ has norm at least $Q^\e$ for some standard $\e>0$.
+Otherwise a shortest row of subpower size, divided by its content,
+would reduce the dimension. Its content is prime to growing $p$,
+and at fixed $p$ one need only increase $b$ by $o(m)$. The case
+$U=0$ already gives the desired inclusion.
+
+If $U$ is not $M_W$-stable, the least valuation $a$ of an off-block
+entry from $U$ to its complement over the dyadic group is
+$o(\log Q)$. Indeed a fixed rational basis of the matrix span of
+$M_W$ may be multiplied by one integer to be integral and to lie
+in the $\Z_2$-span of the arithmetic matrices, by density. Some
+such matrix has a nonzero off-block entry in the adapted coordinates.
+It is an integer of size $Q^{o(1)}$ divisible by $2^a$. Choose $g$
+attaining the minimum. Put $n_0=\dim W$, $s=\lceil\tau k\rceil$,
+$0<n_0^2\tau<1/4$ and $R_0=U[2^{a+s}]$. Since $U[2^a]$ is stable,
+counting lifts of its basis bounds the orbit by
+$2^{n_0^2s}\le K^{1/3}$ eventually, also at $a=0$.
+
+Use the row band of Proposition~\ref{compare}(1).
+At $gR_0$ an exterior adapted coordinate row maps onto the subgroup
+generated by $N/2^s$ and kills $\Delta$. It gives an arrow to the
+line of length one with both jumps the largest Hodge index of $W$.
+Indeed the inverse gauge is bounded and the coordinate change is
+subpower at every fixed $\nu>0$. Choose $A$ sufficiently negative
+to make these first $s$ binary digits cold by the binary subband
+and size subtraction. Thus the tested arrow cannot hold there,
+since it would give a surjection from hot to cold of positive hot size.
+
+At $R_0$ give $U$ jumps zero and lengths $K^w$ with integral $w$
+large enough to make the inclusion an arrow, using the polynomial
+gauge bound. Choose $A$ also large enough in absolute value for
+the needed resolutions, then $\nu>0$ so small that $\nu(w-A)<\e$,
+then $B>w$ large enough. The unread count $K^{w-A}$ divides $N$.
+A nonzero character killing $\Delta$ on $U[N]$ gives a nonzero
+integer row killing it modulo $Q$, since its inclusion uses $N/Q$.
+The short-character test makes the quotient marker hot. The map from
+$\hot_{R_0}$ factors through that hot quotient and its arrow into
+$\pi_!X_W$. This contradicts comparison. Thus $U$ is stable and
+contained in $A_e$.
+
+At growing primes this proves $\Delta_*\subset A_e[\ell]$ eventually,
+since the construction could have started on any infinite sequence
+of failures. At a fixed prime the rational annihilator of the
+arithmetic translates over $\Q_p$ has dimension $c_p$. Its saturated
+lattice reduces into $\Delta_*$, so
+\[
+              p^{mc_p}\le |\Delta_*|
+                      \le p^{b\dim W+m\dim A_e}.
+\]
+Hence $c_p\le\dim A_e$. In both cases the proof of the lower span
+bound has used only the appropriate part of Proposition~\ref{compare}
+and the dyadic group. A further field extension in the lower bound
+is harmless since the lower bound applies to the span for the smaller
+group and dyadic density on level persists.
+
+\paragraph{Equations.}
+Multiply a bounded-degree polynomial in entries and inverse determinant
+by a fixed determinant power to eliminate denominators. The resulting
+evaluations are entries of one row orbit. Indeed take the ordered tensor
+powers through the resulting degree and a separate copy for every
+tuple of row indices in each power. The sum of the specified coordinate
+rows on the direct sum is a single integral row listing every ordered
+monomial, including the constant. Its rational row span is computed on
+the image of $M$ on the tensor sum. At fixed $p$ the dimension bound
+together with simultaneous containment makes the arithmetic row span
+equal to this span over $\Q_p$. Varying the degree proves Zariski
+equality. At growing primes the annihilator inclusion gives the
+reduction of the saturated row lattice, since containment supplies the
+reverse inclusion. To recover the list of the theorem, first multiply
+all its entries by $(\det g)^b$. The resulting list is obtained from
+the ordered monomials by a \emph{fixed} integral matrix. The image
+of the saturated row lattice under this matrix has finite index in
+its own saturation. Exclude the primes dividing that index, too.
+Each evaluation can now be divided by its determinant factor, a unit,
+without changing the span.
+
+For clarity, in each degree a basis of the rational span of regular
+functions remains independent on the geometric special fiber for
+all large primes. Choose as many algebraic points as functions with
+nonzero evaluation determinant and reduce away from finitely many
+places. Thus reduction commutes with the equations, and scalar extension
+on their coefficients is valid by taking the kernel of the finite
+evaluation matrix. For a subgroup of index at most $c$ in the finite
+image, let $f$ vanish on the subgroup and $g_i$ represent its left
+cosets. Then $\prod_i f(g_i^{-1}x)$ has bounded degree and vanishes
+on the whole finite image. The
+smooth connected geometric special fiber is irreducible, so one factor,
+hence the original equation, vanishes identically. Nakayama applied to
+the saturated lattice gives assertion (2). This is an integral statement
+simultaneously at every power, with no varying-prime higher-frame
+radius assumption.
+
+\section{Spreading, subquotients and components}\label{spread}
+For a finitely generated field spread over a smooth geometrically
+connected model over a number field, with a $\kbar$-generic point
+giving the actual embedding. Use the marked genericity conclusion of
+\cite[\S7]{One} for smooth projective systems. For mixed ordinary
+systems the same argument uses the finite algebraic image theorem for
+admissible mixed Hodge loci of Brosnan--Pearlstein--Schnell~\cite{BPS} in the
+marked setting. On the fixed model use Z \S7.5, Theorem 11.4,
+Corollary 14.3, the separate marking convention of \S14.3,
+Proposition 15.1 and Theorems 15.3 and 15.5, on level in the
+ordinary enlargement. For the low orbit argument on the dual plus
+unit, identify $V^\vee=\bigwedge^{d-1}V\otimes(\det V)^{-1}$ in
+rank $d$. If $\det V$ has type $(q,q)$, the line $(\det V)(q)$
+is of type $(0,0)$ and fixed arithmetically after level by Z 15.3. For an
+ordinary fixed point of the model the displacement argument of
+\cite[\S7]{One} uses only the fixed norm bound of a Hodge vector
+in the $K$-gauge, true by functoriality for the unit. Comparing
+nearby gauges also works in mixed weights. A change of real
+splitting preserves the weight filtration and the rescaling of
+the lower weight blocks contracts. Thus the same marked density
+argument applies.
+
+Take an integral graded-polarized admissible variation on the smooth
+quasi-projective model with a smooth projective compactification.
+Each component of its locus of integral Hodge markings is algebraic
+and finite over the model by BPS Theorem 1 and Corollary 2. On a
+resolution the tautological horizontal section is algebraic by
+regular singular comparison. Its image in the de Rham bundle is
+closed by properness over the model. In a marked ball the integral
+vector is isolated in its lattice. Thus on the smooth part away
+from other branches the marked density argument supplies a dense
+set of algebraic points on this very graph, using Z 15.5 for their
+fiber coordinates. As in \cite[\S7]{One} the graph component and
+its projection descend to $\kbar$. A component through the chosen
+generic point must dominate. Finiteness then gives full dimension
+on its local sheet. This uses the ordinary presentations of
+\cite[\S\S8--9]{Loci}, detailed in \cite[\S4]{Guide}.
+
+Consequently the generic detectors are Hodge in continuation.
+Geometric monodromy on their integral span is finite by polarization
+on weight zero, since a Hodge subspace injects into that grade.
+After level the detectors are geometrically fixed at every prime by
+Betti comparison. Take a closed point and extend constants to make
+it rational. The pointwise simultaneous fixation proved above for
+the finite list supplies the upper inclusion on the model by the
+fundamental group exact sequence. The generic arithmetic image is
+the model image by normality.
+
+In a marked ball around the given point the connected groups of
+algebraic fibers lie in the generic group, by the same Hodge tensors.
+They generate it. Indeed a rational Chevalley line for their envelope
+is Hodge after a common twist at the algebraic points. Its induced
+weight is fixed by the flat weight filtration, and membership in the
+corresponding Hodge step is closed. It is therefore Hodge at the
+specified point by density. One can use tensor constructions with
+the Tate line adjoined in this argument, by Z 6.1. A finite product
+of the point groups already dominates the envelope. A product of
+maximum image dimension has irreducible image closure unchanged by
+appending any additional group, and contains the identity. The
+arithmetic point images after the needed field extensions are
+subgroups of the model image in the common marking at every prime.
+Thus the rational lower bound follows by products. For the bounded
+degree statement apply the point test successively in each variable
+of this product. The pullback of a fixed independent list remains
+independent after reduction by the evaluation determinant argument
+above. This also proves the result on any fixed compatible geometric
+subquotient by pullback along the group map. Here identity components
+and Mumford--Tate groups pass to the corresponding algebraic images.
+For Nori motives this argument explicitly needs their compatible
+subquotient presentations and exact realization functors.
+
+\begin{corollary}\label{full}
+Assume also the dyadic conjugation and de Rham inputs of~\cite{One}
+for the stated geometric systems. The same rational Hodge conjugate
+represents the transported class at every prime. For a system over
+$F$ the entire algebraic Galois groups in Betti coordinates are the
+scalar extensions of one rational group with constant components.
+The minimal field of connectedness is independent of the prime.
+\end{corollary}
+\begin{proof}
+At an algebraic point suppose $\sigma$ fixes $\Q(i)$. Having
+identified the rational dyadic target $w$, compare the ordinary
+column across the conjugate fibers by Proposition~\ref{compare}(2)
+with $\nu>3\dim W$. Enlarge the fixed data to fix the dyadic
+column and choose the two specified lifts of its marking at $p^m$.
+The cost is again at most $Q^{\dim W}$. Clear all rational
+denominators first. Subtract $w$ at the target. The difference is zero
+at two. If it is nonzero at $p$, the same bounded-kernel calculation
+contradicts the positive size of the unit. This also works when the
+target is a mixed ordinary sum. In the point proof of
+\cite[\S6]{One}, take length $K^c$ on $X_-$ and $K^{-c}$ on $X_+$,
+using $K$ for the scale in that proof and bounding the absolute
+weights by $2c$. By Z (10.3) the coordinate maps to $X_+$ have
+bounded norm, and $X_-$ still maps to the unit. The two input
+markers together lose at most $4(c+d)$ and the output bound increases
+by $2c$. Thus $16b_0-4(c+d)\le2(7b_0+c+d)$, excluded by $b_0>3(c+d)$.
+The invariant-space and graph arguments are unchanged, since a
+Hodge line of type $(0,0)$ has bounded generator length in the gauge. Complex
+conjugation handles the other embeddings. For a complex fiber use
+the horizontal section argument of \cite[\S7]{One} and finite
+comparison at each prime, starting at the same algebraic point.
+Membership in $W_0$ persists by flatness.
+
+For a simultaneous subquotient $B/A$, first transport rational
+generators of the determinants of $A$ and $B$, each twisted to
+type $(0,0)$. Their conjugates are rational. The Plücker relations
+and the inclusion of the corresponding subspaces hold after extending
+scalars to $\Q_2$ by étale transport, so they already hold over $\Q$.
+These are the prescribed conjugate spaces by compatibility of the
+diagram. Wedge a representative of a class in $B/A$ with the twisted
+generator for $A$. This gives an injective Hodge map from $B/A$ to
+a twisted exterior power of the ambient space, independent of the lift.
+Its conjugate image contains the transported vector, again by faithful
+extension to $\Q_2$. Strictness and injectivity descend both the
+Hodge assertion and the comparisons without splitting the extension.
+
+Adjoin Tate and use entire rational Hodge spaces $H_i$ of a finite
+detector, so their pointwise stabilizer is $M$. For each Galois
+element extend to an automorphism of $\C$ fixing $F$. The action on
+each $H_i$ is rational and the same at all primes as just proved.
+Independence of the extension and the group law can be checked in
+one completed realization. The combined image $\Delta$ is finite,
+by the dyadic connected comparison. For each $\delta\in\Delta$ use
+the equations $T_i(g)x=\delta_i x$ for $x\in H_i$. These are rational
+and have a solution at every prime given by a lift. Over a field with
+one solution they define a translate of $M$, by multiplying by its
+inverse. Distinct tuples give disjoint translates. Their union is a
+closed rational group by composition and inversion, and its scalar
+extensions are the full algebraic closures by connected comparison.
+Project away the auxiliary Tate line. Components may coalesce, but
+their quotient is a quotient of a constant finite group over $\Q$.
+The kernel in the absolute Galois group cuts out precisely the
+minimal connectedness extension.
+\end{proof}
+
+\section{Integral images}
+\begin{proof}[Proof of Theorem~\ref{main}(3)]
+The group argument of~\cite{Int} identifies exactly what
+follows from the equation assertion. Use good smooth models away from a finite
+set, spreading the Levi decomposition, a split central series of $P$
+and the covering maps. These models agree with schematic closures
+there by flatness and finite presentation. The kernel on weight grades
+is unipotent and the image reductive by graded polarizability. A
+Levi lift of the weight cocharacter acts on $\Lie P$ with strictly
+negative weights. Bracketing with its differential, and using
+semisimple perfectness, gives
+\[
+   D=P\rtimes G^{\rm der},\qquad
+   [\frg,\frd]=\frd=[\frg,\frg],\qquad
+   \frg=\Lie M,\quad\frd=\Lie D .
+\]
+The bracket identities persist at large primes by spreading.
+
+Put $H=\Gamma_\ell(E)\bmod\ell$ and $n=\dim V$. Work first at
+large $\ell>2n+1$ with reduced Lie algebras. Let $\mathfrak l$
+be the span of truncated logarithms of $u\in H$ with $u^\ell=1$.
+The polynomial path $\exp(t\log u)$ takes values in $\calD$ at
+all $t\in\F_\ell$, since they are powers and the torus quotient
+has order prime to $\ell$. Substitution into fixed defining equations
+has bounded degree and determinant one, so the whole path lies in
+$\calD$ and $\mathfrak l\subset\frd$. Preservation of $\mathfrak l$
+by the adjoint action is bounded-degree even when its basis varies.
+Thus (2) makes it an ideal. The indicated $u$ act trivially on
+$\frg/\mathfrak l$ by the truncated adjoint exponential. The image
+on this quotient has order prime to $\ell$, since each $\ell$-Sylow
+has exponent dividing $\ell$. Jordan's theorem applies after lifting
+the representation of this prime-to-$\ell$ group through Witt vector
+quotients. The matrix obstructions in degree-two cohomology vanish by
+averaging, and the lift is faithful by reduction. The coefficient
+field of the finitely many matrices embeds in $\C$. Pull the resulting
+abelian subgroup of bounded index back to $H$. Commutativity in
+the quotient representation is bounded-degree in each argument by
+a linear section and projection. Apply (2) twice and differentiate
+in the two arguments. This gives $[[\frg,\frg],\frg]\subset\mathfrak l$,
+hence $\mathfrak l=\frd$. The same test against annihilating rows
+and differentiation give
+\[
+                    \sum_{v\in H}(\Ad v-1)\mathfrak l=\frd .
+\]
+
+For a lift $h$ of $u$ write $h=1+N_0+\ell A_0$, $N_0^n=0$, by
+lifting a Jordan basis. Then
+\[
+                        h^\ell=1+\ell\log u\bmod\ell^2 .
+\]
+Indeed the first-order correction after dividing by $\ell$ is
+$\sum_{i=0}^{\ell-1}(1+N_0)^iA_0(1+N_0)^{\ell-1-i}$ modulo $\ell$.
+This sums polynomials of degree at most $2n-2<\ell-1$, hence is zero.
+The remaining binomial coefficients divided by $\ell$ give the
+truncated logarithm. Commutators with lifts of $v$ now give all
+first-layer directions of $\calD$, by the span just proved.
+Its congruence layers at levels $j\ge1$ are the additive Lie algebra
+by smoothness, and $\ell$-th powering induces the identity on
+successive layers. Successive approximation and closedness give
+the entire first congruence kernel.
+
+For $a=\dim D>0$ choose $a$ pairs giving a basis of directions. The
+product of $[v_i,\exp(t_i\log u_i)]$ has a nonsingular Jacobian at zero
+after projection to $a$ suitable entries. Its degree is bounded. Off
+the zero locus of this minor there are $\ell^a-O(\ell^{a-1})$
+parameters and every fiber contributes only boundedly many of these
+points by Bézout for isolated solutions. All values before projection
+are reductions of products of actual commutators. The ambient group
+has $O(\ell^a)$ points by Noether normalization spread out. The closed
+commutator group therefore has bounded index in $\calD(\Zl)$,
+also immediate for $a=0$. Its coset action is trivial on the
+pro-$\ell$ group $\mathcal P(\Zl)$ and on the first kernel in
+$\mathcal S(\Zl)$ for large primes. The special fiber of the latter
+is generated by unipotents by the finite-field generation theorem~\cite{St},
+so its entire action is trivial. This gives both inclusions.
+Finiteness of the cover of the adjoint group over the good models
+makes every rational lift of an integral point integral by the
+valuative criterion.
+
+For $T=M^{\rm ab}$ take a faithful rational $T$-module $V_0$.
+The weight cocharacter on the torus splits it into polarizable pure
+Hodge structures, as objects in the tensor category of the
+original graded-polarizable system. Split each further into simple
+summands. A summand with trivial Hodge group is Tate. For the others,
+after a Tate twist making both indices nonnegative, apply the CM-field
+criterion and realization of Abdulali~\cite[Lemma 1 and Theorem 3]{Abd}.
+Thus $V_0$ lies in the Hodge tensor category of $H^1$ of a product
+$Y$ of CM abelian varieties, including a CM elliptic curve for Tate.
+Use CM descent~\cite{DM} to take $Y$ over a number field.
+
+Write $T_Y$ for its Mumford--Tate torus. The joint Mumford--Tate
+group of the original system and $H^1(Y)$ projects onto each
+individual group. The two induced actions on $V_0$ agree, since
+their identifying graph is Hodge. The kernel of projection to $T_Y$
+therefore maps trivially to $T$ by faithfulness. This gives a fixed
+surjection $T_Y\to T$. Apply (1) to the joint geometric system
+after a fixed further extension to obtain the same factorization on
+the Galois images. In particular the CM images satisfy the integral
+containment convention of~\cite{CM} on their Betti lattice. Use the CM
+Mumford--Tate theorem and the local bound of~\cite[Theorem A(i)]{CM}. Over a finitely generated field
+the constant representation has the image over its number field
+of constants, since this field is relatively algebraically closed. A fixed torus surjection costs bounded index on
+integral points for large primes. For the connected kernel use
+Lang over the finite field and smooth lifting. For the remaining
+isogeny the finite-field cokernel embeds in cohomology of the
+finite kernel, bounded in size by its order, and étale lifting
+preserves the bound. This proves the required index at large primes.
+
+At each exceptional prime the analytic Lie algebra of the image
+is an ideal by Zariski density and projects onto the torus by the
+same CM comparison. For sufficiently small $g$ in the image,
+$(\Ad g-1)\frg$ lies in the ideal by the adjoint exponential.
+Every open subgroup is still Zariski dense by connectedness.
+Taking the span and differentiating therefore gives all derived
+directions. Full Lie algebra gives openness and finite index by
+compactness. The fixed further extension in the torus argument
+does not affect (1) or (2), since a bounded index can be absorbed
+in (2).
+\end{proof}
+
+In particular a single congruence depth works for this fixed object.
+For large primes the first kernel in $\calM(\Zl)$ is pro-$\ell$, so
+its action on the bounded set of cosets is trivial. For the remaining
+finite set take the maximum of the individual depths. This argument
+makes no height-uniform assertion in a family. Bounded local indices
+also give no finite adelic index by themselves.
+
+\begin{corollary}
+For a fixed finite sum of integral tensor constructions $T'$ with duals,
+at every sufficiently large prime and all $a\ge1$,
+\[
+   (T'/\ell^a T')^{\Gamma_\ell(E)}
+      =(T'\cap (T'_\Q)^M)/\ell^a(T'\cap (T'_\Q)^M).
+\]
+The same holds for subgroups of specified bounded index. In the pure
+polarizable case the representations on $T'/\ell T'$ are absolutely
+semisimple for all sufficiently large primes.
+\end{corollary}
+\begin{proof}
+Use the rows of $T'(g)-1$. Their span has the full saturated reduction
+for large primes by Theorem~\ref{main}(2), since these rows are fixed
+linear combinations of monomials. The image lattice for that fixed
+combination differs from its saturation at only finitely many primes.
+Apply Smith form. In the pure case use the entries of $T'(g)$.
+The algebra spanned by the group in characteristic zero is semisimple
+because its faithful module is completely reducible, with the same
+submodules as for the reductive group. Its regular trace pairing
+remains nondegenerate after geometric reduction outside finitely
+many primes. The radical would be in the nullspace, since its
+products with arbitrary elements are nilpotent. The reduced algebra
+is therefore semisimple. Theorem~\ref{main}(2) identifies it with
+the span of the actual residual action.
+\end{proof}
+
+If one also uses Gajda--Petersen~\cite[Theorem 1.1]{GP}, independence
+of the local images can be arranged over a further finite extension.
+Apply that theorem last, to degree $q$ with twist $q-1$ of the disjoint
+union of $X_i\times\mathbb G_m^{q-q_i}$ and $\mathbb G_m^q$,
+where $q\ge\max(1,q_i)$ and $q_i$ are the required degrees.
+Künneth recovers $H^{q_i}(X_i)(q_i-1)$ and the Tate character, hence
+all twists and the prescribed subquotients. Independence descends
+under these componentwise maps of images. Passing to a further fixed
+extension again might affect independence, which is why the order
+matters.
+
+\paragraph{Attribution and scope.}
+The finite restriction, two tests, stable-row strategy and integral
+group argument are from the earlier project manuscripts
+\cite{Bands,All,Int}. Danny Adkins directs the project. OpenAI Codex developed the arguments and prepared this edition. The direct quotient-ray reduction and use of
+moving centers at a single sampling radius here give a proof with
+fewer analytic dependencies for constant arcs. The proof relies on
+the indicated December inputs, including the analytic metric and
+energy theory. The Lean files \texttt{Mixed.lean}, \texttt{Baker.lean}
+and \texttt{Crossing.lean} verify finite identities, kernel computations
+and numerical inequalities. They supply no analytic realization,
+existence of a measuring background, or algebraic group comparison.
+
+\begingroup\footnotesize\begin{thebibliography}{99}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\bibitem[A]{A} OpenAI, \emph{Adelic comparison for tensors and Hodge
+filtrations}, December 2026, \S\S A--H.
+\bibitem[M]{M} OpenAI, \emph{Monodromy and algebraic relations among
+periods}, December 2026, \S\S10--13.
+\bibitem[Z]{Z} OpenAI, \emph{Effective Zilber--Pink for mixed Shimura
+varieties}, December 2026, \S\S6, 10--15. The versions of A, M
+and Z are those of
+\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints}{the 11 December archive}.
+\bibitem[O]{One} OpenAI Codex, \emph{One adelic tensor for conjugate Hodge
+comparisons}, 13 December 2026, companion proof.
+\bibitem[D]{Guide} OpenAI Codex, \emph{Companion proofs and dependencies},
+13 December 2026, \S4.
+\bibitem[B]{Bands} OpenAI Codex, \emph{Finite lattice quotients of binary
+Hodge measurements}, 13 December 2026, companion proof.
+\bibitem[R]{Radius} OpenAI Codex, \emph{A radius bound for geometric frame
+covers at a degeneration}, companion proof, Theorem 4.
+\bibitem[I]{Int} OpenAI Codex, \emph{Integral Mumford--Tate comparison
+by two coprime moduli}, project manuscript, version 5, \S\S2--8.
+\bibitem[P]{All} OpenAI Codex, \emph{Absolute Hodge classes and comparison
+at all primes}, project manuscript, version 5, \S\S5--6.
+\bibitem[L]{Loci} OpenAI Codex, \emph{Arithmetic of Hodge loci and absolute
+Hodge classes}, project manuscript, version 5, \S\S8--9.
+\bibitem[BPS]{BPS} P.\ Brosnan, G.\ Pearlstein and C.\ Schnell,
+\emph{The locus of Hodge classes in an admissible variation of mixed
+Hodge structure}, arXiv:1002.4422v3, Theorem 1 and Corollary 2.
+\bibitem[Ab]{Abd} S.\ Abdulali, \href{https://arxiv.org/abs/math/0601052}{\emph{Hodge structures of CM-type}},
+Lemma 1 and Theorem 3.
+\bibitem[DM]{DM} P.\ Deligne, J.\ Milne, A.\ Ogus and K.-y.\ Shih,
+\emph{Hodge cycles, motives, and Shimura varieties}, LNM 900 (1982).
+\bibitem[CM]{CM} A.\ Cadoret and B.\ Moonen, \href{https://arxiv.org/abs/1508.06426}{\emph{Integral and adelic
+aspects of the Mumford--Tate conjecture}}, Theorem A(i).
+\bibitem[GP]{GP} W.\ Gajda and S.\ Petersen,
+\href{https://arxiv.org/abs/1103.2893}{\emph{Independence of $\ell$-adic
+Galois representations over function fields}}, Theorem 1.1.
+\bibitem[St]{St} R.\ Steinberg, \emph{Endomorphisms of linear algebraic
+groups}, Memoirs AMS 80 (1968).
+\end{thebibliography}\endgroup
+\end{document}

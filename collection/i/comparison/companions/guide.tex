@@ -1,0 +1,266 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.04in,right=1.04in,top=0.98in,bottom=0.98in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,array,xcolor,fancyhdr}
+\definecolor{deep}{HTML}{13485E}
+\usepackage[colorlinks,urlcolor=deep,citecolor=deep,linkcolor=deep]{hyperref}
+\hypersetup{pdftitle={Companion proofs and dependencies},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{deep}Companion proofs and dependencies}
+\fancyhead[R]{\small\thepage}
+\setlength{\emergencystretch}{3em}\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}\newcommand{\F}{\mathbb F}
+\newcommand{\kbar}{\overline{\mathbb Q}}\newcommand{\e}{\varepsilon}
+\newcommand{\dR}{\mathrm{dR}}\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\B}{\mathrm B}\newcommand{\MT}{\mathrm{MT}}
+\DeclareMathOperator{\Gal}{Gal}\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\soft}{soft}\DeclareMathOperator{\rk}{rank}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\title{\color{deep}\bfseries Companion proofs and dependencies}
+\author{OpenAI Codex\\[2pt]\small Referee's guide to the fixed-fiber comparison}
+\date{13 December 2026}
+\begin{document}\maketitle
+This guide belongs with \emph{Mixed moduli at a fixed Hodge fiber}
+(MM) and \emph{One adelic tensor for conjugate Hodge comparisons}
+(OT). It identifies exactly which parts of the two accompanying
+proofs are needed and fixes the order in which to read them.
+Line numbers refer to the accompanying sources. The guide records
+additional checks and the passage to general geometric presentations.
+It supplies the proof map for the two comparison papers.
+
+\section{Which proof supplies which input?}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}p{.37\linewidth}>{\raggedright\arraybackslash}p{.35\linewidth}@{}}
+\toprule
+Use in MM & Supplied proof & Boundary of application\\
+\midrule
+\S3, coding and small support
+ & \texttt{finite-bands.tex} (B), lines 176--356, Lemmas 2--3
+ & Block limit first. Only bounded gates may be replaced on a vanishing rank fraction.\\[4pt]
+\S4, recentering
+ & B lines 358--437, Lemma 4 and finite bottoms
+ & Each control alphabet is finite at the inner limit. A B.13 concerns physical dyadic dimensions.\\[4pt]
+\S\S2--3, two cuts
+ & B lines 438--664, Lemmas 5--6, then 665--833
+ & Arbitrary cyclic modulus, ordinary sections, fixed divisor in the auxiliary radius limit.\\[4pt]
+\S3, signed energy
+ & B lines 834--979, Lemma 7 and Theorem 1(4)
+ & Separate product and cyclic monodromies. Use strong maps on compact pieces and finite-cover descent.\\[4pt]
+\S5, growing first level
+ & \texttt{radius.tex} (R), lines 85--339, Theorem 1 and Lemmas 2--3, then lines 341--490, Theorem 4
+ & Fixed geometric family on a curve. No sequence of varying degeneration models.\\[4pt]
+\S5, fixed prime tower
+ & MM lines 837--910, following A H.13
+ & The first cover and preliminary ramification order are fixed. R is unnecessary here.\\[4pt]
+\S5, one-variable inequality
+ & OT lines 94--404, Lemma 2, Theorem 3 and Corollary 4
+ & Use $S=K$ and an unused second variable. Full field first, conditional packet second.\\
+\bottomrule
+\end{tabular}
+\end{center}\begingroup\small
+Here A, M and Z are the OpenAI December manuscripts on adelic
+comparison, monodromy and effective Zilber--Pink, respectively.
+The source register \texttt{external.tsv} pins them and the other
+primary texts checked for these papers. References in MM and OT to earlier
+project versions of the Hodge, conjugation, all-prime and integral
+arguments credit the origin of those arguments. See also OT lines 445--506 for the common arithmetic
+choices and short gates in MM lines 648--659 and 837--853,
+OT lines 548--593 for the pivots and selection in MM lines
+974--997, and OT lines 643--686 for the conjugate checkpoint
+in MM lines 736--766. The rest of the diagram argument, when
+needed for components, is in OT \S\S5--7 and MM Corollary 3.\par\endgroup
+
+\section{Checks on B}
+B assumes the binary results specified in its \S1. In particular,
+metric completion, the primitive, the Hodge grid and the real action
+are imported. The change of finite label group is a new argument.
+There are three useful distinctions when following the proof.
+
+\paragraph{The two radii.}
+Block size $B_0$ in the coded register and auxiliary binary radius
+$j$ have different limits. Fix $K$, the modulus and the section data.
+Use a single sequence for which the excess
+$\lceil B_0\log_2 p\rceil-B_0\log_2 p$ tends to zero at every
+required prime. Use products for later births. At fixed replica
+degree a finite union of coding errors still has relative rank tending
+to zero. This gives all the equalities of bounded permutation actions
+in the cloud by A B3. An element of the group algebra and its inverse,
+however, must use a genuine common representation at every finite
+block size. This is why the marker and template comparisons can use
+different completions on unused labels while the meromorphic estimates
+use only one. The limits needed for MM \S4 have already removed any
+coding error before $j$ is sent to infinity.
+
+\paragraph{Orientation of the defects.}
+A D.3 defines $D(y,x)$ to be the defect of the identity from label
+$x$ to label $y$. Thus lowering the first argument in $D(y-s,x)$
+lowers the target. In the cyclic shear the changed high symbol belongs
+to that target. The source address is at least as hot as the target
+slot. This is exactly the direction allowed by A D.7. The
+exponentially small carry correction from B Lemma 5 remains so after
+multiplication by the $O_K(\sqrt{j+\log m})$ reading speed. On the
+other hand an assertion about a fixed high slot without its address
+would not justify the change. For a cut at the high end B Lemma 6
+is needed even if $m$ happens to share a prime with the binary order.
+The formula with the independent reverse radix change makes the
+derivative determinant one before applying the real action.
+
+\paragraph{Local orientation of energy.}
+For the patch in B \S7 choose a primitive averaged over the finite
+permutation group at each $j$. A C.17 applies to different target
+spaces with their own primitives. On a compact piece the raw and
+patched maps have the same metric limit. The raw maps recover the
+pairwise distances of the original map by exhaustion. Their
+Dirichlet energies have the limiting upper bound by contraction.
+For the patched maps use the directional estimate from the chart
+barycenter. The weak lower bound forces both sequences to be strong.
+This checks the actual hypotheses of C.17 and identifies both
+limiting primitive integrals on the piece. There is no need to
+identify the limiting flat bundles. Passing to total energy after
+the cutoff uses $0\le J\le2E$ and the area of the cusp tail.
+Only on the fixed final group does one invoke lower semicontinuity
+to exhaust the surface. This verifies the signed inequality relative
+to A C.17, C.21 and E.15.
+
+\section{Checks on R}
+The distinction between a splitting field and a prescribed marking
+is essential. The local argument concerns a finite algebraic torsor
+over a punctured disk with inertia index $e=1$ or $p$.
+
+\paragraph{Uniformity over ramified extensions.}
+Hattori's Theorem 1.1 uses the upper numbering shifted up by one.
+For weights in $[0,w]$, $1\le w<p-1$, subtract one from his bound.
+For $w=1$ this gives $e_L(1+1/(p-1))$, and for $w\ge2$ it gives
+$e_L(1+w/(p-1))-1/p$. Both suffice. One needs the hypothesis for
+every finite extension of the local field. In R Lemma 2 the choice
+of a valuation congruent to $1+v_L(a_d)$ modulo the annular degree
+$d$ gives a dense set of testing radii only as ramification grows.
+It forces degree $d$ by the value group, hence total ramification.
+After fixing all deck transformations over the constants, the
+conjugates exhaust that annular fiber. A coordinate is available over
+a finite extension on a closed subannulus because a sufficiently close
+approximation is $T(1+u)$, $\|u\|<1$, and its substitution on Laurent
+series differs from identity by operator norm $<1$. This works for
+negative powers too by integral binomial expansion.
+
+The factorization on that circle gives
+$\delta=\prod_{\sigma\ne1}|1-\sigma(t)/t|$. Passing to a uniformizer
+$t^a\pi_L^b$ can only decrease the individual absolute values on the
+right. Thus $-\log_p\delta$ is \emph{at most} the corresponding
+different valuation with the tame term removed. In lower numbering
+divide $\sum_{i\ge1}(|G_i|-1)$ by $d$ and bound it by
+$\sum_{i\ge1,\,G_i\ne1}|G_i|/d$, the last upper break. Dividing by
+$e_L$ gives R Lemma 2. The annular derivative formula is CTT 4.2.4.
+
+\paragraph{The inward sign.}
+Write $x=\log_p|z|$ and $D=-\log_p\delta$. At an end of degree $d$
+the direction into the open disk has derivative $-d$ for $x$,
+hence $dD'$ for $\log_p\delta$. The branch contribution in CTT 6.2.7
+is $d-1+dD'$. Summing with classical ramification $n-n/e$ gives
+\[
+                    nD'=2g-2+n/e+b
+\]
+for $b$ ends. When $n>e$ it follows that $D'\ge1/(2e)$. Integrating
+outwards from any such radius and using $D\ge v_p(e)$ gives
+$-x\le2e(1+w/(p-1)-v_p(e))\le4w$. For $e=p$ the cancellation
+of the $1$ is indispensable. Equality of component degree and inertia
+order still need not identify the marking. R \S3 glues the cyclic
+isomorphism torsor across the origin and spends the additional factor
+$|p|^2$ on its Kummer root. This gives $p^{-(4w+2)}$.
+
+\paragraph{Global application.}
+Use the strictly semistable model after the fixed preliminary change.
+The local products equal to $\pi_L^m$ are resolved by the compatible
+unit-simplex subdivisions of R lines 389--420. In cumulative
+coordinates, deleting a vanishing coordinate repeats an endpoint
+or a partial sum. Thus the integer difference hyperplanes induce
+the same subdivision on faces. Successive vertex differences form
+a unimodular basis and the rays have height one, so no extra field
+extension is needed in taking this subdivision. Smooth projective
+semistable comparison and Hattori now apply for every $L$ at good
+places above the growing prime. The other good places use purity
+after killing horizontal inertia by a root prime to the residue
+characteristic. At the fixed exceptional places Ito 1.4 is applied
+only for coefficients invertible there. In characteristic zero the
+second map in that theorem may also be taken Kummer. A single
+radius works for all those coefficients, even though degrees on
+the closed subannuli may vary. Agreement of two constant markings
+on a connected inner annulus forces agreement on the larger one.
+This explains why the argument needs neither a common Kummer
+degree nor a higher-level growing-prime estimate.
+
+R is a result relative to classical inputs. The reference to the
+December $p$-adic Schanuel manuscript in R is a comparison of
+methods. No Schanuel statement enters the proof.
+
+\section{From relative pairs to the ambient sums}
+Here is the geometric reduction used in MM \S7,
+lines 1190--1207, 1236--1239 and 1271--1284. This supplies the
+presentation argument cited there from the earlier Hodge-loci text.
+For rational Nori motives the external inputs are the diagram
+description, generation up to subquotient by finite sums of very
+good pairs and Tate twists, and exact geometric realizations.
+See Huber--Müller-Stach, \emph{On the relation between Nori motives
+and Kontsevich periods}, Corollaries 1.7--1.8 and Appendix D
+(the latter for a subfield of $\C$), and Barbieri-Viale, Huber
+and Prest, \emph{Tensor structure for Nori motives}, \S\S1 and 4.
+These are categorical hypotheses for the Nori application only.
+No assertion of fullness of the Hodge realization is needed.
+
+A very good pair has smooth open complement. Resolve off that
+complement and use proper excision to obtain a smooth quasi-projective
+$X$ with simple normal crossings $D=\bigcup_{i=1}^b D_i$.
+One may first extend the ground field to split a finite list of
+components. For the canonical section $s_i$ of $\mathcal O_X(D_i)$
+put $u_i v_i=s_i$ in the sum of the trivial line and that line
+bundle over $X$, and call the simultaneous solution space $Y$.
+The crossing coordinate criterion proves smoothness. The commuting
+retractions $e_i$ put the corresponding pair equal to $(1,s_i)$.
+Then
+\[
+       \prod_i(1-e_i^*)H^{a+b}(Y)= H^a(X,D)(-b).
+\]
+In fact the projector kills the preimage of every nonempty face
+intersection. There one factor is a cross and its retraction is
+homotopic to the identity by contraction through the zero section.
+Use the closed-cover spectral sequence with the commuting idempotents.
+Consequently one may first pass to the pair over $(X,D)$.
+Removing all $u_i=0$ preserves this relative cohomology. The
+relative direct images have zero stalks along $D$ in both cases.
+On a small adapted polydisk contract the vanishing coordinates by
+$t^2$, $0\le t\le1$. In the original pair scale both their factors
+by $t$. In the restricted pair retain $u_i$ and solve for $v_i$.
+For the nonvanishing functions keep $u_i$ fixed in either case.
+The homotopies land over the divisor at zero and preserve the
+pair throughout. Away from the divisor the two spaces agree. On
+the restricted open the product with $\mathbb G_m^b$ and the
+retractions give the formula by Künneth. The maps being compared
+are geometric. Checking their isomorphism on Betti cohomology
+therefore suffices for the other realizations.
+
+Replace $Y$ by a smooth affine bundle model with the same cohomology
+and restrict by general affine sections down to degree $a+b$.
+Affine weak Lefschetz gives injections at every step with source
+dimension larger than that degree. If a smooth affine model has
+smaller dimension the group vanishes. This presents the pair in an
+ordinary sum with the required twists.
+
+For a conjugate diagram the Serre kernel in the free abelian
+category is unchanged, because zero can be tested after extension
+to $\Q_\ell$ where étale transport identifies the two diagram
+functors. Exact extension preserves the identification. The analogous
+semilinear comparison gives the de Rham statement. Thus the same
+subquotient diagram is available at conjugate embeddings, including
+after Tate localization. The determinant wedge in MM Corollary 3
+then avoids lifting an individual Hodge class through a nonsplit
+extension. This is the entire presentation argument needed from
+the earlier project manuscript.
+
+\paragraph{Verification boundary.}
+This guide and the two comparison texts give conditional proofs and
+checks on the changes to the cited arguments. They do
+not verify every theorem in the December manuscripts. Danny Adkins
+directs the project. OpenAI Codex developed the proofs and prepared
+this guide. The Lean calculations have the
+limited roles described at the ends of B, R, OT and MM.
+\end{document}

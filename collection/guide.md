@@ -30,6 +30,12 @@ Algebraic cycles are formal sums of subvarieties. Their cohomology classes are e
 
 For a two-page introduction to cycles in families, start with [an example on elliptic curves](iv/betti-torsion/). A class can return to zero after repeated addition even though it varies locally. [The companion paper](i/betti/) asks which field is needed to describe the places where the associated local coordinates stay constant along a positive-dimensional set.
 
+## Recognizing the same class
+
+A class can be described by topology, by differential forms, or by arithmetic data at a prime. If the coefficients of the variety are replaced by their algebraic conjugates, do these descriptions still single out one rational class? Knowing the dimension of the space gives no way to tell which vector went where.
+
+Under their [comparison hypotheses](i/comparison/), the papers on conjugation and mixed moduli identify the vector, first at the prime two and then at every prime. For a fixed system they also compare the groups of symmetries. The [proof map](i/comparison/companions/guide.pdf) lists the constructions imported from the December preprints. Finding a subvariety or rational combination of subvarieties representing a Hodge class remains a separate question.
+
 ## Checking a result
 
 Start with the statement and hypotheses in the linked paper. The guide in its directory points to the proof steps, external sources and any reproducible calculations. The [earlier papers](../notes/abelian-varieties/) retain their own [dependency notes](../notes/abelian-varieties/CHECKS.md). For a reproducible citation, use the file history and a link pinned to a specific commit.

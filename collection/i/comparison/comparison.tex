@@ -1,0 +1,1046 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.04in,right=1.04in,top=0.98in,bottom=0.98in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,array,xcolor,fancyhdr}
+\definecolor{deep}{HTML}{13485E}
+\usepackage[colorlinks,urlcolor=deep,citecolor=deep,linkcolor=deep]{hyperref}
+\hypersetup{pdftitle={One adelic tensor for conjugate Hodge comparisons},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{deep}One adelic tensor for conjugate Hodge comparisons}
+\fancyhead[R]{\small\thepage}
+\setlength{\emergencystretch}{3em}\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}\newcommand{\F}{\mathbb F}
+\newcommand{\kbar}{\overline{\mathbb Q}}\newcommand{\e}{\varepsilon}
+\newcommand{\dR}{\mathrm{dR}}\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\B}{\mathrm B}\newcommand{\MT}{\mathrm{MT}}
+\DeclareMathOperator{\Gal}{Gal}\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\soft}{soft}\DeclareMathOperator{\rk}{rank}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\title{\color{deep}\bfseries One adelic tensor for conjugate Hodge comparisons}
+\author{OpenAI Codex\\[2pt]\small Hodge Classes, Periods, and Arithmetic \enspace / \enspace I}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Under explicit comparison hypotheses, individual rational Hodge vectors, including
+their de Rham coordinates, pass to algebraic conjugates. The proof makes a single
+choice of arithmetic tensor. A concentration theorem for
+scored series follows directly from the adelic tensor theorem. Its proof does
+not use a Hodge realization. In the application the local geometry can be
+chosen separately at each embedding. A single calculation with the adelic
+tensor precedes every such choice. Section 1 identifies which parts of the
+December comparison theory enter the implication.
+\end{abstract}
+
+\section{The problem of the field of constants}
+For a smooth projective $X/\kbar$, write $V=H^{2p}(X)(p)$, with the twist
+included in every realization. Fix $\kbar\subset\C$. Write $c$ for Betti to
+de Rham comparison, and $t_\sigma$ for conjugation on the geometric
+dyadic realization, transported to the two Betti spaces tensored with
+$\Q_2$. In particular this operation includes the action on roots of unity.
+
+\begin{theorem}\label{ah}
+Assume the December inputs specified below. For every rational Hodge
+vector $v\in V_\B$, $c(v)$ is algebraic. For every
+$\sigma\in\Gal(\kbar/\Q)$ there is a rational Hodge vector $v_\sigma$
+in $V^\sigma_\B$ such that
+\[
+            t_\sigma v=v_\sigma,\qquad
+            c^\sigma(v_\sigma)=\sigma c(v).
+\]
+\end{theorem}
+
+The obstacle is already present in ordinary geometry over a number field.
+For abelian varieties the absolute Hodge theorem of Deligne~\cite[Theorem 2.11]{DA} already identifies the conjugate. In general an identification of invariant spaces over $\Q_2$ leaves their rational
+forms undetermined. And the fixed field in the availability theorem
+Z 11.4 for a template need not be fixed by $\sigma$. A comparison
+within each of two packets separately says nothing about their relative
+positions. The proof follows the strategy of the earlier project
+conjugation manuscript~\cite{C}. The quantitative ingredients originate
+in A, M and Z~\cite{A,M,Z}. The following sections separate the descent and the analytic
+inequality, and specify their precise interface.
+
+\paragraph{Scope of the imports.}
+For the analytic result below the sole input is A, Theorem A.1.
+For Theorem~\ref{ah} assume also the following parts of Z in their
+original settings, with the unit anchor, a fixed finite list and
+multiplicity one.
+\begin{itemize}
+\item Use Z 15.3 on level at algebraic points and the algebraicity
+consequence of Z 15.5 for a fixed Hodge vector. The latter follows by
+using a constant point at an infinite scale. The assertion that an integer polynomial of some finite
+degree vanishes transfers with the constant as parameter.
+\item Use the geometric constructions of Z 10.5, Lemma 10.6, Theorem
+10.8, Lemma 10.10 and the Kummer calculation in \S10.6. Use the
+measurement and stability rules Z 11.1--11.3, the grids and the
+specializing disks of \S12, in particular 12.10--12.11.
+\item Use Z 13.1 with its specified construction in \S\S13.1--13.4,
+including the coefficient estimates (13.4)--(13.6), and the approximation
+and recovery of \S13.5 through Lemma 13.5 and (13.14). Each geometric
+application here has a \emph{single} fixed complex embedding of the
+ground field. Use the admissibility conclusion of A \S B10. These
+imports include the local analytic realization and the bounds on
+the frames. They are stronger information than the last theorem of Z
+alone.
+\end{itemize}
+The proof requires neither conjugation of the resulting orders nor a
+version of Z 12.12 over a disconnected parameter base. The analytic
+proof below replaces the appeal to Z 13.6 in the new comparison
+and supplies its own simultaneous selection. This does not remove
+uses of Z 13.6 within the imported theorems. In particular, algebraicity
+is already supplied by Z 15.5. The point here is to identify the
+individual rational conjugate and its de Rham coordinates.
+
+\section{An estimate for a single coefficient}
+Let $L$ be a totally imaginary number field. Use weights
+$n_v=[L_v:\Q_{v_0}]/[L:\Q]$ with the usual extensions of absolute values.
+Write $F_v$ for Euclidean coefficient norm at infinity and maximum
+coefficient norm elsewhere. At infinity operator norms are Euclidean.
+For a finite set $D$ of points of the plane put
+\[
+ W(D)=\sqrt{2\pi}\,\E\max_{x\in D}\langle x,G\rangle,\qquad
+ \soft_b(a_i)=b\log\sum_i\exp(a_i/b)
+\]
+for a standard planar Gaussian $G$, with $\soft_0=\max$. A segment
+has width its length. A placed tensor has a vector space at each point.
+A direct sum has separate summand indices at \emph{every} point of $D$.
+Tensor products group the legs at each point.
+
+The following facts come from A.1. For tensors over $L$ there is a
+geometric functional $H$ independent of $\lambda>0$. At place $v$
+there is a stationary law of local functionals $P_v$ at scale $\lambda$.
+Both are additive on products, finite off zero and $-\infty$ at zero.
+Moving a leg costs at most distance times log dimension. $H$ is
+homogeneous in positions and nonincreasing under pointwise linear
+maps. $P_v$ is nonincreasing under pointwise contractions, and on
+scalars is $\lambda\log|\cdot|_v$. Direct sum is $\soft_W$ for $H$
+and finite $P_v$, and $\soft_{W+\lambda/2}$ at infinity. At infinity
+$\exp P_v$ is continuous and $P_v$ plurisubharmonic. In particular,
+\begin{equation}\label{aone}
+ P_v(U)\le H(U)+\lambda\log F_v(U),\qquad
+ \sum_v n_v(\E P_v(U)-H(U))\ge0
+\end{equation}
+for every nonzero $L$-tensor. If a linear operation over $L$ increases
+$H$ universally by at most $a$, allowing extra legs, its increase for
+$P_v$ is at most $a+\lambda\log\|\cdot\|_v$, with the norm of the
+operation. These are the four clauses of A.1.
+
+Two useful details follow. First $H$ is translation invariant. For a
+translate $U'$ the expected local values at the two placements agree.
+Apply the product inequality at $U'$ and the local upper bounds at $U$.
+This gives $H(U')-H(U)\le\lambda\sum n_v\log F_v(U)$ for every
+$\lambda>0$. Let $\lambda$ tend to zero and reverse the roles.
+Second, at infinity a sum of tensors on $D$ satisfies
+\begin{equation}\label{sum}
+ P_v\Big(\sum U_i\Big)\le \soft_{W(D)+(1+|D|)\lambda/2}(P_v(U_i)).
+\end{equation}
+Indeed rescale summand $i$ by $p_i^{-|D|/2}$, with $p_i$ positive
+probabilities, then fold the direct sum at each point with weights
+$\sqrt{p_i}$. Optimize by taking $p_i$ proportional to the exponential
+at the displayed scale. Absolutely convergent sums with convergent
+right side follow by continuity.
+
+\begin{lemma}[A, Proposition A.12, in the form needed here]\label{bridge}
+Move a set of left legs of total dimension $d$ a distance $g>0$ to
+the left and right legs of the same total dimension a distance $g$ to the right.
+For the moved tensor $U'$ set $m=H(U)+2g\log d-H(U')$. Then
+\[
+ \sum_{v\mid\infty} n_v(\E P_v(U)-H(U))+
+ \lambda\sum_{v\nmid\infty} n_v\log F_v(U)
+ \ge \frac{\lambda}{2}\log d-2m-\frac{\log 2}{2g}\lambda^2\log d .
+\]
+\end{lemma}
+\begin{proof}
+For binary powers pair the left and right bits. For each pair take an
+abstract lattice direction acting by the translation which places the
+left bit of a neighboring copy $g$ to the right of the right bit of the
+given copy. In a growing box of $M$ copies this gives
+$M\log_2 d+o(M)$ disjoint matches. At each matched pair keep $a,b$
+and append a midpoint bit $c$, multiplying the coefficient by
+$(-1)^{c(a+b)}/2$. Two sign matrices across half segments and
+pointwise contractions of indices bound the geometric increase by
+$g\log 2$ even with spectators. Conversely, with a bit $t$ shared
+by the three positions, sum against $(-1)^{ct}$ and add $t$ to each
+retained bit modulo two. Only $t=a+b\bmod2$ survives. This swaps the
+entries, moving both legs in the required directions. The shared bit
+costs $g\log2$. Thus for the output $Y$,
+\[
+ M^{-1}H(Y)\ge H(U)+g\log d-m-o(1).
+\]
+The boundary bits cost $o(M)$ by movement.
+
+At infinity the map has norm $2^{-1/2}$ by orthogonality of its columns,
+so the inheritance rule gives increase at most
+$(g-\lambda/2)\log2$ per match. At $v\mid2$ the sign matrices are
+equivalent by integral invertible operations to $\operatorname{diag}(1,2)$.
+Each contributes
+\[
+ (g/2)\log2-(\lambda/2)\log2+(g/2)\log\cosh(\lambda\log2/g).
+\]
+The scalar $1/2$ cancels both linear corrections. At the other finite
+places $F_v(Y)\le F_v(U)^M$. Apply \eqref{aone} to $Y$, using stationarity
+on the input copies at infinity and above two. Each of these sets
+of places has weight one, explaining the factor $2m$. Divide by $M$,
+let the box grow, and bound $\log\cosh x\le x^2/2$. Replace the dyadic
+terms $\E P_v(U)-H(U)$ by their upper bounds in \eqref{aone}.
+For general dimensions take $l$ tensor copies and pad each grouped
+leg to a power of two. Balance the bit counts by including extra zero
+coordinates on the smaller side. Inclusions and projections preserve
+all values and norms. Log dimension is $l\log d+O(1)$, and the loss is
+$lm+O(g)$. Divide by $l$ and pass to the limit.
+\end{proof}
+
+\section{Concentration before specialization}
+Consider one scored series. This separates all field
+issues from the problem of producing a Hodge disk. Take $k\ge3$,
+$\rho\ge1$, $R=k\sqrt\rho$, $1\le S\le k$, $C\ge1$ fixed, and
+$0<\lambda\le1$. The following bounds use uniform constants.
+There is a hub at $(h,0)$ of dimension $d_*=qd_0$, and a bounded
+nonempty set of cloud points $(0,y_l)$ with $|y_l|\ll\lambda k$.
+At each such point put a register of dimension $d_l$ and a copy of
+a column flag $a$ from a bounded alphabet. Assume
+\[
+    \prod_l d_l=d_0,\qquad \lambda^2\log d_0\ll\rho,\qquad
+    q=O(1).
+\]
+Use equal flags throughout each column. Consider a matrix with the
+hub as row index,
+\[
+ T=\sum_{i\ge0,\ j\in e^{-1}\Z,\ j\ge-m_0} A_{ij}s^iw^j,\qquad
+ T_{\rm sc}=\text{the same matrix with column $a$ scaled by }
+               \exp(s_a/\lambda).
+\]
+Here $e\ge1$ is integral, $m_0\ge0$, $\lambda m_0\ll\sqrt\rho$,
+and the real scores satisfy $|s_a|\ll R$. There are $q$ pivot flags,
+one for each row block, giving constant identity matrices on that
+block and zero on the others. All $A_{ij}$ are over the \emph{same}
+field $L$. Assume
+\begin{equation}\label{slopes}
+ \log^+\|A_{ij}\|_v\le b_v+a_v(i+j+m_0),\qquad
+ \sum n_va_v\ll H_*,\qquad \sum n_v b_v<\infty ,
+\end{equation}
+where the constants are nonnegative, $H_*\ge1$, and the finite norm
+is the maximum entry norm. At infinity assume a turn in $w$ changes
+$T_{\rm sc}$ only by unitary changes at individual points. In particular
+the resulting $P_v$ is single valued. Set
+\[
+ V_h=P_v(T_{\rm sc})-(h+\lambda/2)\log d_*,
+ \qquad \vol(T_{\rm sc})=\lim_{h\to\infty}V_h.
+\]
+The limit is decreasing by hub movement and finite. For example move
+all cloud legs to the origin at fixed data and use the direct sum rule
+on the singular values. The centered matrix value tends to the mean of
+$\lambda\log\sigma_i$ since the pivots give full row rank. The cost of
+this move is independent of $h$.
+
+\begin{theorem}[A common center for all packets]\label{conc}
+Increase $a_v$ at infinity by one and write $a'_v$ for the result.
+Allow the finite offset change specified in the proof and denote
+the new offsets by $b'_v$. There is a number $E_\infty=O(R)$
+computed over $L$ before choosing a place such that
+\begin{equation}\label{mean}
+ \sum_{\substack{v\mid\infty\\ a'_v<S/2}} n_v\,
+   \E|\vol(T_{\rm sc})-E_\infty|
+  \ll \sqrt\rho+\lambda\sum_v n_v b'_v+H_*R/S .
+\end{equation}
+The expectation uses the local laws and uniform independent phases
+at $|s|=\exp(-S)$, $|w|=\exp(-Ck)$. The omitted places have mass
+$O(H_*/S)$. No constant depends on $e$, the field degree or the
+register dimensions.
+\end{theorem}
+\begin{proof}
+For $T^{\otimes p}$ restrict to the sector having $\nu_a$ copies of
+flag $a$. This uses a coordinate projection at just one cloud point
+because the flags agree. Let $U_{pij\nu}$ be the coefficient there and
+$s_\nu=\sum\nu_a s_a$. The pole bound makes each coefficient a finite
+convolution. Put
+\[
+ E_{h,p}=\max_{i,j,\nu}
+ \frac{H_h(U_{pij\nu})+s_\nu-\lambda(Si+Ckj)}{p}-h\log d_*,
+ \quad E_h=\limsup_p E_{h,p},\qquad E_\infty=\lim_h E_h .
+\]
+Here $H_h$ is evaluated with hub distance $h\ge2R$. These prescriptions
+are algebraic up to the indicated real data and the single functional
+on $L$.
+
+\paragraph{The maximum.}
+Move the cloud to $(R,0)$ at cost per copy at most
+$(R+O((\lambda k)^2/R))(\log d_0+O(1))$. The matrix remaining
+has value per copy at most $(h-R)\log d_*$ by rank. Consequently
+$H_h/p-h\log d_*\ll R$ uniformly. The entire possible gain from
+a pole is $O(R)$, so the maximum is attained. For a lower bound
+take the constant term in a sector of balanced pivot counts. Even if
+other columns have poles, this sector has only pivot words. There are
+$M_p\ge q^p/(p+1)^q$ such words, with distinct flags at every cloud
+point and distinct block strings at the hub. Each supplies wires of
+value at least $ph\log d_0$. Direct sum gives at least
+$h\log M_p$ more, since $W\ge h$. Thus $|E_h|\ll R$ and $E_h$
+decreases by movement. For any maximizing index at fixed $h$ and
+all sufficiently large $p$,
+\begin{equation}\label{max}
+ \frac{\lambda}{p}(Si+Ck|j|)\ll R,\qquad
+ \frac{\lambda}{p}(i+|j|)\ll R/S .
+\end{equation}
+The lower estimate here is for every sufficiently large $p$, without
+a divisibility requirement.
+
+\paragraph{Upper bound.}
+By convolution and sector projection,
+\[
+ \log^+\|U_{pij\nu}\|_v
+ \le pb'_v+a'_v(i+j+pm_0).
+\]
+At finite places take the original constants. At infinity use
+$b'_v=b_v+\log((1-\exp(-1))^{-1}(1-\exp(-1/e))^{-1})$.
+Indeed multiplying by the extra decay on both shifted exponent
+lattices makes the sums of norms geometric. At a retained place the
+series converges on a neighborhood of both tori $T_l$ given by
+$|s|=\exp(-S-l)$, $|w|=\exp(-Ck-l)$, for $l=0,1$. On both,
+\begin{equation}\label{upper}
+       V_h\le E_h+\lambda b'_v+c(1+a'_v)R/S=:L_{h,v}.
+\end{equation}
+To verify this, apply \eqref{aone} to each power coefficient before
+scoring. Its Frobenius norm costs at most $d_*^{p/2}$ times its operator
+norm, exactly the allowance in $V_h$. On
+$\lambda(i+|j|)/p\le c_1R/S$ the remaining cost beyond
+$E_{h,p}+\lambda b'_v$ is bounded by the displayed error. Outside this
+range, first use the crude geometric upper bound and $a'_v<S/2$.
+All pole costs are $O(R)$ per copy. For sufficiently large fixed
+$c_1$ the negative exponent penalty leaves an additional decay
+$\lambda S(i+|j|)/(4p)$ per copy beyond the bound. In this argument
+use $E_{h,p}\ge-O(R)$ for large $p$ at fixed $h$. Apply \eqref{sum}
+with the \emph{same point set} to the scored power. At fixed data
+the inner sum has polynomially many indices and count vectors, and
+the outer sum is bounded by two geometric sums times a polynomial.
+The resulting cost after division by $p$ tends to zero. This proves
+\eqref{upper}.
+
+\paragraph{Recovering the dimension.}
+Set $g=\sqrt\rho$ and choose maximizing coefficients $U=U_{pij\nu}$
+at $h+2g$ along a subsequence giving $E_{h+2g}$. Starting at $h$,
+move all cloud registers except flags to the left and the corresponding
+hub factor to the right, each by $g$. These groups have dimension
+$d_0^p$ each. After a common translation the placement differs from
+$h+2g$ only on flags and block indices of total log dimension $O(p)$.
+Thus Lemma~\ref{bridge} has
+\[
+ 0\le m/p\le E_h-E_{h+2g}+O(g)+o_p(1)
+\]
+by comparing with $E_{h,p}$ at the near hub. At \emph{all} infinite
+places the random variable
+\[
+ D_v=H_h(U)+(\lambda p/2)\log d_*+
+        \lambda\{pb'_v+a'_v(i+j+pm_0)\}-P_v(U)
+\]
+is nonnegative. Subtract the lower bound in Lemma~\ref{bridge}, and
+use the coefficient bound also at all finite places. Since
+$\lambda^2\log d_0/g\ll\sqrt\rho$, \eqref{max} gives
+\begin{equation}\label{full}
+ \frac{1}{p}\sum_{v\mid\infty} n_v \E D_v
+ \ll E_h-E_{h+2g}+\sqrt\rho+
+       \lambda\sum_v n_v b'_v+H_*R/S+o_p(1).
+\end{equation}
+This accounts for the slack in the operator norm bound as well as the
+adelic comparison defect. Replacing the full field by a packet before
+this subtraction would invalidate the argument.
+
+\paragraph{From one coefficient to a mean.}
+On $T_1$ extract the selected frequency $(i,ej)$ from the scored
+power in the selected sector using $p^2$ equally spaced angles in
+$s$ and $w^{1/e}$ separately. For fixed data $i,ej$ and the pole
+allowance are $O(p)$. No negative alias is possible for large $p$.
+Every other alias has $i'+|j'|\gg p^2/e$, so its value per copy,
+even summed by \eqref{sum}, tends to $-\infty$ by the outer decay
+above. The $p^4$ sample terms cost $O(\log p)$ at fixed placement.
+The full tensor has a finite lower bound there by projection to a
+pivot. Subtracting the aliases by \eqref{sum} therefore gives
+\[
+ \frac{P_v(U)+s_\nu-\lambda((S+1)i+(Ck+1)j)}{p}
+ -(h+\lambda/2)\log d_*\le \sup_{T_1}V_h+o_p(1).
+\]
+Use the definition of $D_v$, hub movement and \eqref{max}. It follows that
+\[
+ 0\le L_{h,v}-\sup_{T_1} V_h
+ \le E_h-E_{h+2g}+\liminf_p D_v/p+O((1+a'_v)R/S).
+\]
+The lower limit is on the selected subsequence. Its mean is bounded
+by \eqref{full} using Fatou.
+
+The function $V_h$ is subharmonic in $s$. In $w$ the function
+$V_h+\lambda m_0\log|w|$ extends subharmonically across zero by
+clearing the pole on the cover and descending the bounded-above
+single-valued function. One can round the pole order down to the
+exponent lattice first. Apply Poisson comparison in both variables
+on the \emph{base}. The ratio of radii is $\exp(-1)$, regardless of
+the ramification. Each kernel is at least $b=(1-\exp(-1))/(1+\exp(-1))$,
+so
+\[
+ b^2\E_{T_0}(L_{h,v}-V_h)\le L_{h,v}-\sup_{T_1}V_h+\lambda m_0.
+\]
+Now $E_h-E_{h+2g}\to0$. Apply Fatou to the nonnegative shortfalls
+as $h\to\infty$ and add the deterministic excess
+$L_{h,v}-E_h$. This proves \eqref{mean}. The mass estimate is immediate.
+\end{proof}
+
+\begin{corollary}\label{prob}
+Let each packet have mass at least $\delta$, with $H_*\le\delta k^\alpha$.
+Take $\lambda=(nB)^{-1/2}$ and $0<P\ll k/S$. Assume the weighted
+sum $\sum_v n_v b'_v$ and the branch order are bounded independently
+of $B$ at fixed $k,n$.
+With conditional sampling in a packet,
+\[
+ \limsup_{B\to\infty}
+ \Pr\{|\vol(T_{\rm sc})-E_\infty|>\tau R/P\}
+ \ll \frac{k^{1+\alpha}}{\tau S^2},\qquad 0<\tau\le1 .
+\]
+Here $E_\infty$ is computed anew at each $B,n$. The bound is uniform
+in $n$ after the block limit.
+\end{corollary}
+\begin{proof}
+Divide \eqref{mean} by $\delta R$, let $B$ grow and apply Markov's
+inequality. Add the discarded mass divided by $\delta$. A packet
+may count undefined data at finitely many initial indices as failures.
+\end{proof}
+
+\section{Synchronizing conjugate bridges}\label{sync}
+Use the terminology of Z 10.7 and \S12.8. A seed has a smooth
+checkpoint with arithmetic Hodge vectors whose translates by loops
+on finitely many punctured lines span its rational fiber. These lines
+are called shuttles. A bridge is a punctured line with the checkpoint
+at $1$, a unipotent cusp at $0$, and a germ of variation in a parameter
+$s$. Its line coordinate near the cusp is $w$. A measurement starts
+with the bridge states and constant hot or cold factors, takes a
+prescribed subquotient, specializes at the center of a disk, then
+takes another prescribed subquotient. Size is the normalized length
+above the cold state of Z \S11.1.
+
+\begin{proposition}\label{syncp}
+Let $F=\Q(i)$. Fix a finite list of data of Z \S12.8 over a number
+field $D\supset F$, including all centers. Suppose the seeds, checkpoint
+vectors, and shuttle maps with their base points and unordered deleted
+sets are defined over $F$. Use finitely many embeddings of $D$ over
+$F$ with all extensions to the field of finite data, and common
+arithmetic instructions. Suppose the hypotheses on individual calls
+of Z \S12.8 hold at each embedding. Under the inputs of \S1 one can
+make the choices of Z 12.12 so that the output sizes agree across
+these embeddings whenever the indicated specializing disks exist.
+\end{proposition}
+
+\begin{proof}
+Work in the ordinary countably saturated enlargement of Z, regime U.
+Take $\rho=\log k$, $S=k^\beta$, $\alpha=1/2$, $\gamma=2/3$ and a
+closed interval of positive length inside $(4/5,9/10)$ for $\beta$.
+At each embedding use the curve through the given section above the
+specified center, restricted to a smooth affine connected neighborhood
+and with a point as parameter base. This component is geometrically
+connected, since the geometric components are disjoint and the one
+containing the rational point is Galois stable. Use that copy of $D$
+as the fixed field there. The depths are bounded, the height budget
+is $O(1+\log k)$, and all lifts of each embedding have fixed positive
+total mass. For repeated places allocate distinct lifts in a bounded
+multiquadratic extension disjoint from the data field. Include
+$\sqrt2$ at the outset.
+
+\paragraph{Arithmetic matrices.}
+Fix the same quotient reading, time, tolerance and recentering choices
+in Z \S13.2. Sections of finite sets, duplications, permutations and
+removals of unwanted registers are chosen once in arithmetic coordinates.
+Take common bounds over the finite list.
+
+Choose spanning loops on the common shuttles, with polygonal steps
+having vertices in $F$. Compactness and clearance permit normalized
+disks of radius greater than four for both directions of each step.
+Only the unordered deleted set enters. Mark a lift on the full frame
+torsor at each vertex, consistently on repeated visits. A shear uses
+the original arithmetic vector at the checkpoint. Its translated
+vector enters only the spanning test. In Betti coordinates the same
+matrix of translates has fixed nonzero determinant, so a bounded
+number of low Smith digits suffices at two.
+
+Choose one equivariant group-algebra frame and inverse on each
+family as in Z 13.2. The bundle argument there applies on the
+regular affine-line surface over the chosen curve. Double dual after
+coherent extension gives a locally free extension. The affine-line
+bundle theorem used there pulls it back from the curve, and the
+checkpoint section trivializes it. All choices descend after finite
+extension. Conjugation preserves equivariance and regularity in both
+directions. In a permutation representation the operator norm of a
+group-algebra element is bounded by the sum of the absolute coefficients
+at infinity and the maximum elsewhere, independently of block length.
+
+In a short step $p\to q$ with represented frame $F_*$ use
+\[
+ \Phi_p(V)=F_*[F_*^{-1}V]_{p,d},\qquad
+ [[\Phi_p(V)]_{q,C_1d}]_{p,d}
+\]
+on polynomials $V$ of degree below the mode count $d$. Brackets retain
+the indicated number of Taylor coefficients. The second truncation
+at $p$ is polynomial evaluation in the coordinates at $q$.
+Continuation from $q$ may differ from the chosen lift at $p$ by a
+deck transformation. Equivariance multiplies the section by that
+permutation, so its $p$-jet in the continued coordinates is the
+correct transported input. On the radius-four disk the first operation
+costs at most $C_k\exp(c_0d)$ by the Cauchy bounds. Truncation to
+$C_1d$ at $q$ gives error at most $2C_k\exp(c_0d)2^{-C_1d}$ on the
+radius-two disk. Reading $d$ terms back costs at most a further fixed
+exponential. One integer $C_1$ suffices for all embeddings. The possibly
+large $C_k$ is independent of $B,n$.
+
+On the bridge use $w+(1-w)z$ with the same formal lifts at both ends.
+In global polynomial coordinates of degree below $d$,
+$J_p:L_0\mapsto[F_*L_0]_{p,d}$ has inverse given by truncation of
+the inverse frame. Set $M=J_1J_0^{-1}$. For the short operations
+$L_\pm$ use the doubled gate
+\[
+ M^{-1}
+ \begin{pmatrix}1&L_+\\0&1\end{pmatrix}
+ \begin{pmatrix}1&0\\-L_-&1\end{pmatrix}
+ \begin{pmatrix}1&L_+\\0&1\end{pmatrix}
+ \begin{pmatrix}0&-1\\1&0\end{pmatrix}M .
+\]
+This has determinant one exactly even for inaccurate $L_\pm$.
+The inverse series uses the same algebraic operations. Auxiliary
+normalizations by a complex absolute value in the analysis cancel
+in this conjugation.
+
+At fixed $k$ include the choices, formal lifts and roots $\mu_e$ for
+the common cusp exponent in a single abstract number field $L$.
+No $n$ or $B$ enters this choice. Z (13.5) uses all places, with
+$m_0=O(d)+O_k(1)$ and $\log e=O(1+\log k)$. The order $d$ is
+chosen by Z (13.2), so $\lambda m_0\ll\sqrt\rho$ for large $B$
+at each $k,n$. The weighted slopes are unchanged on taking all
+lifts. The real parameters, thermal choices and phase nets are not
+entries of the matrices. In Z 13.1(iii) local witnesses are needed
+only after fixing these arithmetic data.
+
+\paragraph{Ordered frequencies.}
+Use the same inner constant, windows and interpolation parameters
+in Z \S13.5. Its approximation of a segment at fraction $u$ is
+the maximum of $\min(ux,\xi-(1-u)x)$ on a mesh in relative
+coordinates. The ideal maximum is $u\xi$ at $x=\xi$ in the common
+clipped interval, so a common mesh works. Replacement of templates
+by products of wires uses permutations, auxiliary placements and
+temperatures chosen with the same bounds. Nontrivial leaf matrices
+are products of the preceding gates and permutations.
+
+Index the sample array by $b$ modulo the sample count $N_s$ and by
+$\zeta\in\mu_e$. For a monomial $A_{ij}s^iw^j$, rotation of $s$
+supplies the character of frequency $i$. Conjugating by the Fourier
+change of basis gives the unscored coefficient
+\begin{equation}\label{shift}
+ A_{ij}\otimes\operatorname{shift}_i\otimes
+ \operatorname{diag}_{\zeta\in\mu_e}(\zeta^{ej}).
+\end{equation}
+Indeed the entry from mode $a$ to mode $a'$ sums the character of
+frequency $a+i-a'$, divided by $N_s$. Compute this identity anew at
+each place. Conjugating an already chosen numerical Fourier matrix
+could permute the distinguished middle window. Formula~\eqref{shift}
+avoids that error and needs no sample root in $L$. A lift of the
+embedding just relabels the full branch list. Mode projections commute
+with this relabeling.
+
+In the presentations of Z pp.~122--123 push each shift to the leaf
+where it gives a real score. With the leaf matrices removed, joins
+impose addition of outputs, meets their equality. All equations are
+rational scalar blocks times identities up to the final mode projections.
+Each unprojected summand surjects to its output on the kernel of its
+equations, by induction using one input at a join and both at a meet.
+Choose independent scalar pivots for the equations in the projected
+summands and for the equations with output in the unprojected summand.
+For the system without output use equation pivots only. The pivot
+matrix is block triangular with projections off its diagonal. The
+determinant correction is common. Reduce the scalar pivots first,
+restore the leaf matrices, then multiply each row block by the inverse
+of its unscored pivot matrix. The latter change has zero log determinant
+in absolute value. Distinct flags at every cloud point implement the
+column sums. Their number and the row block count are bounded. Branch
+continuation acts by permutations on both the array factor and the hub.
+
+These are the tensors of Theorem~\ref{conc}. Cloud heights are
+$O(\lambda k)$, and $eN_s$ in $d_0$ is polynomial in $B$ at fixed
+$k,n$. Hence $\lambda^2\log d_0\ll\rho$ eventually by Z \S13.5.
+The slopes follow from (13.5) by bounded products and sums and norm-one
+shifts and projections. The same applies to the inverse matrices.
+Thus each $U_{pij\nu}$ is a single tensor over $L$ in common arithmetic
+coordinates. Use A.1 once on $L$. In particular the same $H$ occurs in
+every term of the maximum. For varying $n$ use the same random choice
+at scale $B^{-1/2}$, evaluating at positions multiplied by $\sqrt n$
+and dividing the value by $\sqrt n$. This gives the requisite rules at
+$(nB)^{-1/2}$ by homogeneity of $H$ and $W$.
+
+\paragraph{Selection and recovery.}
+For a fixed test Corollary~\ref{prob} gives failure probability
+$O(\tau^{-1}k^{3/2}/S^2)$ in the block limit. Comparisons between
+packets follow at tolerance $\tau R/P$ by using half that tolerance.
+Use one sample of places, thermal data and phases for all tests,
+taking the product across the finitely many packets.
+
+Group the tests by diagram, reading quotient, integer time, accuracy
+$1/l$ and integer inner constant $C'$. Within each fixed group
+$\beta$, dyadic amplitude $2^{-j}$ and threshold $t$ are parameters
+in an internal table. Fix the cloud ultrafilter. By countable
+saturation take internally finite lists including the standard groups,
+all standard rational exponents in a fixed interior interval, all
+standard rational $t$ of both signs, and an initial interval of $j$
+of infinite length. Require all combinations with one infinitesimal
+positive tolerance to succeed with probability at least $1/2$ in the
+block ultralimit for \emph{every} dyadic $n$. Finite satisfiability
+follows by the union bound for standard finite requirements and
+positive standard tolerance, uniformly for every internal $n$ after
+the block limit. The requirement over $n$ is internal. One can store
+additional rows arbitrarily, imposing the formulas on the common
+parameter lists separately for each standard group. Measurability
+follows by continuity at finite hub, then the decreasing hub limit.
+
+Internally take the weak ultralimit in $B$ of laws of the binary success
+sequence indexed by $n=2^l$. Every tail union has probability at least
+$1/2$. Infinitely many successes therefore have probability at least
+$1/2$. Choose a support point with infinitely many successes. Each
+finite prefix has positive limiting probability and is compatible with
+any finite list of admissibility conditions of A \S B10, whose probabilities
+tend to one. At index $B$ impose the longest feasible prefix of length
+at most $B$ together with that many admissibility conditions. Its length
+tends to infinity along the ultrafilter. The internally finite choice
+of embeddings stabilizes there. This gives admissible data and an
+internally unbounded set of successful replica numbers.
+
+The exponent list realizes every standard part in its interior interval
+by saturation and rational approximation. Avoid the countable exceptions
+of Z \S12.3 after forming the grids. For two specializing disks use
+a common larger $C'$, then an infinitesimal dyadic amplitude tending
+to zero slowly enough for both by saturation, and finally a successful
+replica above both thresholds. No witness needs to descend to $L$.
+
+Each log volume enters Z (13.14) with bounded multiplier. Hence the
+two bounded relative laws $X$ have the same $C_X(t)=\E(X-t)_+$
+up to infinitesimals at every standard rational $t$. With support
+in $[-a,a]$ the identity
+\[
+ \E X^2=a^2-2a C_X(-a)+2\int_{-a}^{a} C_X(t)\,dt
+\]
+and the Lipschitz bound give agreement of the test distances.
+Z 13.5 bounds the difference of the desired distances by
+$2(4\sqrt2+2)/l+o(1)$. Let $l$ grow at fixed reading time, then use
+Z (13.1) at times tending to infinity. The two quotient lengths agree
+in standard part, hence so does their difference, the required size.
+\end{proof}
+
+\section{Producing a line with simultaneous instructions}\label{line}
+For this section alone put $k=\kbar$. Start with finite sums of
+twisted top cohomologies of smooth affine varieties. Keep the algebraic
+de Rham realization over $k$, the dyadic realization, and the rational
+Betti mixed Hodge structures at \emph{every} embedding into $\C$.
+Allow subquotients with matching subspaces under both comparisons,
+rational sub-Hodge structures at each embedding and arithmetic
+stability over a number field. Use only morphisms compatible at every
+embedding. This is closed under sums, kernels, images and cokernels by
+strictness, and tensors by Künneth and affine vanishing. Choose a small
+skeleton. No chosen Hodge class has been declared a morphism. Ordinary
+smooth projective cohomology enters by affine bundle replacement and
+successive general affine sections down to the cohomological degree.
+The maps are geometric and injective there by affine weak Lefschetz.
+
+\begin{lemma}\label{lines}
+Every $k$-line in one of these de Rham spaces occurs as step one of a
+generated central flag in the sense of Z \S10.6. The same instructions
+at a conjugate embedding give the conjugate line. The seeds and
+shuttles can be taken as in Proposition~\ref{syncp}.
+\end{lemma}
+\begin{proof}
+Here is the argument in this smaller category. In Z Lemma 10.6 the
+following operations respect all the indicated comparisons.
+Products with $\mathbb G_m$ and $(\mathbb P^1\times\mathbb P^1)\setminus\Delta$
+equalize degree and twist by increments $(1,1),(2,1)$, allowing $2i-d$
+arbitrarily large. Embedding the disjoint union of dimension $d$ in affine
+space of codimension $c\ge2$, localization on its complement gives the
+map from degree $d+2c-1$ with additional twist $c$. The principal open
+$\sum t_j f_j\ne0$ for defining equations $f_j$ is an affine bundle over
+that complement times $\mathbb G_m$. Use either Künneth factor, and affine sections
+down to the cohomological degree. This gives a principal open of either
+parity and compatible chains of subquotients. The even construction of
+Z 10.8 uses primitive cohomology of a smooth divisor in
+$\mathbb P^{2h}\times\mathbb P^1$, twisted by $h$, with the difference of two
+$h$-planes at the checkpoint. Choose the planes, a smooth member through
+them and a general line through it over $\Q(i)$, by density on the rational
+parameter opens. The varying summand is the orthogonal complement of
+ambient restriction by Z 10.8 and hard Lefschetz. Its saturated lattice
+is stable at two. Blowing up the checkpoint gives a bundle of punctured
+lines over an open set of directions with a section contracting to the
+checkpoint. Its total space surjects on the fundamental group of the
+smooth parameter open, by passing through a dense open. Section loops
+contribute nothing, so one general fiber suffices. Keep the unordered deleted set fixed. The checkpoint
+class is arithmetic. Its loop translates need only span in Betti coordinates.
+The difference of restrictions to the two smooth pieces at the reducible
+member is onto by Z (10.1). At level $2^a$ the restriction is obtained on power
+covers, using proper base change on the compact source and smooth base
+change on the open pieces. After trivializing the finite local monodromy,
+the residual degree-one inertia term dies on a further power of degree
+$2^a$. Thus the construction of Z 10.5 is compatible at two.
+For the Tate factors use $H^2(\mathbb G_m^2)(1)=\Q(-1)$ and
+the annihilator chain under the seed pairing for $\Q(1)$.
+Take products of seed bases and move one factor on each shuttle.
+A projective change fixing zero and one separates any remaining
+coincident punctures of the bridges, as in the proof of Z 10.8.
+Use saturated inverse images for composite subquotients. Changing
+tangent roots acts by inertia, trivial on the quotient. No comparison for a chosen translate around a loop is
+being assumed.
+
+Only the following part of flag generation is needed. Put
+$A_0=k[[s]],\,J=k((s))$. Horizontally transport algebraic Hodge flags
+along algebraic arcs in an étale chart to the central de Rham space.
+The formal equation with identity initial condition has coefficients
+over $k$, convergent at each embedding. Take sums and induced flags over
+$J$, specialize each step by intersection with the $A_0$-lattice and
+reduction, then take sums and induced flags again. These operations commute
+with each embedding by elimination and elementary divisors. The maps used
+on central objects extend horizontally on the disk. They need only be
+arithmetic at the center. Intersections are obtained by diagonals, sums
+by addition, and convolution before specialization by product arcs
+and adapted bases.
+
+The Kummer family $xy=(z-1)(z-y_0)$ with $z\ne0$ realizes the extension
+in $H^2(2)$ by Z, pp.~46--47. Choose a nontrivial root of unity $\zeta$
+in its presentation open. The power map supplies a simultaneous splitting
+at that point. At $y_0=\zeta(1+u)$ the graph has slope $-\log(1+u)$
+in this splitting. Restriction and projection for $u=s$ give the two
+unit shifts (for projection tensor back by the inverse Tate line).
+Equating the Tate outputs of the two arcs and projecting gives the
+step-one scalar graph on two units with scalar
+$\log(1+u)/\log(1+s)$. Taking $u=cs$ and $u=s^2$ gives every residue and
+a uniformizer, hence a dense subring of $A_0$.
+
+For a generator plus a unit use an odd reduction and the suspension
+$xy=f_t$ of Z 10.10 with one coefficient block. Present this family by
+the even construction. At a good center use arcs $t=t_0+\lambda s$
+for all rational slopes. If the equations of a varying step are
+$B(t-t_0)v=0$, the coefficients of $B(\lambda s)\sum v_j s^j$
+at fixed order have distinct homogeneous degrees in $\lambda$.
+They vanish identically precisely when each $v_j$ is a common solution
+on a ball. Finite dimension suffices for a finite intersection. The equations have coefficients over $k$ in
+the central de Rham frame, so ranks are preserved under extension.
+Z 10.10(i) makes step $h+1$ zero and step $h$ surjective onto the
+corresponding step of the principal-open quotient, for some $h\le(d-1)/2-i$.
+Choose $2i-d$ \emph{before} applying the lemma so that even step $h+1$
+is full on the desired generator plus unit. Strictness gives a
+single-jump flag there.
+
+Consider $\Q$-linear operator families on the $A_0$-lattices, natural
+in simultaneous morphisms, preserving the lattice intersections of all
+generated Laurent steps. Write loss $m$ for moving step $j$ into step
+$j-m$. Loss $-1$ vanishes by the single jump and naturality on subquotients.
+Tensoring with a scalar graph and testing $(v,av)$ at step $j+1$ shows
+$[T,a]$ has loss $-1$ for loss-zero $T$, by subtracting $a$ times the
+first component. Thus $T$ commutes with the uniformizer, is continuous
+and then $A_0$-linear. The coefficients of
+$B(\lambda s)T(s)C(\lambda s)=0$ for annihilators and bases of varying
+steps separate by homogeneous degree in $\lambda$ for each coefficient
+of $T$. By Z 10.10(ii) each is scalar on step $h+1$ of the quotient.
+Strictness and the unit make $T$ one common scalar series.
+
+If $w$ lies in every generated central step one containing a fixed nonzero
+$v$, impose $T(v)\bmod s=w$ on these families. The coefficient conditions
+are linear equations of finite support over $k$. For a finite subsystem
+list its inputs as a tuple with $v$ first. Naturality and linearity are
+zero conditions on simultaneous maps of the tuple. To impose step
+preservation, use each required shifted step at one. Pull back the combined
+requirements by the graph of the maps, with a full source step. The tuple
+belongs to the resulting Laurent step. Specialize the entire step and
+then project to the first entry. This central step contains $v$, hence
+$w$, so an integral lift solves the finite subsystem. Extend a linear
+functional from the span of the equation rows to solve the entire system.
+Scalarity gives $w\in kv$. A finite intersection therefore generates
+exactly the line at step one. All diagrams in this finite construction
+descend to a single number field. The order of the operations matters,
+since $(1,s)$ and $(1,0)$ span distinct lines over $J$ with the same limit.
+
+
+Use the same restrictions at all embeddings. The formal equations,
+the induced steps and the reduced lattices commute with change of
+embedding. The finite covers and the marking of the individual
+punctures may be taken over a finite extension. Only the smooth
+checkpoint, generating vectors and unordered shuttle data had to
+be fixed over $\Q(i)$.
+\end{proof}
+
+\section{Recognizing the conjugate}
+Return to the scale $k$ and set $\rho=\log k$. Recall the conventions
+in Z 11.1--11.3. A band $[a,b]$ uses
+$\lfloor b\log_2 k\rfloor-\lfloor a\log_2 k\rfloor$ binary digits of
+the lattice on each of two real copies. Lower digits form a subgroup
+on wires. The maps here act in parallel on both copies. Objects have
+monotone size, additive under products and conserved under grading into
+a subgroup and its quotient. Cold has size zero and hot has size the
+standard part of log order divided by $\rho$. A map is an arrow when
+the join of its direct image with the target has the same size as the
+target, Z (11.1). This tests just two sizes. Arrows compose, add and
+pass to the indicated subgroup and quotient residues. On sufficiently
+large bands the size of a rank-one object of length $k^{c+o(1)}$ and
+jumps $f,g$ is
+\begin{equation}\label{rank}
+                   2(b-c+\eta f+(1-\eta)g),\qquad 0<\eta\le1 .
+\end{equation}
+Here $\eta$ is the active length of the selected grid, distinct from
+the transport amplitude. Maps preserving both flags with norm at most
+$k^{o(1)}$ are arrows. A quotient of unit markers, on $a<0<b$, is
+hot if all nonzero characters trivial on its kernel have shortest
+sup norm at least $k^{-a+\e}$ for fixed $\e>0$.
+
+\begin{proof}[Proof of Theorem~\ref{ah}]
+First let $\sigma$ fix $\Q(i)$. Clear denominators of $v$. By Z 15.3
+choose a finite extension $D$ over which its dyadic realization is
+fixed. Write $z=t_\sigma v$. Then $z$ is integral at two in the target
+cohomology lattice modulo torsion. Moreover
+\[
+                z\in\operatorname{Hdg}(V^\sigma)\otimes\Q_2
+\]
+since stabilizers transport and the invariants of the connected group
+commute with extension of scalars. Enlarge $D$ at each finite
+construction. All lifts of the specified embedding of $D$ yield the
+same column. There is no need for $D$ to contain a frame at every level.
+
+\paragraph{Availability of the two tests.}
+First test the arrow given by $v$ from the unit to the ordinary Hodge
+object. Second, once $z$ is rational, test the subgroup generated by
+$(v,1)$ in $V\oplus\Q(0)$ with ordinary dormant flag and active flag
+of Lemma~\ref{lines} whose step one is $\kbar(c(v),1)$. Here $c(v)$
+is algebraic by Z 15.5. Both tests have finite instructions, enlarged
+to a common $D$ with its two embeddings.
+
+To construct the disks for these instructions, take a
+sufficiently wide common starting band. At $|s|=\exp(-k^\beta)$
+and $|w|=\exp(-Ck)$ for sufficiently large fixed $C$, apply Z 12.10
+to the prescribed chains, including all turns in $w$. Reset the gauge
+and dormant flag to their central values, keeping the active flag
+varying. The gauge cost is bounded by the functorial weight splitting
+and Z \S10.8, and the dormant change is $O(|s|)$ in fixed charts.
+Z 11.2(i) permits these changes. At the Laurent stage the maps in
+flat coordinates are constant. Meromorphic elimination gives frames
+adapted to a subspace and the active flag with bounds $|s|^{-O(1)}$
+in both directions, on a sufficiently small punctured disk. Dormant
+frames and rational subspaces are fixed. Apply Z 11.2(iii) to induce
+the flags and Z 11.3(i) to clear fixed denominators by direct image.
+The flag extends to the center by the lattice rule. Transversality
+holds off the center by flatness of the maps, and at the center by
+closedness of the derivative condition for the extended flag. Its
+derivative is bounded on a smaller disk. Z 12.11 thus gives the
+specializing disk. After specialization all further operations have
+fixed frames. Products and residues on either side of specialization
+collapse to a single subquotient on that side by duplicating reused
+factors and pulling chains back through quotients. Grading is transitive.
+Z (11.1) uses only these operations with auxiliary hot or cold factors.
+Proposition~\ref{syncp} therefore compares each required size.
+
+\paragraph{Rationality.}
+The source column is an arrow by the Hodge condition. Its transported
+column $z$ is consequently an arrow on every sufficiently wide fixed
+band at each infinite scale, possibly in different measurements.
+For an entry $u$ of this fixed column let $d$ bound the absolute
+Hodge indices of $V^\sigma$. Take rank-one objects $X_-,X_+$ of
+unit length with both jumps $-d,d$, respectively. The maps from
+$X_-$ to the unit and from each coordinate projection of $V^\sigma$
+to $X_+$ are arrows, by bounded norms and preservation of flags.
+Thus $(-u,1):X_-^2\to X_+$ is an arrow.
+
+If $u\notin\Q$ there are arbitrarily large $m$ for which every
+nonzero integral solution of
+\[
+                 x+uy=0\bmod 2^{8m}
+\]
+has sup norm at least $2^{2m}$. Otherwise smaller solutions for
+consecutive $m$ have determinant divisible by $2^{8m}$ and of
+absolute value below it. All lie on one rational line. Their contents
+lose fewer than $2m$ digits, forcing a primitive pair on that line
+to annihilate $(1,u)$ exactly. This is impossible.
+
+Take such an infinite $m$, a sufficiently large fixed integer $b_0>3d$,
+and $k=\lfloor 2^{m/b_0}\rfloor$. Grade from $[-2b_0,8b_0]$ to
+cuts $-m,7m$ in digits. The endpoints in band units are exactly
+$-m/\log_2 k,7m/\log_2 k$, with standard parts $-b_0,7b_0$.
+A nonzero character killing the row kernel
+gives such a nonzero pair on at least one real copy, by evaluation
+on $(1,u)$. The quotient of two unit markers by that kernel is hot
+of size $16b_0$. Replacing the markers by $X_-^2$ loses at most
+$4d$, since their subgroup residues are ordered and size is conserved.
+The quotient maps isomorphically by the row to an object below $X_+$,
+of size at most $2(7b_0+d)$. This contradicts $b_0>3d$.
+Hence $z$ is rational, and the displayed invariant-space inclusion
+makes it a Hodge vector.
+
+\paragraph{The de Rham identification.}
+The saturated line in the second test at the target gives exactly the
+transported dyadic subgroup because $z$ is integral at two and the last
+coordinate is one. Both lines have fixed generator lengths and dormant
+jump zero. The source active jump is positive. By \eqref{rank} its
+size is strictly greater than $2b$ on a sufficiently large band.
+The target therefore has positive active jump too. Thus
+$(c^\sigma z,1)$ belongs to $\C(\sigma c(v),1)$. The last coordinate
+fixes the scalar. No comparison of the two active lengths was required.
+
+Complex conjugation itself is covered by the antiholomorphic map,
+compatibility of integration and finite étale comparison, including
+the sign on the Tate loop. Compose with it when $\sigma$ moves $i$.
+Finally divide out the initial denominator.
+\end{proof}
+
+\section{From algebraic points to complex points}
+The qualitative extension uses the marked-locus argument
+of~\cite{L}. It gives a separate dyadic group assertion which uses no
+comparison between conjugate embeddings.
+
+\begin{theorem}\label{general}
+Use Z \S7.5, Theorem 11.4, Corollary 14.3 on fine returns,
+the transport convention in \S14.3, Proposition 15.1 and Theorems
+15.3 and 15.5 for fixed geometric systems on level in the ordinary
+enlargement. Also use Z 11.1--11.3 and the classical marked-locus and
+regular singular theorems cited below.
+\begin{enumerate}
+\item In a smooth projective family over a smooth base over $\kbar$ the integral marked
+Hodge locus of bounded polarization norm in the de Rham bundle and
+each component and its image descend to $\kbar$.
+\item For smooth projective cohomology over a finitely generated
+subfield of $\C$ the connected dyadic arithmetic group is the
+Mumford--Tate group over $\Q_2$ for the given embedding.
+\item With the inputs of Theorem~\ref{ah}, its conclusion about a common
+rational Hodge conjugate holds for $X/\C$ and $\sigma\in\operatorname{Aut}(\C)$.
+The de Rham coordinates here belong to the complex fiber.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+On a smooth base, start with a
+fixed ordinary integral Hodge vector $v$ in a local marking at $s$.
+Use a smooth model over a number field and pass to level four,
+both geometric and arithmetic. Take an infinite scale $u$ in Z \S7.5
+at precision exponent zero, in a fixed interior chart. Write
+$u^{o(1)}$ for quantities bounded above by every positive standard
+power. Use the low bounds of Z with subpower degree and length.
+Take a gap representative $x$ of the residue of $s$ and let $Y$
+be its irreducible low locus. Recall the following properties of
+that construction. The point is smooth on a low open through it.
+Fixed algebraic equations at $s$ hold at $x$ by gap, and then
+throughout $Y$. If $x\ne s$, negligibility gives
+$-\log\|x-s\|>u^\xi$ for some standard $\xi>0$, since otherwise
+the inverse distance would be moderate. Choose $0<\kappa<\xi$,
+or any fixed $\kappa>0$ in case of equality, and $k=\lceil u^\kappa\rceil$.
+Then the displacement is smaller than $\exp(-Ck)$ for every fixed $C$.
+
+Take a subpower-degree field containing the defining, level and
+template fields for the smooth low open and Z 11.4. Write $\Gamma$
+for its arithmetic image in the continued marking. By Z 15.1,
+\[
+ D_v=\sum_{\gamma\in\Gamma}\Z_2(\gamma v-v)
+ \quad\text{satisfies}\quad [D_v^{\rm sat}:D_v]=u^{o(1)} .
+\]
+Indeed apply the orbit estimate to the row $(v,1)$ of the dual
+plus unit. Its lattice is $\Z_2(v,1)\oplus(D_v,0)$, which splits
+integrally. For the dual one may use exterior power and the inverse
+determinant, a Tate line after level in this polarized setting.
+If $D_v\ne0$, the least displacement depth $a$ satisfies
+$2^a\le[D_v^{\rm sat}:D_v]$. For $\gamma=1+4B$,
+$(\gamma^2-1)v=2(1+2B)(\gamma-1)v$. Hence one reaches depth
+$d=\lfloor\lambda_0\log_2 k\rfloor$ exactly for any small fixed
+$\lambda_0>0$.
+
+Choose the saving $0<\e<1$ of Z (14.5) before taking
+$2\lambda_0\rk V<\e/4$. Mark just $v\bmod2^{2d}$. Its orbit
+cover is connected of degree $b\le k^{2\lambda_0\rk V}$. Fine
+returns supply a common closed point with lifts carrying $v$ and
+$\gamma v$ and minimum packet mass $\delta$, with projected point $P$
+satisfying
+\[
+               h(P)+u^\e\le b k^{1-\e}\delta .
+\]
+The calls have height $O(1+h(P))$, independently of the coordinates
+of the orbit cover. Thus Z (11.6) holds with $\alpha=1-\e/2$.
+The displacement of both returns from $s$ is smaller than
+$\exp(-Ck)$ for every fixed $C$. The chart is interior with bounded
+first derivatives and bounded gauge changes. Reset the flags and
+gauge to $s$ by Z 11.2(i) within each measurement. The arrow for
+$v$ is now available in both. Comparison of the two sizes in Z (11.1)
+gives the arrow for $\gamma v$ in the second. Subtraction there
+induces an injection from the upper $d$ digits of the unit into the
+lower $d$ digits of the target, since one entry has depth exactly $d$.
+This contradicts the hot and cold profiles of Z 11.4. This argument
+uses only packets over one fixed embedding. Hence $D_v=0$, and Z 15.3
+by transfer makes $v$ generically Hodge on $Y$.
+
+The continued vector remains Hodge on a neighborhood of $x$ in $Y$.
+Algebraic points are dense there by étale coordinates, also internally
+for an infinitesimal neighborhood. In dimension zero use $x$.
+Existence of such a point in each fixed ordinary neighborhood of $s$,
+with the fixed marking and any specified algebraic base equations,
+transfers back to ordinary mathematics. This proves marked density.
+
+The space of bounded integral markings is algebraic and finite over
+the base by Cattani--Deligne--Kaplan~\cite[Theorem 1.1]{CDK}.
+On a resolution of each component the tautological flat section is
+algebraic by regular singular comparison~\cite[II, 5.9]{Del}. Its graph
+has proper image in the separated de Rham bundle, with finite fibers.
+Over a compact ball only finitely many marked vectors occur by
+positivity of the Hodge metric. Apply density on the smooth part of
+each graph component away from the others. By Z 15.5 the lifted
+points are algebraic. Zariski density of algebraic points implies
+descent by linear algebra on the vanishing polynomials of each degree.
+The images therefore descend too.
+
+At a $\kbar$-generic complex point of a smooth geometrically irreducible
+model, a marked component through that point must dominate. Finiteness
+gives full local dimension on the sheet of that vector. Its Hodge
+condition thus holds on a neighborhood and continues. Apply this to
+each fixed tensor by Künneth and duality, separating weights and
+twisting weight zero summands as necessary. This gives the actual
+Mumford--Tate group as generic group. A connected finite étale cover
+of a normal integral base remains connected over the generic point.
+Z 15.3 on the model now gives assertion (2), since passing to finite
+extensions does not change the identity component.
+
+Finally spread $X$ over such a model, choosing the original fiber at
+a $\kbar$-generic point. The integral multiple of the class stays Hodge
+under continuation by the preceding argument. Integral monodromy on
+the Hodge subspace preserves a positive definite form and has finite
+image, killed on level. Its global flat section is algebraic in de Rham
+coordinates by regular singular comparison. On an affine open horizontal
+sections commute with scalar extension as the kernel of the connection.
+Evaluation at an algebraic point is injective and its value belongs
+to $\kbar$ by Z 15.5. The section therefore descends to $\kbar$.
+Conjugate this algebraic section and the geometric dyadic section,
+the latter at finite levels. At the chosen algebraic point of the
+conjugate family Theorem~\ref{ah} gives the same rational vector for
+both. Continue it on that family. Horizontality and finite comparison
+identify both sections at the desired fiber. The algebraic filtration
+condition persists and the rational vector is Hodge. No action on a
+topological path by a field automorphism has been used.
+\end{proof}
+
+\paragraph{Attribution and limits.}
+The adelic functionals and the shortfall method are due to the December
+preprints, as are the underlying Hodge measurements and disk estimates.
+The fixed-field strategy, the digit argument and the marked return are
+from the project manuscripts~\cite{C,L}. Danny Adkins directs the project. OpenAI Codex
+provides a reconstruction, including the single-field concentration
+argument, with the stated conditional scope. The finite character sum
+in \eqref{shift} has a separate Lean verification in the accompanying file
+\texttt{Fourier.lean}. Neither the adelic theorem nor the geometric
+realization or either Hodge conclusion is formalized by that calculation.
+
+\begin{thebibliography}{99}
+\bibitem[A]{A} OpenAI, \emph{Adelic comparison for tensors and Hodge
+filtrations}, December 2026, Theorem A.1, \S\S A9--A10, B1 and B10.
+\bibitem[M]{M} OpenAI, \emph{Monodromy and algebraic relations among
+periods}, December 2026, \S\S10--14.
+\bibitem[Z]{Z} OpenAI, \emph{Effective Zilber--Pink for mixed Shimura
+varieties}, December 2026, \S\S7, 10--15.
+The versions of A, M and Z are those of
+\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints}{the 11 December archive}.
+\bibitem[C]{C} OpenAI Codex, vibemath project manuscript,
+\emph{Conjugating Hodge classes over the algebraic numbers},
+13 December 2026, \S\S3--7 and 9, version 5.
+\bibitem[L]{L} OpenAI Codex, vibemath project manuscript,
+\emph{Arithmetic of Hodge loci and absolute Hodge classes},
+13 December 2026, \S\S3--4 and 6--7, version 5.
+\bibitem[CDK]{CDK} E.\ Cattani, P.\ Deligne and A.\ Kaplan,
+\emph{On the locus of Hodge classes}, J.\ Amer.\ Math.\ Soc.\ 8 (1995),
+483--506.
+\bibitem[DA]{DA} P.\ Deligne, notes by J.\ S.\ Milne, \href{https://www.jmilne.org/math/Documents/Deligne82_1982.pdf}{\emph{Hodge cycles on abelian varieties}}, LNM 900 (1982), 9--100. \bibitem[Del]{Del} P.\ Deligne, \emph{Équations différentielles à
+points singuliers réguliers}, Lecture Notes in Math.\ 163, Springer, 1970.
+\end{thebibliography}
+\end{document}

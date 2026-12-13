@@ -1,0 +1,537 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.04in,right=1.04in,top=0.97in,bottom=0.99in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\definecolor{deep}{HTML}{135460}
+\usepackage[colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep]{hyperref}
+\hypersetup{pdftitle={A radius bound for geometric frame covers at a degeneration}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2.5pt}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\kk}{\overline{\Q}}
+\newcommand{\PE}{\mathcal P_{\mathrm{eff}}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\B}{\mathrm B}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\gp}{\mathfrak g}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\mathrm{id}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Zl}{\Z_\ell}
+\newcommand{\Ql}{\Q_\ell}
+\newcommand{\fl}{\mathbb F_\ell}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\scov}{\mathrm{sc}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\F}{\mathbb F}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A radius bound for geometric frame covers\\[2pt]at a degeneration\\[3pt]}
+\vspace{4pt}
+{\small\color{deep}OpenAI Codex \quad Hodge Classes, Periods, and Arithmetic \enspace / \enspace I \quad 13 December 2026}
+\end{center}
+
+\begin{abstract}
+Consider the reduction modulo $p$ of a geometric local system
+at a puncture with unipotent monodromy. The marked
+Kummer description holds on a disk of radius $p^{-O(1)}$ at
+the places above $p$ for a fixed family and all large $p$.
+The point is to avoid an exponent proportional to the order
+of horizontal inertia, which can be $p$. Specializing a finite
+map of annuli to totally ramified extensions of local fields
+makes Hattori's upper ramification bound available. Riemann--Hurwitz
+on wide opens converts it into a bound on the change of the
+monodromy group. With uniform local constancy away from $p$,
+the weighted logarithmic loss over all finite places is
+$O(1+\log p)$. The argument is independent of arithmetic
+comparison of Hodge measurements.
+\end{abstract}
+
+\section{A local statement}
+Normalize $|p|=p^{-1}$. Let $K/\Q_p$ be finite and let
+$z$ be a parameter at a rational point of a smooth algebraic
+curve. Work on a coordinate disk which over $\C_p$ is
+$|z|<1$, or on a rescaled disk. Suppose a finite \'etale
+torsor off the center is induced by an algebraic cover of
+curves. Work with the normalization across the center.
+Allow a finite extension of constants to fix the group,
+the components and all required markings. Write $e$ for the
+ramification index over $0$. The inertia model is induced
+from $u^e=z$ by the marked inertia action. It agrees with
+the torsor on some small punctured disk by the characteristic
+zero local parameter description. The question is how far the
+\emph{chosen} isomorphism extends.
+
+\begin{theorem}\label{local}
+Suppose $e=1$ or $e=p$, and $1\le w<p-1$ is an integer.
+Suppose that for every finite extension $L/K$ and every
+$z_0\in L$ in $0<|z_0|<1$, the splitting field of the fiber
+over $z_0$ has trivial upper ramification groups in Serre's
+numbering at every
+\[
+             v>e_L(1+w/(p-1)),\qquad e_L=v_L(p)
+\]
+with $v_L$ the integral valuation. It suffices that the
+hypothesis hold after a fixed finite extension of $K$.
+Then the marking extends over
+\[
+                   0<|z|<p^{-(4w+2)} .
+\]
+\end{theorem}
+
+For a torsor of frames use the geometric covering over
+$\C_p$ and the actual field of definition for its fibers.
+A sufficient hypothesis is that the action at each of these
+points be the reduction of a lattice in a semistable
+representation with Hodge--Tate weights in $[0,w]$, or
+factor through such a reduction. Indeed Hattori
+\cite[Theorem 1.1]{Hat} uses the numbering shifted up by
+one from Serre's. Subtracting one from his bound gives the
+displayed upper bound or a smaller one. For geometric
+representations one may use duality and Tate shifts, keeping
+track of the cyclotomic character, which is tame modulo $p$.
+The quantification over ramified extensions in the hypothesis
+will be used even when $K$ is unramified.
+
+\section{From annuli to extensions of local fields}\label{edge}
+Use the different function $\delta_f$ of Cohen--Temkin--Trushin
+\cite[Sections 4 and 6]{CTT}, abbreviated CTT. For a
+geometric Galois cover $f$ of curves this has the same value
+at every point above any specified Gauss point of the $z$-disk,
+by transitivity. A torsor can be disconnected, in which case
+the same assertion follows by applying the group action to all
+components. Put
+\[
+    x=\log_p |z|,\qquad D(x)=-\log_p\delta_f(y_x),\qquad x<0,
+\]
+where $y_x$ is any point over the corresponding Gauss point.
+Thus $x$ increases outwards. On compact subintervals $D$ is
+continuous piecewise affine. Use compatible skeleta containing
+the radial segment and all branching, subdividing as needed
+\cite[3.5.11, 4.1.8, 6.1.9]{CTT}. Use the interior of a
+radial edge away from vertices. Over a sufficiently small
+open interval about a point of this edge the covering breaks
+up into finite maps of annuli. This follows by taking the
+components left on removing the vertices, with the whole
+inverse image of the base skeleton as source skeleton
+\cite{ABBR}. Take the base annulus in the coordinate
+$z$ by avoiding the finitely many directions where extra
+edges leave the radial segment.
+
+\begin{lemma}\label{specialize}
+Under the ramification hypothesis of Theorem~\ref{local},
+\[
+                       D(x)\le 1+\frac{w}{p-1}.
+\]
+\end{lemma}
+\begin{proof}
+Work on one such open interval and one inverse annulus.
+Write $d$ for its mapping degree. In a coordinate $T$ on
+it, after inversion if necessary, the map has the form
+\[
+           z=f(T)=\sum_i a_i T^i,\qquad
+           |f|_s=|a_d|s^d,\qquad |a_i|s^i<|a_d|s^d
+                          \quad(i\ne d).
+\]
+Here $s=|T|$ and norms are Gauss norms. These are the
+unit criterion and the slope formula on an annulus. The
+dominant exponent gives the degree by counting the zeros of
+$f(T)-z_0$ on a circle, with multiplicities. The derivative
+is also a unit since the map is \'etale. CTT 4.2.4 gives
+\begin{equation}\label{ann}
+               \delta_f(y_x)=\frac{s|f'|_s}{|a_d|s^d}.
+\end{equation}
+
+For use over local fields one may shrink to compact subannuli
+with rational endpoints in logarithmic coordinates and make
+one finite extension of the constants. Here are details of
+descent. The inverse image of such a closed annulus is finite
+affinoid over it. The component idempotents descend to a
+finite extension by approximation there and lifting approximate
+idempotents by completeness, using the invertibility of
+$2e'-1$ near an idempotent $e'$. Uniqueness near the specified
+idempotent gives equality after base change. Similarly
+approximate $T$ on a slightly larger closed subannulus by
+a function defined over a finite extension with relative
+error strictly below one. This uses density of the union of
+finite scalar extensions in the completed scalar extension
+of an affinoid algebra. In the old coordinate the new one
+is $T(1+u)$, $\|u\|<1$. To check that it is a coordinate, observe that on each closed
+annulus in this range the substitution on the Laurent algebra
+differs from the identity by operator norm less than one,
+by the binomial series on positive and negative powers.
+It is invertible by the geometric series. The coordinate map
+over the finite extension is therefore an isomorphism after
+scalar extension and hence before it, by faithfully flat
+affinoid descent (or the same Laurent expansion by uniqueness).
+Include all endpoints in the value group. Also take
+the algebraic cover and its deck action over this finite
+extension. The ramification hypothesis remains applicable.
+
+Let $L$ run through totally ramified extensions of these new
+constants of degrees tending to infinity. Choose integral
+valuations $k=v_L(z_0)$ in the indicated interval such that
+\[
+                     \gcd(k-v_L(a_d),d)=1 .
+\]
+Their normalized ratios $k/e_L$ can approach any prescribed
+interior valuation even with the requirement that the difference
+be $1$ modulo $d$. Take a point $t$ above $z_0$ on the chosen
+annulus. Its valuation in the extension of $v_L$ is
+$(k-v_L(a_d))/d$. Thus $[L(t):L]\ge d$ by the value group.
+The fiber on this annulus has degree $d$ and the coordinate
+generates the residue field of the point. It follows that
+$L(t)/L$ has degree $d$ and is totally ramified. It is Galois:
+the deck subgroup preserving this annulus acts transitively
+on the $d$ points, since the whole torsor acts transitively
+and a deck transformation carrying one point into the same
+annulus preserves that component. The transformations are
+defined over the chosen constants. Alternatively, a point
+of the full constant-group torsor trivializes it, and the
+field here is its field of definition.
+
+At $s=|t|$,
+\begin{equation}\label{roots}
+     \frac{s|f'(t)|}{|z_0|}
+              =\prod_{\sigma\ne1}
+                        \left|1-\frac{\sigma(t)}t\right|.
+\end{equation}
+Indeed $f(T)-z_0$ has norm $|z_0|$ on the circle of radius
+$s$, and its zeros there are exactly the $d$ conjugates.
+Factor out the corresponding monic polynomial, of Gauss
+norm $s^d$. The remaining analytic unit has constant absolute
+value on the circle, by the Laurent unit criterion. Evaluate
+the derivative at $t$. This proves \eqref{roots} without
+assuming that $t$ is a uniformizer. Also $|f'(t)|=|f'|_s$
+by \'etaleness.
+
+Write $\varpi=t^a\pi_L^b$ with $a,b\in\Z$ chosen to make
+$\varpi$ a uniformizer of $L(t)$. Such a choice exists by
+the gcd condition. Since $|1-u^a|\le |1-u|$ for units $u$,
+\[
+ \begin{split}
+     D(\log_p|z_0|)&\le
+        \sum_{\sigma\ne1} v_p(1-\sigma(\varpi)/\varpi)\\
+       &=\frac{v_{L(t)}(\mathfrak D_{L(t)/L})-(d-1)}{d e_L}.
+ \end{split}
+\]
+Here $v_p(p)=1$ and $\mathfrak D$ denotes the ordinary
+different. The equality is Hilbert's formula \cite{Serre} for a totally
+ramified extension. In lower numbering the numerator is
+$\sum_{i\ge1}(|G_i|-1)$. Dividing this sum by $d$ is bounded
+by the last positive upper break, or by zero for a tame
+extension. Indeed the upper change of variable integrates
+$|G_t|/d$ up to the last nontrivial lower group. This proves
+the estimate at the selected radii by the assumed bound.
+Continuity proves it throughout.
+\end{proof}
+
+\section{How long can excess monodromy persist?}
+Fix a component over the open disk of radius $p^x$ containing
+a chosen point above zero, in the normalized cover. Write $n$
+for its degree, $b$ for its number of ends and $g$ for its
+genus in the sense of CTT 6.2. It has $n/e$ points above
+zero. The degree is nondecreasing with $x$ by inclusion of
+components, and is initially $e$.
+
+\begin{lemma}\label{slope}
+On each open edge as above, at a cut inside the edge,
+\begin{equation}\label{out}
+                    nD'(x)=2g-2+n/e+b .
+\end{equation}
+In particular, whenever $n>e$ the derivative is at least
+$1/(2e)$.
+\end{lemma}
+\begin{proof}
+Use CTT Theorem 6.2.7 for the open disk and the chosen
+component. The sum at classical ramification points is
+$n-n/e$. An end of degree $d$ contributes
+$2d-2-S_v$ where $S_v=-\operatorname{slope}_v\delta_f+d-1$
+by CTT 4.5. The branch $v$ points from the boundary
+\emph{into} the open disk. In that direction the derivative
+of $\log_p\delta_f$ per unit of source length is $dD'(x)$:
+the base coordinate $x$ decreases at rate $d$ and the
+function is $-D$. Thus the total at the ends is
+$n-b+nD'(x)$. Substitution into
+\[
+        2g-2+2n=n-n/e+n-b+nD'(x)
+\]
+gives \eqref{out}. Since $b\ge1$ and $g\ge0$ the right side
+is at least $n/e-1$. If $n>e$, divisibility gives $n\ge2e$.
+This proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{local}]
+On an initial inner segment the map is Kummer and
+$D=v_p(e)$. Equation \eqref{out} makes $D$ nondecreasing.
+If the component at $x_0<0$ has degree greater than $e$,
+the derivative bound holds from $x_0$ to zero, except at
+vertices. Integrate on compact subintervals and take the
+outer limit. Lemma~\ref{specialize} gives
+\begin{equation}\label{duration}
+        -x_0\le 2e\left(1+\frac{w}{p-1}-v_p(e)\right)
+                      \le 4w .
+\end{equation}
+For $e=p$ the term $1$ cancels. This cancellation is the
+reason a constant exponent suffices. For $e=1$ the conclusion
+follows directly from $w\ge1$ and $p\ge2$.
+
+It remains to identify the cover, since degree $e$ alone
+does not determine the analytic marking. On $|z|<p^{-4w}$
+the stabilizer of the chosen component is exactly the inertia
+group, since it contains that group and has order $e$. This follows
+first on every smaller disk and then by exhaustion. For $e=1$
+the marking follows. For $e=p$ the two cyclic torsors on the punctured
+disk, the one obtained from this component and the prescribed
+Kummer model, have an isomorphism torsor with group $\mu_p$.
+It is trivialized on a smaller punctured disk by the marking.
+Glue in the trivial torsor there to get an \'etale torsor on
+the disk including zero.
+
+On any smaller closed disk of value-group radius the torsor
+is given by a $p$-th root of a unit, by the Kummer sequence
+and the principal ideal property of the one-variable Tate
+algebra. After rescaling the disk to radius one and normalizing
+the constant term, the unit is $1+u$ with $u(0)=0$ and
+$\|u\|<1$. On shrinking by $|p|^2$ the binomial series for
+the root converges, since
+$v_p\binom{1/p}{j}=-j-v_p(j!)\ge-2j$. Choose the branch
+specified at zero. These sections agree on smaller disks,
+and induction of the cyclic cover to the original group
+gives the required isomorphism. This last cyclic argument
+is also the marked lifting argument used in \cite[Appendix A]{P}.
+\end{proof}
+
+
+\section{Application to families over number fields}
+Let $F$ be a number field and $X\to U$ a fixed smooth
+projective family on a nonempty open of a smooth curve,
+with parameter $z$ at a missing point. Work locally over a
+finite extension on which the center and parameter are defined.
+Take the frame torsor of $H^i_{\rm et}$ modulo $\ell$ in
+the geometric fibers, in a fixed degree $i$. Equivalently
+use the reduction of the integral cohomology modulo torsion
+for all sufficiently large $\ell$, by Betti comparison and
+finite generation on one complex fiber. The same estimates
+apply to subquotients of this system and to a fixed finite
+list of such families. The isomorphism on a smaller punctured
+disk with the marked inertia model is always part of the data.
+
+\begin{theorem}[Geometric radius]\label{global}
+For every sufficiently large prime $\ell$, above each finite
+place $v$ there are radii $a_v\le1$ such that the marking
+extends to $0<|z|_v<a_v$ and
+\begin{equation}\label{sum}
+             \sum_{v\nmid\infty}
+              \frac{[F_v:\Q_{p_v}]}{[F:\Q]}\log a_v^{-1}
+                         =O(1+\log\ell).
+\end{equation}
+Here $p_v$ is the residue characteristic and absolute values
+extend the usual ones on $\Q$. After enlarging a fixed finite
+set of places, $a_v=1$ for $v\nmid\ell$ outside this set.
+Above $\ell$ one can take $a_v=\ell^{-C}$ for a fixed $C$.
+The same assertion holds at a smooth center. The bound also
+applies to the radii of Puiseux expansions of regular frame
+functions meromorphic at the center, in the original variable,
+provided their other poles are outside the disks.
+\end{theorem}
+\begin{proof}
+The uniformity of the models merits some detail.
+By characteristic zero semistable reduction over curves
+\cite{KKMS}, after a finite extension of constants and
+a finite base change on the curve there is a proper model
+strictly semistable at a chosen point above zero. Locally the
+change is $z=t^h$ after an \'etale coordinate change, with
+$h$ fixed, by extracting an $h$-th root of the unit in a local
+parameter expression, first making the constant term an
+$h$-th power. There is an inverse sheet from a small $t$-disk
+to this chart. At all but a fixed finite set of finite places
+it is defined on the open unit disk by the simple-root lifting
+criterion. The model, the relative normal crossing charts
+with parameter $t$ and smoothness away from the divisor all
+spread out after discarding finitely many places. To spell out
+the chart assertion, take finitely many \'etale charts with
+equations $x_1\cdots x_j=t$ covering the special fiber and
+shrink the curve about that fiber by properness. A unit in
+the equation is absorbed into one of the coordinates. The
+identities, \'etaleness, covering on the divisor and properness
+are finite-type data. Thus for every remaining place the
+tube of $t=0$ has these charts.
+
+At such a place over $p=\ell$, each specialization at a
+nonzero $t$ of positive valuation over \emph{any} finite
+local extension $L$ has semistable reduction over $L$.
+Indeed the charts now have product $\pi_L^m$ after absorbing
+a unit, where $m=v_L(t)$. Here is the toroidal resolution of these charts.
+Order the global components of the strictly semistable
+fiber. On a simplex with coordinates $u_i\ge0$,
+$\sum u_i=m$, use cumulative coordinates
+$0\le s_1\le\cdots\le s_{j-1}\le m$, $s_i=\sum_{a\le i}u_a$.
+Subdivide by all integer coordinate planes and by
+$s_i-s_j\in\Z$ for pairs of cumulative coordinates. Each
+cell of maximal dimension is given inside a unit cube by
+ordering the fractional parts. This is a unimodular simplex
+by consecutive differences of vertices. The rule restricts
+on faces by deleting duplicate cumulative coordinates or
+an endpoint, hence is compatible on the charts. Coning gives
+regular cones with rays of height one, and the toroidal
+modification gives a reduced strictly semistable model
+\cite{KKMS}. One may use the corresponding proper formal
+modification. Equivalently the subdivision is coherent, by
+summing convex piecewise linear functions of the consecutive
+coordinate sums with breaks at integers, using all intervals
+in the global order. The cohomology of the smooth generic
+fiber is semistable by the semistable comparison theorem
+\cite{Tsuji}. This argument imposes no bound on $m$ or on the
+ramification of $L$.
+
+Horizontal monodromy is unipotent on the new chart.
+On reduction modulo $p$ its order is one or $p$ for
+$p$ larger than the rank, by the binomial formula.
+With $w$ fixed according to cohomological degree (take at
+least one), Hattori's theorem applies after choosing the
+weight convention as above. Theorem~\ref{local} now gives
+the asserted radius in $t$ and multiplying its logarithmic
+loss by $h$ suffices in $z$. In descending the isomorphism
+one uses the original marking. On the root disk the resulting
+isomorphism is compatible with deck transformations by
+agreement on the initial smaller punctured disk and uniqueness
+on a connected annulus. Thus descent holds even if the original
+inertia was not unipotent.
+
+At remaining good places with $p_v\ne\ell$ the reduction
+of the smooth proper cohomology on the punctured integral
+chart is lisse by smooth proper base change. After the fixed
+preliminary change, take a further $\ell$-th root of $t$ to
+kill horizontal inertia. The frame cover extends \'etale
+over the origin on the integral chart. Indeed it is \'etale
+off the horizontal divisor and unramified at its generic
+point, and the chart is regular, so use purity of the branch
+locus. At the center of the residue disk the finite \'etale
+cover splits after passing to geometric residue field and the
+branches lift over the open unit disk. The radius one costs
+nothing under the root changes.
+
+At the fixed exceptional places omit their residue characteristics
+from the primes $\ell$ considered. Use Ito's uniform theorem
+\cite[Theorem 1.4]{Ito}. For clarity one can make a proper
+model of the algebraic family over the parameter line locally
+by taking closure, using a smaller base open and extending the
+map to the parameter line when needed. More explicitly for a
+curve chart take a finite map from its smooth compactification
+to the parameter line defined by the parameter function.
+Over sufficiently small punctured disks the chosen inverse
+sheet is a component. Extend the total space properly over
+the other points of the curve, and over the integral base by
+projective closure, or by compactification. Near the finitely
+many points over zero all maps on the punctured disk are
+smooth after decreasing the fixed radius. For the composite
+with the finite map this also follows on removing its other
+branch values. The chosen summand of higher direct image is
+therefore covered by Ito's theorem, using properness to
+identify direct image with direct image with proper support.
+The base field for this step is the completed algebraic
+closure, of characteristic zero. Thus on each closed
+subannulus of a punctured disk of \emph{fixed} radius the
+local system becomes constant under a power map, whose
+degree may depend on the coefficients and annulus.
+To extend the marking to any fixed smaller outer radius,
+include an inner subannulus where it is already known.
+After a further common power map both torsors are trivial.
+The marking is then a constant bijection, extending throughout
+the connected covering annulus. Equivariance holds by checking
+on its inner part. Descend and exhaust the punctured disk.
+This uses no uniform bound on the degree of the final power map.
+
+These three estimates prove \eqref{sum}. The same proof
+with trivial horizontal inertia works at a smooth center.
+Restrict the isomorphism to any desired frame representation,
+or pass to the induced representation on a geometric
+subquotient. In an inertia parameter each regular function
+as in the statement is analytic on the resulting punctured
+disk with at most a finite pole at zero, which gives the last
+assertion. All bounds on the weighted sums persist on extending
+the number field with all places retained.
+\end{proof}
+
+\section{Checks and scope}
+In Theorem~\ref{local}, applied to $z=T^p$, the derivative
+formula gives $D=1$, and $g=0$, $b=1$, $n=e=p$ in
+\eqref{out}, so both sides are zero. For the \'etale cover
+$T^p=1+z$ inside $|z|<1$, just outside the splitting radius
+$p^{-p/(p-1)}$ one has $e=1$, $g=0$, $b=1$, $n=p$. In
+the coordinate $T-1$ the dominant term of $z$ has degree
+$p$ and the derivative has absolute value $|p|$. Thus
+$D(x)=1+(p-1)x/p$, giving the positive slope $(p-1)/p$
+as in \eqref{out}. Finally a cyclic equation $T^p=z(1+z)$
+illustrates the need to compare the degree-$p$ component
+with the marked model, since the unit factor still needs a root.
+
+No bound is asserted here for a moving family of degenerations
+of unbounded arithmetic complexity. For a fixed finite list one
+takes the worst radii. In applications with several primes at
+once, splitting on a covering disk is tested on each factor,
+which avoids replacing a largest prime by a product in the
+exponent of a local radius. The file \texttt{Slope.lean}
+checks the numerical consequences of the genus and ramification
+inequalities. It does not formalize the geometric inputs.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{ABBR} O.~Amini, M.~Baker, E.~Brugall\'e and J.~Rabinoff,
+\href{https://doi.org/10.1186/s40687-014-0019-0}{Lifting harmonic morphisms I:
+metrized complexes and Berkovich skeleta}.
+\bibitem{CTT} A.~Cohen, M.~Temkin and D.~Trushin,
+\href{https://arxiv.org/abs/1408.2949}{Morphisms of Berkovich curves and the different function},
+Sections 3--6, numbering of the preprint.
+\bibitem{Hat} S.~Hattori,
+\href{https://www.comm.tcu.ac.jp/~shinh/rametalep/rametalep.pdf}{On a ramification bound of semi-stable mod $p$ representations over a local field},
+Theorem 1.1, included in
+\href{https://doi.org/10.1016/j.jnt.2009.04.012}{On a ramification bound of torsion semi-stable representations over a local field}.
+\bibitem{Ito} K.~Ito,
+\href{https://arxiv.org/abs/2008.07794}{Uniform local constancy of \'etale cohomology of rigid analytic varieties}, Theorem 1.4.
+\bibitem{KKMS} G.~Kempf, F.~Knudsen, D.~Mumford and B.~Saint-Donat,
+\emph{Toroidal embeddings I}, LNM 339, Springer, 1973, Ch.~II.
+\bibitem{Serre} J.-P.~Serre, \emph{Local fields}, Ch.~IV.
+\bibitem{Tsuji} T.~Tsuji, $p$-adic \'etale cohomology and crystalline
+cohomology in the semi-stable reduction case, Invent.\ Math.\ 137 (1999), 233--411.
+\bibitem{P} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf}{The $p$-adic Schanuel conjecture},
+Appendix A.
+\end{thebibliography}
+\end{document}

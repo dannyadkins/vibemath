@@ -15,6 +15,10 @@ The contents below include earlier papers under their original hypotheses. A lin
 
 ## I. The Arithmetic of Hodge Classes
 
+**Conjugating a Hodge class.** Under the [adelic and geometric comparison inputs](i/comparison/) of §1, the transported dyadic class on a conjugate smooth projective variety over $\overline{\mathbb Q}$ comes from a rational Hodge class with the conjugated de Rham coordinates. Section 7 treats complex points under additional hypotheses. [Paper](i/comparison/comparison.pdf) · [Source](i/comparison/comparison.tex) · [Proof map](i/comparison/companions/guide.pdf)
+
+**Mumford–Tate comparison at all primes.** For a fixed geometric system as in Theorem 1, the [specified December results and constructions](i/comparison/) imply equality of the connected groups at every prime after one finite extension. For fixed degree and subgroup index bound, the integral equations agree at every power of all sufficiently large primes. [Paper](i/comparison/mixed.pdf) · [Source](i/comparison/mixed.tex) · [Supporting proofs and Lean scope](i/comparison/)
+
 **Short relations among vanishing cycles.** For fixed $r\ge1$, sufficiently large $m$ and $1\le k\le\epsilon_r m$, the minimum support of $k$ independent relations for a nodal degree-$m$ hypersurface in $\mathbb P^{2r}$ is $k(m-1)^r-\binom{k}{2}(m-1)^{r-1}$. The locus with defect at least $k$ also has a unique component of largest dimension. [Paper](i/nodes/nodes.pdf) · [Source](i/nodes/nodes.tex) · [Proof guide and checks](i/nodes/)
 
 **Fields of definition of Betti strata.** For the families of cycles in Gao and Zhang’s §7, the reduced strata are defined over the original number field. The argument computes local fiber dimension by geometric monodromy and gives [Conjecture 7.1 in v2](https://arxiv.org/pdf/2601.11805v2#page=22). [Paper](i/betti/betti.pdf) · [Source](i/betti/betti.tex) · [Proof guide](i/betti/)
