@@ -54,6 +54,14 @@ Reducing equations modulo a prime may introduce singularities. For a simple semi
 
 A divisor has codimension one. Products of divisor classes give rational Hodge classes in higher codimension. On a simple abelian variety, this recipe can work on the variety and its square, cube and many more powers before it first fails. [One example](i/exceptional/) works on every power below $2^{7127}$. The paper also determines how the logarithm of this delay grows with the dimension budget. Failing to be a sum of products of divisors leaves open whether a more general algebraic cycle represents the class.
 
+## Where do extra classes appear?
+
+A period map records how a Hodge structure varies with a parameter. Different parameters can give the same structure. Counting independent parameters on the base and counting independent values of the map can therefore give different predictions about the size of an exceptional set.
+
+The [blowup example](i/uniform-hodge/uniform.pdf#page=8) replaces a point on a surface with a curve. The entire new curve maps to one point. Its period defect agrees with the surface’s, yet every exceptional point lies on just two curves, the new one and the strict transform of the old exceptional curve. Equality of those two numbers alone cannot imply density.
+
+[Uniform Hodge Zilber–Pink](i/uniform-hodge/) distinguishes the two counts. Under the stated comparison and geometric hypotheses, it bounds the sums of degrees for both kinds of optimal subvariety, even when the variation changes. A separate argument explains when a single exceptional subvariety forces density.
+
 ## Recognizing the same class
 
 A class can be described by topology, by differential forms, or by arithmetic data at a prime. If the coefficients of the variety are replaced by their algebraic conjugates, do these descriptions still single out one rational class? Knowing the dimension of the space gives no way to tell which vector went where.

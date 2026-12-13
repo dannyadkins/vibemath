@@ -1,0 +1,2084 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.04in,right=1.04in,top=0.97in,bottom=0.99in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\definecolor{deep}{HTML}{135460}
+\usepackage[colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep]{hyperref}
+\hypersetup{pdfauthor={OpenAI Codex},pdfdisplaydoctitle=true,pdftitle={Uniform Hodge Zilber-Pink with arbitrary constant parameters}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2.5pt}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\kk}{\overline{\Q}}
+\newcommand{\PE}{\mathcal P_{\mathrm{eff}}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\B}{\mathrm B}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\gp}{\mathfrak g}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\mathrm{id}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Zl}{\Z_\ell}
+\newcommand{\Ql}{\Q_\ell}
+\newcommand{\fl}{\mathbb F_\ell}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\scov}{\mathrm{sc}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\F}{\mathbb F}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Uniform Hodge Zilber--Pink\\[3pt]with arbitrary constant parameters\\[3pt]}
+\vspace{3pt}
+{\small Developed with OpenAI Codex \quad 14 December 2026}\\[2pt]
+{\small\color{deep}Uniform finiteness conditional on finite-precision comparison}
+\end{center}
+
+\newcommand{\op}{\operatorname{Opt}}
+\newcommand{\Loc}{\operatorname{Loc}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\Spc}{\operatorname{Sp}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Null}{\operatorname{null}}
+\newcommand{\DS}{\mathsf D}
+\begin{abstract}
+Under the finite-precision comparison hypothesis of Section~\ref{arithmetic},
+from OpenAI's December 2026 manuscript, Hodge-theoretic Zilber--Pink
+admits a uniform degree bound, including in period dimension zero.
+Fix a smooth complex base, an embedding, a rank bound and an input
+degree bound. A single bound on the sum of degrees of the optima
+works for all admissible graded-polarizable integral variations in this
+rank range whose simple local-system constituents come from geometry
+on a dense open. The Hodge filtration can vary. The bound allows an
+additional constant mixed Hodge structure of bounded flag-orbit dimension
+and arbitrary rank. It applies to both base and period-image defects
+and to maximal ambient special subvarieties contained in a prescribed
+closed algebraic set. In the pure case this gives, in the indicated
+range, the strong atypical-locus conjecture of Baldi, Klingler and Ullmo
+and algebraicity of the entire Hodge locus in level at least three.
+The arithmetic argument uses invariance of an algebraic locus under
+horizontal vector fields. Uniformity in mixed extensions uses Deligne's
+finiteness theorem and Jacobsen's extension theorem. Independently of
+arithmetic comparison, qualitative nondensity for all integral variations
+would already imply these uniform bounds for all of them.
+\end{abstract}
+
+\section{The theorem and its scope}
+Let $S$ be a smooth connected complex quasi-projective variety in a
+fixed locally closed projective embedding. Degrees are taken after
+projective closure. Variations are admissible graded-polarizable
+variations of mixed Hodge structure with a lattice, considered up to
+isogeny. A constant is a graded-polarizable rational mixed Hodge
+structure with any choice of lattice. All the geometric statements
+below concern complex subvarieties, without a field-of-definition
+restriction.
+
+For a variation $V$ and an irreducible locally closed $Z\subset S$ put
+\[
+ d_V(Z)=\dim_\C M_Z(\C)\cdot F_z,\qquad
+ r_V(Z)=\rk_{\rm gen}\dd\varphi_{V|Z_{\rm sm}}.
+\]
+Here $M_Z$ is the very general Mumford--Tate group, $z$ a very
+general point, $F$ the Hodge flag and $\varphi$ a local period map.
+The second number is the dimension of the period image. Put
+\[
+ b_V(Z)=d_V(Z)-\dim Z,\qquad e_V(Z)=d_V(Z)-r_V(Z).
+\]
+For either integer function $h$, an \emph{optimum} in $Y$ is a nonempty
+irreducible relatively closed $Z\subset Y$ with $h(Z)<h(B)$ for every
+strict irreducible relatively closed enlargement $B$ in $Y$. A nonempty irreducible relatively closed
+$Z\subset Y$ is special in $Y$ if no such enlargement has the same generic group in
+compatible markings. Equivalently $Z$ is a component of the locus
+on which a finite list of locally marked rational tensors are Hodge,
+continued from a general point of $Z$. This includes the components
+of $Y$. An \emph{ambient special} is special in $S$.
+
+Use the following hypothesis on a variation $V$.
+\begin{quote}
+\textbf{(G)} On some nonempty Zariski open of $S$, each simple
+constituent of the rational local system is a subquotient of the
+Betti realization of a motivic local system in the sense of
+Jacobsen \cite[Definition 1.2]{J}.
+\end{quote}
+One can take the open to work for all constituents by restriction.
+This includes geometric variations in the sense of
+\cite[Definition 1.9]{KT}. It includes every admissible unipotent
+variation and allows arbitrary extensions. No realization of the
+extension or its filtration over a number field is required.
+
+\begin{theorem}[Uniform finiteness]\label{main}
+Assume the comparison hypothesis \textup{(U)} in
+Section~\ref{arithmetic}. For $S$ fixed and integers $n,D,a\ge0$ there
+is a finite bound $B(S,n,D,a)$ with the following property.
+Let $V$ satisfy \textup{(G)} and have rank at most $n$. Put
+$L=V\oplus C$, where $C$ is any constant with
+$d(C)=\dim\MT(C)_\C\cdot F_C\le a$. For every irreducible locally
+closed $Y\subset S$ of degree at most $D$, each of the following
+lists has sum of degrees at most $B$.
+\begin{enumerate}
+\item all optima for $b_L$ in $Y$,
+\item all optima for $e_L$ in $Y$,
+\item all maximal ambient special subvarieties for $L$ contained in
+$Y$, when $Y$ is closed in $S$.
+\end{enumerate}
+The same assertion holds for reducible inputs using the sum of the
+degrees of all irreducible components as input degree.
+\end{theorem}
+All three sums include zero-dimensional members. Item 3
+requires containment of the entire ambient special subvariety.
+The bound covers singular $Y$. No Hodge numbers, weights, fields
+of definition or periods are fixed. The embedding of $S$ is fixed.
+
+\paragraph{The original questions.}
+For a pure integral variation, Baldi, Klingler and Ullmo ask
+whether the atypical Hodge locus is a finite union of atypical
+special subvarieties \cite[Conjecture 2.5]{BKU}. In level at
+least three they ask whether the \emph{entire} Hodge locus
+is algebraic \cite[Conjecture 3.5]{BKU}. For mixed variations
+Klingler and Tayou ask for nondensity and finiteness of the maximal
+atypical special subvarieties \cite[Conjecture 1.2]{KT}. The conventions are
+those of the cited editions. Put $Y=S$ for the original
+questions, and count only proper specials in the Hodge locus.
+In the notation above the expected equality is
+\[
+                  r_L(Y)-r_L(Z)=d_L(Y)-d_L(Z).
+\]
+The next corollary distinguishes strict excess, a failure of
+equality in either direction, and the extra condition involving
+singularities of the period image. They can differ at critical
+fibers. The qualitative conjectures allow arbitrary variations.
+The answers here use \textup{(G)} and \textup{(U)}. Theorem~\ref{equiv}
+separately identifies the full uniform statement for all
+variations with qualitative nondensity for all of them, without
+assuming any arithmetic comparison.
+
+\begin{corollary}[Atypical loci]\label{atyp}
+Under \textup{(U)}, for $L$ as above, the special subvarieties $Z$
+in an irreducible $Y$ satisfying
+\begin{equation}\label{excess}
+ r_L(Y)-r_L(Z)<d_L(Y)-d_L(Z)
+\end{equation}
+have finitely many maximal elements. Their sum of degrees is uniformly
+bounded as in Theorem~\ref{main}. Finiteness still holds for
+the condition $e_L(Z)\ne e_L(Y)$. For either list one may also
+include every special subvariety contained in a fixed proper
+closed subset of $Y$ and retain finiteness of the maximal members.
+\end{corollary}
+The last assertion concerns the union of the indicated conditions.
+The uniform degree bound asserted here is for strict excess
+in \eqref{excess}. In particular the result gives
+the nondensity and finite-union statements of
+\cite[Conjecture 1.2]{KT} in the range \textup{(G)}, where
+atypicality includes both directions of inequality.
+In the pure case it gives \cite[Conjecture 2.5]{BKU}, including
+the singular-image convention of their Definition 2.2.
+For the latter use the proper analytic period image as in
+\cite[Sections 1 and 4.3]{BKU} and take the inverse image of its
+singular locus as the extra exceptional set
+\cite[Remark 2.3]{BKU}. When an extension of the period map is
+used to define the image, restrict this set back to the given base.
+No uniform degree bound for that extra set is asserted.
+
+In the mixed setting compare \cite[Definition 4.16]{Kh}.
+On a smooth base with smooth locally closed period image this gives
+the closedness in \cite[Conjecture 4.17(a)]{Kh}. The strict excess
+there is \eqref{excess}. Indeed the dimension of a mixed domain is
+the complex flag-orbit dimension, since the real group supplies the
+pure directions and the complex unipotent radical supplies the
+remaining ones. The same conclusion applies with the singular-image
+condition whenever the inverse image of the singular locus is a
+proper closed algebraic subset.
+
+\paragraph{Density.}
+A separate question asks whether nonemptiness of the typical
+Hodge locus implies density of that locus, analytically in the
+pure setting \cite[Conjecture 2.7]{BKU} and in the Zariski
+topology in the mixed setting \cite[Conjecture 4.17(b)]{Kh}.
+For the corresponding results on density of the full locus
+compare \cite[Theorem 3.9]{BKU} and \cite[Theorem 1.4]{Kh}.
+The following criterion on the base accounts for components
+contracted by the period map.
+
+\begin{corollary}[Algebraicity and density]\label{level}
+Assume \textup{(U)} and let $L$ be as in Theorem~\ref{main}.
+Write $\mathcal E$ for the full Hodge locus, the union of the
+proper special subvarieties of $S$.
+If every proper special $Z$ has $b_L(Z)<b_L(S)$, then
+$\mathcal E$ is proper closed algebraic, with uniformly bounded
+sum of component degrees for fixed $S,n,a$. This applies in
+particular to pure variations of level at least three in the
+sense of \cite[Definitions 4.13 and 4.15]{BKU}.
+
+Otherwise $\mathcal E$ is Zariski dense, and analytically dense
+when $L$ is pure. The same density holds after deleting all
+special subvarieties with $e_L(Z)\ne e_L(S)$ and any prescribed
+proper closed algebraic subset. Equivalently the dense case is
+characterized by the existence of a proper special with $e_L(Z)=e_L(S)$ meeting
+the open of maximal period rank.
+
+The implication from one proper special with $b_L(Z)=b_L(S)$
+to density of the full Hodge locus holds for every variation
+under consideration without \textup{(G)} or \textup{(U)}.
+\end{corollary}
+The distinction between the two defects matters for density.
+A contracted special subvariety can have the expected period
+dimension while its image lies strictly inside a larger
+intersection component.
+Section~\ref{flags} proves the density assertion and illustrates
+this issue. The high-level assertion follows from the
+horizontal inequality and the Lie argument in
+Section~\ref{effective}, independently of the algorithm there.
+
+\paragraph{Prior work and comparison input.}
+In the pure case, Baldi, Klingler and Ullmo
+\cite[Theorems 1.5 and 3.1]{BKU} prove algebraicity in high
+level for the locus of \emph{factorwise} positive period
+dimension and give a geometric description for atypical loci
+of positive period dimension. Baldi and Urbanik
+\cite[Theorem 1.10 and Remark 1.11]{BU} compute finitely many
+\emph{families} of maximal monodromically atypical subvarieties
+for a fixed mixed variation. A family can have infinitely many
+members. Pila and Scanlon \cite[Corollary 3.8]{PS} obtain a
+degree bound for an exceptional subvariety in a function-field
+problem concerning nonconstant points. Klingler and Tayou
+\cite[Theorem 1.12]{KT} relate the geometric-origin conjecture
+over $\C$ to the case of geometric origin over $\kk$. Here
+the hypotheses are on the simple Betti constituents. Arbitrary mixed extensions
+are allowed. There is no arithmetic condition on the constant summand.
+
+For a fixed mixed Shimura variety OpenAI \cite[Theorems 1.1--1.2]{Z}
+states a recursive bound on the sum of degrees of optima, and a
+listing result for algebraic input at congruence level. For
+the canonical variation the flag dimension is special-closure
+dimension \cite[Proposition 2.6]{Z}. The proof here requires the
+technical comparison \cite[Theorem 7.6]{Z} on fixed path-geometric systems,
+with the accompanying hypotheses in Section~\ref{arithmetic}.
+The mixed Shimura conclusions alone would be insufficient.
+Section 8 of that manuscript proves the arithmetic bound in
+the canonical setting. Proposition~\ref{fixed} gives the argument
+for the flag dimension directly from \textup{(U)}. Theorem~\ref{main}
+bounds the degree sum for individual optima, uniformly over
+variations on a fixed base. The December comparison remains an external hypothesis.
+Only the algorithms require the additional model-uniform input
+\textup{(R)} in Section~\ref{effective}.
+
+\paragraph{Route to Theorem~\ref{main}.}
+First work with one arithmetic variation. The comparison theorem
+controls an algebraic locus defined by equations satisfied to
+high precision. To recover the ordinary algebraic locus, move
+on a horizontal leaf, prove invariance under its tangent fields,
+then return to the original point by analytic continuation.
+This proves descent for $b$-optima in algebraic inputs.
+For arbitrary complex inputs, a common section of a power of
+a universal family controls the whole degree sum, adapting
+\cite[Lemma 3.2]{Z}. For a parameter space of dimension $t$ the
+number of copies changes from $t+1$ to $t+a+1$. The extra $a$
+pays for the constant once, even though its rank is unbounded.
+
+Next, Jacobsen's theorem and the fixed part theorem reduce a
+fixed variation satisfying \textup{(G)}, on suitable strata, to
+an arithmetic family and a constant. Deligne's
+finiteness theorem and a finite-dimensional quotient of the
+group algebra then give one generator for all underlying
+representations of bounded rank. This handles $b$. Finally,
+a uniform description of the kernels of the period differentials
+allows the passage from $b$ to $e$ on constant-rank strata.
+
+Condition \textup{(G)} is a genuine restriction. In particular a
+motivic-origin conjecture for the underlying local systems of
+polarizable integral pure variations would remove it, by applying
+that conjecture to the weight gradeds. The results with \textup{(G)} do
+not use that conjecture. All uniform bounds keep the base fixed. Section~\ref{effective} distinguishes the
+effective and noneffective conclusions.
+
+
+\section{Flag dimensions and the two defects}\label{flags}
+A period map need not be
+generically finite on a subvariety, even when generically finite on $S$.
+The subscript of the variation will often be omitted.
+
+\begin{lemma}\label{increments}
+Under specialization $A\subset B$ in compatible markings, the generic
+groups are nested, and both $d_V$ and
+\[
+                   d_{V\oplus U}-d_V
+\]
+can only decrease. They are unchanged under dominant pullback.
+The same holds for the increment from a variation generated by
+another in the tensor category to that generator.
+\end{lemma}
+\begin{proof}
+See \cite[Lemmas 6.1--6.2]{Z}. After adjoining Tate, finitely many
+rational Hodge tensors cut out the group as pointwise stabilizer.
+The Hodge condition on a flat vector is membership in $W_0\cap F^0$.
+It is closed analytic. Outside a countable union of proper analytic
+subsets in a marked branch the Hodge vectors are exactly the
+persistent ones. One can use resolutions, lifting a subvariety
+dominantly if necessary. This proves the group assertions. The
+Deligne cocharacter lies in the generic group also at a specialization
+and stays in a single complex conjugacy class along the branch.
+Indeed it varies continuously, and for bounded weights there are
+only finitely many such classes, each open among these cocharacters,
+as seen by evaluation at a root of unity separating the weights.
+
+Projection of a joint group to the first group is surjective. Its
+Lie kernel $J$ has the induced filtration, and the increment is
+$\dim J/F^0J$ by strictness, since the stabilizer of the flag has
+Lie algebra $F^0$. At specialization the new kernel lies in the old
+one, with both filtrations induced by the same specialized
+cocharacter. This proves the inequalities. For a tensor construction
+with subquotients take its direct sum with the generator. Its addition
+does not change the group or orbit dimension of the generator.
+\end{proof}
+
+In particular if $V$ is generated by $U$ as a variation, then
+\begin{equation}\label{incl}
+                  \op_{b_V}(Y)\subseteq\op_{b_U}(Y).
+\end{equation}
+This also holds if $V$ is generated by $U$ at every fiber, since
+simultaneous very general points give $d_{U\oplus V}=d_U$ on each
+subvariety. No assertion like \eqref{incl} for the period defect
+is needed.
+
+\paragraph{Special closure and local dimension.}
+For an irreducible $A\subseteq Y$ there is an irreducible relatively
+closed enlargement with the same group maximal for this property,
+by dimension. Uniqueness is unnecessary. Such an enlargement is special
+in $Y$. For clarity, finitely many Hodge tensors detecting the
+generic group of $A$ may be combined, after clearing denominators,
+in one integral vector. Each component of the space of such marked
+Hodge classes is algebraic and finite over the base
+\cite[Theorem 1 and Corollary 2]{BPS}. This also works on a locally
+closed subvariety by base change and passage to components. A
+marked branch through a general point of $A$ extends along an
+enlargement exactly when its tensors persist there in compatible
+markings. The generic group on the enlargement then lies in the
+stabilizer, and the reverse inclusion follows by specialization.
+To see the component assertion locally, take a smooth general point
+of $A$ away from intersections of distinct components over its
+generic point. A larger local branch containing an open piece of
+$A$ has algebraic image closure carrying the tensors on a branch
+above that piece. Conversely equality of groups along an enlargement
+forces all the same tensor conditions there. These arguments give
+the stated equivalent formulation of specialness. At a very general
+point of $A$ the point group is the generic one, so the argument
+applies to every incident branch of the larger algebraic space
+which contains the germ of $A$.
+
+\begin{lemma}[Specialness imposes a base dimension inequality]\label{base}
+If $Z$ is special in $Y$ and $Z\subset B\subset Y$ with $B$
+irreducible relatively closed, then
+\begin{equation}\label{ineq}
+                    b(Z)\le b(B).
+\end{equation}
+Moreover if $b(B)\le b(Z)$ then $B$ is special in $Y$.
+\end{lemma}
+\begin{proof}
+At a very general $z\in Z$ use a local branch of $B$ containing
+the germ of $Z$, marked so that $M_Z\subset M_B$. Such a branch
+exists since finitely many branches cover the irreducible smooth
+germ of $Z$. The flag map sends the branch into the smooth
+$M_B(\C)$-orbit through the flag at $z$, by the cocharacter argument
+above, or by lifting to a resolution and continuity of the
+cocharacter. In this orbit the $M_Z(\C)$-orbit is locally smooth of
+codimension $d(B)-d(Z)$. Wherever the flag is in that smaller
+orbit, all the detecting tensors of $Z$ are Hodge. Indeed the group
+fixes the vectors, and the weight condition is flat. The germ of
+$Z$ itself maps into the smaller orbit. No component of its inverse
+image containing that germ can be larger by specialness and
+algebraicity of the marked loci. Thus
+$\dim Z\ge\dim B-(d(B)-d(Z))$ by the analytic dimension theorem,
+even on a singular branch. If $B$ has a strict enlargement with
+the same group, its $b$ is strictly smaller, contradicting
+\eqref{ineq} applied to that enlargement when $b(B)\le b(Z)$.
+\end{proof}
+
+\begin{corollary}\label{contained}
+For every closed subset $E$ of $Y$, every maximal special
+subvariety of $Y$ contained in $E$ is $b$-optimal in $E$.
+\end{corollary}
+\begin{proof}
+An enlargement in $E$ with no larger $b$ would itself be special
+in $Y$ by Lemma~\ref{base}.
+\end{proof}
+
+\begin{lemma}[Passage to period dimension]\label{rankstratum}
+Stratify $Y$ into finitely many smooth locally closed pieces on
+which the period map restricted to the piece has constant rank.
+If $Z$ is $e$-optimal and its general point lies in a piece $A$,
+then $Z\cap A$ is $b$-optimal in $A$.
+\end{lemma}
+\begin{proof}
+The intersection is a nonempty open in $Z$ since the locally
+closed piece contains its generic point. Both kinds of optimum
+are special, since an enlargement with unchanged group increases
+dimension and cannot decrease period rank. For the latter assertion
+one may resolve the enlargement, lift the smaller variety dominantly
+and use the rank bound on the smooth resolution. Locally at a general
+point of $Z$ the intersection with $A$ is saturated by the local
+period fibers on $A$. Indeed all its marking equations depend
+only on the flag and the flat weight filtration. Alternatively
+the inverse image of the local period image of this smooth piece
+of $Z$ is in the marked Hodge locus, so a larger germ would violate
+specialness. The constant rank theorem gives
+\[
+ \dim Z-r(Z)=\dim A-r(A)=f,\qquad \dim B-r(B)\le f
+\]
+for every irreducible $B\subset A$. For a strict enlargement $B$ of
+$Z\cap A$ in $A$, its closure in $Y$ strictly contains $Z$. Thus
+$b(B)\ge e(B)-f>e(Z)-f=b(Z)$.
+\end{proof}
+
+\begin{proof}[Deduction of Corollary~\ref{atyp} from Theorem~\ref{main}]
+An irreducible subvariety with $e<e(Y)$ lies in one of maximal
+dimension containing it with no larger $e$. The latter is optimal
+and special. This proves the assertion for \eqref{excess} by
+item 2. Corollary~\ref{contained} handles a prescribed exceptional
+set by item 1.
+
+Here are details for the convention $e\ne e(Y)$. Work by induction
+on $\dim Y$. Special subvarieties with $e>e(Y)$ are contained in
+the complement of a smooth open of constant maximal period rank,
+since otherwise $\dim Z-r(Z)\le\dim Y-r(Y)$, contrary to
+Lemma~\ref{base}. By Corollary~\ref{contained} finitely many special
+subvarieties of $Y$ in this proper closed complement cover all
+these $Z$. Consider a covering member $A$. If
+$e(A)\ne e(Y)$ retain $A$. Otherwise choose a dense open $A^0$
+on which every point admits a marking of the detecting tensors
+of $A$ whose common locus in $Y$ is locally just $A$. To construct it,
+take a component of the marked locus dominating $A$, and
+delete images of its intersections with other components and the
+exceptional sets for smoothness and generic finiteness. The map is
+finite and locally the projection of a single flat sheet. Only
+finitely many other components meet the chosen component. To see
+this, bound the polarization norm of the projection of the marking
+to $\Gr^W_0$ by its value on the chosen component. This norm is
+locally constant on the marked locus, so the bound includes every
+component that meets it. The pure marked space with this bound is
+algebraic and finite over $S$ by \cite[Theorem 1.1]{CDK}. Over a
+resolution of each of its components, pull back the extension of
+$\Gr^W_0$ by $W_{-1}$ along the tautological class. The class lifts
+precisely on the zero locus of this admissible generalized normal
+function. This locus is algebraic by \cite[Proposition 6 and proof of
+Theorem 1]{BPS}. Its image under the resolution is closed. The
+integral Hodge lift is unique since $W_{-1}$ has no Hodge vectors.
+As in \cite[proof of Theorem 1]{BPS}, this identifies the marked
+mixed locus with a closed subspace of the pure one, taking reduced
+structures. Locally, the map from the real part of $W_{-1}$ into its
+complexification modulo $F^0$ is injective with locally bounded
+inverse on its image. Thus the integral correction to a fixed local
+lift is locally bounded, and discreteness and uniqueness give a
+single sheet near a lifted point. The resulting finiteness of
+components persists on restriction to $Y$.
+
+Every special subvariety $T$ of $A$ meeting $A^0$ is special in $Y$.
+Indeed at a very general point of $T$ in $A^0$, the indicated tensors
+are fixed by the point group. An enlargement with that same group
+would locally preserve the tensors, hence would lie in $A$.
+Apply induction in $A$ and retain members meeting $A^0$. Any
+remaining ambient special $Z$ lies in $A\setminus A^0$. Cover these
+by maximal special subvarieties of $Y$ contained in that closed set,
+again using Corollary~\ref{contained}, and repeat the argument for
+each such covering member. Dimensions strictly decrease. This
+proves finiteness with both directions of inequality, without a
+purity assumption on period fibers.
+\end{proof}
+
+\subsection{Which special subvarieties force density?}
+\begin{proof}[Proof of the dichotomy in Corollary~\ref{level}]
+If all proper specials have strictly smaller base defect, each
+is contained in a proper base optimum by maximal enlargement.
+Conversely every proper optimum is special. Theorem~\ref{main}
+gives the assertion in this case.
+
+For the other case take a proper special $Z$ with $b(Z)=b(S)$,
+using Lemma~\ref{base}. The argument uses translates as in \cite[Section 10]{BKU} and
+\cite[Section 4.4]{Kh}, keeping the incidence on the base.
+Arithmetic comparison first enters in the final removal of
+exceptional sets. Include the Tate line. On the connected
+universal cover $\widetilde S$ use a marked flag map $F$. At a
+very general lift $z$ over $Z$ write
+\[
+   G=M_S,\qquad D=G(\C)F(z),\qquad D'=M_Z(\C)F(z).
+\]
+The image of $F$ lies in $D$. The complex incidence
+\[
+   I=\{(x,g)\in\widetilde S\times G(\C):g^{-1}F(x)\in D'\}
+\]
+is smooth and projects submersively to $\widetilde S$ since
+the group variable alone maps submersively to $D$ at each
+incidence point. Its dimension is $\dim G+\dim Z$ by equality
+of base defects. The fiber over $1$ of the second projection
+has local dimension $\dim Z$ at $(z,1)$ by the marked-locus
+argument in Lemma~\ref{base}. Choose $z$ away from the
+other local components of the marked locus.
+
+There are arbitrarily close points of $I$ over real group elements
+where the second projection is a complex submersion. Indeed cut
+the smooth incidence germ by $\dim Z$ general linear equations
+in local coordinates, making the special fiber isolated. The
+resulting equal-dimensional map is a finite surjective map of
+germs by the local finiteness theorem. Its branch locus is
+proper analytic in a target neighborhood and cannot contain
+a real open of $G(\R)$ there. This argument allows tangency at
+the original intersection.
+
+For $g\in G(\Q)$ every incident $x$ maps into $\mathcal E$.
+The $g$-translates of the detecting tensors are Hodge there,
+since the weight condition is preserved and the flag lies in
+$gD'$. Their stabilizer in $G$ is $gM_Zg^{-1}$, which is
+proper because $Z$ is a proper special. Rational points
+are dense in a real neighborhood of $1$ by the torus and Levi
+argument in the proof of Corollary~\ref{hybrid} below. At a
+submersion point over that real neighborhood, use complex product
+coordinates for the second projection. Any local holomorphic
+equation pulled back from the Zariski closure of $\mathcal E$
+vanishes for all nearby rational parameters and all free fiber
+coordinates. By continuity and the identity theorem on a real
+form it vanishes throughout a complex neighborhood in $I$.
+The first projection is open, so the closure is $S$.
+
+For a pure variation the real identity component $G(\R)^+$
+acts transitively on the connected period domain through $F(z)$,
+open in $D$. The corresponding real orbit through $F(z)$ for
+$M_Z$ is open in $D'$. Restrict $g$ to $G(\R)^+$ and
+$g^{-1}F(x)$ to this latter real orbit. This gives a smooth
+real analytic incidence submersive over $\widetilde S$.
+Its component through $(z,1)$ projects onto $\widetilde S$,
+since one can lift the image of any path starting at $z$ through
+the orbit map of $G(\R)^+$. The nearby submersion points above
+with $g$ real belong to that component when sufficiently close.
+There the second projection is also a real submersion, by
+restriction to the real form. By real analyticity its submersion
+locus is dense in the component. Thus over any nonempty open of
+$\widetilde S$ the translating parameters contain a real open,
+which meets $G(\Q)$ since rational points are dense in
+$G(\R)^+$. Indeed the closure of the rational points within
+this connected group is a subgroup containing a neighborhood
+of $1$. This proves analytic density.
+
+Finally the union of special subvarieties with $e(Z)\ne e(S)$
+is proper closed by Corollary~\ref{atyp}. Removing it and an
+arbitrary proper closed subset preserves the respective density.
+In particular one may remove the rank-drop locus. Conversely a
+proper special meeting the maximal-rank open has
+$\dim Z-r(Z)=\dim S-r(S)$ by local saturation as in
+Lemma~\ref{rankstratum}. There equality of period defects gives
+equality of base defects.
+\end{proof}
+
+\paragraph{A contracted component.}
+An irreducible component of
+an inverse image, as in \cite[Definition 4.4]{BKU} or
+\cite[Proposition 4.11]{Kh}, need not map onto a component of
+the intersection in the period image. Compare the starting
+condition \cite[(10.1.1)]{BKU} and the paragraph preceding
+\cite[Definition 4.16]{Kh}. The issue concerns using numerical
+equality on the base of a period map to invoke a density result
+for an intersection in its image. It disappears if the
+definition already requires an expected-dimensional component
+in the image. For other sufficient criteria in the pure case,
+see Khelifa and Urbanik \cite[Theorem 1.9]{KU} when
+monodromy is $\Q$-simple and equals the derived generic group.
+
+Use fine Siegel moduli spaces $\mathcal A_3,\mathcal A_4$
+at neat level, with a connected component chosen in each. In each, the exceptional locus
+for the universal weight-one system is a countable union of algebraic sets of
+codimension at least two. To check the codimension, a proper
+Mumford--Tate subdomain has proper tangent space, since otherwise
+it contains an open of the Siegel domain and imposes no extra
+Hodge tensors. The generic group here is the full group of
+symplectic similitudes, as also follows by taking all conjugates
+of a Hodge homomorphism and using simplicity of the symplectic
+Lie algebra. In genus $g$ the holomorphic tangent space identifies
+with the symmetric $g$ by $g$ matrices. A subdomain tangent is
+closed under
+\[
+             (X,Y,Z)\longmapsto X\overline Y Z+Z\overline Y X
+\]
+by taking the double bracket of upper, lower and upper blocks
+in the symplectic Lie algebra. A hyperplane cannot have this
+property for $g\ge3$. By unitary congruence diagonalize its
+normal. For a nonzero diagonal position $i$ choose distinct
+$j,k$ different from $i$. The three symmetric off-diagonal
+units in positions $ij,jk,ki$ lie in the hyperplane, but their
+triple product is twice the $ii$ matrix unit. The codimension
+claim now follows by the local orbit description and algebraicity
+of Hodge loci.
+
+Choose a very general product $p$ of an elliptic curve and a
+principally polarized abelian surface in $\mathcal A_3$.
+Its group is the product of the two similitude groups with
+common multiplier. Choose a smooth irreducible curve $B_3$
+through $p$ avoiding all exceptional loci elsewhere and a
+smooth irreducible curve $B_4$ in $\mathcal A_4$ avoiding them
+entirely. Indeed take general complete intersections in projective
+closures, restricting back to the moduli spaces. Sufficiently
+ample systems through a point separate tangent directions there
+and are base point free elsewhere. Bertini and the incidence
+dimension bound off the prescribed point give the choices
+simultaneously outside countably many proper closed parameter
+sets. On the product take the sum of the two universal systems.
+There are no further group drops. The simple symplectic factors
+in the two projections are pairwise nonisomorphic, so the derived joint
+group surjecting to both is the product by the Lie algebra
+form of Goursat's lemma, and the common multiplier is surjective.
+
+Blow up $B_3\times B_4$ at $(p,q)$ for $q\in B_4$ and pull back
+the variation. The period image remains the smooth product of
+the curves in the product quotient. The full Hodge locus is
+the union of the strict transform of $\{p\}\times B_4$ and
+the exceptional divisor $E$. Each is special, since it is a
+divisor with a strict group drop. Write $T$ for the strict
+transform. The dimension of the product domain is $6+10=16$,
+and the split domain has dimension $1+3+10=14$. Thus
+\[
+ \begin{array}{c|cc|cc}
+              &d&r& b & e\\ \hline
+          S   &16&2&14&14\\
+          T   &14&1&13&13\\
+          E   &14&0&13&14
+ \end{array}
+\]
+In particular $e(E)=e(S)$ although the full Hodge locus is a
+proper closed set. Under the numerical definition with the
+singular-image exception, $E$ is typical. Its image lies strictly
+inside the curve of intersection in the period image. The
+example is pure, geometric and has a proper period map to the
+product quotient. Smoothness of the image alone cannot rule out
+this phenomenon.
+
+\section{Arithmetic comparison and horizontal leaves}\label{arithmetic}
+Let $k=\kk\subset\C$. Take a fixed path-geometric (PG) system on
+a smooth quasi-projective variety $P/k$ as in
+\cite[Definitions 6.4--6.7]{Z}. The data include a Betti variation,
+its algebraic filtered regular singular connection and a compatible
+arithmetic dyadic system. Generically after finite cover it is
+presented by subquotients of sums of twisted top cohomologies of
+smooth affine families with permitted coefficients. Unit coefficients
+suffice for Theorem~\ref{main}. Take level modulo four, include
+a separate Tate line, and allow direct sums on products with unused
+base coordinates as in \cite[Section 6]{Z}.
+
+\paragraph{Hypothesis (U).}
+Use \cite[Theorem 7.6(i),(ii)]{Z} in its elementary enlargement
+setting U for these fixed presentations, with the low algebraic
+calculus, sectors and gap conventions of its Sections 6--7. Use
+also the fixed-chart comparison bounds of its Section 10 (in
+particular Lemma 10.3). No comparison with variable presentation
+is assumed. The specialization argument below uses classical
+Betti nearby cycles of perverse motives, independently of the
+tangential limit assertion of that manuscript.
+
+Take a countably saturated ultrapower, an infinite real $u$ and
+standard $g\ge0$. Internal polynomial lists are low when their lengths,
+degrees, logarithmic heights and common coefficient-field degree over
+$\Q$ are $u^{o(1)}$ or smaller, i.e.\ bounded by every positive
+standard power of $u$. Moderate coordinates have positive logarithms
+bounded by $u^{g+o(1)}$. A number is negligible if zero or its
+inverse is not moderate. A gap tuple is a moderate tuple at which
+every low polynomial with negligible value vanishes. The residue
+low locus of a moderate tuple is the smallest low algebraic locus
+of a gap representative modulo negligibles. It is irreducible,
+the representative lies in every low dense open and projection
+induces dominance onto the projected locus. In particular any low
+polynomial vanishing at the representative vanishes on the locus.
+These are the rules of \cite[Lemmas 7.2--7.5]{Z}, including
+fixed-dimensional elimination. The scale $u$ can be chosen
+after the fixed presentation and may depend on the internal
+variety under study. Every precision exponent $g$ below is
+standard. The finite list of tensor
+constructions of \cite[Lemma 6.1]{Z} detects the group for
+fixed ranks and Hodge indices. The auxiliary Tate line has zero
+flag dimension. Forgetting it preserves specialness as well.
+If any weight graded has nonzero weight, its polarization supplies
+a nontrivial Tate power, so the projection has finite kernel.
+If every weight is zero, the weight homotheties give an independent
+Tate factor. In either case a strict drop of connected groups is
+detected after projection.
+
+In a sector marking write $c(x)$ for Betti to de Rham comparison,
+$\sigma$ for an independent frame and
+\[
+        \Phi(x,\sigma)=c(x)^{-1}\sigma,\qquad
+        \Omega=\Phi^{-1}\dd\Phi=\sigma^{-1}\nabla\sigma .
+\]
+Include inverse coordinates. The form is algebraic over $k$.
+For low irreducible base loci take the short bases of generic
+Hodge tensors of part (i), with coordinates of subpower absolute
+numerator and denominator. For a moderate point on the graph
+$\sigma=c(x)$, part (ii) supplies a negligibly close gap representative
+$q$ on the graph, in the continued marking. If $T$ is the residue
+low locus and $X$ that of the base, then
+\begin{equation}\label{omegalow}
+                      \Omega_q(T_qT)=\Lie(M_X)_\C
+\end{equation}
+internally. Simultaneous lifting onto the graph is essential.
+
+\subsection{An invariant-locus argument}
+The residue low locus at an ordinary complex point might be much
+smaller than its exact algebraic locus. The key is to move
+\emph{within} an analytic fiber of $\Phi$ before using
+\eqref{omegalow}. Only positive-dimensional fibers require a move.
+
+\begin{lemma}[Preserving the ordinary locus]\label{leaf}
+Let $p=(x,c(x))$ be any ordinary complex graph point in a chart as
+above. Put $W=\Loc_k(p)$ and $X=\Loc_k(x)$ in those charts. Under
+\textup{(U)}
+\[
+                      \Omega_p(T_pW)=\Lie(M_X)_\C .
+\]
+The group is computed in the marking at $x$ on the smooth locus
+of $X$. The assertion allows an arbitrary transcendental $x$.
+\end{lemma}
+\begin{proof}
+By genericity over $k$, the point is smooth on $W$, the projection
+to $X$ is smooth there and $\Omega|_{TW}$ has its generic rank.
+On a smaller algebraic open its kernel has a basis of regular vector
+fields $D_1,\ldots,D_s$ over $k$. Analytically this kernel is the
+tangent distribution of the fibers of $\Phi|_W$. Choose an ordinary
+holomorphic parametrization $p(z)$ of a connected patch of the
+fiber through $p$ on a polydisk of radius 2, with $p(0)=p$.
+Its image is on the comparison graph. Use one branch throughout,
+with closure of the smaller polydisk in a single sector and the
+indicated smooth opens. The fields are bounded combinations of
+coordinate derivatives there.
+
+Use precision $g$ sufficiently large and a point $p'=p(z)$ in
+the enlargement of the real cube $[-1/2,1/2]^s$ so that
+simultaneously for all low polynomials $f$
+\begin{equation}\label{dertest}
+ f(p')\text{ negligible}\ \Longrightarrow\
+       \partial_j(f\circ p)(z)\text{ negligible for all }j .
+\end{equation}
+Here is the argument of \cite[Lemma 8.3]{Z} in this fixed chart.
+Include all polynomials of degree at most $u$ with each coefficient
+of algebraic degree and logarithmic height at most $u$. The list
+has length at most $\exp(u^c)$ for a standard $c$, by counting
+primitive minimal polynomials. Increasing $c$, the functions and
+their first two derivatives are bounded by the same quantity by
+Cauchy's estimates. Choose $g>c$. For rational standard $r>g$
+put $\tau=\exp(-u^r)$. On a real coordinate line divide the interval
+into at most $2\tau^{-1/4}$ pieces of length at most $\tau^{1/4}$.
+On a piece containing a point with $|f\circ p|<\tau$ and
+$|\partial_j(f\circ p)|>\tau^{1/8}$, projection to the derivative
+direction there has derivative at least $\tau^{1/8}/2$ throughout.
+The bad length on that piece is at most $4\tau^{7/8}$.
+For a fixed coordinate and $r$, Fubini and summation give total
+bad measure at most $8\exp(u^c)\tau^{5/8}$, infinitesimal
+since $r>g>c$. Countable saturation avoids these tests for all
+standard rational $r>g$. If the value is negligible, choose
+one such $r$ with modulus less than $\exp(-u^r)$. The derivative
+bound $\exp(-u^r/8)$ is negligible too. This proves
+\eqref{dertest}. For $s=0$ take $p'=p$.
+
+Take the gap representative $q$ on the graph supplied by (U) for
+$p'$, and write $T$ for its residue low locus. Every defining
+equation of $W$ holds at $q$ by gap, so $T\subset{}^*W$. The point
+$q$ lies in the enlarged analytic patch of the same fiber, using
+an ordinary larger coordinate neighborhood and the compact inner
+cube. Indeed on $W$ the graph is locally the fiber $\Phi=1$ by
+constant rank. In fact every $D_i$ is tangent to $T$ on an open
+about $q$. For each low defining polynomial $f$ of $T$,
+$f(p')$ is negligible. Equation \eqref{dertest} makes $D_if$
+negligible there and hence at $q$. Clear the fixed denominator,
+a unit on the patch. The result is a low polynomial, so it vanishes
+at $q$ and on $T$. Use low equations with full normal rank at $q$,
+available by low smoothness. Thus the fields are tangent on a
+smooth neighborhood of $q$ in $T$.
+
+The fiber through $q$ has its germ in $T$. Indeed restrict the fields
+to that neighborhood, compose their local complex flows and use the
+inverse function theorem on the fiber. This is ordinary local
+analytic reasoning transferred internally, with no lower bound
+required on the flow radii. For $s=0$ the fiber in the patch is
+just the point. Apply the internal identity theorem to the defining
+equations of $T$ pulled back to the connected parameter polydisk.
+It follows that $p(0)\in T$.
+
+This last incidence is decisive. For the \emph{standard} point
+$p(0)$ every polynomial over $k$ vanishing there vanishes on $W$.
+By transfer this includes every internal polynomial over $^*k$,
+of any internal degree, evaluated at $^*p(0)$. Therefore
+$T={}^*W$ on the chart, and its base locus is $^*X$.
+Equation \eqref{omegalow} gives the assertion at $q$, with the
+ordinary generic group on $X$ enlarged, since the marking continues
+on a common smooth base patch. To return to $p$, the rank was
+chosen constant. Containment of the image in the indicated fixed
+rational Lie algebra is a system of algebraic identities over $k$
+on $W$ in a regular tangent frame. It holds at $q$, hence on
+$^*W$ by the gap-locus property, and so at $p$. Equality follows.
+\end{proof}
+
+\begin{remark}
+The step $p(0)\in T$ uses tangency on an open of $T$. Tangency
+at a single point would be insufficient. Vanishing of $D_i f$
+on the locus is what supplies the open. No induction over a cut
+of nonstandard derivative orders is used.
+\end{remark}
+
+
+\subsection{Descent for optima}
+\begin{proposition}\label{descent}
+For any irreducible complex subvariety $A$ of the PG base, let $X$
+be its smallest closed $k$-subvariety, with closures relative to the
+base. Under \textup{(U)},
+\[
+                   d(X)-\dim X\le d(A)-\dim A .
+\]
+Consequently every $b$-optimum in a locally closed input over $k$
+is defined over $k$.
+\end{proposition}
+\begin{proof}
+Work on a small marked open in $A_{\rm sm}$ and choose $x$ so that
+every $k$-polynomial on the frame graph vanishing at $p=(x,c(x))$
+vanishes on that whole analytic patch. Countability and the analytic
+identity theorem allow the choice with $x$ also Hodge generic on $A$.
+Then $X$ is the base locus of Lemma~\ref{leaf}. Work in the affine
+chart of that lemma. Put
+\[
+            \pi(y,\sigma)=(y,\sigma^{-1}F_{\dR}(y)).
+\]
+On $W=\Loc_k(p)$ its image has dimension at most $\dim X+d(A)$.
+Indeed the flag at $p$ is in the $M_A(\C)$-orbit of a flag induced
+by a cocharacter with fixed indices. The closure of this orbit is
+over $k$. To see this, conjugate the cocharacter into a maximal
+torus over $k$ of the rational group $M_A$. Its weight spaces
+are then over $k$, and the flag is conjugated by the same element.
+This argument also works for a nonreductive group. Pull back the
+orbit closure equations by $\pi$.
+
+For the opposite bound, at $p$ the map on the image of $\dd\pi$
+given by $(\xi,\eta)\mapsto\dd F_x(\xi)-\eta$, where
+$F(y)=c(y)^{-1}F_{\dR}(y)$, has rank $d(X)$ by
+Lemma~\ref{leaf} and the infinitesimal flag action. Indeed write
+$\sigma=c(y)\Phi$. The second coordinate of $\pi$ is
+$\Phi^{-1}F(y)$, so the difference of derivatives on a tangent
+$w$ is the infinitesimal action of $\Omega_p(w)$ at $F(x)$.
+Its kernel
+contains $\dim A$ independent directions from the graph over the
+patch, since that graph lies in $W$ and projects isomorphically
+there. Thus
+\[
+ d(X)+\dim A\le \rk(\dd\pi|_{T_pW})\le\dim\pi(W)
+                                    \le\dim X+d(A).
+\]
+Here $W$ is smooth at $p$. For an optimum take the relative closure
+in the input. It is a $k$-enlargement of no greater defect, so it
+is the original optimum.
+\end{proof}
+
+\begin{proposition}[A fixed arithmetic input, after OpenAI]\label{fixed}
+Under \textup{(U)}, for a fixed PG variation on level and fixed
+locally closed input over $k$, the $b$-optima have finite sum of
+degrees.
+\end{proposition}
+\begin{proof}
+Proposition~\ref{descent} reduces the question to algebraic
+optima. The proof follows \cite[Proposition 8.1]{Z} in
+the ordinary elementary enlargement. The special-closure
+identification used in the Shimura case plays no role here.
+
+If the degree, absolute Chow-field degree and logarithmic Chow height
+were not simultaneously bounded, take a sequence of algebraic
+optima with their maximum $B$ tending to infinity, and pass to the
+ultrapower. Optimality against all complex enlargements transfers.
+At a smooth algebraic sample in a sector let $H$ bound the absolute
+entries of integral bases over $\Q$ of the generic Hodge spaces in
+the detecting list, chosen minimally. Take $u=\max(2,B,H)$.
+The bases have low logarithmic height. Lemmas 8.2--8.3 of \cite{Z}
+give a graph point over a parametrized patch of the internal optimum
+$A$, with \eqref{dertest}, moderate independent tangents with a
+moderately invertible projection minor and separation ensuring
+that every low base polynomial vanishing negligibly there vanishes on
+$A$. For the first lemma, the local finite projection has degree and
+height bounded by fixed powers of $u$. Project the zero sets of
+all polynomials of degree at most $u$ and individual coefficient
+degree and logarithmic height at most $u$ which are nonzero on
+$A$. They lie in a union of hypersurfaces of total degree
+$\le\exp(u^c)$ for a fixed $c$. In the small projection polydisk
+one can therefore avoid them with a rational-offset grid having
+more entries per axis than this degree. At the chosen algebraic
+lift, the product formula applied separately to each low polynomial
+gives a lower bound $\exp(-u^{c'})$ with $c'$ fixed, using its
+common coefficient-field degree. The bound persists with an
+increased exponent after shrinking. This uses the fixed-chart
+comparison bounds to control the frame in the same marking. The second is the derivative test
+above with a larger standard $g$.
+
+At the gap lift the base locus $X$ therefore contains $A$ after
+relative closure. For the residue frame locus $T$, the bound
+$\dim\pi(T)\le\dim X+d(A)$ follows from the low
+stabilizer of the bases and the finite union of its flag orbits
+of dimension $d(A)$ and the prescribed indices, as in
+\cite[Lemma 6.2 and Section 8.2]{Z}. This union has low closure
+by elimination in bounded dimension, testing the rank of the Lie
+action. The lower bound is $d(X)+\dim A$ by \eqref{omegalow}.
+For precision, the approximate graph tangents solve the low
+linear equations for $T_qT$ and $\Omega_q=0$ up to negligible
+errors by \eqref{dertest}. A nonzero maximal pivot minor at $q$
+has moderate inverse by gap. Correction on its pivot columns
+therefore gives exact solutions preserving independence on the base.
+This is exactly the dimension argument of \cite[p.~37]{Z}.
+
+Optimality gives $X=A$. Low elimination applied to its equations
+now gives $B\le u^{o(1)}$, and part (i) of comparison gives
+$H\le u^{o(1)}$ in the original marking after clearing a fixed
+number of denominators. This is impossible. Bounded Chow
+complexity gives finiteness by Northcott.
+\end{proof}
+
+\section{A common section in the presence of constants}\label{product}
+The following is a modification of \cite[Lemma 3.2]{Z}. The
+modification permits the constant $C$ to have completely arbitrary
+periods and arbitrarily large rank. In particular one cannot assume
+that its graph occurs in any arithmetic input.
+
+Let $P$ carry a variation $U$. Let $R\subset B\times P$ be closed
+over a locally closed parameter space $B$ of dimension $t$. Set
+$R_i=R\times_B\cdots\times_B R$ with $i$ factors, $R_0=B$.
+On $R_i$ use the direct sum $U_i$ from the $i$ copies, with no
+variation on $B$. Use compatible projective and Segre embeddings.
+Write $\Sigma_h$ for the sum of degrees of optima for $h$.
+\begin{lemma}\label{constant}
+With $m=t+a+1$, any $b\in B(\C)$ and any constant $C$ with
+$d(C)\le a$ satisfy
+\[
+           \Sigma_{b_{U\oplus C}}(R_b)
+                    \le\Sigma_{b_{U_m}}(R_m).
+\]
+Here $R_b$ denotes the fiber of $R\to B$.
+\end{lemma}
+\begin{proof}
+Assume the right list $\mathcal L$ is finite. For $T\in\mathcal L$
+let $T_i$ be the closure of its first $i$ coordinates including the
+parameter, relative to $R_i$. For a fixed prefix $z\in R_{i-1}$
+let $T_i(z)$ denote its section in the last coordinate. The sum of
+degrees of components of this section is at most $\deg T$. Indeed
+projection drops Segre degree by the multidegree formula, and
+fixing coordinates gives a linear section of a Segre variety,
+to which successive hyperplane sections apply. Taking relatively
+open parts can only discard components.
+
+Fix a finite sublist $\mathcal F$ of the optima in $R_b$. The goal is
+a single prefix at one position for which all members of $\mathcal F$
+are components of the indicated sections of members of $\mathcal L$.
+For every position $i$ and every $Z\in\mathcal F$ choose $x_{i,Z}$
+very general in $Z$, simultaneously so every possible prefix realizes
+the generic flag dimension on its product with $C$ adjoined.
+This uses only finitely many products and countably many tensor
+tests. Start at $z_0=b$. If the desired section fails at step $i$,
+choose a missed $Z_i$ and append $x_{i,Z_i}$ to get $z_i$.
+If all steps fail, put
+\[
+                    P'=\{b\}\times Z_1\times\cdots\times Z_m.
+\]
+Enlarge $P'$ to an optimum $T$ in $R_m$ of no greater \emph{unaugmented}
+base defect. Write $d_i=d_{U_i}$ and $d_i^+=d_{U_i\oplus C}$.
+The cost of adding $C$ to the entire product is paid once, giving
+\begin{equation}\label{cost}
+ d_m^+(T)-d_m^+(P')\le d_m(T)-d_m(P')+a
+                          \le\dim T-\dim P'+a .
+\end{equation}
+Indeed $0\le d_i^+-d_i\le d(C)$ by projection and strictness.
+
+Write $P'_i$ for the prefix products. Take a component $W_i$ of
+$T_i(z_{i-1})$ containing $Z_i$. It strictly contains $Z_i$ by
+the failed choice. Put $\Delta_i(D)=d_i^+(D_i)-d_{i-1}^+(D_{i-1})$.
+Lemma~\ref{increments} applied first to forgetting the last
+factor, and then to forgetting the earlier factors while retaining
+$C$, gives
+\begin{align*}
+ \Delta_i(T)-\Delta_i(P')
+ &\ge d_i^+(\{z_{i-1}\}\times W_i)
+       -d_i^+(\{z_{i-1}\}\times Z_i)\\
+ &\ge d_{U\oplus C}(W_i)-d_{U\oplus C}(Z_i)\\
+ &\ge 1+\dim T_i-\dim T_{i-1}-\dim Z_i .
+\end{align*}
+For the first line the slice of $P'_i$ has full generic flag
+dimension $d_i^+(P'_i)$ by the chosen points, and likewise
+for its prefix. For the second line the contribution of the
+fixed prefix to the last factor together with $C$ can only
+decrease on passing from $W_i$ to $Z_i$. For the final line
+optimality gives a difference at least $1+\dim W_i-\dim Z_i$,
+and $\dim W_i\ge\dim T_i-\dim T_{i-1}$ by the fiber dimension
+theorem.
+At position zero both augmented dimensions are $d(C)$. Summing gives
+a lower bound $m+\dim T-\dim T_0-\dim P'$, contradicting
+\eqref{cost} since $\dim T_0\le t$. The common section exists.
+Bounding every finite sublist proves the assertion.
+\end{proof}
+
+\begin{proposition}\label{PG}
+For a fixed PG system on $P/k$, the sum for $b_{U\oplus C}$ in
+all complex inputs of bounded degree is uniformly bounded for
+$d(C)\le a$ under \textup{(U)}.
+\end{proposition}
+\begin{proof}
+First take level. Use the universal family of simultaneous zeros of
+$h=\binom{N+D}{N}$ forms of degree $D\ge1$ in projective $N$-space,
+with all $h^2$ coefficients free. Every irreducible projective
+variety of degree at most $D$ is cut out set-theoretically by such
+forms by projecting to a hypersurface separating any given external point
+and multiplying up to degree $D$, then taking a basis. The whole ambient
+space uses zero forms. Intersect this family with $P$. The right
+side of Lemma~\ref{constant} is covered by Proposition~\ref{fixed}
+on affine parameter space times $P^m$ with the constant parameters
+$C$ omitted. The family is defined over $k$. Passing to the closure
+of an input relative to $P$ and intersecting back preserves the
+optima that meet the open part, since strict enlargements remain
+strict on a dense open. For reducible inputs each optimum is optimal
+in any containing component, so sum over components.
+
+For a fixed finite surjective level map, any optimum has an optimal
+lift on a component mapping onto it. Indeed dimensions and $d$ are
+preserved and a strict enlargement maps to a strict enlargement.
+All fixed changes of embedding, inverse images and images here
+have degree bounds in terms of the original degree by intersecting
+with the fixed projective graph and projecting. One may embed the
+cover by that graph, so projection of an output does not increase
+its degree. This proves the assertion.
+\end{proof}
+
+
+\section{From local systems to arithmetic families}\label{spread}
+Geometric transfer requires constants. A fixed part may carry a Hodge structure with no known
+motivic construction. Write $\langle H\rangle$ for the tensor
+category generated by $H$ with subquotients, duals and finite sums.
+Including Tate among the generators costs no flag dimension.
+
+\begin{lemma}[Recovering the filtration up to constants]\label{recover}
+Suppose the rational local system of $V$ is generated by that of
+$W$ in the tensor category of local systems. Then there is a
+constant $C_0$ with
+\[
+ d(C_0)\le(\rk V+\rk W)^2
+ \quad\text{and}\quad
+ V_x\in\langle W_x\oplus C_0\rangle\quad\text{for all }x .
+\]
+More precisely on a finite level cover $V$ is generated as a
+variation by $W$ and $C_0$.
+\end{lemma}
+\begin{proof}
+Take level on $V\oplus W$. Let $M$ be the joint generic group and
+$N$ its connected algebraic monodromy group. By the fixed part
+argument of Andr\'e, as in \cite[Lemma 6.3]{Z}, $N$ is normal and
+is the kernel on a constant subvariation of a tensor construction.
+Indeed take a Chevalley line defining $N$. A stable lattice and
+connectedness make its character trivial. The whole monodromy-fixed
+space in the construction is a constant subvariation, hence is
+$M$-stable. Its kernel contains $N$ and stabilizes the line.
+Use this fixed space for $C_0$. Its orbit dimension is at most
+$\dim M$.
+
+The projection $N\to N_W$ is faithful because the local-system
+operations generating $V$ commute with Zariski closure. Thus
+$M$ acts faithfully on $W\oplus C_0$, so $V$ is a subquotient
+of its tensor constructions at a very general fiber. The corresponding
+rational subspaces in a marking, including the graph realizing the
+isomorphism, are $M$-stable. They are invariant under monodromy
+and remain Hodge substructures everywhere, since the specialized
+splitting cocharacters lie in $M$ and their conjugacy class in $M$
+is constant. They give subvariations. For example one may use the
+determinants of the subspaces after killing the finite sign action,
+the fixed part theorem and the kernel of wedging with each
+determinant. The assertion on fibers descends by surjectivity.
+\end{proof}
+
+\begin{lemma}[Restriction of the local-system condition]\label{restrict}
+If \textup{(G)} holds, it holds for the restriction to every
+smooth irreducible locally closed $A\subset S$, even one disjoint
+from the open in \textup{(G)}.
+\end{lemma}
+\begin{proof}
+By Jacobsen's theorem \cite[Theorem 1.3]{J}, on a dense open $O$
+the entire rational local system is a subquotient of the Betti
+local system of a motivic local system $M$. Here the field is
+$\C$ and the rational point hypothesis holds. If $A$ meets $O$,
+use pullback, as in \cite[Definition 7.4 and following]{J}.
+Otherwise use nearby cycles. Only their
+Betti compatibility is required.
+
+Shrink $A$ into an \'etale coordinate chart $u:S'\to\mathbb A^d$
+of $S$. On $A\times\mathbb A^1$ consider
+$(x,t)\mapsto u(x)+tv$ for a general constant vector $v$.
+Pull $S'$ back by this map, with projection $h$ to $S'$.
+The pullback is \'etale over $A\times\mathbb A^1$, and the graph of
+$x$ at $t=0$ is an open and closed section in the zero fiber.
+Keep the component through this section and delete the rest of the
+zero fiber. A direction can be chosen so its generic point maps
+into $O$. Indeed at a general $x$ a nonzero local equation vanishing
+on the bad set has a first nonzero homogeneous term, nonzero on
+a general direction. Thus $h^{-1}(S\setminus O)$ has the section
+as an irreducible component (a divisor), and other components can
+be deleted after shrinking $A$. This gives a smooth map to the
+$t$-line with zero fiber $A$, and $h$ maps its complement to $O$.
+
+Pull $M$ to the punctured family and take perverse nearby cycles
+in perverse motives. By \cite[Section 3.5, also the proof of
+Corollary 5.9]{IM} these are compatible with Betti nearby cycles.
+Unipotent nearby cycles alone suffice. Locally this is a product
+of a ball with a punctured disk. The shifted functor takes local
+systems with their dimension shift to local systems with the new
+dimension shift, extracting the generalized eigenvalue-one part
+for unipotent cycles. It is exact and thus preserves the Betti
+subquotient in question. Since the original system extends across
+the section, its nearby system is its restriction, with trivial
+meridian. The ambient nearby motive is a motivic local system
+by its Betti realization, proving the claim. In particular no
+chosen Betti subspace had to lift to a perverse motive.
+\end{proof}
+
+\begin{lemma}[Pointwise presentations on an open]\label{point}
+If $V$ satisfies \textup{(G)}, there is a dense open and a single
+constant $C_1$ such that at every $x$ of that open
+\[
+             V_x\in\langle U_y\oplus C_1\rangle
+\]
+for a fiber of some unit-coefficient PG system $U$ on a smooth
+base over $k$. The system and the point $y$ can depend on $x$.
+After a further shrinking and a finite \'etale cover this can
+be realized by a single such system and a morphism of complex
+bases, as a subquotient of a tensor expression in the pulled-back
+variation and $C_1$.
+\end{lemma}
+\begin{proof}
+First construct a variation with the required Betti subquotient
+and then replace its fibers by geometric generators.
+\paragraph{The auxiliary variation.}
+On the open in (G) take the motivic local system provided by
+Jacobsen's theorem as in Lemma~\ref{restrict}. By \cite[Theorem 1.1, Corollary 6.8]{T}
+its Hodge realization gives an admissible variation $W$, with
+that Betti realization, using smooth mixed Hodge modules and the
+dimension shift. The base may shrink throughout this paragraph.
+To see that its fibers are Hodge realizations of Nori motives over $\C$, pull
+back with the shift removed, take degree zero and use compatibility
+of Hodge realization with pullback and perverse exactness, and
+\cite[Proposition 2.11]{IM} at a point. The equivalence there is
+by the pair diagram. With its homological convention the realization
+of a pair is the dual of relative cohomology by Verdier duality.
+This follows also by applying the six operations to the open
+complement of the subvariety in the pair, as in \cite[Section 2]{IM}.
+Duals are harmless in the generated category.
+
+For clarity $W$ has a lattice on a dense open. Here is one
+verification. By the abelian-envelope construction of perverse
+motives the object is a subquotient of a finite sum of perverse
+cohomologies of constructible rational \'etale motives. In the
+abelian hull objects are subquotients of finite sums of the
+generators by presentations, and this persists in the Serre
+quotient. Constructible motives are thickly generated by smooth
+sources with shifts and twists. On a common smooth open, perverse
+cohomologies of the finitely many Betti complexes involved are
+ordinary local systems up to shift. The generating Betti complexes
+have lattices on their cohomology modulo torsion, by integral
+topological cohomology (or compact supports and duality) and
+stratified triviality. Stable lattices pass to rational subquotients
+and extensions. For an extension choose a rational splitting and
+clear the upper-right denominators for finitely many generators
+and their inverses by enlarging the sublattice in the subobject.
+The long exact sequences of cones and closure under summands now
+give the claim. Graded polarizability comes from mixed Hodge
+modules. This argument does not assume an integral Hodge
+realization functor on perverse motives.
+
+The same definitions show why (G) holds for the geometric
+variations of \cite{KT}. On a smaller smooth open the specified
+direct image is the local system underlying a perverse cohomology
+object of the motivic direct image of the unit, by compatibility
+with Betti realization. The subquotient condition is only required
+on local systems. There is no need to lift an arbitrary projector.
+
+\paragraph{Realizing the individual fibers.}
+By \cite[Corollaries 1.7--1.8]{HMS}, each Nori object over $\C$
+is generated by relative cohomologies $H^i(A,D)$ with $A$ smooth
+quasi-projective and $D$ a simple normal crossings divisor, and
+Tate twists. The diagram argument uses very good pairs and
+resolution in characteristic zero, which apply over $\C$.
+A realization by ordinary smooth cohomology avoids the need for a
+comparison theorem for arbitrary pairs.
+For the $b$ components $D_j$, form $Z$ over $A$ by
+\[
+             u_jv_j=s_j,\quad u_j\in\calO,\quad
+      v_j\in\calO(D_j),\quad s_j\text{ the defining section}.
+\]
+It is smooth by normal crossings. Let $\epsilon=\prod(1-e_j^*)$
+where $e_j$ sets $(u_j,v_j)=(1,s_j)$. Then
+\[
+              \epsilon H^{i+b}(Z)=H^i(A,D)(-b).
+\]
+Indeed the projector kills cohomology over $D$ by the closed
+cover spectral sequence, since on an intersection one retraction
+is homotopic to the identity by contraction on its zero product.
+More explicitly, scale both factors of that pair down to zero,
+then move along the first axis to $(1,0)$, leaving all other
+coordinates fixed. This homotopy is defined even for a nontrivial
+divisor line bundle.
+Pass to relative cohomology and restrict to the open where all
+$u_j\ne0$. This restriction is an isomorphism on relative direct
+images since off $D$ it is the identity and at $D$ both relative
+stalks vanish. In a trivializing polydisk scale the vanishing
+parameters by $t^2$ and both their factors by $t$, from $1$ to
+$0$. On the open keep the $u_j$ fixed and solve for $v_j$.
+These deformations take the pairs into their relative parts at
+the end. On the open the projector selects the top torus factor
+by K\"unneth. All cohomology identifications use algebraic maps
+of pairs. This is the suspension argument of \cite[Lemma 3.3]{Odd}.
+
+Pass to an affine bundle with affine total space and cut by general
+affine hyperplanes down to the cohomological degree, retaining an
+injection by weak Lefschetz. Degrees above the affine dimension
+vanish. Spread the finite algebraic data over a smooth model over
+$k$ of a finitely generated field of definition inside $\C$.
+Generic smoothness, relative compactification and resolution with
+normal crossings allow the required open. The chosen embedding
+gives a generic complex point of this model. The resulting top
+cohomologies are PG and sums can be taken on products. Thus
+Lemma~\ref{recover} gives the assertion on an open with a fixed $C_1$.
+
+\paragraph{Incidence and extension.}
+Suppose the assertion holds
+pointwise on a smooth irreducible complex base $A$ for one constant.
+There are countably many fixed PG systems needed above (finite
+algebraic families over $k$, twists and finite sums). For each system on $P$ and tensor expression
+$E$ in it and the constant, work on $A\times P$. The condition that
+$V_x$ be a subquotient of $E_y$ is a countable union of algebraic
+incidences. Explicitly mark rational subspaces $B_0\subset B_1$
+of $E_y$ and the graph in $B_1\oplus V_x$ of a surjection to
+$V_x$ with kernel $B_0$. Impose the sub-Hodge conditions by the
+determinant lines with appropriate Tate twists. A nonzero decomposable
+determinant spanning a Hodge line forces invariance of the subspace
+under the splitting torus, hence a sub-Hodge structure. Clear
+denominators and combine the vectors. The marked loci have algebraic
+components finite over their images by \cite{BPS}. Incidence,
+ranks and the graph conditions on rational spaces are preserved by
+the block parallel transport. On a smooth open of a component
+the marked subspaces are flat and give subvariations as in
+Lemma~\ref{recover}. Tensor expressions suffice since subquotients of
+subquotients are subquotients and the tensor operations are exact.
+
+These countably many images cover $A$, so one dominates by Baire.
+Slice that component to obtain a generically finite dominant map,
+then shrink to a finite \'etale cover of a dense open. The
+cover carries a map to $P$ and a presentation of the pullback of
+$V$ as a subquotient of a tensor expression in the pulled-back
+PG system and the same constant. Neither map need descend to $k$.
+
+This proves the assertion over the stated open.
+\end{proof}
+
+\begin{proposition}\label{fixedcomplex}
+For any fixed $V$ satisfying \textup{(G)}, the bound in
+Theorem~\ref{main}, item 1, holds uniformly over inputs of bounded
+degree and constants of bounded orbit dimension under \textup{(U)}.
+\end{proposition}
+\begin{proof}
+Apply Lemmas~\ref{restrict} and \ref{point} by Noetherian
+induction to get a fixed finite smooth stratification of $S$ with
+a finite \'etale cover of each piece and a presentation there as
+above. For an optimum use the piece containing its generic point.
+Its intersection with that piece is optimal in the restricted
+input, by taking closures of competitors. Lift through the finite
+map. By \eqref{incl} the lift is optimal for the PG variation with
+$C_1\oplus C$ adjoined, of constant cost at most $d(C_1)+a$.
+Embed the cover by the graph of its map to $P$, using additional
+projective coordinates to retain the point of the cover and of $S$.
+The PG variation on this ambient product is pulled back from $P$.
+The embedded input is a complex locally closed subset of bounded
+degree, by intersection with the fixed graphs, B\'ezout and
+projection. Proposition~\ref{PG} applies. Project back and sum over
+the finitely many pieces. Each original optimum is recovered as
+a relative closure, so no degree is lost in the accounting.
+\end{proof}
+
+
+\section{Uniformity in the variation}\label{uniform}
+Two different finiteness arguments are needed. The first treats
+rational local systems. The second bounds the algebraic complexity
+of the infinitesimal period kernels, even as the Hodge filtrations
+change.
+
+\begin{lemma}[One generator at bounded rank]\label{generator}
+For fixed $S,n$ there is a finite direct sum $W$ of variations in
+the class of Theorem~\ref{main}, before adding the arbitrary
+constant, whose underlying local system generates every underlying
+local system in that class by sums and subquotients.
+\end{lemma}
+\begin{proof}
+Put $\Gamma=\pi_1(S)$, $R=\Q[\Gamma]$. The simple rational
+constituents occur in the semisimple weight gradeds. By
+Deligne \cite[Th\'eor\`eme 0.5]{D} there are only finitely many
+possibilities since they are direct factors of rational local systems
+underlying polarizable integral pure variations. Apply this
+for each rank through $n$. Let $I$ be the common annihilator of
+these simple modules, so $R/I$ is finite dimensional. Every
+module under consideration is killed by $I^n$ by a composition
+series.
+
+The associative algebra $R$ is finitely generated because $\Gamma$
+is finitely generated. The quotient $R/I^n$ is finite dimensional.
+Indeed lift a basis of $R/I$ including $1$, and take the finitely
+many errors when a generator multiplies a basis vector, subtracting
+the lifted expansion. These generate $I$ as a left ideal by reducing
+words from the right. Thus each $I^j/I^{j+1}$ is spanned by
+products of $j$ errors with coefficients in $R/I$ interspersed.
+The zero class of representations is harmless.
+
+In this finite-dimensional quotient the intersection of the
+annihilators of all the modules in question is the intersection
+for a finite subfamily. Take $W$ to be the direct sum of the
+corresponding variations. It is faithful over the resulting
+quotient algebra $A$. The regular left module $A$ embeds in a
+finite sum of copies of $W$ by evaluation on a basis. Every finite
+module over $A$ is a quotient of a finite sum of regular modules.
+This proves the lemma. In particular the argument makes no
+finiteness assertion for the isomorphism classes of mixed extensions.
+\end{proof}
+
+The variation $W$ still satisfies (G), taking a common open.
+By Lemma~\ref{recover} each $V$ is generated fiberwise by $W$ and
+some $C_V$ with
+\[
+                     d(C_V)\le (n+\rk W)^2.
+\]
+Since $d(C\oplus C_V)\le a+(n+\rk W)^2$, \eqref{incl} and
+Proposition~\ref{fixedcomplex} prove item 1 of Theorem~\ref{main}.
+Corollary~\ref{contained} now proves item 3.
+
+\begin{lemma}[Infinitesimal kernels]\label{inf}
+For the fixed $S,n$ above, the kernels of the differential of
+the period map of all $V$ in the class are represented, on fixed
+finitely many algebraic charts, by linear tests on tangent vectors
+of uniformly bounded algebraic complexity. The same applies after
+adding an arbitrary constant.
+\end{lemma}
+\begin{proof}
+Take a fixed finite \'etale level cover for $W$. The monodromy
+closure $N$ on $W$ is connected, normal in the generic group and
+has no characters, by the fixed part and determinant arguments
+\cite[Lemma 6.3]{Z}. For every $V$ the closure on $W\oplus V$
+is the graph of a surjection $N\to N_V$, by Lemma~\ref{generator}.
+It is connected. The connected version of the fixed part argument
+therefore applies to this joint variation too. In particular
+$\mathfrak n=\Lie N$ is a subvariation of $\End(W)$, and
+\[
+        J_V=\ker(\mathfrak n\longrightarrow\Lie N_V)
+\]
+is a flat subvariation. Indeed the joint monodromy Lie algebra is
+stable under the generic Mumford--Tate group by normality. The
+projections are morphisms of Hodge structures on each fiber,
+strict for the Hodge filtration. The first projection identifies
+this Lie algebra with $\mathfrak n$.
+
+In a local marking the infinitesimal period map of $W$ takes
+values in $\mathfrak n/F^0\mathfrak n$. To see this for the
+joint variation, differentiate the flag map into the generic
+flag orbit and project to the orbit on the constant fixed
+subvariation realizing the monodromy kernel, as in
+Lemma~\ref{recover}. That projected map is constant. Strictness
+identifies the kernel of the tangent projection with the
+monodromy Lie algebra modulo $F^0$. Projecting to $W$ identifies
+it with $\mathfrak n/F^0\mathfrak n$. Thus if $\theta_W$ denotes
+the infinitesimal period map, then pointwise
+\begin{equation}\label{kernel}
+ \dd\varphi_V(v)=0\quad\Longleftrightarrow\quad
+       \theta_W(v)\in (J_V+F^0\mathfrak n)/F^0\mathfrak n .
+\end{equation}
+This computation uses a joint lift of the tangent vector. It
+does not presume that the Hodge filtration of $V$ is determined
+by that of $W$. Adjoining a constant does not affect the test.
+
+The Hodge bundles are algebraic by admissibility. On a smooth
+projective compactification with normal crossings boundary the
+extended filtration on the canonical extension is algebraic by
+GAGA. The map $\theta_W$ is obtained algebraically
+by differentiating the flag with the algebraic connection and
+using the injective flag action on $\mathfrak n/F^0$. For
+$j=\dim J_V$, the determinant line of $J_V$ is fixed pointwise
+by $N$. Its Pl\"ucker section therefore belongs to the finite
+dimensional space of global horizontal sections of
+$\bigwedge^j\mathfrak n$, all algebraic by regular singular
+comparison. To describe $J_V$ in bounded complexity,
+wedge with a linear combination of a fixed basis of these
+sections and take the kernel. There are only finitely many $j$.
+In fixed algebraic charts \eqref{kernel} is thus a rank test
+on fixed-size matrices with bounded degrees, permitting arbitrary
+complex scalar parameters. Finite \'etale descent can be done
+by projection with the differential of the cover, or one can
+keep the fixed cover throughout.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+It remains to prove item 2. Work first with irreducible input and
+take its relative closure in $S$, as for item 1. Lift to the
+fixed cover of Lemma~\ref{inf} if needed. There is a stratification
+as in Lemma~\ref{rankstratum} with uniformly bounded number and
+sum of degrees of the pieces. Here are details. In fixed charts
+take smooth loci of the irreducible components, removing mutual
+intersections. On each take the open where the rank of the
+indicated tangent test is maximal on the tangent bundle of that
+component. Repeat on the closed remainder with its own tangent
+bundle. Each stage has bounded complexity by fixed-dimensional
+elimination. For instance start with equations of bounded degree
+as in Proposition~\ref{PG}, take radical ideals and components
+in bounded degree, use Jacobian minors and the matrices in
+\eqref{kernel}, then take closures and differences. Uniform degree
+bounds for the radical and component operations also follow by
+applying generic geometric decomposition to the universal
+coefficient family, passing to finite covers to define the generic
+components and using Noetherian induction on the parameter base.
+There are at most $\dim S+1$ successive dimension drops.
+All constructions concern fixed ambient dimension with arbitrary
+coefficients.
+
+By Lemma~\ref{rankstratum} each period optimum gives a base optimum
+in one piece, with the same projective closure. Item 1 bounds
+these sums uniformly on all pieces. If using the fixed cover,
+one can apply item 1 there for the pulled-back variations since
+condition (G) persists under finite \'etale pullback using the
+shifted Betti realizations. Projection bounds the degree downstairs.
+Finally take the sum over the input components. This completes
+the proof.
+\end{proof}
+
+\section{What follows from qualitative nondensity alone}\label{self}
+Here is a separate theorem using no December arithmetic input.
+It gives a test for failure of rank uniformity. In particular,
+variations with infinitely many possibly different mixed extension
+classes need not be tested one at a time.
+
+\begin{theorem}[Qualitative and uniform forms]\label{equiv}
+The following statements are equivalent in ordinary mathematics.
+\begin{enumerate}
+\item For every smooth irreducible complex quasi-projective variety
+and every admissible graded-polarizable integral mixed variation on
+it, the union of special subvarieties satisfying \eqref{excess}
+is not Zariski dense.
+\item The conclusions of Theorem~\ref{main} hold for all such
+variations, with both \textup{(G)} and \textup{(U)} deleted.
+\end{enumerate}
+In fact, for fixed $S,n,D,a$, failure of a uniform bound forces
+dense numerical excess on a smooth locally closed subvariety of
+an affine space times a power of $S$, for a direct sum of
+pullbacks of a \emph{single} variation $W$ on $S$ independent
+of $D,a$. In this witness the variation is trivial on the
+parameter factor.
+\end{theorem}
+
+\begin{proof}
+For the forward direction first prove finiteness of the $b$-optima
+on a fixed locally closed complex input for a fixed variation.
+Induct on dimension, taking components separately. On an
+irreducible input $Y$ use a smooth dense open $O$ of constant
+maximal period rank. Any proper optimum meeting $O$ is special
+there. With $Z$ such an optimum put $f(B)=\dim B-r(B)$.
+The tangent kernel bound on $O$ gives $f(Z)\le f(Y)$, so
+\[
+               e(Z)=b(Z)+f(Z)<b(Y)+f(Y)=e(Y).
+\]
+By the first assertion these optima all lie in a proper closed
+subset of $Y$, taking closure and including $Y\setminus O$.
+They remain optimal inside that subset. Induction proves finiteness.
+The argument used only nondensity on smooth locally closed pieces
+of the fixed input with its own restricted variation.
+
+Take $W$ as in Lemma~\ref{generator}, now selecting from
+\emph{all} variations of rank at most $n$. That lemma uses no
+geometric-origin assumption. By Lemma~\ref{recover} and
+\eqref{incl} the base optima for $V\oplus C$ are among those
+for $W$ with a constant of cost at most $a+(n+\rk W)^2$.
+Apply Lemma~\ref{constant} to the universal equations of
+Proposition~\ref{PG} on $S$, this time over $\C$. On the right
+there is one fixed input with a direct sum of pullbacks of $W$
+and no auxiliary constant. Use the finiteness just proved there.
+This gives item 1, hence also item 3 by Corollary~\ref{contained}.
+For item 2 use Lemmas~\ref{inf} and \ref{rankstratum}. The
+bounded-complexity rank tests can be descended to $S$ using
+the fixed finite \'etale projection. Thus only the degree bound in
+item 1 changes, with the same $W$. The contrapositive
+gives the asserted witness. Conversely, given assertion 2 of this theorem, use the
+period-defect bound with $Y=S$ and $C=0$. Every strict-excess
+special is contained in a proper $e$-optimum by maximal
+enlargement. Their finite union is proper, proving assertion 1.
+\end{proof}
+
+The proof with (G) and (U) replaces precisely the missing
+nondensity in this argument. Theorem~\ref{equiv} also works
+within the class (G) alone, using Lemma~\ref{restrict} and
+pullback of motivic local systems on the relevant strata. For
+a morphism with nondense image first pass to a smooth open in
+the image closure and apply that lemma.
+
+\section{The horizontal bound and effective high level}\label{effective}
+A strengthening of Lemma~\ref{base} gives the high-level assertion
+of Corollary~\ref{level} without assuming any effective comparison
+or condition on the fibers of the period map. It will also permit
+an algorithm with additional arithmetic input. Write
+\[
+        l(B)=\dim\Gr_F^{-1}\Lie(M_B)_\C .
+\]
+This is the horizontal orbit dimension, cf.\
+\cite[Section 5.3]{BKU}. The next argument uses the dimension of
+the base throughout.
+
+\begin{proposition}\label{horizontal}
+For $Z$ special in irreducible $Y$, and $Z\subset B\subset Y$
+as in Lemma~\ref{base}, one has
+\[
+                 \dim B-\dim Z\le l(B)-l(Z).
+\]
+Consequently if $b(B)=b(Z)$ then
+$\Lie(M_Z)_\C$ contains every summand of $\Lie(M_B)_\C$ of first
+Deligne index $\le-2$ at a very general point of $Z$.
+\end{proposition}
+\begin{proof}
+In the local setting of Lemma~\ref{base} denote the large and
+small flag orbits by $D$ and $D'$, and put $G=M_B(\C)$. Consider
+the analytic incidence
+\[
+              I=\{(x,g):x\in B,\ F(x)\in gD'\}
+\]
+at $(z,1)$ on the chosen branch. The projection to $B$ is smooth
+of relative dimension $\dim G-d(B)+d(Z)$ by transitivity. For
+the projection to $G$, the differential at a smooth point has
+rank at most
+\[
+            \dim G-d(B)+d(Z)+l(B)-l(Z).
+\]
+Indeed the map from $T_gG$ onto the normal space to $gD'$ in $D$
+at $F(x)$ is surjective. For a tangent to $I$ its value must be
+the normal projection of $\dd F_x(\xi)$. The latter has rank at
+most $l(B)-l(Z)$ by Griffiths transversality because the invariant
+horizontal subbundle of $D$ contains the translated horizontal
+subbundle of $D'$ along $gD'$. These subbundles are the
+$F^{-1}/F^0$ spaces transported by the complex groups. This argument
+is valid for complex translates, with no Hodge condition imposed
+on $g$. Smooth points over the smooth branch locus are dense.
+
+The dimension of the germ of the fiber at $(z,1)$ is at least
+$\dim I$ minus this rank bound, by the analytic fiber dimension
+theorem (or upper semicontinuity from the maximal-rank open).
+The fiber is the local inverse image in Lemma~\ref{base}, of
+dimension $\dim Z$ at the chosen general point. This proves the
+inequality. Since $d-l$ counts the remaining negative-index
+summands and each is nested under specialization, the last assertion
+follows.
+\end{proof}
+
+\begin{theorem}[Listing the whole Hodge locus]\label{list}
+Fix a valid finite PG presentation on level over $k$ in the sense
+of \cite[Sections 6.3 and 7.3]{Z}, giving a pure polarizable integral
+variation of level at least three on a smooth irreducible base.
+Assume \textup{(U)} and additionally the model-uniform effective
+input \textup{(R)} described below. There is a terminating algorithm
+listing the irreducible components of the full exceptional Hodge
+locus, by equations over $k$. It includes all isolated exceptional
+period images that give maximal components.
+\end{theorem}
+
+\begin{proof}
+The first part of the argument uses only the geometry of pure
+variations, with no arithmetic assumption or PG restriction.
+As in \cite[Definitions 4.13 and 4.15]{BKU}, take the largest
+first Hodge index on each real simple monodromy ideal, the
+maximum over the real ideals of a given rational simple ideal,
+then the minimum over rational simple ideals.
+It proves that every proper special $Z$ has $b(Z)<b(S)$.
+If equality held,
+at a very general point of $Z$ the subalgebra
+$\Lie(M_Z)\cap\mathfrak n$ of the monodromy Lie algebra would
+contain the components of $\mathfrak n$ of absolute first index
+at least two by Proposition~\ref{horizontal} and pure conjugate
+symmetry. It then contains all of $\mathfrak n$ by
+\cite[Propositions 7.4 and 7.5]{BKU}, applied to the intersection
+with a high-level real simple factor in each rational simple
+factor, exactly as in their proof of Theorem 7.1. A rational
+subalgebra containing a real simple ideal contains its rational
+ideal span since all conjugates over an algebraic closure lie in it.
+The projection of $M_Z$ onto $M_S/N$ is surjective. Indeed this
+quotient acts faithfully on a constant fixed subvariation, whose
+group does not change on $Z$. Hence $M_Z=M_S$ by connectedness,
+a contradiction.
+
+For an additional check, the Lie algebra implication used here
+has the following proof. In a high-level simple real factor write
+$\mathfrak g_i$ for its complex graded pieces. Recall
+the generation argument of \cite[Proposition 7.4]{BKU}.
+On the monodromy Lie variation the subspaces generated by degrees
+$\pm1$ form a flat real subbundle after descent from their
+conjugation-stable complexifications. Indeed their ranks are
+constant by conjugacy of the grading. The type-preserving part
+of the flat connection preserves them by the derivation rule.
+The remaining parts have degree $\pm1$ by transversality and
+conjugation, and are fiberwise derivations of the semisimple
+Lie algebra, hence inner by elements of degrees $\pm1$. Thus
+these parts preserve the subbundle too. Its fiber is an ideal
+by Zariski density of monodromy. In particular it contains each
+simple real factor with nonzero degree one. A complementary
+factor with no degree one has constant Hodge grading in flat
+coordinates, so its monodromy centralizes that grading. Density
+then forces the grading to be trivial on this factor.
+Thus the high-level simple real factor is generated by degrees
+$\pm1$. Put $H$ equal to the subalgebra generated
+by all $|i|\ge2$ pieces. It is graded, conjugation-stable and
+stable under $\mathfrak g_0$. To see that $H_1\ne0$, note that positive
+degrees are generated by degree one, so
+$[\mathfrak g_1,\mathfrak g_2]=\mathfrak g_3\ne0$, and invariance
+of the Killing pairing gives
+$[\mathfrak g_{-2},\mathfrak g_3]\ne0$. For the generation of
+positive degrees, the sum of the two subalgebras generated separately
+by degrees $1$ and $-1$, and $\mathfrak g_0$, is closed under
+brackets by Jacobi and induction on bracket length.
+
+Let $P_{\pm1}$ be the Killing-orthogonal complements to $H_{\mp1}$
+in $\mathfrak g_{\pm1}$. These are direct complements to
+$H_{\pm1}$ by definiteness of the Cartan metric (the Weil
+involution is Cartan). To check commutation with $H_{\pm1}$ for both
+signs, pair the bracket with the entire opposite degree, which is
+either degree zero normalizing $H$ or a degree of absolute value
+two contained in $H$, and use invariance. Thus the nonzero
+subalgebra generated by $H_{\pm1}$ is an ideal, since the full
+algebra is generated by $\mathfrak g_{\pm1}$. It is stable under
+real conjugation, hence is the whole algebra. This proves the
+needed implication independently of the root computation.
+
+This proves the high-level claim of Corollary~\ref{level} by the
+dichotomy already established. On the PG base of the present theorem
+the exceptional locus is exactly the union of all
+proper $b$-optima. Indeed each proper special is contained in a
+proper optimum and each proper optimum is special. The Hodge locus
+uses every rational tensor construction, but the detecting list
+of \cite[Lemma 6.1]{Z} suffices to detect any proper generic-group
+drop. One can work with or without the auxiliary Tate line in
+this pure application. Indeed in nonzero pure weight the polarization
+gives a nonzero Tate power, so the joint projection has finite
+kernel. In weight zero the Tate factor is independent by the
+weight homotheties. In either case connectedness preserves strict
+group drops.
+
+\paragraph{Additional effective input (R).}
+Use \cite[Lemma 7.1, Sections 7.1--7.3 and Theorem 7.6 in R]{Z}
+with the model-uniform estimates there, including the low
+calculus, chart bounds and effective approximation of
+\cite[Section 17.2]{Z}, for the indicated PG records. The proof uses
+the conclusions of \cite[Proposition 8.1 and Lemma 17.2]{Z}
+in this precise scope, with $d-\dim$ for the defect. Since those
+sections discuss the canonical case, the reduction to the
+model-uniform input is given here.
+
+A valid record is promised. It specifies the algebraic presentation
+and comparison maps of the diagrams, filtered connections, Betti
+data, markings and sectors, cohomology bases and cycles at
+algebraic samples, and the arithmetic existence and field-degree
+bounds of \cite[Sections 6.3 and 7.3]{Z}. It must admit the
+simultaneous realizations required there. In \textup{(R)} one
+fixed finite true theory suffices for all standard input records,
+including the product records below. In every countably saturated
+model of this theory and every allowed realization of a standard
+record the necessary exponents and fixed-chart bounds are standard.
+This is stronger than an assertion in an ultrapower of the ordinary
+universe.
+
+Apply \cite[Lemma 7.1]{Z} to the following three increasing tests.
+\begin{enumerate}
+\item Bound the degree, absolute Chow-field degree and logarithmic
+Chow height of all algebraic optima in the given algebraic input.
+If no standard bound works in one realization, saturation gives
+one internal algebraic optimum of infinite complexity. The argument
+of Proposition~\ref{fixed}, starting with that optimum, gives
+a contradiction in R. Its sampling and pivot bounds have standard
+exponents by hypothesis. Ordinary descent in
+Proposition~\ref{descent} uses U alone. Descent for complex optima in the
+other models is unnecessary.
+\item At a smooth algebraic sample of a given irreducible
+candidate, bound the rational basis entries of the generic
+Hodge spaces in the detecting list. If the least bound $H$
+is infinite, the candidate is low for $u=H$ and
+Theorem 7.6(i) gives $H\le H^{o(1)}$, a contradiction.
+\item For a specified polynomial $P$ over $k$ find $n$ for
+which $P(c(x))$ is zero or has modulus at least $2^{-n}$.
+If a nonzero value is smaller than every such standard bound,
+take $u=-\log|P(c(x))|$ and $g=0$. The graph point is moderate
+by the chart bounds. Every coordinate equation fixing the
+algebraic base point $x$ is low, so the gap lift on the graph
+has base $x$ and the same continued frame. The value of $P$
+is negligible, contrary to gap.
+\end{enumerate}
+Each test is formulated uniformly in the finite input.
+A proof search for a standard numeral bounding each test
+terminates by compactness. Otherwise the negations for all
+standard numerals, with one realization named, are finitely
+satisfiable by monotonicity and completeness. A countably
+saturated extension then contradicts the corresponding test.
+In the third test approximating to error $2^{-n-2}$ now
+decides zero.
+
+\paragraph{Listing.}
+Enumerate the bounded algebraic Chow forms and retain actual
+irreducible candidates. Compute $d$ by the germ test of
+\cite[Section 17.3]{Z}. In detail, at a smooth algebraic point
+enumerate vectors up to the basis bound. In an affine frame bundle
+close the ideal of the $F^0$ equations under horizontal coordinate
+derivations, having first checked $W_0$. Noetherianity and
+Gr\"obner bases give finite termination, and the separation and
+approximation tests decide membership of the chosen frame in
+the resulting zero set. Indeed the successive horizontal
+derivatives evaluate to all Taylor derivatives on the graph in
+local coordinates on the smooth candidate. Stabilization therefore
+tests the whole holomorphic germ. The common stabilizer gives the generic group and its flag
+dimension is calculated at that frame. Retain a candidate when
+no strict candidate enlargement has weakly smaller defect. This
+works because every disqualifying enlargement lies in a
+disqualifying optimum by dimension. Finally discard the whole
+base and take maximal components. This proves existence of a Turing
+algorithm on valid inputs under the stated effective assumptions.
+No bound on its running time is claimed.
+\end{proof}
+
+The same procedure lists all $b$-optima for arbitrary PG input
+over $k$ with the stated record and hypotheses, without a level
+condition on the Lie grading. To list the $e$-optima, take an
+algebraic constant-rank stratification using the connection and
+the flag, list the $b$-optima on each piece and take their relative
+closures. Lemma~\ref{rankstratum} ensures completeness. Calculate
+$r$ on each candidate by the differential and use the same
+enlargement test for $e$. For a fixed effective PG record the
+argument of Proposition~\ref{PG} also gives a recursive bound in
+$D,a$ for item 1, even if $C$ is not effectively presented.
+The universal equations and the number of copies are explicit.
+Pulling the given record back along the projections and using
+product charts gives the required sum record, with no entry for
+$C$.
+For item 2 for that record one uses the same fixed differential
+and bounded-degree stratification. Theorem~\ref{main} for all
+variations simultaneously has no claimed recursive bound.
+
+\paragraph{Example.}
+For the primitive middle cohomology over the smooth hypersurface
+locus of dimension-$n$ hypersurfaces of degree $d$ in
+$\mathbb P^{n+1}$, \cite[Corollary 1.6]{BKU} gives the level
+condition for
+\[
+ (n=3,\ d\ge5),\quad(n=4,\ d\ge6),\quad
+ (n=5,6,8,\ d\ge4),\quad(n=7\text{ or }n\ge9,\ d\ge3).
+\]
+Thus under (U) the full exceptional Hodge locus in each such
+parameter space is a proper closed algebraic set, including
+the zero-period-dimensional cases. For example this applies to
+quintic threefolds. Here (G) follows from the universal family.
+The primitive system has a PG presentation by the ambient
+cohomology, affine replacement and hyperplane sections as above,
+using the algebraic primitive kernel. On a fixed finite level
+cover with the corresponding record, (R) gives a listing
+algorithm. Its image downstairs is the full locus, since
+generic and point groups are unchanged by pullback. These
+assertions concern the loci where extra tensors appear. They
+supply no algebraic cycle for an individual extra tensor.
+
+
+For related mixed results, Khelifa
+\cite[Theorem 1.19 and Corollary 1.21]{Kh} proves emptiness of the
+transverse locus and algebraicity in factorwise positive dimension
+under conditions on the graded monodromy and the weight $-2$
+directions or the boundary. The following argument uses perfectness
+of the full monodromy Lie algebra. The obstruction to equality
+of base defects is geometric. Passing to a finite list, including
+zero period dimension, uses \textup{(U)}.
+
+\begin{theorem}[Mixed algebraicity criterion]\label{perfect}
+Assume \textup{(U)}. Let $L=V\oplus C$ be as in
+Theorem~\ref{main}. Suppose the connected monodromy Lie algebra
+$\mathfrak n$ of $V$ is perfect and every rational simple factor
+of its semisimple quotient has level at least three, measured on
+the weight gradeds. Then the entire exceptional tensor locus of
+$L$ is a proper closed algebraic set with sum of component degrees
+bounded uniformly as in that theorem, with $S$ as input. Here
+one uses all Hodge tensors including Tate twists. In particular
+this holds with arbitrary mixed constants of bounded orbit cost.
+\end{theorem}
+\begin{proof}
+Work on level and include Tate. The projection to the
+weight gradeds has kernel the unipotent radical of monodromy
+and semisimple image by the pure monodromy theorem. Adding a
+constant has no effect on this Lie algebra. Write $\mathfrak u$
+for the Lie radical and $\mathfrak l=\mathfrak n/\mathfrak u$.
+If a proper special $Z$ has $b(Z)=b(S)$, let
+$\mathfrak h=\Lie M_Z\cap\mathfrak n$ at a very general point
+of $Z$. By Proposition~\ref{horizontal} it contains all first
+indices at most $-2$ of $\mathfrak n$. All Lie subspaces here
+are sub-Hodge structures for the point group. In particular
+$\mathfrak h$ surjects onto $\mathfrak l$ by strictness and
+the pure Lie argument in Theorem~\ref{list}. For the generation
+assertion on the semisimple quotient one applies
+\cite[Proposition 7.4]{BKU}, or the flat subbundle argument
+above, to the pure graded variations.
+More explicitly, each rational simple monodromy ideal acting
+nontrivially on a grade embeds as an ideal of that grade's
+monodromy Lie algebra, compatibly with the point Hodge structure.
+Every simple ideal acts on at least one grade.
+
+Consider
+\[
+ Q=\mathfrak u/
+    \big((\mathfrak h\cap\mathfrak u)+[\mathfrak u,\mathfrak u]\big).
+\]
+It is an $\mathfrak l$-module since $\mathfrak h$ projects onto
+$\mathfrak l$, and the action is a morphism of mixed Hodge
+structures. Its weights are negative and its first indices are
+at least $-1$. Conjugate symmetry on each weight graded shows
+that only $(-1,0),(0,-1),(-1,-1)$ can occur. Thus the first
+indices on $\End(Q)$ are between $-1$ and $1$. The rational
+Lie action kills each simple ideal of $\mathfrak l$, since it
+kills its high-index components and that ideal is rationally
+simple. On the other hand $\mathfrak u/[\mathfrak u,\mathfrak u]$
+has no nonzero trivial quotient. A Levi decomposition identifies
+its coinvariants with $\mathfrak n/[\mathfrak n,\mathfrak n]=0$.
+Thus $Q=0$. A subalgebra of a nilpotent Lie algebra surjecting
+onto its abelianization is the whole Lie algebra, by successive
+bracketing down the lower central series. Hence
+$\mathfrak h\cap\mathfrak u=\mathfrak u$ and
+$\mathfrak h=\mathfrak n$. The constant quotient argument of
+Theorem~\ref{list} gives the contradiction $M_Z=M_S$.
+
+Every proper special now has strictly smaller $b$ and lies in a
+proper $b$-optimum. Conversely such optima are special. For
+clarity a proper special on an irreducible base has strictly
+smaller group, since otherwise the whole base would qualify as
+an enlargement. Theorem~\ref{main} gives the result. For example
+the perfectness hypothesis holds for an extension by a pure
+coefficient system with high-level semisimple monodromy when
+the translation kernel has no trivial quotient as a module for
+that monodromy. A constant abelian target with a moving point
+illustrates the need to control abelian quotients.
+\end{proof}
+
+\section{A consequence for orbits of Hodge structures}
+For an arbitrary constant $C$ put
+\[
+ d_{/C}(A)=d_{V\oplus C}(A)-d(C),\qquad
+ \mathcal E_C=\{x\in S(\C): d_{/C}(x)=0\}.
+\]
+This includes every $x$ for which $V_x$ is generated by $C$ and
+any CM Hodge structures, since a direct sum of CM structures has
+flag dimension zero. One can use as many different CM structures
+as desired at different points. The dimension-zero formulation
+also makes sense for arbitrary mixed structures.
+
+\begin{corollary}\label{hybrid}
+Under \textup{(U)}, in the range of Theorem~\ref{main}, let
+$\mathcal E$ be any subset of $\mathcal E_C$ specified by
+isomorphism classes of the rational mixed Hodge structure $V_x$.
+Then the irreducible components $A$ of the relative Zariski closure
+of $Y\cap\mathcal E$ satisfy
+\begin{equation}\label{hyb}
+               r_V(A)=d_{/C}(A).
+\end{equation}
+The sum of their degrees is bounded in terms of $S,n,D,a$ only,
+independently of the selection of isomorphism classes. In particular
+this applies to a single rational Hodge isomorphism class, taking
+$C$ to be a representative. For an irreducible curve with nonconstant
+period map and $d_{/C}(Y)>1$, even $Y\cap\mathcal E_C$ is finite of
+uniformly bounded cardinality.
+\end{corollary}
+\begin{proof}
+Write $G$ for the joint generic group on an irreducible input $B$,
+$H=\ker(G\to\MT(C))^\circ$. In a marking, the joint flags are in
+one orbit and project to a constant flag. The tangent to the fiber
+of this projection of orbits is the image of $\Lie H$ by strictness
+of the Lie projection. It follows that locally the flags vary in
+an $H(\C)$-orbit of dimension $d_{/C}(B)$. Thus
+$r_V(B)\le d_{/C}(B)$ on every irreducible input. Equality holds
+on the selected points. Every such point is therefore contained
+in a maximal equality subvariety, an $e_{V\oplus C}$-optimum.
+Theorem~\ref{main} gives a finite list of bounded total degree.
+Applying this argument on a closure component where the selection
+is dense proves \eqref{hyb}. It also proves the curve assertion.
+
+To bound the closure itself one must address the possibility that
+the selected points occur only on critical loci of equality
+subvarieties. On each maximal equality member $B$, take the smooth
+open of maximal period rank. If it contains a selected point $x$,
+the flag map into the relative orbit is a holomorphic submersion
+near $x$. For rational $h\in H(\Q)$ close to $1$, every nearby
+point with flag $hF_x$ is selected. The transformation preserves the
+weight filtration, acts blockwise and fixes $C$. The group $H(\Q)$
+is dense near $1$ in $H(\R)$. For completeness, use an algebraic
+Levi decomposition over $\Q$, exponential on the unipotent radical,
+and finitely many rational maximal tori whose Lie algebras span
+the reductive Lie algebra. These exist by choosing a basis of
+rational regular semisimple elements in the reductive algebra
+and using their centralizers. Each torus is a quotient of a
+product of restrictions of scalars of $\Gm$, by taking Galois
+orbits of generators of its cocharacter lattice. Rational points
+are thus dense near the identity by the real submersion theorem,
+and multiplying the tori proves the assertion for the Levi.
+
+A holomorphic function vanishing on this selection vanishes
+identically locally. In submersion coordinates pull back by
+$(h,w)\mapsto(hF_x,w)$ with $w$ the free fiber coordinates.
+It vanishes for $h$ in a real identity neighborhood by continuity,
+hence on a complex neighborhood by the identity theorem on a real
+form. The complex orbit map is submersive, proving the claim.
+Thus the selection is Zariski dense in $B$. Analytic density of
+the rational orbit in the complex orbit is unnecessary and in
+general false for mixed structures.
+
+Otherwise restrict to the closed complement of this open. Its
+degree is bounded by Lemma~\ref{inf} and the bounded-complexity
+argument following it. Repeat on each component there. At most
+$\dim S$ drops are needed and the bounds at each stage depend only
+on the preceding degree and the fixed four parameters. This proves
+the sum bound even for arbitrary selections as stated.
+\end{proof}
+
+For pure $V$ and pure $C$ the condition at a point admits the
+usual adjoint interpretation. Write $G_x$ for the joint group,
+$K$ for the kernel of projection to $\MT(C)$. Its Lie algebra has
+weight zero. Relative orbit dimension zero says precisely that
+$\Lie K$ is of type $(0,0)$. In that case the Hodge homomorphism
+centralizes $\Lie K$, hence so does $G_x$ by rationality of the
+centralizer and the definition of the group. Thus $K^\circ$
+is central, and $K$ maps trivially into $\MT(V_x)^{\rm ad}$
+because a finite normal subgroup of a connected adjoint group
+is trivial. Conversely such triviality gives type $(0,0)$.
+Equivalently the adjoint Hodge homomorphism of $V_x$ factors
+through the Hodge homomorphism of $C$ by a rational group map.
+This is the adjoint condition in the hybrid orbits of
+Richard and Yafaev \cite[Definition 1.1]{RY} in the Shimura
+setting. Their Theorem 1.4 gives weak specialness for dense
+hybrid intersections in Shimura varieties of abelian type.
+For universal abelian schemes see also the reduction of
+\cite[Theorem 1.5 and Corollary 1.7]{RYM} and Richard's
+Mordellic case over $\kk$ \cite[Theorem 1.5]{Rich}.
+Corollary~\ref{hybrid} controls a degree sum and a relative
+dimension for selections by whole isomorphism classes. This
+does not identify the condition in general with the mixed Shimura
+orbit condition. A central kernel in a mixed structure can have
+negative weights.
+
+\paragraph{A geometric restriction on the closure.}
+On the smooth locus of an equality component the monodromy
+orbit has dimension $r_V(A)$. Indeed its tangent contains the
+period differential as in Lemma~\ref{inf}, and the connected
+monodromy lies in $H$. Thus the relative orbit tangent is entirely
+horizontal at a general point. In the pure case the monodromy
+Lie algebra has types only $(-1,1),(0,0),(1,-1)$, by conjugate
+symmetry. For $C$ of CM type, $d_V(A)=r_V(A)$. The full generic orbit
+then has horizontal tangent and the period map has full rank in it. For arbitrary $C$ this last assertion concerns only
+the relative directions.
+
+\section{Checks on the deductions}
+The arithmetic descent in Section~\ref{arithmetic} gives an inequality
+for $b$. The passage to $e$ requires the rank stratification. The kernel of a
+varying period map is controlled only after the local-system and Pl\"ucker arguments. The separating
+generic sample in Lemma~\ref{leaf} is taken in a fiber inside an
+ordinary algebraic locus. For a varying internal optimum one must
+instead use the quantitative parametrization of Section 8 of
+\cite{Z}. The common section uses $t+a+1$ copies and a single
+copy of $C$ in the augmented group. Charging $a$ at every position
+would invalidate the inequality. The bound is independent of the
+rank of $C$ because the arithmetic computations never include it.
+
+None of the arguments identifies Hodge classes with algebraic
+cycles, or the motivic group with the Mumford--Tate group. The
+appearance of motivic local systems in (G) concerns the underlying
+representations and uses subquotients in local systems. Even the
+effective high-level statement supplies no certificate in the
+Chow group of a fiber.
+
+\paragraph{Credits and scope.}
+Danny Adkins directs the project. OpenAI Codex developed the
+arguments and prepared the manuscript. A separate Codex reading
+identified the contracted-component issue and supplied the example
+and repair in Section~\ref{flags}. The checks concern the mathematical
+implications under the stated assumptions. No formal verification
+of these geometric arguments or the comparison theorem is claimed.
+
+\clearpage
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{BKU} G. Baldi, B. Klingler and E. Ullmo,
+\emph{On the distribution of the Hodge locus},
+\href{https://www2.mathematik.hu-berlin.de/~klingleb/papiers/BKUv4.pdf}{version with Definitions 2.2 and 4.15}.
+\bibitem{BU} G. Baldi and D. Urbanik, \emph{Effective atypical
+intersections and applications to orbit closures},
+\href{https://arxiv.org/abs/2406.16628v3}{arXiv:2406.16628v3}.
+\bibitem{BPS} P. Brosnan, G. Pearlstein and C. Schnell,
+\emph{The locus of Hodge classes in an admissible variation of mixed
+Hodge structure}, \href{https://arxiv.org/abs/1002.4422v3}{arXiv:1002.4422v3}.
+\bibitem{CDK} E. Cattani, P. Deligne and A. Kaplan,
+\emph{On the locus of Hodge classes},
+\href{https://arxiv.org/abs/alg-geom/9402009v1}{arXiv:alg-geom/9402009v1}.
+\bibitem{D} P. Deligne, \emph{Un th\'eor\`eme de finitude pour la
+monodromie}, Progress in Mathematics 67 (1987), 1--19,
+\href{https://publications.ias.edu/sites/default/files/56_Untheoremede.pdf}{author's copy}.
+\bibitem{HMS} A. Huber and S. M\"uller-Stach,
+\emph{On the relation between Nori motives and Kontsevich periods},
+\href{https://arxiv.org/abs/1105.0865v5}{arXiv:1105.0865v5}.
+\bibitem{IM} F. Ivorra and S. Morel, \emph{The four operations on
+perverse motives}, \href{https://arxiv.org/abs/1901.02096v3}{arXiv:1901.02096v3}.
+\bibitem{J} E. Jacobsen, \emph{Malcev completions, Hodge theory,
+and motives}, Algebra \& Number Theory 20 (2026),
+\href{https://doi.org/10.2140/ant.2026.20.147}{doi:10.2140/ant.2026.20.147}.
+\bibitem{Kh} N. Khelifa, \emph{On the distribution of mixed Hodge loci},
+\href{https://arxiv.org/abs/2603.20272v2}{arXiv:2603.20272v2}.
+\bibitem{KU} N. Khelifa and D. Urbanik, \emph{Existence and density
+of typical Hodge loci},
+\href{https://arxiv.org/abs/2303.16179v2}{arXiv:2303.16179v2}.
+\bibitem{KT} B. Klingler and S. Tayou, \emph{The Zilber--Pink
+conjecture for varieties not defined over $\kk$},
+\href{https://arxiv.org/abs/2504.00865v1}{arXiv:2504.00865v1}.
+\bibitem{Z} OpenAI, \emph{Effective Zilber--Pink for mixed Shimura
+varieties}, manuscript dated 11 December 2026,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}{pinned edition}.
+\bibitem{Odd} OpenAI, \emph{Algebraic independence of odd zeta values},
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf}{December 2026 edition}.
+\bibitem{PS} J. Pila and T. Scanlon, \emph{Effective transcendental
+Zilber--Pink for variations of Hodge structures},
+\href{https://math.berkeley.edu/~scanlon/papers/edZP.pdf}{author's copy}, Corollary 3.8.
+\bibitem{Rich} R. Richard, \emph{Pink and mixed hybrid conjecture for
+$\mathcal A_g$}, \href{https://arxiv.org/abs/2612.15064v1}{arXiv:2612.15064v1}.
+\bibitem{RY} R. Richard and A. Yafaev, \emph{Heights on hybrid orbits
+in Shimura varieties}, \href{https://arxiv.org/abs/2406.20013v2}{arXiv:2406.20013v2}.
+\bibitem{RYM} R. Richard and A. Yafaev, \emph{Hybrid conjecture in a
+mixed Shimura variety}, \href{https://arxiv.org/abs/2604.23376v1}{arXiv:2604.23376v1}.
+\bibitem{T} S. Tubach, \emph{On the Nori and Hodge realisations of
+Voevodsky motives}, Compositio Math. 161 (2025), 2155--2201,
+\href{https://doi.org/10.1112/S0010437X25102431}{doi:10.1112/S0010437X25102431}.
+\end{thebibliography}
+\end{document}
