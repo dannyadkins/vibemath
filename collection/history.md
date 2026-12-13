@@ -4,6 +4,8 @@
 
 ## 13 December 2026
 
+[Fields of definition and computation of Betti strata](i/betti/) gives a pointwise monodromy formula and proves descent under the hypotheses of Gao and Zhang’s Conjecture 7.1. The example for Question 7.2 remains in its separate two-page note.
+
 [Pisot units with full adelic image](iii/adelic-pisot/) treats all primes simultaneously for each fixed abelian scheme. It uses a new sequence and a different height estimate. The earlier fixed-prime paper is unchanged.
 
 [A shuffle theorem for elliptic and higher genus integrals](ii/shuffle/) separates formal period independence from numerical independence under the joint orbit hypothesis. The repeated-endpoint construction uses the marked complex of Deligne and Goncharov.

@@ -1,0 +1,871 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.04in,right=1.04in,top=0.97in,bottom=0.99in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\definecolor{deep}{HTML}{135460}
+\usepackage[colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep]{hyperref}
+\hypersetup{pdftitle={Fields of definition and computation of Betti strata}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2.5pt}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\kk}{\overline{\Q}}
+\newcommand{\PE}{\mathcal P_{\mathrm{eff}}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\B}{\mathrm B}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\gp}{\mathfrak g}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\mathrm{id}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Zl}{\Z_\ell}
+\newcommand{\Ql}{\Q_\ell}
+\newcommand{\fl}{\mathbb F_\ell}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\scov}{\mathrm{sc}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\F}{\mathbb F}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Fields of definition and computation\\[3pt]of Betti strata\\[3pt]}
+\vspace{3pt}
+{\small Series I $\cdot$ The Arithmetic of Hodge Classes}\\[2pt]
+{\small\color{deep}Developed with OpenAI Codex \quad 13 December 2026}
+\end{center}
+
+\newcommand{\Bet}{\operatorname{Betti}}
+\newcommand{\Deg}{\operatorname{deg}}
+\newcommand{\AJ}{\operatorname{AJ}}
+\newcommand{\eu}{\mathcal U}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\DS}{\mathcal D}
+\newcommand{\Flag}{\operatorname{Flag}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\ru}{R_{\rm u}}
+\begin{abstract}
+For a primitive family of homologically trivial cycles in the setting
+of Gao and Zhang, the reduced Betti strata of the normal function
+are defined over the number field of the data. This proves their
+Conjecture 7.1. The same descent holds for their degeneracy loci.
+For a weight $-1$ admissible normal function, the local complex
+dimension of the fiber of its real Betti map is the maximum,
+over algebraic subvarieties through the point, of the dimension
+of the subvariety minus half the dimension of the translation
+kernel of geometric monodromy. Thus it depends only on the
+underlying extension of rational local systems. The same maximum
+is obtained by allowing complex flat lifts instead of the real
+one. The proof of the dimension formula uses the frame version of Ax--Schanuel due to
+Bakker and Tsimerman. An incidence with additional flat directions
+computes a two-parameter family of closed strata by algebraic
+operations on the filtered connection. At bounded rank on a fixed
+base only finitely many distinct local Betti fiber-dimension
+functions occur, even without geometric origin.
+\end{abstract}
+
+\section{Statements}
+Let $S$ be a smooth complex quasi-projective variety. Work with
+an admissible graded-polarizable integral variation of mixed Hodge
+structure, an extension
+\begin{equation}\label{extension}
+                   0\longrightarrow H\longrightarrow E
+              \stackrel{p}{\longrightarrow}\Z(0)\longrightarrow0
+\end{equation}
+with $H$ pure of weight $-1$. Lattices are taken modulo torsion.
+The associated normal function $\nu$ takes values in the family
+of intermediate Jacobians $H_\C/(F^0H_\C+H_\Z)$. Locally fix
+a flat integral lift $e_0$ of $1$. In a flat chart there is a
+\emph{unique} real lift
+\[
+                   e_s\in E_{\R,s},\qquad
+           p(e_s)=1,\qquad e_s\in F^0 E_{\C,s}.
+\]
+Indeed $H_\R\to H_\C/F^0H_\C$ is a real-linear isomorphism.
+The local Betti coordinates are $e_s-e_0$ up to sign and lattice
+translation. In particular the germ of the Betti fiber at $s$
+is the complex analytic locus on which the flat continuation of
+$e_s$ lies in $F^0$. Denote its complex dimension by $\beta(s)$.
+Following \cite[(1.3)]{GZ} write
+$S^{\Bet}(t)=\{s:\beta(s)\ge t\}$. A statement about local dimension
+at a critical point is stronger than a statement about maximal
+differential rank.
+
+For an irreducible closed subvariety $Y\subset S$ let $N_Y$ be
+the identity component of the Zariski closure of monodromy on
+$E_\Q$ over $Y_{\rm sm}$ and $N^H_Y$ the analogous group on
+$H_\Q$. Put
+\begin{equation}\label{kernel}
+          U_Y=\ker(N_Y\longrightarrow N_Y^H)\subset H_\Q,
+       \qquad c(Y)=\tfrac12\dim_\Q U_Y .
+\end{equation}
+The inclusion identifies the kernel with translations of the
+affine space $p^{-1}(1)$. The projected group is semisimple,
+so $U_Y=\ru N_Y$. It is a Hodge substructure of $H$ in a
+very general fiber, and $c(Y)$ is an integer. Section 2 justifies these facts. Shrinking to a smooth dense open has no
+effect because the induced map of fundamental groups is surjective.
+
+\begin{theorem}[Complex lifts and monodromy]\label{formula}
+For every $s\in S(\C)$,
+\begin{equation}\label{maximum}
+ \beta(s)=\max_{Y\ni s}\{\dim Y-c(Y)\}
+    =\max_{\substack{e\in F^0 E_{\C,s}\\ p(e)=1}}
+            \dim_s\{x:e^{\rm flat}(x)\in F^0 E_{\C,x}\}.
+\end{equation}
+Here $Y$ runs over irreducible closed algebraic subvarieties.
+A point is allowed. In the last maximum $e$ need not be real.
+In particular the whole function $\beta$ depends only on the
+rational local systems with their extension maps.
+\end{theorem}
+
+Let $a,j$ be nonnegative integers. Define
+\begin{equation}\label{two}
+    D_{a,j}=\bigcup_{\substack{Y\ {\rm irreducible\ closed}\\
+                     \dim Y\ge a,\ \dim Y-c(Y)\ge a-j}} Y .
+\end{equation}
+The full base is allowed among the $Y$.
+
+\begin{theorem}[Algebraic construction]\label{construct}
+The sets $D_{a,j}$ are Zariski closed. Given the algebraic
+filtered flat extension in \eqref{extension}, one can compute
+them by algebraic stratification, linear algebra and elimination.
+No Betti frame or numerical period is required. In particular
+\[
+                      S^{\Bet}(t)=D_{t,0}.
+\]
+For the degeneracy loci in \cite[(6.1)]{GZ}, under their finite
+period-fiber hypothesis,
+\[
+                      S^{\Deg}(t)=D_{1,t}.
+\]
+In the construction on a smooth base with fixed ambient dimensions,
+ranks and numbers of charts and equations, the degrees of the
+answers are bounded polynomially in the input degrees of the
+charts, bundles, connection, maps and filtration.
+\end{theorem}
+
+\begin{theorem}[Rationality]\label{field}
+In the setting of Gao and Zhang \cite[Section 7]{GZ}, let the
+family $X/S$, polarization and family of homologically trivial
+primitive cycles be defined over the number field $k$. For all
+$a,j$ the reduced locus $D_{a,j}$ for the associated normal
+function is defined over $k$. In particular this gives
+\cite[Conjecture 7.1]{GZ} for every $t$, as well as their
+prediction for the degeneracy loci. More generally these loci
+commute with conjugation of the entire geometric input by
+automorphisms of $\C$.
+\end{theorem}
+
+In this statement and in Theorem~\ref{formula} one may use a
+singular base with the usual locally defined normal function and
+variation, restricting the monodromy calculations to smooth
+dense opens. The argument with germs is given below. The algorithm
+is stated for smooth bases. The theorem concerns the reduced
+sets and does not assert that a real Betti map itself is defined
+over a number field.
+
+\paragraph{Relation with prior work.}
+Gao and Zhang prove algebraicity of the Betti strata, a normal
+subgroup formula for maximal Betti rank, and closedness of
+degeneracy loci under their hypothesis
+\cite[Theorems 1.1, 1.2 and 6.2]{GZ}. In their reduction to
+the period image, their Proposition 4.6 and the proof with
+(4.7) already relate the fiber condition to
+$\dim Y-\dim Y^{\rm ws}+\dim [p](Y^{\rm ws})$. The difference
+of the two weakly special dimensions there measures half a
+translation dimension. The present results give a pointwise formula
+directly on the original base, its invariance under conjugation,
+and the replacement of real leaves by algebraic tests on complex
+flat directions. The proof uses no hypothesis that normal
+functions or their values are absolute Hodge. This distinction
+is useful at nonalgebraic points.
+
+
+\section{The two dimension bounds}
+\subsection{Translation directions}
+Work on a connected smooth dense open of $Y$, passing to finite
+level when convenient. Let $M$ be the generic Mumford--Tate
+group. By the fixed part and monodromy theorems, $N=N_Y$ is
+normal in $M$, and the monodromy on the pure graded piece has
+semisimple identity component. See \cite[Section 2]{BT} and
+\cite{Andre}. The kernel $U=U_Y$ is a vector group, since it
+acts trivially on both graded pieces. In characteristic zero closed
+subgroups of the translation group are vector subspaces. The
+graded projection of $M$ normalizes $U$ through its action on $H$.
+At a very general point $U$ is therefore a sub-Hodge structure.
+It is flat, since even the full monodromy preserves the kernel
+of the action of its identity component on $H$.
+
+For clarity, the sub-Hodge property holds on the entire smooth
+open. In compatible markings the specialized groups lie in $M$,
+as the flat tensors cutting out $M$ remain Hodge by analytic
+continuation. Alternatively apply the Hodge condition to a
+generator of the determinant line of $U$ with its Tate twist.
+In particular $U$ defines a subvariation, and
+$\dim F^0U_\C=\dim U/2=c(Y)$ everywhere. The argument uses the standard
+fixed-part theorem for admissible variations and exactness for
+subobjects. One can obtain the subvariation by wedging with the
+determinant after a finite cover removing its sign character.
+No rational splitting of \eqref{extension} as variations is
+being assumed.
+
+\begin{lemma}\label{flat}
+Locally on $Y_{\rm sm}$ the real lifts $e_x$ all lie in one flat
+affine translate of $U_\R$.
+\end{lemma}
+\begin{proof}
+Pass to a finite cover giving connected monodromy. In $E/U$ the
+connected monodromy action factors through the reductive group
+$N^H_Y$. Thus the projection $(E/U)^N\to\Q$ is surjective as a
+map of rational local systems, by complete reducibility.
+The source is a constant mixed Hodge subvariation by the fixed
+part theorem. It contains the unique real $F^0$ lift of $1$ in
+$E/U$ because in the constant mixed Hodge structure this lift exists
+by weight $-1$ of its kernel. By uniqueness in $E/U$ this is the
+image of $e_x$. It is flat. The statement is local and descends.
+\end{proof}
+
+In particular, for any smooth $s$ of $Y$ the condition that
+the constant vector $e_s$ remain in $F^0E_x$ on $Y$ is locally
+given by $c(Y)$ holomorphic equations. In fact its image modulo
+$U$ remains in $F^0$, and strictness places its obstruction in
+$U_\C/F^0U_\C$. The dimension theorem gives
+\begin{equation}\label{lower}
+                             \beta(s)\ge\dim Y-c(Y).
+\end{equation}
+This holds at all points of $Y$. In a flat chart consider the
+analytic incidence of pairs $(x,e)$ with $e$ a complex lift of
+$1$ lying in $F^0E_x$, projected to $e$. Fiber dimension at
+a point of the source is upper semicontinuous. Pull back along
+the continuous real lift $x\mapsto(x,e_x)$ and approach a
+singular point by smooth ones. This also works on a singular
+ambient base in a local marking. If $\dim Y=0$ the assertion
+is immediate.
+
+\subsection{An upper bound allowing complex directions}
+\begin{lemma}\label{upper}
+Let $A$ be an irreducible analytic germ through $s$ in a flat chart,
+with irreducible algebraic closure $Y$. Fix in the marking a
+complex lift $e$ of $1$ and a complex subspace $D\subset H_\C$
+of dimension at most $j$. Suppose on a representative of the germ
+\begin{equation}\label{inc}
+                         e\in F^0E_x+D .
+\end{equation}
+There is no reality or rationality requirement on either constant.
+Then
+\[
+                  \dim A\le\dim Y-\max(0,c(Y)-j).
+\]
+\end{lemma}
+\begin{proof}
+Restrict to a smooth open of $Y$, moving to a general point of
+the analytic germ if necessary. A nonempty analytic open in its
+irreducible representative still has Zariski closure $Y$ by the
+identity theorem. Use the full flat frame torsor of $E$ on
+that smooth base. In the notation of
+\cite[Lemmas 2.7--2.8, Theorem 1.3]{BT}, this is the algebraic
+closure of horizontal continuation of a starting frame. Its
+fibers are torsors for the full algebraic monodromy group, of
+dimension $\dim N$. Use frames from the fixed marked fiber
+to the varying bundle. The initial marking can be transported
+to the new starting point. Denote by $T$ the algebraic closure
+of the lifted analytic germ on the horizontal leaf. Then
+\begin{equation}\label{BTbound}
+                        \dim T\ge\dim A+\dim N.
+\end{equation}
+Indeed take a component of the intersection of $T$ with the
+leaf containing the germ. If its codimension in $T$ were less than $\dim N$, the
+Zariski closure of its projection would have strictly smaller
+algebraic monodromy dimension, by \cite[Lemma 3.2 and Theorem 3.3,
+proof of Theorem 1.3]{BT}. This contradicts density of the projected
+germ. One may first pass to a finite \'etale cover for connected
+monodromy, since the lifted germ is still dense on a component. Equivalently one can use the
+formulation for a Zariski-dense projected germ in
+\cite[Section 4.8]{BT}. This argument is on $Y$ itself.
+
+In a frame $\sigma$ impose the constructible condition
+$\sigma e\in F^0E_x+\sigma D$. In each fiber of the torsor
+partition the frames by right translation by $U_\C$.
+For fixed $\sigma$ this action fixes $\sigma D$ pointwise and
+replaces $\sigma e$ by $\sigma e+\sigma u$ for $u\in U_\C$,
+because $p(e)=1$. The identification of $U$ by $\sigma$
+is the actual flat subspace at $x$, since the full group
+normalizes $U$. Hence the rank of
+\[
+               U_\C\longrightarrow E_{\C,x}/(F^0E_x+\sigma D)
+\]
+is at least $c(Y)-j$, and of course at least zero.
+Consequently each such coset has intersection empty or of
+codimension at least $\max(0,c(Y)-j)$ in the coset. The
+dimension theorem on fibers over the quotient gives
+\[
+                 \dim T\le\dim Y+\dim N-\max(0,c(Y)-j).
+\]
+This dimension estimate applies to the entire constructible
+incidence before closure. No assertion that its fiberwise closure has the
+same fiber dimensions is needed. Combine with \eqref{BTbound}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{formula}]
+Apply Lemma~\ref{upper} with $D=0$ to a maximal-dimensional
+branch of each complex witness. This bounds the last maximum by
+the middle one. Equation \eqref{lower} bounds the middle one
+by the first, and the real lift is an allowed complex witness.
+\end{proof}
+
+\section{Closedness and computation in the filtered connection}
+Here and below an algebraic frame of the vector bundle does not
+mean a horizontal trivialization. Let $\EE,\HH$ be the underlying
+bundles with their algebraic regular singular connections. The
+Hodge filtration is algebraic by admissibility. The following local
+incidence test applies on a smooth base.
+\begin{lemma}\label{test}
+A point $s$ belongs to $D_{a,j}$ if and only if for some
+$0\le i\le j$, a lift $e\in \EE_s$ of $1$ and $i$ vectors
+$w_1,\ldots,w_i\in\HH_s$ independent modulo $F^0\HH_s$,
+the locus
+\begin{equation}\label{testinc}
+ e^{\rm flat}(x)\in F^0\EE_x+
+                  \Span_\C(w_1^{\rm flat}(x),\ldots,w_i^{\rm flat}(x))
+\end{equation}
+contains $s$ and has dimension at least $a$ there.
+\end{lemma}
+\begin{proof}
+A witness gives $Y$ with both numerical inequalities by
+Lemma~\ref{upper}. Conversely let $Y$ satisfy \eqref{two}.
+Take a local irreducible branch of $Y$ at $s$ and a connected
+dense smooth part of that branch in a simply connected ambient
+marking. On it $U_Y$ is a fixed subspace of the marked vector space,
+and the real lift modulo it is constant by Lemma~\ref{flat}.
+The same statements hold on the branch by continuity, including
+the sub-Hodge property of $U_Y$ by its determinant. Take $e=e_s$
+and choose $i=\min(j,c(Y))$ vectors of $U_{Y,\C}$ independent
+modulo $F^0$ at $s$. On a neighborhood in the branch, \eqref{testinc}
+is the zero set of an obstruction in the quotient of
+$U_{Y,\C}/F^0$ by these $i$ sections, of rank $c(Y)-i$. This
+obstruction vanishes at $s$. Its germ has dimension at least
+$\dim Y-c(Y)+i\ge a$, using also $\dim Y\ge a$ if $i=c(Y)$.
+\end{proof}
+
+
+The argument of Lemma~\ref{test} works without a smooth ambient
+base whenever the extension is locally given in flat charts with
+holomorphic filtrations. A branch of $Y$ has dimension $\dim Y$
+even at a singular point. Its smooth part here may be taken
+away from all other branches, and the Hodge subspace at the
+limit is obtained from the same fixed determinant. Notice
+also that the forward construction from $Y$ allows the choice of
+$e=e_s$ and any $i$ independent directions in its indicated
+quotient, whereas the converse allows entirely arbitrary complex
+data.
+
+\begin{proposition}\label{closed}
+The set $D_{a,j}$ is closed in the classical topology.
+\end{proposition}
+\begin{proof}
+Take $s_m\to s$ in a flat chart, with $s_m\in D_{a,j}$. Use the
+witnesses just constructed from algebraic subvarieties through
+$s_m$. After passage to a subsequence, $i$ is fixed. Take the
+canonical real lifts $e_{s_m}$, which converge to $e_s$.
+In the quotient $\HH/F^0\HH$ use any continuous Hermitian
+metric and choose the projected $w_{k,m}$ orthonormal. Lift them
+by the inverse real isomorphism
+$H_\R\to\HH/F^0\HH$. These lifts are in the real part of the
+chosen flat sub-Hodge structure, since the same isomorphism holds
+on it. They are bounded in the ambient flat coordinates even when
+the sub-Hodge structure varies, because the ambient inverse has
+locally bounded norm. Pass to a subsequence to obtain limits, still
+independent modulo $F^0$.
+
+In the open of the product of the base chart and the space of
+constant parameters $(e,w_1,\ldots,w_i)$ where independence holds,
+\eqref{testinc} is closed analytic by minors. For its projection
+to the parameters, local fiber dimension at a point of the source
+is upper semicontinuous. The limiting tuple thus gives dimension
+at least $a$. Lemma~\ref{test} proves the assertion.
+\end{proof}
+
+\begin{lemma}[Algebraic computation along leaves]\label{compute}
+Let $P$ be a smooth algebraic variety with a nonsingular integrable
+algebraic distribution $L\subset TP$, and $Z$ a locally closed
+algebraic subset. Write $\mathcal L_z$ for the analytic leaf germ.
+The subset of $Z$ where $\dim_z(Z\cap\mathcal L_z)\ge a$ is
+relatively Zariski closed and computable from the algebraic data.
+\end{lemma}
+\begin{proof}
+Stratify $Z$ into finitely many smooth locally closed pieces $B$
+on which $\dim(T_zB\cap L_z)$ is constant. Take rank opens on
+smooth loci and iterate on the remainder. Keep pieces with this
+dimension at least $a$. The answer is the union of their relative
+closures. In a flow box, the transverse coordinate map restricted
+to a piece has constant rank, so its fiber dimension there is
+exactly the indicated kernel dimension. This proves inclusion
+for every kept piece. Semicontinuity for the transverse projection
+on $Z$ proves inclusion on its classical closure, which for such
+a piece is its Zariski closure in $Z$.
+Conversely an irreducible analytic branch of dimension at least
+$a$ in a leaf intersection has an open dense part in one of the
+finitely many pieces, by local closedness and irreducibility.
+Its smooth points there have tangent contained in the indicated
+kernel. That piece was kept. This proves the claim without a
+multiplicity bound or tests involving infinitely many Taylor
+coefficients.
+\end{proof}
+
+\begin{proof}[Algebraicity and computation in Theorem~\ref{construct}]
+For $0\le i\le\min(j,\rk H)$ take the total space of the affine
+bundle of lifts of $1$, times $i$ copies of $\HH$ over $S$.
+Its horizontal distribution is algebraic, nonsingular and
+integrable. Restrict to the open of independence modulo $F^0$.
+Impose $e\in F^0\EE+\sum\C w_i$ with the sum over the chosen
+vectors. This is a determinantal condition on that open.
+Apply Lemma~\ref{compute} and project to $S$. The finite union
+of these constructible images is $D_{a,j}$ by Lemma~\ref{test}.
+By Proposition~\ref{closed} it equals the union of the Zariski
+closures of the images, proving both algebraicity and the
+algorithm. In fact it suffices to project the kept strata of
+Lemma~\ref{compute} and then take closures downstairs.
+
+Here are degree details for fixed dimensions. The number of
+extra vector slots is bounded by the rank. All starting equations
+and open conditions have degrees polynomial in the input degrees
+by minors, with the connection giving the horizontal tangent
+matrices. At each stage take irreducible components, and cut out
+a nonempty smooth open of each with equations of polynomial
+degrees and the correct tangent rank. One way to obtain
+the latter is to project the projective closure of a component
+of dimension $r$ and degree $d$ generally to a hypersurface in
+$\mathbb P^{r+1}$. Its degree is at most $d$. At a general smooth
+point a general projection is immersive with no second preimage,
+by avoiding the tangent space and the cone of secants from that
+point. Pullbacks of the projected equations give general conormal
+directions there, since the kernel of the projection can be
+general modulo the tangent space. Finitely many such directions
+span. A nonzero minor therefore defines a sufficient smooth open
+on the component. In codimension zero no equations are needed.
+Use another maximal minor to fix the tangent intersection rank.
+Treat components separately. At every step the discarded closed
+part has dimension smaller and degree bounded by B\'ezout.
+Intersections with the given opens only discard components.
+There are a bounded number of dimension drops. This proves a
+polynomial bound on total degrees using fixed ambient dimension.
+In affine coordinates linear projection does not increase the
+degree of the image closure, by slicing the source above generic
+linear sections of the image. The construction can be carried
+out by elimination and irreducible decomposition, finding
+suitable projections by testing minors if needed. The bound is
+on output degrees, with no complexity claim for factorization
+over general coefficient fields.
+
+The first identification in Theorem~\ref{construct} is
+Theorem~\ref{formula}. On a singular base stratify into smooth
+locally closed pieces and take closures of the answers on them.
+Indeed every witness $Y$ meets one stratum in a dense open with
+the same $c(Y)$, and conversely the closure of a witness in a
+stratum preserves its dimension and monodromy. This proves
+algebraicity there as well whenever the local hypotheses above
+hold.
+\end{proof}
+
+\subsection{Weakly special dimensions}
+For the notation of Gao--Zhang, let $Y^{\rm ws}$ denote the
+weakly special closure of the period image and $[p]$ the pure
+projection. In this paragraph $[p]$ is their map on domains,
+distinct from the extension projection in \eqref{extension}.
+The needed identity is
+\begin{equation}\label{ws}
+       \dim Y^{\rm ws}-\dim[p](Y^{\rm ws})=c(Y).
+\end{equation}
+Here are details of this standard identification. The connected
+algebraic monodromy orbit through a very general flag is the
+smallest weak domain containing the lifted period image.
+Indeed monodromy is normal in the generic group, and the fixed
+part makes the quotient period constant. For the converse, a
+weak domain containing a lifted branch contains its continuations
+on the universal cover by analytic continuation. Its compact-dual
+algebraic closure therefore contains the orbit of the flag by the
+complex Zariski closure of monodromy. In particular its dimension
+is at least the monodromy flag-orbit dimension. For the first
+inclusion in more detail, take a faithful tensor construction of
+the quotient, realized on monodromy-fixed vectors, which form a
+constant variation after finite cover. The quotient flag is fixed.
+In the flag orbit the fiber directions are the monodromy Lie
+algebra modulo $F^0$, by strictness. Thus the lifted image stays
+in a monodromy orbit locally and hence in its weak domain.
+Equivalently use the fixed part and weak domains in
+\cite[Sections 2.3 and 2.5]{BT}. In weights $-1,0$ the real
+monodromy orbit has this complex dimension, since on its weight
+zero Lie graded the negative and positive types are conjugate and
+on $U_Y$ the real-to-quotient map is an isomorphism. Projection
+of the orbit gives the pure monodromy orbit. The Lie kernel is
+$U_Y$ and the flag stabilizers are given by $F^0$. Strictness
+now gives \eqref{ws} and discrete arithmetic quotients preserve
+these dimensions. Thus the strict inequality of \cite[(6.1)]{GZ}
+for $\dim Y>0$ reads $\dim Y-c(Y)\ge1-t$. This proves the
+remaining identification in Theorem~\ref{construct}.
+
+\section{Conjugation and fields of definition}
+The following formulation isolates all arithmetic input.
+\begin{proposition}\label{transport}
+Suppose for each $Y$ and its conjugate $Y^\sigma$ the extensions of
+rational local systems on suitable conjugate smooth dense opens
+have corresponding geometric lisse realizations at a single
+prime $\ell$. More precisely, Betti comparison must identify
+the two extensions after tensoring with $\Q_\ell$ and transporting
+the \'etale sites by $\sigma$. Then
+\[
+ c(Y^\sigma)=c(Y),\qquad \sigma D_{a,j}=D_{a,j}^{\,\sigma},
+ \qquad \beta^\sigma(\sigma s)=\beta(s).
+\]
+On the right the numerical loci and function are computed from
+the conjugate variation.
+\end{proposition}
+\begin{proof}
+Riemann existence identifies the geometric \'etale fundamental group
+with the profinite completion of the topological fundamental group.
+The latter has dense image. Its Zariski closure over $\Q_\ell$
+is therefore the Zariski closure of the lisse image, and is the
+scalar extension of the rational closure. For the last assertion
+one can take kernels of evaluation on the rational monodromy
+matrices in each bounded degree, which commute with scalar
+extension by linear algebra. The two algebraic monodromy groups
+and their projections to the pure graded image are consequently
+identified after base change. This proves equality of kernel
+dimensions. Conjugation bijects the irreducible subvarieties through
+the indicated points and preserves dimension. Apply \eqref{two}
+and \eqref{maximum}.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{field}]
+Use the cycle family of \cite[Section 7]{GZ} with codimension
+$n$ in smooth projective fibers of dimension $d$. The extension
+of the Abel--Jacobi normal function has the required comparison.
+The construction requires the following support term.
+Restrict to any irreducible $Y$ and shrink to a smooth dense
+open on which cohomology of the complements and supports
+is locally constant with formation commuting with passage to
+the fibers. One may take such an open and its conjugate by
+generic base change, or resolve the supports and compactify
+relatively with normal crossings on a dense open. Write $Z$
+for the restricted cycle. On a fiber $X_y$ put $D=|Z_y|$ and
+$O=X_y\setminus D$. The localization sequence contains
+\[
+ 0\to H^{2n-1}(X_y,\Q(n))\to H^{2n-1}(O,\Q(n))
+ \to H_D^{2n}(X_y,\Q(n))\to H^{2n}(X_y,\Q(n)).
+\]
+The initial zero uses codimension. The supported cycle class
+is in the kernel of the last map. Pull back the middle map by
+the line map $1\mapsto[Z_y]_D$, allowing also the zero map.
+One obtains the extension by $H^{2n-1}(X_y,\Q(n))$ associated
+with the Abel--Jacobi class, up to a harmless convention on
+sign. This is the usual extension description
+\cite[Proposition 9 and pp.~10--11]{Ch}. No surjectivity onto
+the whole support group is used. In particular intersecting
+support components do not license replacing the support group
+by the ordinary degree-zero cohomology of their union.
+
+There is the identical construction in geometric \'etale
+cohomology, with comparison of the sequences of local systems
+as in \cite[(5)--(6)]{Ch}. Supported cycle classes are compatible
+with comparison and with transport under field isomorphisms,
+including the Tate twists. One can check this on the smooth
+disjoint parts of the codimension-$n$ components by purity,
+since the remaining supports have codimension at least $n+1$.
+Everything applies on the smooth dense open of $Y$ without
+requiring $Y$ to be defined over $k$. For a cycle family one
+uses its base change to that open, or the refined pullback of
+its class, represented after shrinking and clearing denominators.
+Compatibility of the normal function with base change follows
+fiberwise from Abel--Jacobi. Passing to primitive cohomology
+is the rational Lefschetz projection for the given polarization.
+It is preserved by both comparisons since the primitive
+decomposition uses cup product with the relatively ample class
+and the inverses in hard Lefschetz. Equivalently push out the
+extension by this projection. These observations verify
+Proposition~\ref{transport} on every $Y$.
+
+For $\sigma\in\Aut(\C/k)$ the ambient family is unchanged.
+Thus $D_{a,j}$ is a closed algebraic subset fixed by all these
+automorphisms. In projective coordinates over $k$, take the
+spaces of homogeneous equations of its reduced closure in each
+degree. Their unique reduced echelon bases are fixed, hence have
+coefficients in $k$, the fixed field. Restrict to $S$. This gives
+the claimed field itself, without an unspecified finite extension.
+\end{proof}
+
+\begin{remark}
+The proof of descent of the Betti strata alone can use the
+closedness theorem of Gao and Zhang together with
+Theorem~\ref{formula} and Proposition~\ref{transport}. It
+does not need the extra-direction criterion, the degree bound
+or the identification of weak domains. Conversely, if the
+algebraic filtered connection is given over $k$, the construction
+of $D_{a,j}$ is already invariant under $\Aut(\C/k)$ without
+\'etale data.
+\end{remark}
+
+\section{Finiteness at bounded rank}\label{finiteness}
+The pointwise formula has a uniform consequence. Here one must
+distinguish the extension of local systems from the often highly
+variable extension of Hodge filtrations.
+
+\begin{theorem}\label{finite}
+Fix a smooth connected complex quasi-projective $S$ and $n$.
+As \eqref{extension} ranges through all admissible graded-polarizable
+integral extensions of the indicated type on $S$ of total rank at
+most $n$, only finitely many \emph{functions} $\beta:S(\C)\to\Z$
+occur. The sets $D_{a,j}$, even allowing $a,j$ to vary, belong to
+one finite list of closed subvarieties of $S$. No motivicity,
+arithmetic model or bound on Hodge indices is required.
+\end{theorem}
+
+\begin{proof}
+The proof has four steps.
+
+\paragraph{One extension detecting all the monodromy groups.}
+By Deligne's finiteness theorem \cite[Th\'eor\`eme 0.5]{Del}
+there are only finitely many possibilities for the pure rational
+local system $H_\Q$. Alternatively apply the theorem to all
+its simple constituents, which are direct factors by semisimplicity.
+Thus for $\Gamma=\pi_1(S)$ there is a finite list of rational
+representations $H_i$ and all rational extensions under consideration
+come from $H^1(\Gamma,H_i)$ for one of these. Each cohomology space
+is finite dimensional since cocycles are determined on a finite
+set of generators.
+
+For each $H_i$ choose finitely many \emph{actual} admissible
+extensions whose classes, after chosen local-system identifications,
+span the space spanned by the classes occurring. Include a split
+example with that pure system when necessary. Form their fiber
+product over the common unit, denoted
+\[
+                    0\to H_*\to W\to\Q\to0.
+\]
+This again has the required Hodge and integral data up to isogeny.
+Every underlying rational extension in the theorem is a pushout
+of this one by a rational local-system map $H_*\to H_\Q$, by
+linearity of extension classes. In particular the local system
+of $E$ is a subquotient of a sum of copies of $W$ (retain
+$H_\Q$ separately in the pushout). No Hodge compatibility of
+this map has been used.
+
+Take a fixed finite \'etale cover on which the Zariski closure
+of monodromy on $W$ is connected. It suffices to prove the theorem
+there. Indeed the formula \eqref{two} pulls back under finite
+\'etale covers by lifting subvarieties through the chosen point and using
+finite index over smooth dense opens, or projecting them down by
+the finite map. For the lift one can use any component through
+the point, since finite \'etale maps are flat and every such
+component dominates. The notation is unchanged on this cover.
+
+\paragraph{The varying kernel.}
+Write $M$ for the generic group of $W$, $N$ for its monodromy
+group and $U\subset H_*$ for its translation subgroup. For any
+$E$ in the theorem, the monodromy on $W\oplus E$ is the graph of a
+homomorphism from $N$, since the local system of $E$ is generated
+by that of $W$. This follows also by extending the action on the
+pushout, whose defining subspaces and maps are monodromy-invariant.
+Let $K\subset U$ be the kernel on translations of the projection
+to monodromy on $E$. It is an $M$-submodule. Indeed the graph
+monodromy is normal in the joint generic group, the projection of
+that group to $M$ is onto, and the kernel on translations is
+preserved by conjugation.
+
+Use $U_Y$ now for the translation space of $W|Y_{\rm sm}$, a
+subspace of $U$ in a transported marking. Its image on $E$ is
+exactly the translation space for $E|Y_{\rm sm}$. The joint group
+of connected monodromy on $Y$ projects surjectively to the
+monodromies of the factors, with the first projection an
+isomorphism. A surjective homomorphism of connected linear
+algebraic groups in characteristic zero maps the unipotent
+radical onto the unipotent radical, by reductivity of the
+quotient by its image. Consequently
+\begin{equation}\label{project}
+      c_E(Y)=\tfrac12\dim_\Q U_Y/(K\cap U_Y).
+\end{equation}
+In particular the representation on the coefficient system
+alone would not give all these numbers.
+
+\paragraph{All complex submodules.}
+Let $P$ be the finite disjoint union, in all dimensions, of
+the closed Grassmannian loci of complex $M_\C$-stable subspaces
+$K$ of $U_\C$. These give flat subspaces in the marked local
+system. For \emph{every} $K\in P$ define
+\[
+       c_K(Y)=\rk\big((U_Y)_\C\longrightarrow
+                 H_{*,\C}/(F^0H_{*,\C}+K)\big)
+\]
+at a smooth general point. This is constant along a marked
+smooth branch and up to its limit in a local marking. Indeed
+$M_{Y,\C}\subset M_\C$ normalizes $U_Y$ and preserves $K$.
+The Deligne cocharacter of $W$ giving the first Hodge index
+lies in $M_{Y,\C}$ even at the limit, by persistence of the
+generic Hodge tensors. It varies continuously because the
+weight-graded Hodge numbers are fixed. The rank in question is
+the sum of the multiplicities of its negative indices on
+$((U_Y)_\C+K)/K$. These are locally constant. For instance
+one may recover each multiplicity by taking the trace of
+a spectral projector at $2\in\Gm$, a polynomial in the
+cocharacter value with the finitely many possible eigenvalues
+$2^p$ fixed in advance. For rational $K$ in \eqref{project}
+the quotient there is a pure Hodge structure of weight $-1$
+for the filtration from $W$. Strictness therefore gives exactly
+$c_K(Y)=c_E(Y)$. For nonrational $K$ one must use the displayed
+rank, since taking half a dimension could give the wrong answer.
+
+Replacing $c(Y)$ by $c_K(Y)$ in \eqref{two} defines $D_{a,j,K}$.
+The set of pairs $(s,K)$ with $s\in D_{a,j,K}$ is constructible
+in $S\times P$. To see this, repeat Lemma~\ref{test} with $W$
+and simply add $K$ to $F^0$ in \eqref{testinc} and in the
+independence test. For the lower bound take the same actual real
+lift of $W$ at $s$. Its motion on a branch of $Y$ is in $U_Y$
+by Lemma~\ref{flat}. Modulo $F^0+K$ the obstruction thus has
+rank $c_K(Y)$ before subtracting the auxiliary directions.
+Choose $\min(j,c_K(Y))$ independent images from $(U_Y)_\C$.
+All ranks used are constant locally along the branch, so the
+dimension proof goes through. For the upper bound apply
+Lemma~\ref{upper} on the original frame torsor of $W$, with the
+condition $\sigma e\in F^0+\sigma K+\sigma D$. Translation
+fixes $\sigma K$ and $\sigma D$ pointwise, and the rank loss
+beyond $c_K(Y)$ is at most $j$. The full monodromy preserves $K$
+on the chosen cover. This proves both implications without
+interpreting the nonrational quotient as a Hodge variation.
+
+For the algebraic construction, the family of transported
+subspaces $K$ is algebraic jointly in the base and $P$. Indeed
+their determinant vectors are monodromy-invariant since $N$ is
+connected and has no characters. Parallel transport of a basis
+of the invariant part of the exterior power gives global
+algebraic horizontal sections by regular singular comparison.
+Use their linear combinations with the Pl\"ucker coordinates
+of $K$, then take the kernel of wedging with the resulting
+vector. The dimension of $K\cap F^0$ is locally constant on
+each parameter stratum of fixed cocharacter multiplicities,
+which one obtains by rank tests at a single marking. In the
+construction of Lemma~\ref{compute} add the parameters as
+constant coordinates of the foliation. This proves the joint
+constructibility assertion.
+
+\paragraph{Why constructibility gives a finite list here.}
+As $Y$ varies, only countably many functions $K\mapsto c_K(Y)$
+occur. In a fixed reference fiber the subspaces $U_Y$ and the
+groups $M_Y$ are rational. For each such pair the splitting
+cocharacter has only countably many possible conjugacy classes,
+by passage to a maximal torus. The rank function is determined
+by these data because $M_Y$ preserves every $K$. For each datum
+its rank tests are constructible on $P$. Include $\dim Y$
+among the discrete data.
+
+On any irreducible closed parameter subset $P'\subset P$ all
+these countably many tests are constant simultaneously outside
+a countable union of proper closed subsets, hence on a very
+general set of parameters. Formula \eqref{two} then gives exactly
+the same subset of $S$ for all these parameters. Fix one such
+fiber $D_0$. The locus in $P'$ where the fiber differs from
+$D_0$ is constructible, by projecting a symmetric difference.
+It cannot be dense, since a dense constructible set would contain
+a nonempty open. Noetherian induction gives finitely many fibers
+on all of $P$. It is essential here to have proved constructibility
+for complex parameters, not only for the countable set of rational
+subspaces. Restrict back using \eqref{project}. Finally $a>\dim S$
+gives the empty set and $j\ge\rk W$ has the same effect as
+$j=\rk W$. This proves both assertions.
+\end{proof}
+
+In particular the finitely many closed sets in this theorem give a
+single algebraic stratification on which every such fiber dimension
+is constant. For a base over a number field $k$, restrict to the
+cycle data of Theorem~\ref{field} over $k$. Taking Boolean atoms of
+the resulting finite list gives a partition over $k$ itself.
+Neither assertion requires enumerating the admissible variations.
+\section{Consequences and checks}
+On a smooth irreducible $Y$ let $\rho(Y)$ be half the maximal
+real rank of the local Betti lift restricted to $Y$. Equivalently
+this is its complex rank under the real-to-complex quotient at
+the point. The kernel is complex linear, as is seen by differentiating
+the condition for a fixed lift to stay in $F^0$. Real analytic
+constant rank on a dense open gives
+\[
+        \rho(Y)=\dim Y-\min_{s\in Y}\beta_{Y}(s)
+               =\dim Y-\max\{t:D_{t,0}(Y)=Y\}.
+\]
+This is an algebraic algorithm for generic rank on any such input.
+It does not identify a rank-drop locus with a fiber-dimension
+locus. On a curve a ramification point may have zero differential
+and a zero-dimensional fiber. For instance take multiplication
+by a local squaring parameter via a ramified algebraic cover of
+an elliptic curve and use the resulting map to the constant elliptic
+curve as normal function. The differential vanishes at a simple
+ramification point, whereas the fibers are finite.
+
+For a constant extension $U_Y=0$ on every $Y$, as required for
+a locally constant Betti lift. For a varying extension which
+has trivial translation kernel on the full base, the same
+conclusion follows from Lemma~\ref{flat}, including nonsplit
+constant classes. Rational torsion depends on the
+actual position of the lift in the real affine space. A constant
+nontorsion normal function and the zero function can have
+isomorphic rational local systems. Formula \eqref{maximum}
+cannot decide torsion. No nonvanishing claim about Chow classes
+in \cite[Question 7.2]{GZ} follows from it.
+
+
+
+\paragraph{Torsion and credit.}
+For examples addressing Question 7.2 over the algebraic numbers see
+\href{https://github.com/dannyadkins/vibemath/tree/main/collection/iv/betti-torsion}{\emph{Torsion outside the first Betti stratum}}.
+The examples and this paper belong to the vibemath project directed
+by Danny Adkins. OpenAI Codex developed the mathematical arguments
+and prepared the manuscripts.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{Andre} Y. Andr\'e,
+\emph{Mumford--Tate groups of mixed Hodge structures and the
+theorem of the fixed part}, Compositio Math. 82 (1992), 1--24.
+\bibitem{BT} B. Bakker and J. Tsimerman,
+\emph{Functional transcendence of periods and the geometric
+Andr\'e--Grothendieck period conjecture}, Forum Math. Sigma 13
+(2025), e97, \href{https://doi.org/10.1017/fms.2025.10036}{doi:10.1017/fms.2025.10036}.
+\bibitem{Ch} F. Charles, \emph{On the zero locus of normal functions
+and the \'etale Abel--Jacobi map}, \href{https://doi.org/10.1093/imrn/rnp184}{doi:10.1093/imrn/rnp184}.
+\bibitem{Del} P. Deligne, \emph{Un th\'eor\`eme de finitude pour la
+monodromie}, Progress in Mathematics 67 (1987), 1--19,
+\href{https://publications.ias.edu/node/402}{author's copy}.
+\bibitem{GZ} Z. Gao and S.-W. Zhang, \emph{Rank of normal functions
+and Betti strata}, \href{https://arxiv.org/abs/2601.11805v2}{arXiv:2601.11805v2}, 22 August 2026.
+\end{thebibliography}
+\end{document}

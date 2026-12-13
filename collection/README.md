@@ -8,12 +8,14 @@ The first two papers explain how to choose points in advance. Prescribing simple
 |---|---|
 | [Hilbert irreducibility along a sequence of Pisot units](iii/pisot/pisot.pdf) · 4 pages | One sequence in degrees $d\ge2$ works for every fixed cover, with height tending to zero. [Construction](iii/pisot/) |
 | [Pisot units with full adelic image](iii/adelic-pisot/adelic-pisot.pdf) · 9 pages | A different sequence preserves the full adelic image of every fixed abelian scheme over an open rational line over the rationals, eventually for each scheme. [Proof guide](iii/adelic-pisot/) |
-| [Torsion outside the first Betti stratum](iv/betti-torsion/torsion.pdf) · 2 pages | In every codimension, a varying family with an empty first stratum has torsion of every sufficiently large order. [Example](iv/betti-torsion/) |
+| [Fields of definition of Betti strata](i/betti/betti.pdf) · 11 pages | The strata descend to the number field of the cycle family and polarization. [Proof guide](i/betti/) |
 | [Integral cycle descent on ninefolds](iv/ninefold/ninefold.pdf) · 6 pages | A connected double cover eliminates an unbounded number of independent integral defects. [Construction](iv/ninefold/) |
 
 [History and credits](history.md) · [Download the repository](https://github.com/dannyadkins/vibemath/archive/refs/heads/main.zip)
 
 ## I. The Arithmetic of Hodge Classes
+
+**Fields of definition of Betti strata.** For the families of cycles in Gao and Zhang’s §7, the reduced strata are defined over the original number field. The argument computes local fiber dimension by geometric monodromy and gives [Conjecture 7.1 in v2](https://arxiv.org/pdf/2601.11805v2#page=22). [Paper](i/betti/betti.pdf) · [Source](i/betti/betti.tex) · [Proof guide](i/betti/)
 
 **Hodge–Tate weights from congruences.** How much of a characteristic-zero restriction can be seen on finite torsion? Theorem 9 of the surface paper studies polynomial identities on the Galois image at a fixed prime and their consequences for the Hodge–Tate cocharacter. [Paper, p. 15](../notes/abelian-varieties/surfaces/surfaces.pdf#page=15) · [Source](../notes/abelian-varieties/surfaces/surfaces.tex) · [Checks](../notes/abelian-varieties/CHECKS.md)
 

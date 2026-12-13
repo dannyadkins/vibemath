@@ -8,6 +8,8 @@
 
 [Integral cycle descent on ninefolds](collection/iv/ninefold/ninefold.pdf) shows how a single étale double cover can eliminate arbitrarily many independent obstructions to representing integral cohomology classes by cycles.
 
+[Fields of definition and computation of Betti strata](collection/i/betti/betti.pdf) proves descent to the original number field for the families of cycles in Gao and Zhang’s Conjecture 7.1 (v2). [Proof guide](collection/i/betti/)
+
 [Torsion outside the first Betti stratum](collection/iv/betti-torsion/torsion.pdf) answers the nontorsion question in Gao and Zhang’s Question 7.2 (v2) by constructing families with algebraic torsion specializations in every codimension.
 
 [Contents and sources](collection/) · [Pisot construction](collection/iii/pisot/) · [Cycles](collection/iv/ninefold/) · [History](collection/history.md)
