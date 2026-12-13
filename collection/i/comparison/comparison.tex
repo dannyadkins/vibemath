@@ -900,9 +900,12 @@ each component and its image descend to $\kbar$.
 \item For smooth projective cohomology over a finitely generated
 subfield of $\C$ the connected dyadic arithmetic group is the
 Mumford--Tate group over $\Q_2$ for the given embedding.
-\item With the inputs of Theorem~\ref{ah}, its conclusion about a common
-rational Hodge conjugate holds for $X/\C$ and $\sigma\in\operatorname{Aut}(\C)$.
-The de Rham coordinates here belong to the complex fiber.
+\item With the inputs of Theorem~\ref{ah}, let $X/\C$ be smooth
+projective and $\sigma\in\operatorname{Aut}(\C)$. Every rational
+Hodge vector $v$ in $H^{2p}(X)(p)$ has a unique rational Hodge
+conjugate in $H^{2p}(X^\sigma)(p)$ satisfying both comparison
+equalities of Theorem~\ref{ah}. Here $\sigma c(v)$ means scalar
+transport to the conjugate de Rham space over $\C$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -923,9 +926,14 @@ the inverse distance would be moderate. Choose $0<\kappa<\xi$,
 or any fixed $\kappa>0$ in case of equality, and $k=\lceil u^\kappa\rceil$.
 Then the displacement is smaller than $\exp(-Ck)$ for every fixed $C$.
 
-Take a subpower-degree field containing the defining, level and
-template fields for the smooth low open and Z 11.4. Write $\Gamma$
-for its arithmetic image in the continued marking. By Z 15.1,
+Use Z 11.4 for the fixed ambient templates of the unit and the
+given system on level. Use the varying smooth low open for
+the return cover and the orbit group. Take a field of
+subpower degree containing its defining data and the fixed
+level and template fields. Write $\Gamma$
+for its arithmetic image in the continued marking. Work in
+one simply connected interior ball about $s$. The local marking
+there is the one used on the nearby return sheet. By Z 15.1,
 \[
  D_v=\sum_{\gamma\in\Gamma}\Z_2(\gamma v-v)
  \quad\text{satisfies}\quad [D_v^{\rm sat}:D_v]=u^{o(1)} .
@@ -950,7 +958,13 @@ satisfying
                h(P)+u^\e\le b k^{1-\e}\delta .
 \]
 The calls have height $O(1+h(P))$, independently of the coordinates
-of the orbit cover. Thus Z (11.6) holds with $\alpha=1-\e/2$.
+of the orbit cover. Indeed
+$b k^{1-\e}\le k^{1-3\e/4}$ and $\log k=o(u^\e)$,
+so Z (11.6) holds with $\alpha=1-\e/2$. In Z \S14.3 the
+transports are specified only up to the stabilizer of the mark.
+This is enough because both size instructions use just that
+column on a band of $2d$ digits. Taking all lifts for the other
+finite data preserves the packet masses.
 The displacement of both returns from $s$ is smaller than
 $\exp(-Ck)$ for every fixed $C$. The chart is interior with bounded
 first derivatives and bounded gauge changes. Reset the flags and
@@ -973,8 +987,10 @@ transfers back to ordinary mathematics. This proves marked density.
 The space of bounded integral markings is algebraic and finite over
 the base by Cattani--Deligne--Kaplan~\cite[Theorem 1.1]{CDK}.
 On a resolution of each component the tautological flat section is
-algebraic by regular singular comparison~\cite[II, 5.9]{Del}. Its graph
-has proper image in the separated de Rham bundle, with finite fibers.
+algebraic by regular singular comparison~\cite[II, 5.9]{Del}.
+The resolution is proper over the base. Its image in the separated
+de Rham bundle is closed and proper over the base, with finite fibers
+because it records only the original markings.
 Over a compact ball only finitely many marked vectors occur by
 positivity of the Hodge metric. Apply density on the smooth part of
 each graph component away from the others. By Z 15.5 the lifted
@@ -993,22 +1009,74 @@ of a normal integral base remains connected over the generic point.
 Z 15.3 on the model now gives assertion (2), since passing to finite
 extensions does not change the identity component.
 
-Finally spread $X$ over such a model, choosing the original fiber at
-a $\kbar$-generic point. The integral multiple of the class stays Hodge
-under continuation by the preceding argument. Integral monodromy on
-the Hodge subspace preserves a positive definite form and has finite
-image, killed on level. Its global flat section is algebraic in de Rham
-coordinates by regular singular comparison. On an affine open horizontal
-sections commute with scalar extension as the kernel of the connection.
-Evaluation at an algebraic point is injective and its value belongs
-to $\kbar$ by Z 15.5. The section therefore descends to $\kbar$.
-Conjugate this algebraic section and the geometric dyadic section,
-the latter at finite levels. At the chosen algebraic point of the
-conjugate family Theorem~\ref{ah} gives the same rational vector for
-both. Continue it on that family. Horizontality and finite comparison
-identify both sections at the desired fiber. The algebraic filtration
-condition persists and the rational vector is Hodge. No action on a
-topological path by a field automorphism has been used.
+\paragraph{Transport on a marked component.}
+Spread $X$ in a smooth projective family over a smooth base
+$S/\kbar$ with the given complex fiber at $s$. One may take $s$
+to be $\kbar$-generic by using a model of a field of definition
+of finite type. Thus shrinking preserves the required fiber.
+Multiply $v$
+into the integral lattice modulo torsion. Choose an irreducible
+component of the bounded marked locus through $(s,v)$ and a
+connected smooth resolution $T$ of that component over $\C$.
+Choose a point $t$ above $(s,v)$. By marked density on the
+smooth part away from the other branches there is also a point
+$t_0$ of $T$ above an algebraic base point $a\in S(\kbar)$
+with the marking of this component. Only $a$ needs to be
+algebraic. Write $v_a$ for the selected vector.
+
+On $T$ the tautological integral section is flat. Its de Rham
+section is algebraic by regular singularity, horizontal, and
+lies in $F^0$. These last two properties are algebraic conditions
+for the pulled-back connection and Hodge filtration. Conjugate this section algebraically by $\sigma$.
+
+The following finite construction transports the lattice section
+at any prime $\ell$, here $\ell=2$. For the family $f$
+pulled back to $T$ in degree $j$ and twist $b$, set
+$\mathcal H_r=R^j f_{\et *}(\Z/\ell^r(b))$. Choose $h\ge0$ such
+that $\ell^h$ kills the $\ell$-primary torsion of integral Betti
+cohomology in degrees $j,j+1$ on both families. One bound exists
+by finite generation and local triviality on each connected base.
+For $m\ge1$ form
+\[
+ \mathcal I_m=\ell^h\operatorname{im}
+       (\mathcal H_{m+2h}\longrightarrow\mathcal H_{m+h}).
+\]
+These sheaves are constructible and the comparison with classical
+direct images is natural \cite[XVI, 4.1 and 5.1]{SGA}.
+Local triviality identifies their analytic stalks with the
+corresponding fiber constructions. Indeed the coefficient
+sequence has outer terms $H^j/\ell^r H^j$ and
+$H^{j+1}[\ell^r]$ in integral Betti notation. Reduction by $h$
+levels acts by reduction on the left and by $\ell^h$ on the
+right. Its image is therefore the entire left term at $m+h$.
+Multiplication by $\ell^h$ identifies the free lattice modulo
+$\ell^m$ with $\mathcal I_m$ in analytic coordinates, compatibly
+with reduction. At an \'etale stalk the same formula is induced
+by multiplication by $\ell^h$ on the inverse limit followed by
+projection to level $m+h$. Thus its conjugation agrees with
+geometric transport on the free completion modulo $\ell^m$.
+No invariant lift through torsion is needed.
+
+Apply the same comparison in degree zero to $T$ over a point.
+The reductions of the marked section are sections of these
+constructible \'etale sheaves. Conjugate them by $\sigma$.
+Reduction, image and Tate coefficients commute with this
+isomorphism of schemes. This argument also applies to the open
+complements of locally trivial pairs, since the comparison for
+constructible torsion coefficients does not require properness.
+
+At $t_0^\sigma$ the two conjugate sections correspond to one
+rational vector by Theorem~\ref{ah} for $X_a$ and
+$\sigma|_{\kbar}$, by base change of the fiber comparisons.
+This vector is integral at two by the transported lattice.
+Continue that vector along any path in $T^\sigma$ to $t^\sigma$.
+Its comparisons agree with the two sections by horizontality
+and finite-level comparison. It is Hodge since it is rational of
+weight zero and lies in $F^0$. Its value is independent of the
+path and all auxiliary choices since its de Rham comparison is
+$\sigma c(v)$. Divide out the initial multiple. This uses no
+action of $\sigma$ on paths and gives compatibility with composition
+by uniqueness.
 \end{proof}
 
 \paragraph{Attribution and limits.}
@@ -1037,6 +1105,9 @@ The versions of A, M and Z are those of
 \bibitem[L]{L} OpenAI Codex, vibemath project manuscript,
 \emph{Arithmetic of Hodge loci and absolute Hodge classes},
 13 December 2026, \S\S3--4 and 6--7, version 5.
+\bibitem[SGA]{SGA} M.\ Artin, A.\ Grothendieck and J.-L.\ Verdier (eds.),
+\emph{Th\'eorie des topos et cohomologie \'etale des sch\'emas}, SGA 4,
+tome 3, LNM 305 (1973), Expos\'e XVI, Th\'eor\`emes 4.1 et 5.1.
 \bibitem[CDK]{CDK} E.\ Cattani, P.\ Deligne and A.\ Kaplan,
 \emph{On the locus of Hodge classes}, J.\ Amer.\ Math.\ Soc.\ 8 (1995),
 483--506.

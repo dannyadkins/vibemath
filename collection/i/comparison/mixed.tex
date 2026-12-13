@@ -45,8 +45,8 @@ the fixed-prime and growing-prime hypotheses throughout.
 Write $V$ for a finite sum of twists of top cohomologies of smooth affine
 varieties over a number field $F\subset\C$. Include the unit as needed.
 The results also apply to geometric subquotients with compatible rational Betti,
-Hodge and étale realizations. Transport across embeddings requires
-the simultaneous diagrams with de Rham realization of \S\ref{spread}.
+Hodge and étale realizations. Agreement with a prescribed transport
+requires the simultaneous diagrams with de Rham realization of \S\ref{spread}.
 The case of finitely generated fields uses the spread argument there. Let $M$ be
 the Mumford--Tate group with the weight action included. Choose a full
 Betti lattice $\Lambda$, write $\calM$ for schematic closure in
@@ -1239,68 +1239,196 @@ For Nori motives this argument explicitly needs their compatible
 subquotient presentations and exact realization functors.
 
 \begin{corollary}\label{full}
-Assume also the dyadic conjugation and de Rham inputs of~\cite{One}
-for the stated geometric systems. The same rational Hodge conjugate
-represents the transported class at every prime. For a system over
-$F$ the entire algebraic Galois groups in Betti coordinates are the
-scalar extensions of one rational group with constant components.
-The minimal field of connectedness is independent of the prime.
+Assume the fixed-prime inputs of Proposition~\ref{compare} at
+each odd prime and the inputs of \cite[\S\S1, 7]{One},
+together with the mixed marked-locus inputs above for complex fibers.
+Let $V$ be an ordinary sum as in Section~1 over $\C$ or a
+quotient $B/A$ of rational sub-Hodge structures in such a sum $W$.
+In the quotient case the twisted determinants of $A$ and $B$ determine the
+conjugate presentation $A^\sigma\subseteq B^\sigma\subseteq W^\sigma$.
+For every
+$\sigma\in\operatorname{Aut}(\C)$ and rational Hodge vector $v$
+there is one rational Hodge vector $v^\sigma$ on the conjugate
+such that
+\[
+ c^\sigma(v^\sigma)=\sigma c(v),\qquad
+ v^\sigma\otimes1=t_{\sigma,\ell}(v\otimes1)
+                 \quad\text{for every prime }\ell .
+\]
+Here $c$ denotes Betti to de Rham comparison and $t_{\sigma,\ell}$
+is geometric \'etale transport in Betti coordinates, including
+all twists. Conjugation preserves the integral Hodge lattices
+for cohomology modulo torsion and its induced subquotient
+lattices. It transports rational Hodge morphisms compatibly with
+composition and tensors.
+
+For the arithmetic conclusion suppose in addition that $V$
+has a simultaneous geometric presentation over a finitely
+generated subfield $F\subset\C$ with the comparisons compatible
+with descent, as above. Use Theorem~\ref{main}(1) for the joint
+system with the Tate line. Then the full algebraic Galois groups
+in Betti coordinates are scalar
+extensions of one rational group with constant finite component
+group. The minimal field of connectedness is independent of
+the prime.
 \end{corollary}
 \begin{proof}
-At an algebraic point suppose $\sigma$ fixes $\Q(i)$. Having
-identified the rational dyadic target $w$, compare the ordinary
-column across the conjugate fibers by Proposition~\ref{compare}(2)
-with $\nu>3\dim W$. Enlarge the fixed data to fix the dyadic
-column and choose the two specified lifts of its marking at $p^m$.
-The cost is again at most $Q^{\dim W}$. Clear all rational
-denominators first. Subtract $w$ at the target. The difference is zero
-at two. If it is nonzero at $p$, the same bounded-kernel calculation
-contradicts the positive size of the unit. This also works when the
-target is a mixed ordinary sum. In the point proof of
-\cite[\S6]{One}, take length $K^c$ on $X_-$ and $K^{-c}$ on $X_+$,
-using $K$ for the scale in that proof and bounding the absolute
-weights by $2c$. By Z (10.3) the coordinate maps to $X_+$ have
+First take an ordinary sum $W$ over $\kbar$ and suppose
+$\sigma$ fixes $\Q(i)$. The dyadic argument for mixed weights
+is given below. Given its rational Hodge target $w$,
+multiply $v,w$ by one common denominator. Fix a number field
+$D$ containing the presentation data and over which the dyadic
+column of $v$ is fixed. Include $\Q(i)$ and the common
+checkpoint data of \cite[\S\S4--5]{One}. For an odd prime $p$
+and $Q=p^m$, let
+$D_m/D$ be the field of the column of $v$ modulo $Q$. Then
+$[D_m:D]\le Q^{\dim W}$. Use the inclusion of $D_m$ and
+$\sigma|_{D_m}$, with all their lifts to the field of finite data.
+Each packet has mass at least $[D:\Q]^{-1}Q^{-\dim W}$, sufficient
+in Proposition~\ref{compare}(2) for $\nu>3\dim W$.
+The first packet gives the Hodge arrow for $v$. The second
+therefore gives an arrow for the column agreeing with $w$
+at two and with $t_{\sigma,p}v$ modulo $Q$, for any allowed
+lift. At the target subtract the arrow for
+$w$, available there by its Hodge property. Its use imposes
+no further arithmetic marking. The difference is zero at two.
+If nonzero at $p$, its least valuation is fixed as $m$ grows.
+The bounded-kernel calculation of Section~\ref{groups}
+contradicts the positive size of the unit. Divide out the
+denominator. The same $w$ works for all $p$.
+
+Here is why the dyadic argument applies also to a mixed ordinary
+sum. The simultaneous construction in \cite[\S5]{One} starts
+with precisely these generators. In \cite[\S6]{One}, write $K$
+for the scale, bound the absolute Hodge indices by $d$ and the
+absolute weights by $2c$. Take length $K^c$ on $X_-$ and $K^{-c}$
+on $X_+$. By Z (10.3) the coordinate maps to $X_+$ have
 bounded norm, and $X_-$ still maps to the unit. The two input
 markers together lose at most $4(c+d)$ and the output bound increases
 by $2c$. Thus $16b_0-4(c+d)\le2(7b_0+c+d)$, excluded by $b_0>3(c+d)$.
-The invariant-space and graph arguments are unchanged, since a
-Hodge line of type $(0,0)$ has bounded generator length in the gauge. Complex
-conjugation handles the other embeddings. For a complex fiber use
-the horizontal section argument of \cite[\S7]{One} and finite
-comparison at each prime, starting at the same algebraic point.
-Membership in $W_0$ persists by flatness.
+The invariant-space argument gives a rational Hodge target
+as in \cite[\S6]{One}. For the de Rham identification use its
+second test on the line through $(v,1)$. Both dormant jumps
+are zero and both generator lengths are bounded above and
+below by positive constants by functoriality of the real splitting
+and the unit coordinate. The active jump test therefore applies
+unchanged. For automorphisms moving $i$ compose with complex
+conjugation. It exchanges the Hodge filtration with its conjugate
+and acts by a sign on each Tate loop.
 
-For a simultaneous subquotient $B/A$, first transport rational
-generators of the determinants of $A$ and $B$, each twisted to
-type $(0,0)$. Their conjugates are rational. The Plücker relations
-and the inclusion of the corresponding subspaces hold after extending
-scalars to $\Q_2$ by étale transport, so they already hold over $\Q$.
-These are the prescribed conjugate spaces by compatibility of the
-diagram. Wedge a representative of a class in $B/A$ with the twisted
-generator for $A$. This gives an injective Hodge map from $B/A$ to
-a twisted exterior power of the ambient space, independent of the lift.
-Its conjugate image contains the transported vector, again by faithful
-extension to $\Q_2$. Strictness and injectivity descend both the
-Hodge assertion and the comparisons without splitting the extension.
+For a complex fiber spread the ordinary summands together with
+smooth projective compactifications over a smooth model of a
+common finitely generated field of definition. The specified
+complex point is generic over $\kbar$, so shrinking preserves it.
+Arrange relative normal crossings boundaries and analytic local
+triviality of the pairs. Multiply the vector into the natural
+integral lattice modulo torsion. Choose a reduced irreducible
+marked component through this pair and a connected smooth
+resolution. The mixed marked density above supplies a point on
+the resolution above an algebraic base value. The resolution
+itself can be over $\C$.
 
-Adjoin Tate and use entire rational Hodge spaces $H_i$ of a finite
-detector, so their pointwise stabilizer is $M$. For each Galois
-element extend to an automorphism of $\C$ fixing $F$. The action on
-each $H_i$ is rational and the same at all primes as just proved.
+Conjugate the horizontal algebraic section. For each prime use
+the finite coefficient images $\mathcal I_m$ of \cite[\S7]{One}
+on the resolution for each summand. The pairs are locally trivial,
+so the comparison of direct images identifies the stalks with
+the fiber calculations also on the open complements
+\cite[XVI, 4.1 and 5.1]{SGA}. At the chosen point the algebraic
+case gives one rational vector for all these comparisons,
+integral at each prime by transport. Continue it on the conjugate resolution.
+Membership in $W_0$ persists by flatness and membership in
+$F^0$ by algebraic conjugation. Divide out the multiple. The de Rham equality fixes its value
+independently of the resolution, point and path.
+
+For $A\subseteq B\subseteq W$ rational sub-Hodge structures,
+the determinant lines have type $(q,q)$ for their respective
+integers $q$ by Hodge symmetry in rank one. Transport their
+generators after the corresponding Tate twists in tensor powers
+of $W$. These powers are ordinary sums by K\"unneth and affine
+vanishing. This already determines
+the conjugate subspaces. Indeed the Pl\"ucker relations and
+inclusions hold after extending scalars to $\Q_2$ and hence
+over $\Q$. Each subspace is the kernel of wedging with its
+transported determinant, a Hodge morphism. All comparisons
+identify these spaces, so they agree with any prescribed
+compatible diagram. Wedge a lift of a vector in $B/A$ with
+the twisted generator for $A$. This defines an injective
+Hodge map independent of the lift. Its transported Hodge
+vector belongs to the conjugate image by faithful extension
+to $\Q_2$. Strictness and injectivity give the Hodge vector
+on the quotient and the stated equalities in every realization.
+Rescaling the determinant generator cancels on both sides.
+
+For a Hodge morphism $B/A\to B'/A'$ transport the inverse
+image of its graph in $B\oplus B'$ by its determinant.
+Quotient the resulting sub-Hodge structure by the transported
+$A\oplus A'$. Its first projection is an isomorphism,
+as can be checked over $\Q_2$. It is therefore
+the graph of a rational Hodge morphism by strictness.
+This construction agrees with the transported graph in every
+realization. Composition and tensor compatibility follow by
+checking over $\Q_2$ and using K\"unneth. These statements
+concern Hodge morphisms and do not assert their geometric origin.
+
+Use the natural free Betti lattice $\Lambda$ of the ambient sum
+and the induced lattice $(B\cap\Lambda)/(A\cap\Lambda)$ of this
+presentation. Geometric transport preserves the completed free
+lattices by finite comparison followed by inverse limit and
+passage to the torsion-free quotient. For $U=A,B$ saturation gives
+\[
+ (U\cap\Lambda)\otimes\Zl=U_{\Ql}\cap(\Lambda\otimes\Zl)
+\]
+and transport therefore preserves the completed quotient
+lattices as well.
+A rational vector in all these completions is integral.
+Applying this also to $\sigma^{-1}$ gives equality of the
+integral Hodge lattices.
+
+For the arithmetic assertion take the given simultaneous
+diagram over $F$. Adjoin Tate and use entire rational Hodge
+spaces $H_i$ of the finite tensor list of Z Lemma 6.1,
+so their pointwise stabilizer
+is the joint group $M$. Extend each element of
+$\Gal(\overline F/F)$ to an automorphism of $\C$ fixing $F$
+using a transcendence basis. The descent data identify the
+conjugate with the original system. The action on each $H_i$
+is rational and the same at every prime by the preceding result.
 Independence of the extension and the group law can be checked in
-one completed realization. The combined image $\Delta$ is finite,
-by the dyadic connected comparison. For each $\delta\in\Delta$ use
+one completed realization. The combined image $\Delta$ is finite
+by the dyadic connected comparison, since the identity component
+fixes the $H_i$ pointwise. Its kernel is open by continuity at two. For each $\delta\in\Delta$ use
 the equations $T_i(g)x=\delta_i x$ for $x\in H_i$. These are rational
 and have a solution at every prime given by a lift. Over a field with
 one solution they define a translate of $M$, by multiplying by its
-inverse. Distinct tuples give disjoint translates. Their union is a
+inverse. No rational representative of a component is needed. Distinct tuples give disjoint translates. Their union is a
 closed rational group by composition and inversion, and its scalar
-extensions are the full algebraic closures by connected comparison.
-Project away the auxiliary Tate line. Components may coalesce, but
-their quotient is a quotient of a constant finite group over $\Q$.
-The kernel in the absolute Galois group cuts out precisely the
-minimal connectedness extension.
+extensions are the full Zariski closures by connected comparison.
+Write $C_\delta$ for these translates and let $\pi$ forget the
+auxiliary Tate line. The image of an algebraic group homomorphism
+is closed. Over $\kbar$ each $\pi(C_\delta)$ is one coset of
+the connected group $\pi(M)$. These cosets coincide or are
+disjoint, so $\pi(M)$ is the identity component. The component
+group is the constant quotient $\Delta/N$, where
+\[
+       N=\{\delta\in\Delta:\pi(C_\delta)=\pi(M)\}.
+\]
+Indeed each coset is defined over $\Q$. Over a finite extension
+of $F$ the image still has Zariski closure containing $\pi(M)$
+after scalar extension, since passing to finite index preserves
+the identity component. Hence this closure is connected exactly
+when the corresponding Galois subgroup acts trivially in
+$\Delta/N$. The fixed field of the kernel of
+$\Gal(\overline F/F)\to\Delta/N$ is the minimal connectedness
+extension at every prime.
 \end{proof}
+
+For example let $\chi$ be a nontrivial quadratic Artin character
+over a number field and take $V=\chi\otimes\Q(-1)$. With the
+auxiliary $\Q(1)$ the two components in coordinates $(x,t)$
+are $xt=\pm1$, since the cyclotomic character has infinite
+image on the kernel of $\chi$. Both project onto the full
+$x$-torus. The connectedness field for $V$ alone is the base
+field, while the joint system requires the quadratic extension.
 
 \section{Integral images}
 \begin{proof}[Proof of Theorem~\ref{main}(3)]
@@ -1502,6 +1630,9 @@ by two coprime moduli}, project manuscript, version 5, \S\S2--8.
 at all primes}, project manuscript, version 5, \S\S5--6.
 \bibitem[L]{Loci} OpenAI Codex, \emph{Arithmetic of Hodge loci and absolute
 Hodge classes}, project manuscript, version 5, \S\S8--9.
+\bibitem[SGA]{SGA} M.\ Artin, A.\ Grothendieck and J.-L.\ Verdier (eds.),
+\emph{Th\'eorie des topos et cohomologie \'etale des sch\'emas}, SGA 4,
+tome 3, LNM 305 (1973), Expos\'e XVI, Th\'eor\`emes 4.1 et 5.1.
 \bibitem[BPS]{BPS} P.\ Brosnan, G.\ Pearlstein and C.\ Schnell,
 \emph{The locus of Hodge classes in an admissible variation of mixed
 Hodge structure}, arXiv:1002.4422v3, Theorem 1 and Corollary 2.
