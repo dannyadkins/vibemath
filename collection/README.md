@@ -47,6 +47,8 @@ The contents below include earlier papers under their original hypotheses. A lin
 
 ## III. Uniformity in Arithmetic Geometry
 
+**Sparse exceptions to uniform Galois orders.** For each $\epsilon>0$, after removing $O_{g,\epsilon}(X^\epsilon)$ geometric classes up to stable Faltings height $\log X$, integral Tate maps and Frey–Mazur admit uniform bounds over number fields of bounded degree. The range includes all geometrically simple varieties through dimension seven and in every prime dimension. A separate estimate counts pairs before any deletion. [Paper](iii/sparse-orders/scarcity.pdf) · [Source](iii/sparse-orders/scarcity.tex) · [Quantifiers and checks](iii/sparse-orders/)
+
 **Abelian quotients in semisimple adelic groups.** For open subgroups of $\mathrm{GL}_2(\widehat{\mathbb Z})$ of index at most $X$, the largest commutator index in $\mathrm{SL}_2(\widehat{\mathbb Z})$ is asymptotic to $e^{2\gamma}X^2(\log\log X)^2/\zeta(2)$. The largest least principal level is asymptotic to $e^\gamma X\log\log X$. One family with full determinant realizes both equivalents. [Paper](iii/commutators/levels.pdf) · [Source](iii/commutators/levels.tex) · [Proof guide and checks](iii/commutators/)
 
 **Counting by the number of bad places.** Fix a number field and a dimension or genus bound. Assuming bounded-degree Vojta with empty divisor, at most $\exp(o(s))$ geometric classes of abelian varieties or curves of genus at least two have good reduction outside $s$ given finite places. The semistable case counts ground-field classes as well. [Paper](iii/shafarevich/shafarevich.pdf) · [Source](iii/shafarevich/shafarevich.tex) · [Proof guide and Lean](iii/shafarevich/)

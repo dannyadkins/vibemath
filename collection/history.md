@@ -4,6 +4,8 @@
 
 ## 14 December 2026
 
+[Sparse exceptions to uniform Galois orders](iii/sparse-orders/) proves the counting results for torsion maps, including a single exceptional set across degree bounds. The proof specifies the fixed polarization and the rational normalizer argument in Lemma 15. Lean checks the common deletion step from the separate counts.
+
 [Abelian quotients in semisimple adelic groups](iii/commutators/) determines the local commutator-index ratio at every prime, including two and three. This yields the leading constant with no unspecified local factors. The same subgroups give the sharp commutator level. The finite checks include all subgroups modulo 8 and 9.
 
 [Weil classes for the Eisenstein field](iv/eisenstein/) gives the construction on split eightfolds and the consequence for sixfolds of arbitrary discriminant. Sections 10 and 11 detail the normalization on all cohomology and the test over two dual numbers. Lean checks the linear argument for the number of equations given its geometric inputs. The additional assumptions for powers and Tate classes appear in Section 13.

@@ -1,0 +1,641 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathrsfs,mathtools,microtype,xcolor}
+\definecolor{pine}{HTML}{125749}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}\newcommand{\G}{\mathbb G}
+\newcommand{\A}{\mathcal A}\newcommand{\HH}{\mathcal H}
+\newcommand{\End}{\operatorname{End}}\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\GL}{\operatorname{GL}}\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Sp}{\operatorname{Sp}}\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\Lie}{\operatorname{Lie}}\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\disc}{\operatorname{disc}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ov}{\overline}\newcommand{\der}{\mathrm{der}}
+\newcommand{\qp}{\Q_p}\newcommand{\zp}{\Z_p}\newcommand{\fp}{\F_p}
+\newcommand{\fsp}{\mathfrak{sp}}\newcommand{\fsl}{\mathfrak{sl}}
+\newcommand{\mat}{\operatorname{Mat}}
+\newcommand{\hF}{h_{\rm F}}
+\newcommand{\exc}{\mathcal E}
+\newcommand{\ord}{\mathscr R}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\cD}{\mathcal D}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\raggedbottom
+\clubpenalty=7000 \widowpenalty=7000
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Sparse exceptions to uniform Galois orders\par}
+\vspace{5pt}
+{\large Endomorphism orders, gluing and the Frey--Mazur problem\par}
+\vspace{4pt}
+{\small\color{pine}Galois specialization and uniformity \enspace$\cdot$\enspace 14 December 2026}
+\end{center}
+
+\begin{abstract}
+Fix $\epsilon>0$. Outside one set of $O_{g,\epsilon}(X^\epsilon)$
+geometric classes of dimension at most $g$ and stable Faltings
+height at most $\log X$, the integral Tate map on torsion has
+uniformly bounded cokernel exponent in bounded dimension and
+field degree. This holds for geometrically simple abelian
+varieties in all dimensions through seven, in all prime
+dimensions and in several further cases. The exceptional set
+is common to the degree bounds and all torsion levels.
+For geometrically nonisogenous classes the exceptional
+\emph{pairs} admitting maps of large additive order also
+satisfy this count. The proof is unconditional.
+
+When the geometric endomorphism ring is $\Z$, the associative
+orders spanned by Galois have uniformly bounded index on
+bounded products of the remaining nonisogenous factors.
+For a bounded list of surviving simple types, the isogeny,
+finite Tate map and Brauer exponents extend to the whole
+isogeny category, independently of multiplicities.
+\end{abstract}
+
+\paragraph{The question.}
+If two elliptic curves have isomorphic $n$-torsion as Galois
+modules for a large $n$, must the curves be isogenous?
+A counting version asks how many pairs can fail this test.
+The count here concerns geometric classes admitting models
+over a common number field of bounded degree. The constants
+can depend on $\epsilon$. In particular the result does not
+provide a universal cutoff for every pair.
+
+\paragraph{Method.}
+Gaudron--R\'emond \cite{GR} bound isogenies and Galois orders
+in terms of height. To pass from a polynomial in logarithmic
+height to a constant away from a small set, the proof encodes a
+large index in a quotient of a power, following the regular
+module construction of Orr--Skorobogatov--Zarhin \cite{OSZ}.
+One type is detected by a discriminant. For two types the
+denominator of a central projector is the relevant invariant,
+since it can be detected even when only one factor varies.
+Integral monodromy excludes low-degree curves through the
+encoded points. A determinant argument on symmetric powers
+then counts them without a field discriminant bound.
+Sections 5 and 6 handle additional endomorphisms and recover
+the missing constant part of the Hodge data.
+
+
+\section{Statements}
+Write $H(A)=2+\max(0,\hF(A))$, with stable logarithmic Faltings height. Let $\mathscr V$ be the geometric isomorphism classes over $\ov\Q$ of positive-dimensional abelian varieties with geometric endomorphism ring $\Z$. A class here forgets the field, the twist and any polarization. A set $\exc\subset\mathscr V$ will be measured by
+\[
+  N_g(\exc,X)=\#\{[A]\in\exc:\ \dim A\le g,\ \exp H(A)\le X\}.
+\]
+In particular this is an absolute count, without a chosen number field.
+
+For varieties $A_1,\ldots,A_s$ over one number field $K$, let $\Gamma$ be the joint adelic image on their Tate modules. For a closed subgroup $U\subset\Gamma$ let $U_p$ be its projection to the joint $p$-adic image, and set
+\[
+   R_p(U)=\Z_p[U_p]\subset L_p=\prod_{i=1}^s\End_{\Z_p}(T_p A_i).
+\]
+These are the actual Tate lattices. Each primitive polarization is defined over $K$ by positivity and the rank-one geometric Hom lattice.
+
+\begin{theorem}\label{main}
+For every $\epsilon>0$ there exists a set $\exc_\epsilon\subset\mathscr V$ with
+\[
+                    N_g(\exc_\epsilon,X)\ll_{g,\epsilon} X^\epsilon
+                      \qquad(X\ge2)
+\]
+having the following properties. Fix $g,d,s,J\ge1$. Suppose that $[K:\Q]\le d$, that $\dim A_i\le g$, that all their classes belong to $\mathscr V\setminus\exc_\epsilon$ and that they are pairwise geometrically nonisogenous.
+\begin{enumerate}
+\item There is one integer $D>0$, depending only on $g,d,s,J,\epsilon$, such that
+\[
+                    D L_p\subset R_p(U)
+\]
+for every prime $p$ and every $U$ of index at most $J$. The exponent of every primitive polarization kernel divides $D$, after increasing $D$ if needed.
+\item The index of $R_p(U)$ in $L_p$ divides
+$D^{\sum_i(2\dim A_i)^2}$ and the product of the local indices
+divides this same integer.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Integral Tate maps]\label{maps}
+With this same set and fixed $g,d$, for all $A,B$ of dimension at most $g$ over any field $K$ of degree at most $d$ with classes in $\mathscr V\setminus\exc_\epsilon$, a single positive integer $D=D(g,d,\epsilon)$ annihilates the cokernel of
+\[
+           \Hom_K(A,B)/n\ \longrightarrow\ \Hom_{G_K}(A[n],B[n])
+                 \qquad(n\ge1).
+\]
+There is no separation condition on this pair. If $A[n]\simeq B[n]$ over $K$ and $n\nmid D$, then $A$ and $B$ are $K$-isogenous. A primitive geometric isogeny between any two geometrically isogenous such varieties has uniformly bounded degree.
+\end{corollary}
+
+\begin{corollary}[Counting congruent pairs]\label{pairs}
+Fix $g,d,\epsilon>0$. There is a positive integer $M=M(g,d,\epsilon)$ with the following property. The number of ordered pairs of geometrically nonisogenous classes in $\mathscr V$ of dimensions at most $g$ and $\exp H\le X$, admitting models over some common field of degree at most $d$ for which there exists a map
+\[
+               A[n]\longrightarrow B[n]
+\]
+of Galois modules of additive order greater than $M$, for some $n$, is $O_{g,d,\epsilon}(X^\epsilon)$. In particular for non-CM elliptic curves the same conclusion holds for pairs of $j$-invariants with $\exp h(j)\le X$ and isomorphic torsion at any level above the cutoff.
+\end{corollary}
+The count of pairs is stronger than the immediate consequence of deleting individual classes. It comes from the proof of Theorem~\ref{main}. For the elliptic height convention use $\hF(E)\ll1+h(j)$ and decrease the counting exponent first. Non-CM elliptic curves that are geometrically isogenous but not $K$-isogenous require the separate twist argument in Corollary~\ref{maps}. Only geometrically nonisogenous pairs enter this count.
+
+\textbf{Quantifiers.} The cutoff in this argument may deteriorate as $\epsilon$ decreases. Equivalently, for any function tending to infinity, the number of pairs up to $X$ with a map of order above that function is $X^{o(1)}$ in the upper-bound sense. This last formulation also holds for single varieties with a growing ordinary order index. It does not bound these indices for every point. The index in Theorem~\ref{main} measures the linear span
+of the image. The group index itself requires additional arguments.
+
+The order and pair estimates use established theorems.
+The only inputs on arithmetic finiteness needed for the
+main construction are the isogeny and discriminant bounds,
+and in the final extension a bound for CM points. No
+Diophantine conjecture is assumed.
+
+\section{Counting through points with no small curves}\label{count}
+The counting argument requires a form of the determinant method in which the ambient dimension is fixed but the variety and its field of definition vary. The cost in its degree must be polynomial. The idea of requiring large degree on subvarieties in the determinant method is present in Brunebarbe--Maculan \cite{BM}. A real parametrization gives the required uniformity.
+
+\begin{lemma}\label{det}
+Fix $N$ and $\eta>0$. There are $b,C$ depending only on them such that for an integral projective variety $W\subset\mathbb P^N_\C$ of degree $D$ and $X\ge2$, there are at most $C D^C X^\eta$ rational points of multiplicative height at most $X$ on $W$ through which $W$ contains no complex integral curve of degree at most $b$.
+\end{lemma}
+\begin{proof}
+At each positive dimension $r$ cover by auxiliary hypersurfaces of one fixed high degree $t=t(N,\eta)$ at a cost $O_{N,\eta}(D^{O_{N,\eta}(1)}X^{\eta/N})$. Take $N\ge1$. If $D\le t$, every point is on a curve of degree at most $t$ by linear sections through the point, so there is nothing to do for $b=t$.
+
+For $D>t$, at least
+\[
+                       m=\binom{t+r+1}{r+1}
+\]
+degree-$t$ coordinate monomials are independent modulo the ideal of $W$. Indeed general projection to $\mathbb P^{r+1}$ gives a hypersurface of degree $D$, since the projection is generically one-to-one. To see this, a general center avoids $W$ and for any fixed general point it avoids the closed join of that point with $W$, of dimension at most $r+1$. One may also take the identity in codimension one. Pull back the degree-$t$ forms and then choose independent monomials. Work on each chart where one coordinate has largest absolute value and is set to one.
+
+The real points in that chart form a semialgebraic subset of $[-1,1]^N$ of dimension at most $r$ and complexity polynomial in $D$ for fixed $N$. Indeed $W$ is set-theoretically cut out in degrees at most $D$ by taking cone hypersurfaces from general projections separating an exterior point, and a basis of these equations suffices. On the real chart take the sum of the squares of all real and imaginary parts. This uses a single equation of degree at most $2D$ in addition to the box inequalities. The dimension bound follows also by taking real smooth points of the conjugation-stable intersection with its conjugate and then descending to the singular locus. Rescale the box into the open unit cube and apply Binyamini--Novikov \cite[\S1.1.1, Thm.~1]{BN} with the actual real dimension $\mu\le r$. For any fixed $l$ the set is covered by $O_{N,l}(D^{O_{N,l}(1)})$ charts on open unit boxes of dimension at most $r$, with all derivatives through order $l$ bounded in terms of $N,l$. Dummy variables permit dimension $r$.
+
+For $t$ large take $l=\lfloor m^{1/r}/4\rfloor$. For each $1\le r\le N$, the number $\binom{l+r-1}{r}$ of Taylor coefficients of degree less than $l$ is at most $m/2$. Subdivide the parameter cube into boxes of side at most
+\[
+                  u=c_{N,t} X^{-3t/l}.
+\]
+On one such box, evaluate the $m$ monomials on any $m$ of the rational points. The Taylor polynomials at one parameter point give a matrix of rank at most $m/2$ with entries bounded by $O_{N,t}(1)$, and each remainder is $O_{N,t}(u^l)$. Multilinearity bounds the determinant by $O_{N,t}(u^{lm/2})$. If nonzero its absolute value is at least $X^{-tm}$ by clearing each row with the $t$-th power of one primitive projective coordinate. A small fixed $c_{N,t}$ forces zero. Thus the rational evaluations all lie on one hypersurface which does not contain $W$. The number of boxes per chart is $O_{N,t}(X^{3tr/l})$. Since $m\gg_N t^{r+1}$ one can make $3tr/l\le\eta/N$ simultaneously for every such $r$.
+
+Intersect and pass to the irreducible components, of total degree at most $tD$ by B\'ezout. At every point being counted the exclusion of small curves is inherited. Repeat at most $N$ times, counting degree at zero-dimensional leaves. This proves the lemma, including the claimed polynomial dependence.
+\end{proof}
+
+Fix the projective embedding of the symmetric power of $\mathbb P^N$ obtained by multiplying $e$ linear forms in $N+1$ indeterminates. More precisely, use the image, the space of split forms. Write $\pi$ for the map from the ordered product. This map is finite by unique factorization and properness, has fibers of size at most $e!$, and pulls the hyperplane line back to $\mathcal O(1,\ldots,1)$.
+
+\begin{proposition}\label{bounded}
+Fix $N,d$ and $\eta>0$. There are $b,C$ such that for any finite union $Y\subset\mathbb P^N_\C$ of projective varieties of total degree $D\ge1$, the number of algebraic points $y$ of degree at most $d$ over $\Q$ and height $\exp h(y)\le X$ satisfying the following conditions is at most $CD^C X^\eta$.
+\begin{enumerate}
+\item $y$ and all its conjugates lie in $Y$,
+\item at each of these points there is no integral curve in $Y$ of degree at most $b$ through the point.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For $e\le d$ take the image of $Y^e$ under $\pi$. The sum of the degrees of its components is $O_{N,e}(D^e)$ by the Segre degree formula. An orbit of size $e$ gives a rational point of height at most $C_{N,e}X^e$, by the polynomial formula and the product formula. There are at most $e$ original points per orbit. If a curve of degree $b_0$ through the image exists, take a component of its inverse image dominating the curve. It contains some ordering of the orbit and its degree for $\mathcal O(1,\ldots,1)$ is at most $e! b_0$ by the projection formula in characteristic zero. At least one projection to $Y$ is a curve, through one of the conjugates, of degree at most $e! b_0$. Apply Lemma~\ref{det} in each of the finitely many ambient spaces and with exponent $\eta/e$, increasing $b$ by the indicated factors. Sum over the components.
+\end{proof}
+
+In the applications $D$ is polynomial in $1+\log X$. Thus the degree cost can be absorbed in an arbitrarily small power of $X$. There is no cost here for the discriminants of the fields of the points.
+
+\section{Small curves in loci of isogenous powers}\label{geometric}
+Work on coarse principally polarized Siegel moduli $\A_n$ with a fixed projective embedding of its minimal compactification defined over $\Q$, by a sufficiently divisible power of the Hodge line. Write $\lambda_n$ for the rational Hodge class. The projective height on $\A_n$ satisfies
+\[
+                         h(z)\ll_n H(Z)
+\]
+for the corresponding principally polarized variety $Z$, by the theta height comparison \cite[Thm.~1.1 and Cor.~1.3]{Paz} and the height machine at fixed level. One can take a fine level first and then use the finite map to the indicated compactification. In particular changing between two fixed projective embeddings on the open gives an upper bound by a constant times one plus the original height, using finitely many charts with homogeneous coordinates for the map.
+
+Fix one or two positive dimensions $g_i$ and multiplicities $k_i$, with $n=\sum_i g_i k_i$. Let $T\ge2$. Consider the moduli points of principally polarized $Z$ for which there is an isogeny of degree at most $T$
+\begin{equation}\label{decomp}
+                \prod_i P_i^{k_i}\longrightarrow Z
+\end{equation}
+with $P_i$ principally polarized, geometrically pairwise nonisogenous and $\End_\C P_i=\Z$. The isogeny need not preserve the polarizations. There is no degree bound on the fields of the $P_i$.
+
+\begin{lemma}\label{loci}
+There is a finite union $Y(T)$ of projective subvarieties of the compactification, of total degree $T^{O_n(1)}$ up to a fixed constant, which contains all these points. On every component, over the interior, the varieties occur as isogeny quotients of products as in \eqref{decomp} with the fixed dimensions and multiplicities, now allowing arbitrary $P_i$. This presentation is available in families on a finite cover. For each fixed $Z$ the number of possible ordered tuples of underlying $P_i$ in \eqref{decomp} is $O_n(T^{O_n(1)})$.
+\end{lemma}
+\begin{proof}
+Pull the polarization back. On the displayed product its matrix relative to the product polarization is a tuple of integral positive definite symmetric matrices $B_i$ of size $k_i$. The degree identity is
+\[
+                    \prod_i(\det B_i)^{g_i}=\deg(\text{isogeny}).
+\]
+After changing bases in the powers by $\GL_{k_i}(\Z)$ each entry can be bounded by a polynomial in $T$. Indeed the shortest squared length is at least one and the product of successive minima is bounded by a constant times the covolume. A lattice basis of lengths bounded by a dimension constant times the last minimum exists by elementary lattice reduction. There are polynomially many tuples of these matrices.
+
+For each tuple put $m=3\prod_i\det B_i$. Over principal symplectic level $m$ the kernels of the displayed polarizations are constant finite groups in marked coordinates, and one can enumerate all maximal isotropic subgroups for the commutator pairing. There are $O_n(m^{O_n(1)})$ choices, by the generator bound $2n$ in the ambient $m$-torsion. Use the resulting principally polarized quotients on the product of the marked moduli spaces. This is the usual descent of the polarization under a maximal isotropic subgroup. Only the geometric map to moduli is needed. All choices give finitely many maps covering \eqref{decomp}, with the asserted polynomial count.
+
+In rational homology the map is given by the repeated standard representations with the fixed positive forms $B_i$, followed by a change to the symplectic marking of the quotient lattice. It is therefore a map of arithmetic quotients induced by a map of symmetric domains, extending to the minimal compactifications by Baily--Borel functoriality \cite{BB}. The pulled-back Hodge class is
+\[
+                             \sum_i k_i\,\lambda_{g_i}
+\]
+with pullbacks from the marked factors understood. On the open this follows from the isogeny on differentials. For a boundary divisor from an elliptic factor this identity also holds on the compactification. Indeed at a generic point of such a divisor one can pass to a trait with semistable reduction. The Hodge extensions there are the invariant differentials of the connected semiabelian models \cite{FC}. An isogeny and its quasi-inverse up to multiplication by a fixed integer extend on N\'eron models and are inverse on these differentials up to an invertible integer in residue characteristic zero. This verifies the equality in codimension one, sufficient for the rational line bundles on the normal source. Other boundary components have codimension at least two. Equivalently one may use the automorphic extension of the Hodge line. A boundary point maps to the boundary, since a nonzero rational isotropic degeneration in a factor has positive rank in the repeated representation.
+
+The pulled-back class is ample, so the extended map is finite onto its image. Its top intersection is polynomially bounded in $m$ by the multinomial formula and the polynomial indices of principal levels. This bounds each image degree. It also bounds the number of points in each fiber, including special fibers, by pulling back general linear sections through the image point until the intersection is zero-dimensional. The resulting system has finite base locus, and each point contributes at least one to the intersection number. Taking the union and summing proves all assertions. The argument also shows that a curve through an interior point in any one image can be lifted, after a finite cover, to the product presentation at an interior preimage.
+\end{proof}
+
+For a point of type \eqref{decomp} define two different integers. On a single isotypic power set
+\[
+         \delta(Z)=\left|\disc_{\tr_{H_1}}\End_\C Z\right|.
+\]
+The pairing is $(x,y)\mapsto\tr_{H_1}(xy)$. With two factors let $e$ be a primitive central idempotent in $\End^0_\C Z$ and set
+\[
+               q(Z)=\min\{a\ge1: ae\in\End_\C Z\}.
+\]
+Replacing $e$ by $1-e$ does not change this number. Both quantities are preserved by field conjugation. For the trace, the characteristic polynomial is intrinsic, for instance by the degree polynomial. The full discriminant of the two-factor endomorphism algebra is unnecessary.
+
+\begin{lemma}[Integral monodromy in bounded degree]\label{hardt}
+Fix a projective embedding of a fine level of $\A_n$ as an open in its projective closure. On the smooth open parts in the interior of all complex integral curves of degree at most $b$, the images of topological monodromy on integral first homology form a finite list up to integral symplectic change of basis.
+\end{lemma}
+\begin{proof}
+The smooth open parts form a bounded algebraic family. For instance one may use Chow varieties in the finitely many degrees and take the fiberwise smooth loci after stratification, or use polynomials of bounded degree cutting out the curves and remove the singularities of each reduced fiber. Apply Hardt's semialgebraic triviality theorem \cite{Hardt} to the resulting family of open curves as real semialgebraic sets. Refine its finite partition into path-connected pieces. Under each trivialization the maps of the fibers to the fine moduli space along a parameter path form a homotopy. Transport on the fixed integral local system along the path of a base point identifies the monodromy images by integral conjugacy. The transport preserves the unimodular alternating form supplied by the universal principal polarization. Removing further finitely many points does not change the image. Finite covers do not change the identity component of the Zariski closure, up to conjugacy by parallel transport.
+\end{proof}
+
+The following fact controls the moving part. In a nonconstant family of principally polarized abelian varieties on a smooth complex algebraic curve, suppose a fiber has endomorphism ring $\Z$. Then the connected algebraic monodromy group acts absolutely irreducibly on rational first homology. Indeed the very general rational Hodge endomorphisms are scalars, by specialization to the specified fiber. One can see the specialization for all Hodge endomorphisms by working on the universal cover, since the Hodge conditions for each of countably many rational matrices are analytic and hence those at a very general point hold throughout. Rational Hodge maps of weight one are algebraic up to multiples.
+
+The very general Mumford--Tate group is reductive, the representation is absolutely irreducible by its commutant, and its center acts by scalars. Its derived group is $\Q$-simple up to center. To verify the last assertion, over $\C$ write the representation on the Lie algebra as a tensor of irreducibles for its simple ideals, each nontrivial by faithfulness. The two weights of the Hodge cocharacter allow a noncentral differential on only one ideal, since the weight set on a tensor is a sum and two nonconstant sets give at least three values. Rational generation by the Hodge morphism forces just one rational simple factor. The derived group cannot be trivial. By the theorem of Andr\'e \cite{Andre} the connected algebraic monodromy is normal in the derived group. It cannot be trivial, since finite monodromy would give, after a finite cover, a lift to the bounded realization of the Siegel domain. Its coordinates extend to the compact curve and are constant. This proves the assertion. It is essential here that the given endomorphism condition is absolute.
+
+\begin{proposition}[Exclusion of small curves]\label{exclude}
+For every $b$ there is a constant $c(n,b)$, independent of $T$, with the following property. If a point $z$ of type \eqref{decomp} lies on an integral curve of degree at most $b$ in $Y(T)$, then
+\[
+              \delta(Z)\le c(n,b)\quad\text{in the one-factor case},
+        \qquad q(Z)\le c(n,b)\quad\text{in the two-factor case}.
+\]
+\end{proposition}
+\begin{proof}
+Lift the curve to a fixed fine level three for $Z$. Its degree is bounded in terms of $n,b$ since the level and projective embeddings by Hodge powers are fixed. Let $N$ be the connected algebraic monodromy on a smooth open of this lifted curve. In identifying its representation with that on the lattice at the given point, use a branch on the normalization if necessary. Lemma~\ref{hardt} gives only finitely many possibilities for $N$ in integral coordinates. This list is taken \emph{before} the further cover needed to present the quotient.
+
+The given curve lies in one of the images of Lemma~\ref{loci}. Make the further finite cover there and normalize, retaining a point above $z$. The connected monodromy is unchanged. At this preimage, the factors in the presentation are again simple, have scalar endomorphisms and, in the two-factor case, are nonisogenous, up to permutation. Indeed $Z$ has exactly the given number of simple isogeny types. For two factors a possible problem would be that both sources contribute to one type while just one contributes to the other. This is excluded by the fixed dimensions and multiplicities, as follows. Denote the two types by $P_1,P_2$, with dimensions $g_1\le g_2$. If $g_1<g_2$, the source of dimension $g_1$ must be isogenous to $P_1$, and its $k_1$ copies already account for that entire multiplicity. The other source is therefore isogenous to $P_2$. If the dimensions are equal either source accounts for one type and they must be different. The one-factor assertion follows by dimension as well.
+
+Rational homology now splits as a sum of powers $V_i^{k_i}$, where $V_i=H_1(P_i,\Q)$ using the fibers of this presentation. Their systems have this decomposition over the covered curve. At least one factor varies, since the kernel in a fixed marked family has only finitely many choices. The connected monodromy on each moving factor is the full derived group of its very general Mumford--Tate group by the preceding argument. It acts trivially on a constant factor.
+
+For one factor it follows that the centralizer of $N$ in rational matrices is exactly $\mat_{k_1}(\Q)$ in the rational decomposition. This algebra consists of Hodge maps at $z$, and accounts for all of them. Intersecting it with the integral matrix lattice gives precisely $\End_\C Z$, by the integral weight-one description. Thus $\delta(Z)$ is bounded by the finite list.
+
+For two varying factors there are no intertwiners between $V_1$ and $V_2$ for $N$. In fact $N$ is the full derived group of the very general joint Mumford--Tate group. It is connected normal in that derived group and projects onto both derived factors. On Lie algebras any complementary simple ideal would commute with these full projections and therefore project to zero in both, which is impossible. The connected center acts by the same scalars on both representations, since both are absolutely irreducible for their respective groups and the polarizations have the same multiplier. Thus an intertwiner is a very general Hodge map. It specializes to a Hodge map at $z$, contrary to nonisogeny if nonzero. Consequently the two projectors are the primitive central idempotents of the rational centralizer of $N$ and have bounded denominators.
+
+If only one factor varies, its isotypic space is the span of all $(u-1)V$ for $u\in N(\C)$ on the total complexified space $V$. The other is the invariant subspace. These two spaces and the projector between them are intrinsic to $N$ and descend to $\Q$. Again the integral list bounds the denominator. In this case the full centralizer of $N$ on the constant summand can be much too large to recover its Hodge endomorphisms. The central denominator avoids this problem. Taking a maximum over the finite lists proves the proposition.
+\end{proof}
+
+\section{Encoding the order in a bounded-degree point}\label{encoding}
+Let $A_i/K$, for one or two indices, satisfy the endomorphism and separation assumptions. Write $n_i=2g_i$ and use $U=\Gamma$ for now. At each prime take the lattice
+\[
+                    R_p=R_p(\Gamma)\subset L_p=\prod_i\mat_{n_i}(\Z_p)
+\]
+after choosing bases. Let $m$ be the least positive integer such that $m L_p\subset R_p$ for all $p$. It exists and
+\begin{equation}\label{poly}
+                     m\ll_{g,d} (\max_i H(A_i))^{O_{g,d}(1)}.
+\end{equation}
+Indeed by Faltings the representations are semisimple, with scalar commutants and no cross maps. Double centralizers give the full rational product. The product of the order discriminants is polynomially bounded by Gaudron--R\'emond \cite[Thm.~1.9(5)]{GR} applied to the product. The index-discriminant formula bounds the product of the lattice indices, which is divisible by $m$. The regular trace on each matrix block differs from ordinary trace by its size, an immaterial fixed factor.
+
+For a pair define $q$ as the least integer such that $q(1,0)\in R_p$ at every $p$. Since $(1,1)$ is in the order, either projector gives the same integer. Clearly $q\mid m$. The key point is to count large $q$ even when one of the individual orders is poor.
+
+\begin{lemma}\label{encode}
+Put $L=\max_i H(A_i)$. There is a principally polarized $Z/K$ with $H(Z)\ll_{g,d}L$, of type \eqref{decomp} with $k_i=8n_i$ and $T\ll_{g,d} L^{O_{g,d}(1)}$, such that
+\[
+              \delta(Z)\ge m^2\quad\text{for a single factor},
+       \qquad q(Z)\ge q\quad\text{for two factors}.
+\]
+The $P_i$ in this presentation can be obtained by isogenies from $A_i$ of polynomially bounded degrees in $L$.
+\end{lemma}
+\begin{proof}
+This is the regular-module construction underlying Orr--Skorobogatov--Zarhin \cite[Theorem 4.6]{OSZ}, using the full product order to record gluing. Set $B=\prod_i A_i^{n_i}$. Identify $T_p B$ with $L_p$ by columns, so Galois acts by left multiplication. The lattices $m^{-1}R_p$ contain $L_p$, are Galois-stable and agree with $L_p$ off $m$. They give an isogenous quotient $C/K$ of $B$ with these Tate lattices, by the corresponding subgroup of $B[m]$. Its degree from $B$ is at most $m^{2\dim B}$. In the rational coordinates every geometric quasi-endomorphism acts by right multiplication block by block. The right order of $m^{-1}R_p$ is exactly $R_p$, since $1\in R_p$. Hence $\End_{\ov K} C\otimes\Z_p=R_p^{\rm op}$ in these coordinates. Here integral endomorphisms are exactly the quasi-endomorphisms preserving the lattices, by the integral Betti description and comparison, or by factoring through multiplication whenever a numerator kills the relevant torsion.
+
+Take $Z=(C\times C^\vee)^4$ with a principal polarization over $K$ by Zarhin's trick \cite[Thm.~1.1]{Zar}. In the one-factor case the ordinary matrix trace discriminant of $\End C$ is $\prod_p[L_p:R_p]^2$, since the full matrix order is self-dual for that trace. It divides the absolute homology trace discriminant of $\End C$, because the latter trace just multiplies the matrix trace by $2g_1$. The additive summand $\End C$ in one diagonal position of $\End Z$ is orthogonal to all the other matrix entries for the trace pairing. The complementary lattice has nonzero integral discriminant. Hence $\delta(Z)\ge m^2$. For a pair, an integral multiple of an isotypic projector of $Z$ restricts on $C$ to the same multiple of the corresponding projector of $C$. Its denominator on $C$ is exactly $q$, by the right-order computation. Thus $q\mid q(Z)$.
+
+For clarity the complexity estimate requires no effective information about Zarhin's choice of polarization. Take polarizations of the $A_i$ of polynomial degree by \cite[Thm.~1.9(2)]{GR} and quotient by geometric maximal isotropic subgroups to get principal $P_i$. All isogenies just used have polynomial degree by \eqref{poly}, as do isogenies in reverse, obtained by factoring multiplication by the degree. The duals of the isogenies from the principal powers to $C$ give the same bounds for $C^\vee$. This gives \eqref{decomp} with the required multiplicities and polynomial $T$. Additivity of stable height on products and the isogeny height inequality $|\hF(X)-\hF(Y)|\le\frac12\log\deg f$ give the height claim.
+\end{proof}
+
+\begin{proposition}\label{exception}
+Fix $g,d$ and $\alpha>0$. There is $b=b(g,d,\alpha)$ such that each of the following has cardinality $O_{g,d,\alpha}(X^\alpha)$ for $X\ge2$.
+\begin{enumerate}
+\item The individual classes of dimension at most $g$ and $\exp H\le X$ in $\mathscr V$ admitting a model over a field of degree at most $d$ with $m>b$.
+\item The ordered pairs of geometrically nonisogenous such classes admitting models over a common field of degree at most $d$ with $q>b$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Fix the dimensions. Use Lemma~\ref{encode} for any witnesses. All resulting points of $Z$ have degree at most $d$ and projective height at most $X^{C_{g,d}}$, up to a fixed factor. Their loci $Y(T)$ have total degree polynomial in $1+\log X$. Conjugation preserves the presentations of the prescribed degree, the endomorphism types and the two integers in Proposition~\ref{exclude}. Apply Proposition~\ref{bounded} with $\eta$ so small that $C_{g,d}\eta<\alpha/2$. This specifies the required curve degree threshold. Choose $b$ larger than the resulting constant in Proposition~\ref{exclude}. By Lemma~\ref{encode} the points and their conjugates have no curves of that small degree through them in $Y(T)$. The number of $Z$ is therefore at most $X^{\alpha/2}$ times a polynomial in $1+\log X$, with fixed constants.
+
+For each such $Z$ there are polynomially many possible ordered principal sources by Lemma~\ref{loci}. Each possible original $A_i$ can be recovered as a quotient of the corresponding $P_i$ by a subgroup of polynomial order, using the reverse isogeny. There are only polynomially many such subgroups, by summing over their orders and using at most $2g_i$ generators in torsion of that order. This counts classes without markings, twists or fields of definition. Absorb the remaining logarithms and sum over dimensions.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{pairs}]
+An equivariant map on $n$-torsion commutes blockwise with the entire joint order, prime by prime, by linearity. Applied to $q(1,0)$ on each primary component this gives $q f=0$. Thus the second estimate of Proposition~\ref{exception} proves the assertion.
+\end{proof}
+
+\subsection*{From pairs to arbitrary products}
+For fixed $g,d,\alpha$ delete all the single classes of Proposition~\ref{exception}. From every pair there also delete the class of larger $H$, deleting both in a tie. The deleted set contains at most $O_{g,d,\alpha}(X^\alpha)$ classes up to $\exp H\le X$. Indeed a deleted endpoint in that height range can only have been charged from a pair in the same range. On all remaining classes the individual exponents $m$ and pair denominators $q$ are bounded by $b$. The choice of larger endpoint is necessary to obtain this count without a bound on a possible partner's height.
+
+For the single set of Theorem~\ref{main}, enumerate the bounds $g=d=j$ for $j=1,2,\ldots$. Use the preceding construction with $\alpha=\epsilon/2$, obtaining sets $E_j$ and counting constants $C_j$. Retain in $E_j$ only the part with $\exp H\ge X_j$, with $X_j$ so large that $C_j X_j^{-\epsilon/2}\le2^{-j}$. Take $\exc_\epsilon$ to be the union of the retained parts. Its count is at most $X^\epsilon$. At any fixed $j$, the discarded part of $E_j$ consists of bounded-height classes. For a pair of classes outside $\exc_\epsilon$ charged by this construction at $j$, the higher endpoint must have been discarded, so both have bounded height. Equation \eqref{poly} handles all models of those classes with the same degree bound. Consequently on the complement of this one set the individual $m$ and pairwise $q$ are uniformly bounded for every fixed dimension and field-degree bound. All constants here may depend on $\epsilon$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Replace $K$ by the field of the preimage of $U$, of degree at most $dJ$. Let $D_0$ be a common multiple of all the resulting single exponents and pair denominators, for instance the factorial of their bound. Fix $p$. The projection of the joint order to any subproduct is exactly the order there. For fixed $i$ and each $j\ne i$ lift $(D_0,0)$ from the $(i,j)$ projection. Multiplying the lifts gives $D_0^{s-1}e_i$ in the order, where $e_i$ is the block projector. Multiply by lifts from the individual order and sum over $i$. This gives $D_0^s L_p\subset R_p(U)$, including the case $s=1$.
+
+For the primitive polarization $\lambda$ of one factor, identify $T_p A^\vee$ with a lattice $\Lambda$ containing $T=T_p A$ via $\lambda$. By primitivity, $T\not\subset p\Lambda$, since divisibility on the Tate lattice would factor $\lambda$ through multiplication by $p$. Dividing a polarization as a homomorphism preserves positivity. Let $a$ be least with $p^a\Lambda\subset T$. The stable lattice $p^a\Lambda$ contains a primitive vector of $T$, so it contains $D_0 T$ by the ordinary order bound. If $v_p(D_0)<a$, this forces $T\subset p\Lambda$, a contradiction. Thus the kernel exponent divides $D_0$. The assertion on
+indices follows from the local inclusions by using the
+$p$-part of the common integer at each prime.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{maps}]
+For geometrically nonisogenous factors the bounded pair denominator suffices as in Corollary~\ref{pairs}. Otherwise take a primitive geometric isogeny $\phi:A\to B$. It generates the rank-one geometric Hom group, and is defined over an extension of degree at most two. Apply Theorem~\ref{main}(1) over that extension to $A$. The lattice proof for $\lambda$ applies word for word to $\phi$, using primitivity in $\Hom_{\ov K}(A,B)$. Thus the exponent of its kernel divides a fixed integer $c$ and $\deg\phi\le c^{2g}$. There is a map $\psi:B\to A$ over that extension with $\phi\psi=\psi\phi=[c]$ on the respective targets.
+
+For $f:A[n]\to B[n]$ equivariant over $K$, the endomorphism $\psi f$ commutes with the order over the extension. For one common $D_1$, the matrix $D_1\psi f$ commutes with all integral matrices modulo $n$, so is a scalar $a$ by the matrix units and the Chinese remainder theorem. Hence $cD_1 f=a\phi$ on $A[n]$. If $\phi$ is defined over $K$ this suffices. Otherwise conjugate by an element negating it and subtract, obtaining $2cD_1 f=0$. This supplies a common annihilator over $K$. An isomorphism of torsion has additive order $n$, and a nonzero homomorphism between these simple varieties is an isogeny. The assertions follow.
+\end{proof}
+
+\section{Removing the scalar endomorphism condition}\label{extra}
+There is a way to work on an arbitrary endomorphism locus without constructing a reduced presentation \eqref{decomp}. It also gives conclusions independent of the multiplicities in an isogeny class. The argument for scalar endomorphisms stands on its own.
+
+For a geometrically simple $A$ write $D=\End_{\ov K}^0 A$, let $E$ be its center, put $f=[E:\Q]$, $m^2=[D:E]$, and $r=2\dim A/(fm)$. Over $\C$ the $E$-part of first homology at each embedding consists of $m$ copies of a space of dimension $r$ for the Mumford--Tate group, by the matrix algebra decomposition. Write $\mathscr W$ for the geometrically simple non-CM classes satisfying
+\begin{enumerate}
+\item both Hodge types occur on the part for \emph{each} embedding of $E$, and
+\item either $E=\Q$ or $r$ is prime.
+\end{enumerate}
+The first condition is independent of the chosen embedding of the field of definition, by the multiplicities on the algebraic tangent space and its complementary dual. In particular it holds for totally real center by the polarization, and for imaginary quadratic center in the non-CM case. Indeed for imaginary quadratic center a scalar grading on one part gives scalar gradings on both by conjugation and the Hodge action factors through the central torus.
+
+This includes $\mathscr V$ and all geometrically simple non-CM varieties of prime dimension. To check the latter assertion use $fm^2\mid 2\dim A$, since homology is a vector space over $D$. If $\dim A$ is an odd prime, $m=1$. A center of full degree gives CM. A totally real field of degree $\dim A$ gives $r=2$, and a quadratic center gives prime $r$. In dimension two a proper nontrivial center again gives $r=2$. Positivity of Rosati implies that the center is totally real or CM.
+
+\begin{theorem}[Uniform exponents for an entire isogeny category]\label{category}
+For every $\epsilon>0$ one can take a single set $\exc_\epsilon\subset\mathscr W$ with the same counting bound as in Theorem~\ref{main}, still satisfying that theorem on $\mathscr V$. Fix $g,d,s$. Let $A_1,\ldots,A_s$ over $K$ of degree at most $d$ have dimensions at most $g$ and classes in $\mathscr W\setminus\exc_\epsilon$. Suppose they are pairwise geometrically nonisogenous. Let $\mathcal C$ consist of the abelian varieties over $K$ that are $K$-isogenous to products of arbitrary powers of the $A_i$, allowing zero multiplicities.
+
+There is a positive integer $D_*$ depending only on $g,d,s,\epsilon$ such that
+\begin{enumerate}
+\item any $K$-isogenous $B,C\in\mathcal C$ admit isogenies in both directions over $K$ with kernels killed by $D_*$,
+\item for all $B,C\in\mathcal C$ and all $n$, the cokernel of
+\[
+              \Hom_K(B,C)/n\longrightarrow\Hom_{G_K}(B[n],C[n])
+\]
+is killed by $D_*$,
+\item for all $B\in\mathcal C$ the product of the local Galois order discriminants, using the regular trace on the rational algebra generated by Galois, is bounded by $D_*$.
+\end{enumerate}
+There is no bound on $\dim B,\dim C$. For bounded dimensions in $\mathcal C$, the geometric endomorphism discriminants, least polarization degrees and least isogeny degrees within a $K$-isogeny class are bounded as well, now also in terms of those dimensions.
+\end{theorem}
+
+Corollary~\ref{pairs} holds on $\mathscr W$ with the same quantifiers. The Tate map assertion of Corollary~\ref{maps} also extends to $\mathscr W$, including pairs that are geometrically isogenous, without any assertion of uniqueness of primitive isogenies for larger endomorphism rings.
+
+\subsection*{A bounded-degree locus for all the endomorphisms}
+In the next lemma the ambient dimension $n$ is fixed. The Rosati norm is $\|x\|^2=\tr_{H_1}(x^\dagger x)$. The dagger is integral at a principal polarization.
+
+\begin{lemma}[Cayley transform]\label{cayley}
+Fix $h\le (2n)^2$. In $\A_n$ the points with $h$ rationally independent integral endomorphisms of Rosati norm at most $T$ are contained in a finite union of projective subvarieties of total degree $O_n(T^{O_n(1)})$ for $T\ge2$. On the interior of each member, after a finite cover, there exist $h$ independent rational endomorphisms, varying in the family. They need only be bounded at the original points.
+\end{lemma}
+\begin{proof}
+On the square of the principally polarized variety $Z$ use the product polarization. For a small endomorphism $x$ form
+\[
+     L_x=\begin{pmatrix}0&-x^\dagger\\ x&0\end{pmatrix},
+       \qquad C_x=(1-L_x)(1+L_x)^{-1}.
+\]
+The first is skew-adjoint, so the second is an isometry and
+$L_x=(1-C_x)(1+C_x)^{-1}$. In the positive definite real metric given by the polarization and complex structure, $L_x$ has operator norm $O(T)$. Hence
+\[
+                a=|\det_{H_1(Z^2)}(1+L_x)|\le(1+O(T))^{4n}
+\]
+is a positive integer and $F_x=aC_x$ is integral by the adjugate formula. It is a self-isogeny of multiplier $a^2$. This records even an endomorphism which is unrelated to a similitude on $Z$.
+
+Enumerate the $h$ possible multipliers jointly by taking integers $a_i$ in the indicated range. At full symplectic level $N=3\prod_i a_i^2$ on $Z$, both the maximal isotropic subgroups in $Z^2[a_i^2]$ and symplectic level-three markings of their quotients are available as constant choices. Indeed the required three-torsion lifts inside $Z^2[3a_i^2]$. All counts, including the degree of the level cover, are polynomial in $T$ at fixed $n,h$. Work with one such list. Map the source to the product of its coarse space and $h+1$ copies of fine level three in genus $2n$, by the source point, its marked square and the marked quotients. Use compatible primitive roots in choosing the markings. These maps extend to minimal compactifications, with Hodge pullbacks the base Hodge line and twice that line respectively, exactly as in Lemma~\ref{loci}. Thus the graph image has polynomial degree by the top intersection calculation. Intersect with the fixed diagonal requiring every marked quotient to equal the marked square. By B\'ezout the sum of component degrees is polynomial. So is the sum of degrees of their projections to coarse moduli, since the joint image is finite over that coordinate and the Segre polarization dominates its pullback.
+
+Over the interior of the incidence locus, retaining the source level, equality in fine moduli gives actual polarized isomorphisms and hence integral self-isogenies $F_i$ of the square. The maps to the coarse coordinate are finite and no boundary point lies over the interior. On any irreducible component containing a point realizing the prescribed tuple, the determinants of $1+F_i/a_i$ are constant and nonzero by the local system description. Invert the Cayley transforms and take the lower-left blocks. Independence is likewise constant, by parallel transport on the component, including at its singular points since the ambient universal family exists there on the level cover. One can equivalently use local trivializations of the integral homology and the adjugate formulas on each connected component. Retain only components having such a point, and project. All the original points are covered, since the quotient markings can be transported back from the target square by their defining isogenies. This proves the lemma.
+\end{proof}
+
+\subsection*{Preserving the type along a curve}
+Fix one or two nonisogenous simple types from $\mathscr W$ and bounded positive multiplicities. Consider principally polarized $Z$ isogenous over $\C$ to that product, allowing the types themselves to vary. Group points according to $h=\dim_\Q\End^0 Z$. For points admitting the $h$ small independent endomorphisms of Lemma~\ref{cayley}, the conclusion of Proposition~\ref{exclude} holds on the union in that lemma, with $\delta(Z)$ the same trace discriminant and $q(Z)$ the central projector denominator. The constant is independent of $T$ and of the endomorphism algebras.
+
+Here are the details. A small curve through such a point lifts on a finite cover to the incidence locus of one component. At the point the $h$ continued endomorphisms span the whole algebra. All their algebra relations persist by the local system description, and no further endomorphisms occur at the very general point since they would specialize into this algebra. Decompose by matrix idempotents in that rational algebra. This gives, up to isogeny, one or two families of powers of generically simple factors with exactly the endomorphism algebras at the specified point. Their dimensions and signatures are constant because the corresponding idempotents have constant ranks, also on the holomorphic subbundles. This argument works on a normalized curve after lifting and does not require a bound on the denominators of the matrix idempotents.
+
+On a simple factor write $M$ for the very general Mumford--Tate group. The decomposition into the $f$ complex irreducible constituents, each of dimension $r$ repeated $m$ times, is the double-centralizer decomposition using the very general endomorphism algebra. The constituents form a Galois orbit. Each has both weights. If $E=\Q$ there is just one constituent, and the two-weight argument of Section~\ref{geometric} gives one rational simple derived factor. If $r$ is prime, each irreducible constituent sees exactly one absolute simple ideal by the tensor dimension formula, and transitivity again gives a single rational simple derived factor. A moving factor therefore has connected monodromy the full derived group by Andr\'e's theorem.
+
+Every intertwiner for this derived group between two irreducible constituents is a Hodge map at the very general point. In fact the Hodge differential is the sum of a derived element and a central element. On identified derived modules the first has the same spectrum and the second shifts by a scalar on each. Both spectra after shifting have minimum zero and maximum one, so the shifts must agree. The same reasoning applies to the joint group on two moving factors, whose derived group is the connected monodromy by the normality and projection argument of Proposition~\ref{exclude}. Thus for a single moving factor the commutant recovers the whole rational endomorphism algebra, and on two moving factors it has no cross maps. For just one moving factor all its constituents are nontrivial on monodromy, so the splitting by the invariant space and the span of differences still applies. Lemma~\ref{hardt} now bounds the discriminant in the first case and the projector denominator in the second, exactly as before.
+
+\subsection*{Uniform control in bounded multiplicity}
+Fix bounds on dimensions, field degree and multiplicities. For a singleton or a pair as above, take \emph{any} variety $C$ over the common field $K$ isogenous over $K$ to the indicated product of positive powers. The following two failures, with a sufficiently large constant $b$, occur for at most $O(X^\alpha)$ single classes and ordered pairs respectively with $\exp H(A_i)\le X$, for any prescribed $\alpha>0$.
+\[
+ \left|\disc_{\tr_{H_1}}\End_{\ov K} C\right|>b\quad\text{for one type},
+          \qquad q(C)>b\quad\text{for two types}.
+\]
+The statement quantifies existentially over $K$, all models of the original classes and all $C$.
+
+Indeed $Z=(C\times C^\vee)^4$ with a principal polarization has $H(Z)\ll 1+\log X$ by \cite[Thm.~1.9(1)]{GR} applied to the given product and the isogeny height inequality. The corresponding discriminant or central denominator on $Z$ is at least that on $C$ by the diagonal corner argument of Lemma~\ref{encode}. The Rosati lattice on $\End_{\ov K}Z$ has covolume polynomial in $1+\log X$ by \cite[Thm.~1.9(3)]{GR}. The norm has integral square and hence minimum at least one, so the successive minima give a full rational basis of integral endomorphisms of polynomial norm. Apply Lemma~\ref{cayley} with this polynomial $T$, separating the finitely many ranks $h$. For each such rank the same union works for the conjugates, since the Rosati pairing and the endomorphisms conjugate together. The preceding exclusion and Proposition~\ref{bounded} count the $Z$ with an arbitrarily small exponent.
+
+For each fixed $Z$, all possible original simple varieties belong to at most two geometric isogeny classes. Choose one candidate of height at most the stated bound in each class that occurs. Every other candidate in that class is geometrically isogenous to it over a compositum of fields of definition followed, if needed, by a further extension. The compositum of the two fields of definition has degree at most $d^2$, and \cite[Thm.~1.9(1)]{GR} permits arbitrary further extension for the isogeny. Thus each candidate is obtained by quotienting the chosen one by a subgroup of polynomial order in $1+\log X$. This costs only a polynomial as in Proposition~\ref{exception}. This proves the two counts.
+
+For the pair claim of Corollary~\ref{pairs} on $\mathscr W$, quotient $A\times B$ by the graph of the map $f$ on $n$-torsion. On the quotient the denominator of the first projector is exactly the additive order of $f$. Indeed on the lattice enlarged by the graph, preservation by the multiple $a$ of the first projector is precisely $(ax,0)\in\operatorname{graph}(f)$ for every $x$, or $af=0$. This uses no assumption that $f$ is invertible.
+
+Apply the larger-endpoint deletion and the summable-tail construction of Section~\ref{encoding} with dimension, field degree and multiplicity bounds all tending to infinity. For the discarded bounded-height portion use \cite[Thm.~1.9(1),(3)]{GR} on the products and their quotients. The central denominator is also bounded there, either by transporting a central projector through the bounded isogeny, or directly by the lattice index. Take the union with the exceptional set for Theorem~\ref{main}. This gives single discriminant and pair denominator bounds on the remaining classes for \emph{every} fixed multiplicity bound.
+
+\subsection*{The integral step for many types}
+Let $W/K$ be isogenous over $K$ to a bounded product of the surviving types with bounded multiplicities. Let $\Lambda$ be its integral Betti lattice in the direct sum of rational isotypic spaces $V_i$. All rational isotypic projectors $e_i$ are defined over $K$ since the given product is. The preceding pair bound with a common multiple $b$ implies
+\[
+                         b^{s-1}e_i\Lambda\subset\Lambda .
+\]
+In fact the assertion is clear for one or two types. For $s\ge3$ fix $i$ and $j\ne i$, and quotient by the abelian subvariety with rational space $V_j$. On the projected lattice, induction shows that for each $x\in\Lambda$ there exists $y\in\Lambda$ with $y_i=b^{s-2}x_i$ and all coordinates outside $i,j$ zero. Use the abelian subvariety with rational space $V_i\oplus V_j$, whose lattice is the intersection with $\Lambda$, and apply the pair bound to $y$. This gives $b^{s-1}e_i x\in\Lambda$. All subvarieties and quotients here are defined over $K$ and remain in the indicated isogeny classes.
+
+Consequently the geometric endomorphism ring lies inside the product of the endomorphism rings on $\Lambda\cap V_i$ and contains $b^{s-1}$ times this product. This follows by restricting a map and, in the opposite direction, first applying the scaled projectors. The single-type bounds give a bound on the discriminant of the geometric ring. The same holds for the $K$-ring. The finite Galois action on the geometric endomorphism lattice has order bounded in bounded dimension by faithful reduction at three. The averaging projector therefore has bounded denominator. Its fixed lattice is orthogonal to its complementary lattice for the trace form, and their sum has bounded index. Their integral discriminants are nonzero and their product is bounded by the index-discriminant formula. Ordinary homology trace and regular trace have bounded ratios of discriminants in bounded dimension, since over a splitting field they weight the matrix blocks by positive integers bounded in terms of the dimension.
+
+\begin{proof}[Proof of Theorem~\ref{category}]
+Apply Gaudron--R\'emond \cite[Notation 1.1, Theorems 1.3 and 1.5]{GR} over $K$. Their distinguished class $\mathcal C_0$ consists of varieties $K$-isogenous to
+\[
+                     \prod_i A_i^{\,2\dim A_i/\rk_\Z\End_K A_i}.
+\]
+The $A_i$ are $K$-simple and pairwise $K$-nonisogenous. All these multiplicities are bounded by $2g$. The preceding integral step bounds the regular discriminant of $\End_K W$ for every member of this class and the analogous classes on every subset of the factors. Hence their integers $d_T$ and parameter $\Upsilon$ are bounded. Their Theorem 1.3(1) bounds the isogeny exponents for all multiplicities, and their Theorem 1.5(1),(2) bounds the Tate cokernel exponents and the product of Galois order discriminants independently of multiplicities. Take a common multiple up to the resulting integer bounds. Their Theorem 1.3(1),(2) gives the degree bounds in bounded dimension. The geometric ring bound in bounded dimension was proved directly above.
+
+For the additional assertion on two geometrically isogenous simple varieties $A,B$, pass to a Galois extension of bounded degree defining an isogeny, using the finite action on the bounded-rank Hom lattice. The one-type statement there gives the Tate map exponent. Summing the lifting homomorphism over this Galois group multiplies the bound by at most the extension degree and gives a lift over the original field. A common multiple handles all such degrees. This completes the proof.
+\end{proof}
+
+
+\begin{corollary}[Brauer exponents]\label{brauer}
+With the hypotheses and bounds of Theorem~\ref{category},
+a single integer kills
+$\operatorname{Br}(B_{\ov K})^{\Gal(\ov K/K)}$
+for every $B\in\mathcal C$, independently of all the
+multiplicities. In bounded dimension the order is bounded too.
+\end{corollary}
+\begin{proof}
+Choose a single extension $K'/K$ defining the geometric
+endomorphisms of $\prod A_i$. Its degree is bounded in
+terms of $g,s$ by the finite action on the integral
+endomorphism lattice and reduction modulo three. Every
+geometric endomorphism of $B$ is defined over $K'$.
+Indeed transport rational endomorphisms through the given
+$K$-isogeny and use matrices of endomorphisms of the
+generators. The integral lattice is torsion free.
+The same exceptional set works for the enlarged field
+degree, so the distinguished discriminant used in the
+proof above over $K'$ is uniformly bounded.
+Gaudron--R\'emond \cite[Theorem 1.5(3)]{GR} gives both
+conclusions over $K'$. The invariants over $K$ form a
+subgroup. The zero variety is immediate.
+\end{proof}
+
+\section{Recovering a constant Hodge contribution}\label{complement}
+The following extension of Theorem~\ref{category} removes the requirement that both weights occur at every embedding. This step uses a finiteness theorem for CM points.
+
+\begin{theorem}\label{seven}
+Theorem~\ref{category} and Corollary~\ref{brauer}, including the pair count and the Tate comparison for geometrically isogenous simple varieties, hold after enlarging $\mathscr W$ to include all geometrically simple varieties satisfying at least one of the following conditions.
+\begin{enumerate}
+\item the variety is CM, or $E$ is $\Q$ or imaginary quadratic,
+\item $r$ is prime,
+\item $E$ is totally real and $4\nmid r$,
+\item $E$ is totally real, $m=1$ and $r=4$,
+\item the variety has positive potential toric rank at some finite place.
+\end{enumerate}
+In particular this includes \emph{every geometrically simple abelian variety of dimension at most seven}. The deleted set can be taken common to the results above. The last condition is invariant under isogeny, conjugation and field extension. It requires no fixed lower bound for a radical.
+\end{theorem}
+
+When all types move, the argument needs the integral centralizer of the generic Mumford--Tate group. The connected monodromy can determine its derived group without determining the centralizer. At points of bounded degree there are only finitely many possibilities for the missing information. The period used to obtain finiteness will generally be different from the actual one.
+
+\begin{lemma}\label{replace}
+Fix the polarized lattice of a principal Siegel space and a connected semisimple rational subgroup $N$ of its symplectic group. Consider complex points of degree at most $d$ over $\Q$ in coarse moduli with a marking on this lattice and Hodge morphism $h$. Assume there is a Mumford--Tate group $M_0\subset\GSp(V_\Q)$ for a weight-one Hodge structure polarized by the fixed form, with
+\[
+                    h(\mathbb S)\subset (M_0)_\R,\qquad
+                    M_0^{\der}=N .
+\]
+Here $\mathbb S$ is the Deligne torus. Then the orders
+\[
+             \End_\Z(V_\Z)\cap \End_N(V_\Q)\cap\End_h(V_\R)
+\]
+form a finite list up to integral change of basis. In the intersection all endomorphisms are compared on $V_\R$. No degree bound on the field of a marked lift to the universal covering is assumed.
+\end{lemma}
+\begin{proof}
+Let $L$ be the identity component of the normalizer of $N$ in the rational group of symplectic similitudes. It is reductive. Indeed its connected part is generated by $N$ and the connected centralizer, using innerness of connected automorphisms of a semisimple group. The latter centralizer is reductive by complete reducibility and the decomposition of the alternating form on the isotypic summands. In particular $M_0\subset L$.
+
+There are only finitely many $L(\R)^+$-orbits of such Hodge morphisms, with the superscript denoting the identity component. Over $\C$ put the two cocharacters of the complexified torus in a fixed maximal torus of $L$. On a faithful representation all weights on the two cocharacters are prescribed up to finite choices, giving finitely many pairs since these weights span the rational character space. In each complex orbit the real orbits are open on the real locus by the surjective orbit differential and real descent of linear equations. This locus has finitely many connected components by semialgebraicity. Fix one real orbit.
+
+Let $G$ be the smallest rational algebraic subgroup containing
+the chosen real orbit of Hodge morphisms. It is connected since
+the image of each morphism is connected. To check normality,
+take the real span of the differentials of these morphisms.
+This span is stable under $\Ad(L(\R)^+)$ by construction, so
+it is an ideal of $\Lie L_\R$ contained in $\Lie G_\R$.
+It contains every real simple summand on which it projects
+nontrivially. On complexifying, a nonzero projection of this
+kind therefore puts an entire absolute simple summand in
+$\Lie G_\C$. The simple summands of the rational reductive
+Lie algebra over $\C$ are defined over $\ov\Q$, so rationality
+puts all Galois conjugates of that summand there as well.
+Conversely a rational adjoint factor on which all the
+differentials vanish is trivial on the entire orbit and
+hence on $G$. Thus $\Lie G$ is a sum of rational simple
+ideals and a subspace of the center. This proves normality
+and reductivity.
+
+Write $L^{\rm ad}=N^{\rm ad}\times L_2$ with $L_2$ the complementary factors. Some rational adjoint factors may have trivial projection of $h$. Every rational simple ideal with nontrivial projection belongs to $\Lie G$ by normality. The image of $G$ in $L^{\rm ad}$ is precisely the product of these ideals' groups. The omitted derived factors of $L$ commute with $G$. Thus in all cases the part of $G^{\rm ad}$ coming from $N$ is a product $N_1$ of rational adjoint factors and the remaining product is called $G_2$. Conjugation by $G$ on $\End_N(V_\Q)$ is trivial on the derived factors corresponding to $N_1$.
+
+The group $G$ and the $G(\R)$-class of $h$ define a Shimura subdatum of Siegel type. Indeed the Hodge types on its Lie algebra are inherited from the ambient group, the Cartan involution restricts to a Cartan involution since the group is stable under it, the weight is rational, and no rational adjoint factor has trivial projection by construction. The connected $G(\R)^+$-orbit equals the chosen $L(\R)^+$-orbit since the omitted factors commute with $h$. Its adjoint domain is the product for $N_1$ and $G_2$. For subdata, adjoints, canonical models and special points see \cite{Milne}.
+
+Choose a fixed neat compact open level for $G$ preserving the lattice and mapping to fixed sufficiently small levels in both adjoint factors. At the identity finite marking the point $[h,1]$ on this fixed Shimura variety has bounded degree over $\Q$. Indeed the map to coarse Siegel moduli is quasi-finite, since the domain map is an immersion and the arithmetic group quotients are locally coverings up to finite stabilizers. A fixed quasi-finite algebraic map has bounded geometric fiber cardinalities. The map is defined over a fixed number field by canonical models, so algebraicity and the degree bound follow from the corresponding assertions downstairs. This argument concerns fixed-level points, despite the arbitrary choice of integral marking.
+
+The projection of $h$ to $G_2$ factors through a rational torus. Indeed the map $M_0\to L_2$ kills $N=M_0^{\der}$, and the projection to $G_2$ is obtained by taking a subproduct of $L_2$. Hence the $G_2$ point is special, with bounded degree by the fixed morphism of Shimura varieties. In the connected $N_1$ domain choose once and for all a special point $h_*$. Replace the $N_1$ coordinate of $h$ by $h_*$, keeping the $G_2$ coordinate and using the same connected domain of $G$. This gives $h'$ conjugate to $h$ by an element of $N(\R)^+$ since the active adjoint factors are covered on real identity components. In particular
+\[
+           \End_N(V_\Q)\cap\End_h(V_\R)
+            =\End_N(V_\Q)\cap\End_{h'}(V_\R).
+\]
+The point $[h',1]$ is special. Its adjoint coordinates are special and the inverse image in a connected reductive group of an adjoint maximal torus is a torus. It has bounded degree, since the map to the product of the two adjoint Shimura varieties at the chosen levels is quasi-finite by the local domain isomorphism, and both coordinates have bounded degree. In the empty-factor cases the same argument uses a point for that domain.
+
+The image of $[h',1]$ in Siegel moduli is therefore a CM point of bounded degree. There are only finitely many such points in fixed dimension, by Tsimerman's Galois orbit bound \cite[Thm.~5.1]{Tsim} and the bounded-discriminant finiteness for CM points. For instance the bound controls the discriminant of the center order, so only finitely many products of CM fields and orders occur. Their integral lattices in fixed rank have finitely many types by saturation to the maximal order and the conductor bound. The Hodge action is central, with finitely many signature choices, and for each resulting abelian variety there are only finitely many principal polarizations up to automorphism. The fixed quasi-finite Siegel map gives only finitely many $[h',1]$ upstairs as well. Two such representatives of the same point differ by an element of $G(\Q)$ in the fixed compact open, hence by an integral automorphism normalizing $N$. The displayed equality proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{seven}]
+Repeat the incidence argument of Section~\ref{extra}. The very general rational endomorphism algebra and all its factors and multiplicities are the same as at the point, with the given algebra acting by parallel transport. The principal polarization is parallel as well, so the very general group acts by similitudes of the same form. A CM factor does not move, since the Hodge types on a rank-one CM module are discrete. The first step is to check rational simplicity of the very general derived group on each moving simple factor.
+
+For center $\Q$ there is a single constituent up to multiplicity. For imaginary quadratic center the two constituents are paired dually up to multiplier, so their supports on derived ideals coincide. In either case each rational derived ideal acts nontrivially on the same constituent and has nonzero projection of the grading somewhere by rational generation. The two-weight argument leaves only one rational ideal. For prime $r$ each constituent sees one absolute simple ideal, even if the Hodge differential acts centrally on that constituent. Indeed a nontrivial irreducible derived module of prime dimension is supported on one ideal and a trivial derived action would give dimension one. The constituent orbit is transitive, giving the assertion.
+
+For totally real center each constituent is self-dual on the derived group, by polarization. Its tensor factors for the absolute simple ideals are therefore self-dual. Each nontrivial tensor factor has even dimension. To verify this, choose a Galois conjugate of the Hodge grading which acts noncentrally on its ideal, possible by rational generation. The two weights on the full representation imply exactly two distinct eigenvalues on this tensor factor. Self-duality and the traceless derived action pair these as opposites with equal multiplicity. Thus $4\nmid r$ permits only one ideal on a constituent. If $m=1$ and $r=4$, a splitting into two doublets is impossible because their unique invariant bilinear form is symmetric, whereas the constituent itself is alternating. Transitivity gives rational simplicity throughout.
+
+It remains to check the new condition on reduction. Work
+on the one simple summand under consideration, in a local
+trivialization of the rational homology on the normalized
+curve. Its very general Hodge group representation has the
+same endomorphism algebra as at the specified point.
+Write $M$ for the very general Mumford--Tate group of
+this summand and $M_x\subset M$ for the group at that
+point. The summand at $x$ is geometrically isogenous to a
+given simple variety, so has a model over a number field
+and positive potential toric rank somewhere. By Vasiu
+\cite[Definition 1.1, Basic Theorem 1.2]{Vas}, $M_x^\mathrm{ad}$
+has a rational simple factor with no compact real simple
+factor. Otherwise it would have potentially good reduction
+everywhere. The same conclusion applies if the marked lift
+of the curve was chosen over $\C$ because the summand is
+isogenous to an algebraic variety. A rational Hodge
+isomorphism suffices to identify its Mumford--Tate group.
+
+This noncompact rational ideal of $\Lie M_x$ has nonzero
+projection to some rational simple ideal of $\Lie M$.
+The latter has no compact real simple factor. In fact
+every projection of the former to a compact real simple
+algebra is zero, since a subalgebra there has a positive
+definite invariant form. If one projection to a real
+factor of the latter were zero, its projection to an
+absolute simple ideal would be zero. Rationality and
+transitivity would make all projections to that rational
+ideal zero. The Hodge grading is therefore noncentral
+on every absolute ideal of the chosen target. Otherwise
+the conjugate cocharacter would also act trivially there
+because the weight is central, and the Cartan involution
+given by conjugation at $i$ would be trivial on the
+associated real simple factor. This would make it compact.
+
+Each rational simple ideal of $\Lie M$ acts nontrivially
+on every complex constituent by faithfulness and the
+transitive constituent orbit. A second rational ideal
+would have an active absolute ideal by rational generation.
+Choose a constituent seeing it. The same constituent sees
+an active absolute ideal of the first rational factor.
+There would be two nontrivial weight widths in one tensor,
+impossible for a representation of weights zero and one.
+This proves rational simplicity also for the last condition.
+The argument is made on the \emph{very general} group.
+Rational simplicity at the specified point alone would
+not justify applying the monodromy theorem on the curve.
+
+Consequently on a moving simple factor connected monodromy is the full derived group by Andr\'e's theorem. On two moving factors it is the full joint derived group by the normality and projection argument of Proposition~\ref{exclude}. Take $M_0$ to be the very general joint group, or the one-type group for just one type. The Hodge morphism at the specified point belongs to $M_0$ since the very general Hodge tensors specialize. In these cases the desired endomorphism ring is exactly the intersection in Lemma~\ref{replace}. Indeed all the continued endomorphisms commute with $N$ and span the entire rational Hodge endomorphism algebra there. Lemma~\ref{hardt} gives the finite list of possible $N$ up to integral symplectic conjugacy, and Lemma~\ref{replace} now gives a bound for the discriminant or for the two central denominators. This step uses the absolute degree bound on the point $Z$, which is available in the count. The strengthened exclusion of small curves is only asserted here at points of bounded degree.
+
+If one of two factors is constant, the splitting into invariants and the span of differences suffices as in Proposition~\ref{exclude}. There are no invariants on the moving simple factor since its derived-invariant subspace is a rational Hodge substructure, and the rational representation is simple with nontrivial derived action. Two constant factors cannot give a curve. The remainder of the proof of Theorem~\ref{category} applies without change.
+
+For the dimension assertion use $fm^2\mid 2g$. Prime dimensions are already treated, with CM now allowed. For $g=4,6$ a center of degree one or imaginary quadratic is included. With totally real center, if $r$ is divisible by four and $f>1$, the identity $fmr=2g$ leaves only $r=4,m=1$ in these dimensions, since $m\mid r$ and $fm\le3$. With CM center of degree at least four the same identity gives $r\le3$, and $r=1$ is CM. This also accounts for elliptic curves.
+\end{proof}
+
+\paragraph{A consequence for congruent torsion.}
+For example, fix $g\le7$, $d\ge1$ and $\epsilon>0$.
+There is an integer $D$ such that any two geometrically
+simple abelian varieties of dimension at most $g$ over the
+same number field $K$ of degree at most $d$, both outside
+the single deleted set, satisfy
+\[
+   A[n]\simeq B[n]\ \text{as }G_K\text{-modules},\quad
+   n\nmid D
+       \quad\Longrightarrow\quad A\ \text{and }B
+          \text{ are isogenous over }K .
+\]
+Indeed the isomorphism has additive order $n$. After multiplying
+by the uniform annihilator the resulting map is still nonzero
+and lifts to a $K$-homomorphism by the Tate map assertion,
+including its geometrically isogenous case. Simplicity finishes
+the argument. The same reasoning works in every range of
+Theorem~\ref{seven} with fixed dimension bound. The separate
+pair count applies to geometrically nonisogenous classes,
+before deleting any individual classes.
+
+For the remaining types in larger dimension several rational derived factors may occur within a single simple weight-one representation. In that situation the complementary period in Lemma~\ref{replace} need not be special. Its finiteness in bounded degree cannot then be inferred by this method.
+The estimates concern the surviving classes and their indicated
+isogeny categories. A set with $O(X^\epsilon)$ members up
+to height $X$ may be infinite.
+
+\paragraph{Provenance and verification.}
+This paper is part of the vibemath project directed by
+Danny Adkins. OpenAI Codex contributed to the proofs, exposition,
+verification and computational tests.
+This version concentrates on the order arguments and their
+isogeny and Brauer consequences. The accompanying
+\texttt{Scarcity.lean} verifies the regular-module
+stabilizer, product and pair identities, a lattice
+projection, a counting bound and the Cayley identities.
+The file \texttt{Deletion.lean} also proves the graph criterion
+and the simultaneous exceptional-set construction from the
+separate counts and the growth comparison. The determinant
+method, geometry, application of the
+compact factors theorem and the global deductions are
+written proofs.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{Vas} A. Vasiu, \href{https://arxiv.org/abs/math/0408421}{Projective integral models of Shimura varieties of Hodge type with compact factors}, J. Reine Angew. Math. 618 (2008), 51--75.
+\bibitem{Andre} Y. Andr\'e, \href{https://www.numdam.org/article/CM_1992__82_1_1_0.pdf}{Mumford--Tate groups of mixed Hodge structures and the theorem of the fixed part}, Compos. Math. 82 (1992), 1--24.
+\bibitem{BB} W. L. Baily, Jr. and A. Borel, \emph{Compactification of arithmetic quotients of bounded symmetric domains}, Ann. Math. 84 (1966), 442--528. See also J. S. Milne, \href{https://www.jmilne.org/math/articles/1990aT.pdf}{Canonical models of (mixed) Shimura varieties and automorphic vector bundles}, Section II.
+\bibitem{BN} G. Binyamini and D. Novikov, \href{https://arxiv.org/pdf/1802.07577#page=2}{Complex cellular structures}, Ann. Math. 190 (2019), 145--248. See also \href{https://arxiv.org/abs/2009.02082}{The Yomdin--Gromov algebraic lemma revisited}.
+\bibitem{BM} Y. Brunebarbe and M. Maculan, \href{https://arxiv.org/abs/2205.05436}{Counting integral points of bounded height on varieties with large fundamental group}, J. Reine Angew. Math. 807 (2024), 31--53.
+\bibitem{FC} G. Faltings and C.-L. Chai, \emph{Degeneration of abelian varieties}, Ergebnisse 22, Springer, 1990.
+\bibitem{GR} \'E. Gaudron and G. R\'emond, \href{https://smf.emath.fr/system/files/filepdf/smf_mem_176_0.pdf}{Nouveaux th\'eor\`emes d'isog\'enie}, M\'emoires de la SMF 176 (2023), Theorems 1.3, 1.5 and 1.9.
+\bibitem{Hardt} R. Hardt, \emph{Semi-algebraic local-triviality in semi-algebraic mappings}, Amer. J. Math. 102 (1980), 291--302. See also M. Coste, \href{https://perso.univ-rennes1.fr/michel.coste/polyens/SAG.pdf}{An introduction to semialgebraic geometry}, Theorem 4.1.
+\bibitem{Milne} J. S. Milne, \href{https://www.jmilne.org/math/xnotes/svi.pdf}{Introduction to Shimura varieties}, sections on connected domains, special points and canonical models.
+\bibitem{Tsim} J. Tsimerman, \href{https://arxiv.org/abs/1506.01466}{A proof of the Andr\'e--Oort conjecture for $\A_g$}, Theorem 5.1, using the averaged Colmez formula.
+\bibitem{OSZ} M. Orr, A. Skorobogatov and Y. Zarhin, \href{https://arxiv.org/abs/1809.01440}{On uniformity conjectures for abelian varieties and K3 surfaces}, Theorem 4.6.
+\bibitem{Paz} F. Pazuki, \href{https://arxiv.org/abs/0907.1458}{Theta height and Faltings height}, Bull. Soc. Math. France 140 (2012), 19--49.
+\bibitem{Zar} Y. Zarhin, \href{https://arxiv.org/abs/2010.07995}{Abelian varieties, quaternion trick and endomorphisms}.
+\end{thebibliography}
+
+\end{document}
