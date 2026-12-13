@@ -1,0 +1,637 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=27mm,right=27mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163951}
+\definecolor{deep}{HTML}{086967}
+\usepackage[colorlinks=true,linkcolor=deep,urlcolor=deep,citecolor=deep,
+  pdftitle={Exponentials over the field of periods},pdfdisplaydoctitle=true,bookmarksopen=true]{hyperref}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\color{deep}Hodge Classes, Periods, and Arithmetic \quad / \quad II}
+\fancyhead[R]{\footnotesize\color{ink}13 December 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.4pt}
+\setlength{\emergencystretch}{2em}\linespread{1.05}\raggedbottom
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\kk}{\overline{\Q}}
+\newcommand{\PE}{\mathcal P_{\mathrm{eff}}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\B}{\mathrm B}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\gp}{\mathfrak g}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\mathrm{id}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Exponentials over the field of periods}\\[6pt]{\large A conditional differential inequality and exponential closure}
+\end{center}
+\newcommand{\T}{\mathbf G_m}
+\begin{abstract}
+Assume the finite-precision comparison theorem for sums of
+Kummer variations and constant geometric systems. Then $e$ is
+transcendental over the field of all Kontsevich--Zagier periods.
+More generally the differential rank of any tuple of
+exponentials relative to this field is the rational rank of the
+arguments modulo logarithms of algebraic numbers. The resulting description of
+exponential algebraic closure gives a linear disjointness theorem.
+Among effective real periods the parameter-free definable numbers
+in the ordered exponential field are precisely the polynomials
+in real logarithms of positive algebraic numbers with real
+algebraic coefficients.
+\end{abstract}
+
+\section{Statement and arithmetic input}
+Let $k=\kk\subset\C$, let $\PE$ be the ring of effective
+Kontsevich--Zagier periods and put $K=\operatorname{Frac}(\PE)$.
+In this paper $\PP$ denotes the algebraic closure of $K$ in
+$\C$. Write $\theta=2\pi i$ and
+$\Lambda=\{z\in\C:\exp z\in k^\times\}$. Every determination
+of a logarithm of an algebraic number belongs to $\PE$, by
+integrating $\dd t/t$. Thus $\Lambda\subset\PP$.
+
+\begin{theorem}\label{rank}
+Assume the comparison input below. For $z\in\C^m$, write
+$y_j=e^{z_j}$ and
+$r=\dim_\Q((\Span_\Q\{z_j\}+\Lambda)/\Lambda)$. Then
+\begin{equation}\label{diff}
+ \dim_\C\Span_\C\{\dd z_j-\dd y_j/y_j\}_j=r
+              \qquad\text{in }\Omega^1_{\C/\PP}.
+\end{equation}
+Thus $\trd_{\PP}\PP(z,y)\ge r$. If $z\in\PP^m$ then
+$\trd_K K(y)=r$, the multiplicative rank modulo $k^\times$.
+In particular $\exp(\PP)\cap\PP=k^\times$ and the exponentials
+of rationally independent algebraic numbers are algebraically
+independent over $K$.
+\end{theorem}
+
+The consequences follow by the differential criterion for
+transcendence degree in characteristic zero, clearing
+denominators of multiplicative relations and applying
+Hermite--Lindemann to nonzero integer combinations. Section~\ref{short} gives a separate
+one-dimensional proof for $e$. Sections~\ref{transfer}--\ref{moving}
+prove the rank statement, adapting the contact and residue
+methods of \cite{SC} with fixed period parameters. The rank proof does not
+assume the conclusion of that manuscript.
+
+\paragraph{Hypothesis.}\label{input}
+Assume OpenAI \cite[Theorem 7.6]{ZP} in setting U with
+its Lemmas 6.1, 6.3 and 7.2--7.5. The proof of this input
+is outside this paper. The application is to each fixed
+presentation, including the constant systems, the moving
+Kummer blocks, a Tate summand and level modulo four. These
+are joint systems, with one marked matrix per summand.
+No uniformity in models of arithmetic is needed.
+
+Work in a countably saturated elementary enlargement. At an
+infinite scale $u$ and precision $g=4$, low data have lengths,
+degrees, common field degree and logarithmic heights bounded
+by $u^{o(1)}$. A number is moderate if its positive logarithm
+is at most $u^{4+o(1)}$, and negligible if zero or its inverse
+is not moderate. Residues are taken modulo negligible numbers.
+Gap means that low polynomials taking negligible values vanish
+exactly. The precise application is as follows.
+
+Use one marked Betti-to-de Rham frame per summand with inverses included.
+In a sector let $c(x)$ denote the comparison matrix.
+For the graph point $p=(s,c(s))$, let $Y$ be its residue low locus
+and $X$ that of $s$. There is a graph representative $q$ with gap
+of the same residue. On $Y$ at $q$ the internal analytic germ
+\[
+                   \Phi(x,\sigma)=c(x)^{-1}\sigma
+\]
+maps submersively to the generic Mumford--Tate group $M_X$ at $1$.
+On level, geometric monodromy of the smooth locus of $X$ lies in
+$M_X$ \cite[Lemma 6.3]{ZP}. Its action on constant summands is
+trivial. This is a statement about the \emph{joint} system.
+
+Every fixed polynomial equation over $k$ holding at $p$ holds on $Y$
+near $q$. Indeed its value at $q$ is negligible, hence zero by gap,
+and $Y$ is the exact low locus there. A fixed nonvanishing condition
+persists at $q$. The same reasoning works in fixed algebraic frames
+by clearing denominators nonzero at $p$.
+
+All standard points used here are moderate in fixed charts.
+Here $Y$ is the exact low locus of $q$, and $X$ that of its
+base. Both are smooth at those points and $Y\to X$ is
+submersive there by \cite[Lemma 7.3]{ZP}. In particular the
+submersion of $\Phi$ is on the algebraic locus, where the
+matrix coordinates vary freely subject to its equations.
+On the comparison graph $\Phi$ is constant.
+
+\paragraph{Admissible systems.}
+By \cite[Propositions 2.9, 2.16 and Theorem 2.17]{Huber} and
+\cite[Corollary 1.8]{HMS}, ordinary periods are obtained from
+$H^i(B,D)$ over $k$ for smooth quasi-projective $B$ and a simple
+normal crossings divisor $D$. One may take a log resolution
+isomorphic off the boundary, using proper excision.
+Subquotients suffice since a vector lifts and a covector extends
+over their respective base fields. The cohomological integration
+matrix is inverse to Betti-to-de Rham comparison in the corresponding
+coordinates. Inversion does not change the generated field.
+
+Write $D=\bigcup_{j=1}^b D_j$. In the sum of the bundles
+$\mathcal O\oplus\mathcal O(D_j)$ over $B$ take the smooth variety
+$V$ defined by $u_j v_j=s_j$ with $s_j$ cutting out $D_j$.
+Let $D'$ be the inverse image of $D$ and $V^\circ$ the open where
+every $u_j$ is invertible. The resets to $(1,s_j)$ give commuting
+idempotents $e_j^*$. With $\epsilon=\prod_j(1-e_j^*)$ one has
+\[
+ \epsilon H^{i+b}(V)
+ \ \longleftarrow\ \epsilon H^{i+b}(V,D')
+ \ \longrightarrow\ \epsilon H^{i+b}(V^\circ,D'\cap V^\circ)
+ \ \simeq\ H^i(B,D)(-b).
+\]
+Both arrows are isomorphisms. For the first, over an intersection
+of components of $D$ one reset acts as the identity on cohomology
+since its zero-product fiber contracts to the zero section.
+The closed-cover spectral sequence then gives $\epsilon H^*(D')=0$.
+For the second, compare relative direct images on $B$. They agree
+off $D$. In a small polydisc at $D$, scale each vanishing parameter
+by $a^2$ and its two factors by $a$, $1\ge a\ge0$. On $V^\circ$
+keep the $u_j$ fixed and solve for $v_j$, as also for nonvanishing
+parameters. Both pairs deform into their boundaries, giving zero
+relative stalks. Finally $V^\circ=B\times\T^b$ and the projector
+selects the top torus factor. This extends \cite[(6.3), pp.~24--25]{ZP}
+in degree. The maps are algebraic in all three realizations.
+In particular undoing the displayed twist restores the original
+relative Hodge filtration. On these groups the first Hodge
+indices are nonnegative by the closed-cover resolution and
+effectivity for smooth cohomology.
+
+Jouanolou's affine bundle and successive general affine hyperplane
+sections inject ordinary cohomology in degree $i+b$ into top
+cohomology of a smooth affine variety by weak Lefschetz. If the affine
+dimension is smaller the group vanishes. Thus the periods needed
+above belong to the field of entries of fixed generators, using the
+unit anchor and Tate twists \cite[Definitions 6.4--6.7]{ZP}. For
+the moving pair $(\T,\{1,y\})$ the same construction on the generic
+fiber spreads after shrinking and finite cover. Its dual is a Tate
+twist by the determinant sequence. See \cite[\S10.1]{ZP} for the
+Kummer convention, with the two coordinates interchanged here.
+
+
+If the base is a point there is only one representative
+on the graph. Thus all equations over $k$ on the
+integration matrix $P=c^{-1}$ hold on the orbit $M_\C P$
+of its Mumford--Tate group. Indeed submersion supplies a germ
+of the group, inversion preserves it, and a germ is Zariski
+dense by connectedness. One can equivalently use the
+finite list of polynomial equations for the ordinary locus
+and transfer the dimension bound at its smooth generic point.
+This inclusion will suffice for the effective ring assertion.
+
+\section{One moving function}\label{short}
+\begin{lemma}\label{scale}
+If $f$ is a regular function over $k$ on the chosen base chart and
+$a=f(s)$ is transcendental over $\Q$, there is a scale for which
+$f$ is nonconstant on $X$.
+\end{lemma}
+\begin{proof}
+For arbitrarily large integers $m$ there is no algebraic $\xi$
+of degree and absolute logarithmic height at most $m$ with
+$|a-\xi|<\exp(-m^4)$. Otherwise choose one $\xi_m$ for each
+sufficiently large $m$. For distinct consecutive choices,
+\[
+ -\log|\xi_m-\xi_{m+1}|
+ \le m(m+1)(2m+1+\log 2),
+\]
+by the product formula and the height inequality for a difference.
+The left side is at least $m^4-\log 2$, a contradiction for large $m$.
+Eventual equality would make $a$ algebraic.
+
+In a countably saturated elementary enlargement take $u$ infinite
+among these good integers and precision $g=4$. Low degrees, common
+field degrees and logarithmic heights are bounded by $u^{o(1)}$.
+A nonzero negligible difference has negative logarithm greater than
+$u^4$ \cite[\S7.5]{ZP}. If $f$ were constant on $X$, its value would
+be low algebraic by low elimination applied to the image point.
+At the base of $q$ this value differs negligibly from $a$, contradicting
+the choice of $u$. This is the scale argument in the proof of
+\cite[Theorem 15.5]{ZP}.
+\end{proof}
+
+\textbf{A separate proof for $e$.}
+Suppose $e$ is algebraic over $K$. Only finitely many periods are
+needed. By the preceding construction choose fixed comparison entries
+$C_0$ such that $e$ is algebraic over $k(C_0)$. Separability
+and clearing a denominator nonzero at $C_0$ give a polynomial $P$ over
+$k$ with $P(C_0,e)=0$ and $P_y(C_0,e)\ne0$.
+
+On the base $\T\setminus\{1\}$ take the point $y=e$, the branch with
+$\log e=1$, the fixed systems and the Kummer block
+\[
+ c(y)=\begin{pmatrix}\theta&\log y\\0&1\end{pmatrix}.
+\]
+Pass to a connected level cover and choose a lift $s$. By Hermite's
+theorem and Lemma~\ref{scale} for $y$, the irreducible low base
+locus is the full curve in the chart. A loop gives nonzero winding
+even after level. The monodromy matrix is a nonidentity unipotent on
+this block and the identity on the fixed blocks. Its integral powers
+are Zariski dense in the corresponding additive one-parameter group.
+Thus the joint Lie algebra contains a nonzero translation in this
+block, zero on the fixed blocks.
+
+Take a tangent on $Y$ mapping to it under $d\Phi_q$.
+Then $d\sigma_0=0$ in constant frames. The equation
+$P(\sigma_0,y)=0$ on $Y$ implies $dy=0$. The upper right frame
+coordinate $Z$ is identically $1$ there and the lower right is
+identically $1$. On this tangent the upper right entry of $d\Phi_q$
+is $(dZ-dy/y)/\theta=0$, a contradiction. Only transcendence
+over $\Q$ was used to pick the scale.
+
+
+\section{From a residue locus to a subgroup germ}\label{transfer}
+
+Use a smooth open $S$ of the $k$-locus of a tuple of endpoints,
+followed by a connected level cover, and choose a lift $s$ of
+the tuple. It is generic over $k$. Put
+\[
+ p=(s,c(s)),\quad W=\operatorname{Loc}_k(p),\quad
+ \Phi(t,\sigma)=c(t)^{-1}\sigma,\quad
+ \Omega=\Phi^{-1}\dd\Phi=\sigma^{-1}\nabla\sigma .
+\]
+Work on affine smooth opens containing the generic points. Here
+$\nabla$ uses the de Rham connection, so $\Omega$ is an
+algebraic matrix of one-forms over $k$. Use for $R$ the full
+product of the general linear groups in these coordinates,
+and put $\psi=\Phi$, $\alpha=\Omega$.
+Work on a dense open of $W$ over $k$ where
+the rank is constant. Its existence follows from algebraicity of $\alpha$.
+It contains $p$ and its enlargement contains $q$.
+For $b$ close to $p$ let $J_b$ be the smooth image germ at $1$ of
+$w\mapsto\psi(b)^{-1}\psi(w)$ on $(W,b)$.
+
+\begin{lemma}\label{subgroup}
+For every nonconstant $f\in k(S)$ there exist a connected complex
+algebraic subgroup $H\subset R_\C$ with Lie algebra $\hh$ and $v\in T_pW$ such that
+\[
+       \exp(\hh)_{\rm germ}\subset J_p,\qquad
+       \alpha_p(v)\in\hh,\qquad \dd f_p(v)\ne0.                 \tag{2}
+\]
+Functions on $S$ are pulled back to $W$. The subgroup need not be defined over $\Q$.
+\end{lemma}
+\begin{proof}
+A sufficient condition on $b$ for (2) with $p$ replaced by $b$
+is constructible over $k$, as the following argument shows. This extends the finite-contact
+test for affine planes in \cite[Lemma 5.1]{SC}. Use \'etale coordinates
+on $W$, an affine faithful representation of $R$, and local coordinates
+at $1$. All Taylor coefficients of the normalized map are regular
+algebraic functions of $b$ on one smaller open. Indeed, if its matrix is
+$D$, then $\dd D=D\alpha$ and $D(b)=1$. Repeated differentiation in the
+\'etale coordinates gives the assertion in every order using only the
+regular coefficients of $\alpha$ and their derivatives. Invert a single
+maximal rank minor and fix the unused source coordinates at their values
+at $b$. The chosen output coordinates on this slice have an invertible
+linear term. Formal inversion uses only units of the localized ring.
+Constant rank therefore gives graph equations for $J_b$ with Taylor
+coefficients in that ring. This includes rank zero.
+
+A further condition in the existential test guarantees
+\emph{algebraicity} of the subgroup. By bounded tensor detection
+\cite[Lemma 6.1]{ZP}, all possible generic groups $M_X$ in the fixed
+rank and Hodge bounds are pointwise stabilizers of lists of vectors
+in the same finite list of tensor constructions. One basis per vector
+space of invariants suffices, padded by zeros. This assertion transfers
+to the enlargement with the same standard list.
+
+Allow the vectors $a_i$ in these representations $\rho_i$ to be
+arbitrary complex parameters. Within $R_\C$ take the simultaneous
+stabilizer $P$ of the vectors and put $H=P^\circ$. This is a closed
+connected algebraic subgroup. Its Lie algebra is
+\[
+ \left(\{Z\in\Lie R_\C:(\dd\rho_i)(Z)a_i=0\text{ for all }i\}\right)
+\]
+by smoothness of stabilizers and separability in characteristic zero.
+For each possible dimension $h$ take a basis matrix $L$ with $h$ columns
+in $\Lie R_\C$ and require its columns to be a basis of this Lie algebra.
+These are constructible conditions over $k$ by linear algebra.
+They also allow $h=0$, with the unique empty basis. Substitute
+$\exp(Lz)$ into the graph equations. The exponential has rational Taylor
+coefficients in matrix coordinates. The resulting coefficients lie in the
+Noetherian ring $k[W][L]$ on the indicated affine open. A finite
+subcollection generates their ideal, so their joint vanishing is a finite
+test, uniform in $b,L$. Convergence identifies this test with germ
+containment. The other two conditions in (2) are algebraic in $b,L,v$.
+Projection and the finite union over $h$ prove constructibility.
+
+Now choose the scale of Lemma~\ref{scale}, shrinking so that $f$ is regular. Since $s$ is generic, $f(s)$ is transcendental. Low genericity gives $\dd f\ne0$ at the base of $q$ on $X$, and hence on $Y$ by submersivity. At $q$, the submersion from
+$Y$ supplies the germ of $M_X$ in $J_q$ and a tangent moving $f$
+whose image lies in $\Lie M_X$. This verifies the transferred finite
+test. No bound on the complexity of $Y$ in ordinary degrees is needed.
+The point $q$ belongs to no proper \emph{standard} closed $k$-subset
+of $W$, since evaluating any fixed equation at $q$ and at $p$ gives
+negligibly different values and $p$ is generic. The constructible set
+thus contains a dense open of $W$ over $k$, hence $p$. This gives (2).
+\end{proof}
+
+\section{A residue in the translation coordinates}\label{moving}
+
+\begin{proof}[Proof of Theorem~\ref{rank}]
+Choose the loop and then the path in each Betti basis. The blocks are
+\[
+ c_j(y_j)=\begin{pmatrix}\theta&\log y_j\\0&1\end{pmatrix}.
+\]
+The chosen logarithm takes value $z_j$ at the given point.
+Write $\omega(z)=\dd z-\dd(e^z)/e^z$. If a coordinate
+$y_j=1$ occurs, then $z_j\in\Lambda$ and its relative
+differential is zero. Discard all such coordinates.
+It suffices to treat inputs independent modulo $\Lambda$, in the presence
+of any finite list of constant period matrices. Indeed a dependence in
+relative differentials over $\PP$ lifts to a combination of finitely many
+constant differentials in $\Omega^1_{\C/k}$, since the extension from
+the period generators to $\PP$ is algebraic. Include the Tate matrix
+among these constants. Suppose a shortest counterexample has length
+$m$, minimizing across all finite constant lists. Take $S$ for
+its endpoints as in Section~\ref{transfer}, and $C_0$ the
+tuple of fixed matrices including the Tate block.
+On the joint locus $W$ let $A=\Omega_p(T_pW)$, and write $U_0$ for the
+$m$-dimensional vector space of pure translations in the Kummer blocks,
+zero on the constants. The intersection $A\cap U_0$ is the image of
+the discrepancy rows divided by $\theta$ on derivations killing the
+constant entries. Indeed every field derivation extends
+across a characteristic-zero field extension, and $k(W)=k(p)$, so its derivations to $\C$ are exactly the tangent vectors at $p$. On the constant blocks $\Omega$ vanishes precisely for derivatives killing all their entries. The Tate block is included among these. The remaining entries of $\Omega_p$ are the upper right entries $(\dd z_j-\dd y_j/y_j)/\theta$.
+
+Thus $A\cap U_0$ is proper and contains no nonzero rational vector.
+Indeed, project along such a vector by $m-1$ independent integral rows
+annihilating it. The corresponding combinations of the arguments remain
+independent modulo $\Lambda$, and $\omega$ is rational linear, so the
+projected space is full by minimality. A subspace also containing the
+kernel would be full.
+
+Apply Lemma~\ref{subgroup} with $f=y_1$,
+which is nonconstant. Write the variable Kummer frames as
+$\left(\begin{smallmatrix}t& Z_j\\0&1\end{smallmatrix}\right)$.
+These entries and the common Tate coordinate satisfy the indicated
+identities on $W$ by genericity. In these blocks $\Phi$ has coordinates
+\[
+              \left(t/\theta,(Z-\log y)/\theta\right).
+\]
+Take the graph of $\Phi$ on the local inverse image of $H$ and its
+irreducible algebraic closure $T_0$ in $W_\C\times H$. Since $\Phi$ has constant rank near $p$,
+its local image is smooth and contains the germ of $H$.
+Its inverse image of that germ is therefore smooth, maps
+submersively onto $H$, and contains the tangent $v$ in (2).
+Take the graph on this smooth local inverse image. It is
+irreducible as a germ. Any smaller nonempty open piece is
+Zariski dense in $T_0$ by the identity theorem, and $y_1$
+is nonconstant there. Write $u$ for the $H$ coordinate and $(a,b)$ for its Kummer coordinates.
+On the entire closure $t=\theta a$ and the constant frames
+satisfy $\sigma_0=C_0 u_0$ because these are algebraic equations over
+$\C$ holding on the graph. Thus $\Phi u^{-1}$ is locally a pure translation on
+the closure. Its translation vector $F=(Z-\log y)/\theta-b$
+has differential
+\[
+                 \dd F=(\dd Z-\dd y/y)/\theta-\dd b.
+\]
+Its image on general full tangent spaces of $T_0$ is a fixed
+subspace $D$. Indeed choose a smooth graph point where the
+algebraic form $\dd F$ has maximal rank. By the constant rank
+theorem the local image of $F$ there is a smooth manifold.
+At nearby graph points $F=0$, so the differential images are the
+same tangent space at zero. The Grassmannian map of the form is
+algebraic and hence constant by graph density, as in
+\cite[Lemma 3.10]{BCFN}.
+
+On a smooth projective model take a prime divisor at which $y_1$
+has nonzero order. Any constant covector killing $D$ kills the
+rational form $\dd F$, hence kills its residue. Exact differentials
+have zero residue by Laurent expansion. Thus the nonzero integral
+vector $(\operatorname{ord}y_j)_j$ lies in $D$. At general graph points
+the identity
+\[
+  (\Phi u^{-1})^{-1}\dd(\Phi u^{-1})=\Ad(u)(\Omega-u^{-1}\dd u)
+\]
+puts $D$ in $\Ad(u)\Omega_w(T_wW)$ at $(w,u)$ in the graph.
+Indeed the logarithmic derivative of the $H$ coordinate lies
+in $\hh$ on the full tangent space to the closure, and
+$\hh\subset\Omega_w(T_wW)$ at graph points by submersivity to $H$. Taking the limit to $(p,1)$ gives
+$D\subset A\cap U_0$, a contradiction. The limit uses constant rank of $\Omega$ on $W$ near
+$p$ and density in the analytic graph of the open where the
+rank calculation holds. The upper bound in \eqref{diff} follows
+from rational linearity and $\Lambda\subset\PP$.
+\end{proof}
+
+\section{Which periods are exponentially algebraic?}\label{closure}
+For $F=\C$ or $\mathbb R$ let $\operatorname{ecl}_F(A)$ denote
+exponential algebraic closure. It consists of coordinates of solutions
+of square systems of exponential polynomial equations over $A$ whose
+Jacobian at the solution is invertible. Here the coefficient ring is
+generated as an exponential ring by $A$. This is a pregeometry
+\cite[Theorem 1.1]{Kirby}. Write
+\[
+ P_F=\PP\cap F,\quad
+ \Lambda_F=\{z\in F:e^z\in\kk^\times\},\quad
+ L_F(A)=\{x\in F:x\text{ is algebraic over }\Q(A,\Lambda_F)\}.
+\]
+The complex logarithms include $i\pi$. On the real side $\Lambda_F$
+contains exactly the real logarithms of positive algebraic numbers.
+
+\begin{theorem}[Exponential closure on periods]\label{ecl}
+Under the hypothesis of Section~1, for every $A\subset P_F$,
+\[
+              P_F\cap\operatorname{ecl}_F(A)=L_F(A).             \tag{3}
+\]
+More strongly, $P_F$ and $\operatorname{ecl}_F(A)$ are linearly
+disjoint over $L_F(A)$. For $F=\mathbb R$ one can replace
+$\operatorname{ecl}$ by definable closure in the real exponential
+field. In particular a real number algebraic over the field of periods
+is parameter-free definable in that structure if and only if it is
+algebraic over the real logs of positive algebraic numbers.
+\end{theorem}
+\begin{proof}
+In $\Omega^1_{F/\Q}$ let $U$ be the $F$-span of $\dd P_F$, and $V$
+the $F$-span of $\omega(z)=\dd z-\dd(e^z)/e^z$ for $z\in F$. Then
+\[
+                      U\cap V=\Span_F\dd\Lambda_F.               \tag{4}
+\]
+The inclusion from right to left is immediate. In a finite combination
+on the left, choose a rational basis of the input span modulo
+$\Lambda_F$ from the given inputs. The map $\omega$ is $\Q$-linear.
+The images of the basis forms modulo $U$ are independent by \eqref{diff}.
+In the real case their independent images in $\Omega^1_{\C/\PP}$
+already suffice, since the map there annihilates $U$ and the rational
+relations modulo $\Lambda$ on real arguments are exactly the
+relations modulo $\Lambda_{\mathbb R}$. This proves (4).
+
+Every derivation $D:P_F\to F$ killing $L_F(A)$ extends to an
+exponential derivation of $F$, meaning $\delta(e^z)=e^z\delta z$
+for all $z\in F$. Indeed separability identifies
+$F\otimes_{P_F}\Omega^1_{P_F/\Q}$ with $U$, so the corresponding
+functional is well defined on $U$ and vanishes on (4).
+Extend by zero on $V$, then extend
+linearly to the full differential space. Such a derivation kills
+$\operatorname{ecl}_F(A)$ by differentiating the defining equations
+and using the nonsingular Jacobian. Every element of $P_F$ transcendental
+over $L_F(A)$ is moved by some $D$, by taking it into a transcendence
+basis. Conversely $\operatorname{ecl}_F(A)$ contains $\Lambda_F$
+by the nonsingular exponential equation and contains the relative
+algebraic closure of the generated field. This proves (3).
+
+For disjointness, take a shortest dependence over $P_F$ of a finite
+$L_F(A)$-independent list in $\operatorname{ecl}_F(A)$, normalizing
+one coefficient to one. Take only $P_F$-valued derivations on $P_F$
+over $L_F(A)$ before extending. These suffice to move every element
+outside $L_F(A)$ by the transcendence basis construction. Differentiation
+gives a shorter relation with coefficients still in $P_F$, because the
+extended derivation kills the list. Minimality forces each derivative
+of each coefficient to be zero. Thus all
+coefficients are in $L_F(A)$, a contradiction. For the real assertion use Jones--Wilkie
+\cite[Theorem 3.2 in the preprint]{JW} and finite character.
+The real exponential field is locally polynomially bounded in their
+sense. It is o-minimal and model complete, and its restriction to
+bounded boxes is a reduct of the restricted analytic structure.
+For the single function $\exp$, derivatives introduce no new
+functions. The implicit systems in their definition are precisely
+nonsingular exponential polynomial systems up to adjoining variables
+for intermediate exponentials. Each new equation has unit derivative
+in its new variable, so elimination preserves nonsingularity.
+\end{proof}
+
+\begin{theorem}[The effective ring]\label{ring}
+Assume the hypothesis of Section~1.
+In the complex case one has the exact ring equality
+\[
+       \PE\cap\operatorname{ecl}_{\C}(\varnothing)
+                   = k[\log \alpha:\alpha\in k^\times],          \tag{5}
+\]
+where all determinations of the logarithm are allowed. In the real
+case, writing $k_{\mathbb R}=k\cap\mathbb R$, one has
+\[
+       \PE\cap\operatorname{dcl}_{\mathbb R_{\exp}}(\varnothing)
+          = k_{\mathbb R}[\log \alpha:\alpha\in k_{\mathbb R},\
+                                            \alpha>0].          \tag{6}
+\]
+Both right hand sides are polynomial rings in the indicated generators
+after restricting to a rational basis of their span.
+\end{theorem}
+\begin{proof}
+The inclusions from right to left are immediate. For the complex
+converse take $a$ in the intersection. By (3) it is algebraic over a
+field $k(\theta,\ell_1,\ldots,\ell_r)$, with $\theta=2\pi i$ and the
+$\ell_i$ logarithms of algebraic numbers independent modulo $\theta\Q$
+over $\Q$. Take a joint integration matrix $P$ for effective pairs
+representing $a$, for $\Q(-1)$ and for the relative Kummer cohomologies
+of the $\ell_i$. Thus $a$ is a polynomial over $k$ in entries of $P$.
+The Kummer blocks of $P$ are
+$\left(\begin{smallmatrix}1&\ell_i\\0&\theta\end{smallmatrix}\right)$.
+
+Let $G$ be the joint Mumford--Tate group. Its projection to the Kummer
+and Tate blocks has full translation subgroup. Indeed the extension
+classes in $\C/\theta\Q$ are independent. A proper rational translation
+space would give, by pushing out the extension with common quotient
+$\Q(-1)$ along an annihilating rational row, a nontrivial extension
+on which the unipotent radical acts trivially. This contradicts complete
+reducibility of the reductive quotient. For this pushout, first pull
+back the sum of the extensions along the diagonal on the quotient.
+Unipotent radicals map onto unipotent radicals under surjections of
+connected linear groups in characteristic zero, since the resulting
+quotient by the image is reductive.
+
+Choose elements $X_i$ in the complex Lie algebra of the joint unipotent
+radical lifting the coordinate translations. Their matrices are
+nilpotent. Write $\mu(t)$ for the Hodge cocharacter acting by $t^p$
+on the Deligne summand $I^{p,q}$. On these effective cohomologies
+$p\geq0$, by the Hodge filtration for smooth pairs and the closed-cover
+resolution. Hence the matrix
+\[
+          g(t,v)=\mu(t)\exp(v_1 X_1)\cdots\exp(v_r X_r)
+\]
+is polynomial, including at $t=0$, and belongs to $G(\C)$ for
+$t\ne0$. On each Kummer block $\mu(t)$ is upper triangular with
+diagonal $1,t$ and upper right entry $c_i(t-1)$ for a fixed complex
+$c_i$. This follows by splitting its two weight spaces for $\mu$.
+Consequently the entries replacing $(\theta,\ell)$ in $g(t,v)P$ are
+\[
+            T=t\theta,\qquad Z_i=\ell_i+\theta(v_i+c_i(t-1)).
+\]
+The ordering of the factors gives coefficient $\theta$ for $v_i$ even
+at $t=0$. This change of variables is an affine automorphism.
+In particular $\theta,\ell_i$ are algebraically independent over $k$
+by the point orbit inclusion of Section~1. The entry expression for $a$ on this family
+is some polynomial $A(T,Z)$ over $\C$, with $A(\theta,\ell)=a$.
+
+Choose $0\ne Q\in k[T,Z,X]$ with $Q(\theta,\ell,a)=0$.
+By the point orbit inclusion of Section 1 on $t\ne0$ and polynomial continuation
+the result is the identity $Q(T,Z,A(T,Z))=0$.
+At every $k$-point outside the common zero set of the coefficients
+of $Q$ as a polynomial in $X$, the value of $A$ belongs to $k$.
+These points are Zariski dense. Evaluation on finitely many of them
+gives an invertible interpolation matrix for polynomials of degree
+at most $\deg A$, so $A$ has coefficients in $k$. This proves (5)
+without any assumption of normality of the period algebra.
+
+For (6) begin with independent real logarithms of positive algebraic
+numbers and an algebraic relation over their field alone, using (3)
+over $\mathbb R$. The same proof applies with $Q$ independent of $T$.
+Hence $A$ is independent of $T$, since a polynomial of positive $T$-degree
+is transcendental over $\C(Z)$. Taking real parts of the
+coefficients gives (6).
+\end{proof}
+
+
+\paragraph{Real Schanuel and decidability.}
+For a real tuple $z$ of rational rank $m$ let $d$ be the
+dimension of its rational span in common with $\Lambda$.
+By the Kummer calculation above a basis of this intersection
+has transcendence degree $d$ over $\Q$. It lies in
+$\Q(z)\cap\PP$. Theorem~\ref{rank} adds at least $m-d$
+over $\PP$. Hence $\trd_\Q\Q(z,e^z)\ge m$, in agreement
+with the real case of \cite{SC}. By Macintyre and Wilkie
+\cite{MW} this implies decidability of the ordered real
+exponential field. Naming arbitrary periods requires a further
+argument about effective input.
+
+\small
+\paragraph{Provenance.}
+Danny Adkins directs the project. OpenAI Codex adapted the contact and residue arguments to include arbitrary fixed periods and prepared the proof.
+The proof is conditional on the stated comparison theorem.
+The accompanying Lean file verifies the deduction of transcendence
+from a moving tangent for every finite set of generators. It does
+not construct that tangent or verify the comparison input.
+\begin{thebibliography}{99}
+\bibitem{BCFN} D.~Bl\'azquez-Sanz, G.~Casale, J.~Freitag and J.~Nagloo,
+\href{https://arxiv.org/abs/2102.03384}{A differential approach to Ax--Schanuel, I},
+Section 3.
+\bibitem{Huber} A.~Huber,
+\href{https://arxiv.org/abs/1811.06268}{Galois theory of periods}, Section 2.
+\bibitem{HMS} A.~Huber and S.~M\"uller-Stach,
+\href{https://arxiv.org/abs/1105.0865}{On the relation between Nori motives and
+Kontsevich periods}, Corollary 1.8.
+\bibitem{JW} G.~O.~Jones and A.~J.~Wilkie,
+\href{https://arxiv.org/abs/math/0701523}{Locally polynomially bounded structures},
+Bull.\ Lond.\ Math.\ Soc.\ 40 (2008), 239--248.
+\bibitem{Kirby} J.~Kirby,
+\href{https://arxiv.org/abs/0810.4285}{Exponential algebraicity in exponential fields},
+Theorem 1.1.
+\bibitem{MW} A.~Macintyre and A.~J.~Wilkie,
+\emph{On the decidability of the real exponential field},
+in P.~Odifreddi (ed.), Kreiseliana, A K Peters, 1996, 441--467.
+\bibitem{ZP} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}{Effective Zilber--Pink for mixed Shimura varieties},
+11 December 2026, especially pp.~16--20, 26--35 and 135--151.
+\bibitem{SC} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}{Schanuel's conjecture}, December 2026 release.
+\end{thebibliography}
+\end{document}
