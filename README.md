@@ -2,17 +2,18 @@
 
 ## [Hodge Classes, Periods, and Arithmetic](collection/)
 
-[Pisot units with full adelic image](collection/iii/adelic-pisot/adelic-pisot.pdf) constructs a single sequence of height tending to zero. For each fixed abelian scheme over an open rational line over the rationals, specialization at every sufficiently late term preserves the full joint image at all primes. [Proof guide](collection/iii/adelic-pisot/) · [Lean scope](collection/iii/adelic-pisot/lean/)
+Can a single algebraic point preserve a family’s full Galois image? How large can a Brauer group become when the field grows? When do two integrals give exactly the same number?
 
-[Hilbert irreducibility along a sequence of Pisot units](collection/iii/pisot/pisot.pdf) gives a point of every degree $d\ge 2$, with height tending to zero. Each fixed connected finite étale cover of an open rational line over a number field eventually has connected fiber at these points. On curves the same construction preserves the joint Galois image at every power of any fixed finite set of primes.
+[Reader’s guide](collection/guide.md) · [Full contents and sources](collection/) · [Editions and credits](collection/history.md) · [Download](https://github.com/dannyadkins/vibemath/archive/refs/heads/main.zip)
 
-[Integral cycle descent on ninefolds](collection/iv/ninefold/ninefold.pdf) shows how a single étale double cover can eliminate arbitrarily many independent obstructions to representing integral cohomology classes by cycles.
+| Selected papers | Main result |
+|---|---|
+| [Pisot units with full adelic image](collection/iii/adelic-pisot/adelic-pisot.pdf) | A sequence of algebraic units of degrees $d\ge2$ and height tending to zero eventually preserves the full joint image at every prime for each fixed abelian scheme on an open rational line over the rationals. |
+| [Brauer groups of K3 surfaces](collection/iii/brauer-growth/growth.pdf) | Matching growth bounds for a fixed projective K3 surface over a field finitely generated over the rationals, including all forms. |
+| [Simply connected varieties and algebraic correspondences](collection/iv/simply-connected/simply.pdf) | A reduction of the rational Hodge conjecture in each dimension to simply connected varieties with ample canonical bundle. |
+| [Deciding equality of periods](collection/ii/period-decision/decision.pdf) | Assuming [model-uniform comparison](collection/ii/period-decision/), a terminating procedure determines all algebraic relations among periods specified by absolutely convergent integrals. |
 
-[Fields of definition and computation of Betti strata](collection/i/betti/betti.pdf) proves descent to the original number field for the families of cycles in Gao and Zhang’s Conjecture 7.1 (v2). [Proof guide](collection/i/betti/)
-
-[Torsion outside the first Betti stratum](collection/iv/betti-torsion/torsion.pdf) answers the nontorsion question in Gao and Zhang’s Question 7.2 (v2) by constructing families with algebraic torsion specializations in every codimension.
-
-[Contents and sources](collection/) · [Pisot construction](collection/iii/pisot/) · [Cycles](collection/iv/ninefold/) · [History](collection/history.md)
+Danny Adkins directs the project. OpenAI Codex developed arguments, manuscripts and checks. The paper guides describe the external assumptions and the scope of each formal proof.
 
 ## [Abelian varieties and 1-periods](notes/abelian-varieties/)
 

@@ -4,6 +4,8 @@
 
 ## 13 December 2026
 
+Added a [reader’s guide](guide.md) and links to the effective supplement and the surface theorem under (D). The two Pisot papers now cite Dèbes and Zannier’s universal Hilbert sequence over the rationals. The statements and proofs are unchanged.
+
 [Deciding equality and algebraic relations of Kontsevich–Zagier periods](ii/period-decision/) states its model-uniform comparison input in §2. A second use of submersion at a larger scale identifies the full numerical locus. This paper treats arbitrary integral presentations and is separate from the earlier 1-period algorithm.
 
 [Torsion growth and Brauer groups of K3 surfaces](iii/brauer-growth/) gives two-sided growth estimates including forms, asymptotic equivalents after fixed enlargement for base changes, and a secondary term for a CM family. The Lean files prove the finite optimization lemma.
