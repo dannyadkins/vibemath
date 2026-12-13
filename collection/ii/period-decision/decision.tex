@@ -7,7 +7,7 @@
   pdftitle={Deciding equality and algebraic relations of Kontsevich-Zagier periods},pdfauthor={OpenAI Codex},pdfdisplaydoctitle=true,bookmarksopen=true]{hyperref}
 \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
 \fancyhead[L]{\footnotesize\color{deep}Hodge Classes, Periods, and Arithmetic \quad / \quad II}
-\fancyhead[R]{\footnotesize\color{ink}13 December 2026}
+\fancyhead[R]{\footnotesize\color{ink}14 December 2026}
 \fancyfoot[C]{\small\thepage}
 \setlength{\parindent}{0pt}\setlength{\parskip}{4.4pt}
 \setlength{\emergencystretch}{2em}\linespread{1.05}\raggedbottom
@@ -76,7 +76,7 @@
 \newcommand{\proj}{\mathbb P}
 \begin{abstract}
 Assume the model-uniform finite-precision comparison of
-OpenAI, Theorem~7.6 in setting R, with the chart and model
+OpenAI, Theorem~7.6(ii) in setting R, with the chart and model
 hypotheses in Section~\ref{hyp}. Then equality of
 Kontsevich--Zagier periods given by absolutely convergent
 integrals is decidable. More generally there is a terminating
@@ -105,9 +105,12 @@ of volumes and then by periods of closed cycles in a fixed
 list of families. A scale set by a putative tiny nonzero
 value yields separation. A different scale, set by the cost
 of describing the algebraic locus, bounds a defining list.
-A further change of scale shows that the comparison torsor
-captures even relations of arbitrarily high internal degree.
+A further change of scale captures relations of arbitrarily
+high internal degree. The key is that the dimension of the
+locus stays fixed when the scale increases.
 All three uses keep the same geometric presentation.
+For the decision algorithms alone a shorter argument uses
+only systems over a point (Section~\ref{role}).
 
 \section{Decision statement}
 Write $k=\kk$ with its given complex embedding and
@@ -199,17 +202,17 @@ Input by an approximation oracle alone is outside the problem.
 Write Z for \cite{Z}. The following are external hypotheses.
 Their proofs are outside this paper.
 \begin{enumerate}
-\item Use Z Theorem 7.6(i) and (ii) at precision $g=0$
+\item Use Z Theorem 7.6(ii) at precision $g=0$
 in setting R. The systems are fixed finite direct sums
 of top cohomologies of smooth affine families, with unit
 anchor and Tate lines, on fixed smooth bases as in Z
 Definition 6.7. Include level modulo four and the markings
-of Z Section 6.2. Part (i) gives low comparison torsors on
-low points. Part (ii) gives both a representative with gap
-on the comparison graph and submersion on its algebraic
-residue locus. The submersion is needed here for the
-description bound. The separation argument alone uses
-only the representative assertion of (ii).
+of Z Section 6.2. Take no free auxiliary coordinates.
+For separation use only the existence of a representative
+with gap on the comparison graph. For the description
+bound use also the exact tangent image in Z (7.3).
+Part (i) enters through the proof of part (ii) in Z.
+There is no separate appeal to it here.
 \item Use the fixed data and model conventions of Z
 Sections 7.1--7.3, the detector and level facts of
 Lemmas 6.1 and 6.3, the algebraic and residue calculus
@@ -482,6 +485,15 @@ and integration of the lifted cycle are internal
 identities valid for every allowed parameter by these
 constructions. Standardness comes from the resolution in
 the parameter family, before the varying input is chosen.
+For the topological maps one can also use the graphs of the
+maps and simplicial approximation on compact cores. The cores
+of the open spaces are obtained by compatible triangulation
+of their compactifications and deletion of the boundary
+in the barycentric subdivision, retaining the full subcomplex
+on the remaining vertices. Renormalizing the retained
+barycentric coordinates gives the retraction. The maps between
+cores, their simplicial approximations after subdivision and
+the homotopies can be checked by finite semialgebraic data.
 
 The resulting systems use the unit anchor on a point
 and exactly the affine generators of Z 6.7. The integral
@@ -580,60 +592,52 @@ over the internal algebraic numbers can be cut out
 set-theoretically by a low list of equations.
 \end{lemma}
 \begin{proof}
-Apply Z 7.6(i) with the low subvariety consisting of
-the single point $x$ in the fixed smooth base. This
-is where the use of a fixed family matters. Write $c=c(x)$ for the joint Betti-to-de Rham frame
-and $M_x$ for the Mumford--Tate group at this point.
-The comparison torsor $cM_x$ has low equations at scale
-$u$ by Z 7.6(i), since a dense open of a point is that
-point. The frame lies on the torsor. The reverse inclusion
-in the algebraic locus requires an argument because an
-arbitrary relation on the frame need not be low at $u$.
+Use the marked frame $c=c(x)$ of Lemma~\ref{gap} and put
+$p=(x,c)$, including the inverse matrices. Work in the
+same model and the same frame chart throughout. At every
+infinite scale $s\ge u$ the parameter $x$ is low.
+The graph argument of Lemma~\ref{gap} makes $p$ itself
+a representative with gap at each such scale. Write $Y_s$
+for the residue low locus at that scale. By Z Lemmas 7.3
+and 7.5 this is the exact low locus through $p$, irreducible
+and smooth there. Its base is the singleton $\{x\}$.
 
-Fix \emph{any} internal polynomial $Q$ over the internal
-algebraic numbers with $Q(c)=0$. Choose an infinite
-scale $v$ at which $x$ and $Q$ are low. For instance
-take $v=\exp(u+N)$ with $N\ge 2$ an internal bound on
-the number of coefficients, degrees, joint logarithmic
-height and common field degree of these two lists.
-The geometric presentation and sector have not changed.
-At this scale the argument in Lemma~\ref{gap} makes
-$p=(x,c)$ itself a gap representative. Its base locus
-is the singleton $\{x\}$. By Z Lemmas 7.3 and 7.5 the
-residue low locus $Y$ of $p$ is its exact low locus,
-smooth at $p$. Thus
+All the $Y_s$ have the same dimension.
+On this fiber the discrepancy of Z (7.2) is
+$\sigma\mapsto c^{-1}\sigma$. Its logarithmic differential
+at $p$ takes a frame variation $\delta\sigma$ to
+$c^{-1}\delta\sigma$ and is injective. Indeed, there are
+no free auxiliary coordinates, and the variation of the
+inverse is $-c^{-1}\delta\sigma c^{-1}$. Thus the exact
+image identity Z (7.3) gives
 \[
-       Y\subseteq \{x\}\times cM_x,\qquad
-       Q(\sigma)=0\quad\text{on }Y .
+  \dim Y_s=\dim T_pY_s=\dim\Omega_p(T_pY_s)
+             =\dim\Lie(M_x)_\C .
 \]
-Indeed part (i) applies again at $v$, and both sets of
-equations are now low. The group is unchanged because
-it is defined by the same marked Hodge structure at $x$.
+The right hand side depends only on the marked Hodge
+structure at the same internal point $x$.
 
-On this fiber the discrepancy map of Z (7.2) is simply
-$\sigma\mapsto c^{-1}\sigma$. Part (ii) says that its
-differential on $T_pY$ surjects onto $\Lie(M_x)_{\C}$.
-Consequently $\dim Y\ge\dim M_x$. The torsor is
-geometrically irreducible by connectedness of the
-Mumford--Tate group, so the inclusion is equality.
-In particular $Q$ vanishes on the torsor. This proves
-that the torsor is the full internal algebraic locus.
-Only the proof of equality changed scales. The low
-equations at the \emph{original} scale $u$ still describe
-that same locus.
+For $s\ge u$ every list low at $u$ is low at $s$.
+Minimality of the exact low locus gives $Y_s\subseteq Y_u$.
+Irreducibility and the dimension calculation force equality.
+Now take \emph{any} internal polynomial $Q$ over the internal
+algebraic numbers vanishing at $p$. Let $N\ge2$ bound its
+internal coefficient count, degree, joint logarithmic
+height and common field degree. At $s=\exp(u+N)$ it is
+low. Consequently it vanishes on $Y_s=Y_u$. This proves
+that $Y_u$ is the full internal algebraic locus of $p$.
+In particular the equations needed for this locus are
+low at the original scale.
 
-Map to the output coordinates by the expressions of
-Proposition~\ref{reduce}. These are polynomials on
-the chart including inverse matrices, with low
-algebraic coefficients. The closure of the image is
-the algebraic locus of $z$, since any equation on $z$
-pulls back to one on the frame and conversely. Use
+Let $f$ be the output map from Proposition~\ref{reduce},
+polynomial in the chart including inverse matrices, with
+low algebraic coefficients. For every polynomial $P$ over the
+internal algebraic numbers, $P(z)=0$ if and only if
+$P\circ f$ vanishes on $Y_u$. Thus the algebraic locus of
+$z$ is the closure of $f(Y_u)$. Use
 Z Lemma 7.2 for projection and Zariski closure in
-a standard number of variables. One may also take
-bounded-degree torsor equations explicitly from Z 6.1
-and the low images of the detecting basis. The operations
-need no compositum across an unbounded list of
-components.
+a standard number of variables. The operations need no
+compositum across an unbounded list of components.
 
 For precision on converting the resulting low
 description to equations, the output locus is
@@ -795,7 +799,57 @@ real constants, already decidable. This completes the
 algorithmic implications.
 \end{proof}
 
-\section{The role of the model hypothesis}
+\section{The role of the model hypothesis}\label{role}
+
+\paragraph{A proof of the decision algorithms over a point.}
+The algorithms in Corollary~\ref{algorithm} also follow
+without any comparison for moving families. Retain the
+model and fixed-data hypotheses of Section~\ref{hyp} on
+systems over a point. Use the entire ordinary input code
+$b$ in Z Lemma 7.1, with validity as antecedent.
+
+For this one input perform the geometric construction of
+Section~\ref{volume} on the individual varieties over
+algebraic numbers. There is no spreading, stratification of
+parameters or variation of markings. The resolution, circle
+cycle, affine bundle, cuts, rational homology lift and
+algebraic representatives are fixed finite data with the
+verifications given there. In every model in which $b$ is
+valid the difference $w$ of two given integrals is thus a
+fixed algebraic-coefficient polynomial in the joint marked
+frame and inverse, with a Tate slot. These matrices have
+standard bounds by Z Lemma 10.3. The comparison graph
+over the point is a singleton.
+
+If $0<|w|<2^{-n}$ for every standard positive integer $n$,
+use $u=-\log_2|w|$. The polynomial is low and its value
+negligible at this infinite scale. A gap representative on
+the graph can only be the original frame, a contradiction.
+Z Lemma 7.1 therefore supplies a computable $n$ for this
+input. More explicitly, enumerate proofs from the one
+fixed theory of the implication from validity of the original
+input numeral to the separation disjunction
+$w=0$ or $|w|\ge 2^{-n}$ for a particular numeral $n$.
+The geometric records chosen for this input serve only to
+verify the premise of Z Lemma 7.1 in every saturated model.
+They are not extra axioms or inputs to the search.
+Certified approximation now decides equality. This
+argument needs only the graph representative assertion of
+Z 7.6(ii), in addition to the model and fixed-data assumptions.
+Products and sums give individual polynomial tests.
+
+For the ideal assume also Z (7.3) and the low-locus
+calculus. On the same singleton base the argument of
+Lemma~\ref{locus} gives a low description at every infinite
+scale. The least integer bounding the four costs of an
+internal description must be standard, since otherwise
+taking it as scale gives a strictly cheaper description.
+Use Z Lemma 7.1 with the tuple code $b$ to find a bound
+and finish by the finite enumeration and radical calculation
+above. Both proof searches use the same finite theory for
+all $b$. This proof yields no uniform power of $H$ for
+a whole format.
+
 \begin{remark}[Version in the ordinary enlargement]\label{ordinary}
 If one drops computability of $C$, the uniform assertions
 of Theorem~\ref{main} for each fixed format already
@@ -836,7 +890,7 @@ integrals are uniformity in the parameters, the passage
 from real integrals to standard geometric charts in
 every model, and controlling the ideal as well as
 one polynomial. The decision theorem does not compare
-the numerical torsor with the Nori motivic torsor and
+the numerical locus with the Nori motivic torsor and
 does not imply the rational Hodge conjecture.
 
 \small

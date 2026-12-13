@@ -4,6 +4,8 @@
 
 ## 14 December 2026
 
+**[Deciding relations among periods](ii/period-decision/).** A fixed-frame dimension argument in Lemma 5 now uses the exact tangent image of Theorem 7.6(ii) directly. The pinned preprint uses part (i) to prove part (ii). Section 6 gives a pointwise route to the algorithms under the same model-uniform requirement. The stronger bounds for varying coefficients retain the family argument.
+
 **Three proof details.** The [Eisenstein construction](iv/eisenstein/) now explains how derived existence gives a bounded perfect complex. The [exponential paper](ii/exponentials/) specifies the Tate twist for paths and the projection to effective coordinates before polynomial continuation. [Mixed moduli, §3](i/comparison/mixed.pdf) identifies the translated lower word as the uniform variable in the carry calculation. The theorem statements are unchanged.
 
 **Stronger [Corollary 2 on Hodge loci](i/uniform-hodge/uniform.pdf#page=2).** One list now gives a uniform total-degree bound for maximal special subvarieties selected by either sign of the period-defect difference. Lemma 7 replaces the marked-component induction with a rank-stratum argument. The [Lean proof](i/uniform-hodge/Defects.lean) checks the final order argument assuming the geometric inequalities. Additional closed exceptional sets carry their own degree cost. The comparison hypotheses are unchanged.
