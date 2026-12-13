@@ -1,0 +1,872 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=27mm,right=27mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163951}
+\definecolor{deep}{HTML}{086967}
+\usepackage[colorlinks=true,linkcolor=deep,urlcolor=deep,citecolor=deep,
+  pdftitle={Deciding equality and algebraic relations of Kontsevich-Zagier periods},pdfauthor={OpenAI Codex},pdfdisplaydoctitle=true,bookmarksopen=true]{hyperref}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\color{deep}Hodge Classes, Periods, and Arithmetic \quad / \quad II}
+\fancyhead[R]{\footnotesize\color{ink}13 December 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.4pt}
+\setlength{\emergencystretch}{2em}\linespread{1.05}\raggedbottom
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\kk}{\overline{\Q}}
+\newcommand{\PE}{\mathcal P_{\mathrm{eff}}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\B}{\mathrm B}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\gp}{\mathfrak g}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\mathrm{id}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Zl}{\Z_\ell}
+\newcommand{\Ql}{\Q_\ell}
+\newcommand{\fl}{\mathbb F_\ell}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\scov}{\mathrm{sc}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\F}{\mathbb F}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Deciding equality and algebraic relations\\[3pt]of Kontsevich--Zagier periods}\\[6pt]{\large A conditional algorithm for arbitrary integral presentations}\\[5pt]
+{\small Developed with OpenAI Codex}
+\end{center}
+
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\htn}{\operatorname{ht}}
+\newcommand{\proj}{\mathbb P}
+\begin{abstract}
+Assume the model-uniform finite-precision comparison of
+OpenAI, Theorem~7.6 in setting R, with the chart and model
+hypotheses in Section~\ref{hyp}. Then equality of
+Kontsevich--Zagier periods given by absolutely convergent
+integrals is decidable. More generally there is a terminating
+algorithm for the ideal of all algebraic relations of a finite
+tuple over the algebraic numbers. The proof gives uniform
+separation and description bounds for algebraic parameters
+in each format. It adapts the point separation test of
+OpenAI, Lemma~17.2, to moving coefficients and test
+polynomials. The algorithm concerns the values of the
+integrals. Whether identities admit derivations by the
+formal rules of integration is a separate question.
+\end{abstract}
+
+Suppose two integrals have the same first million decimal
+places. Certified approximation can eventually distinguish
+unequal answers, but when can the calculation stop if they
+are equal? Problem~1 of Kontsevich and Zagier \cite{KZ} asks
+for an algorithm for this decision. A lower bound for the
+absolute value of a nonzero difference gives a stopping rule.
+Computing \emph{all} relations requires a second bound, on
+how far to search for equations. Even a decision procedure
+for each individual polynomial need not give that bound.
+
+The proof first replaces each real integral by a difference
+of volumes and then by periods of closed cycles in a fixed
+list of families. A scale set by a putative tiny nonzero
+value yields separation. A different scale, set by the cost
+of describing the algebraic locus, bounds a defining list.
+A further change of scale shows that the comparison torsor
+captures even relations of arbitrarily high internal degree.
+All three uses keep the same geometric presentation.
+
+\section{Decision statement}
+Write $k=\kk$ with its given complex embedding and
+$k_{\R}=k\cap\R$. An input consists of a finite list of
+integrals in real variables of rational functions with
+real algebraic coefficients over semialgebraic sets
+over $k_{\R}$. All integrals are Lebesgue integrals
+promised absolutely convergent. Real and imaginary
+parts may be supplied separately, and algebraic linear
+combinations are allowed. An algebraic number is specified by
+a polynomial and isolating data selecting the root.
+Rational data alone include the usual input of
+Kontsevich and Zagier \cite[Problem 1]{KZ}.
+
+A format fixes the number of integrals and variables,
+the polynomial supports or degree bounds, the Boolean
+formulas in sign conditions and the output linear
+combinations with coefficient slots. Coefficients in
+these slots may vary. For the parameter tuple $a$ use
+an integer $H\ge2$ bounding the degree of one number
+field containing its entries and their absolute
+logarithmic affine height, with $1$ prepended.
+Complex parameters can be supplied by their real and imaginary
+parts. For a test polynomial $P$ over $k$ increase
+$H$ to bound also the total degree of $P$, the joint
+logarithmic height of all coefficients and parameters
+and the degree of a common field for them. Write
+$z=z(a)$ for the output tuple.
+
+\begin{theorem}\label{main}
+Assume the component hypotheses in Section~\ref{hyp}.
+For every format there is a computable positive integer
+$C$ such that on all allowed inputs and all tests
+\begin{equation}\label{sep}
+       P(z)=0\quad\text{or}\quad |P(z)|\ge 2^{-H^C}.
+\end{equation}
+The same conclusion holds for complex conjugate
+coordinates included among the outputs. With no test
+polynomial supplied, the Zariski locus of $z$ over $k$
+has a description by at most $H^C$ equations of degrees
+at most $H^C$, whose coefficients have joint logarithmic
+affine height at most $H^C$ in one number field of
+absolute degree at most $H^C$. Increasing $C$ if necessary gives one
+exponent for both assertions.
+\end{theorem}
+
+\begin{corollary}\label{algorithm}
+On the same assumptions there is a terminating algorithm
+which decides equality of two given periods, and, on a
+finite tuple, computes a Gr\"obner basis over $k$ of
+\[
+                    \{P:P(z)=0\}.
+\]
+In particular it decides algebraicity, linear and
+algebraic independence, and computes transcendence
+degrees, also for explicitly given rational expressions
+after testing their denominators. It decides first-order
+sentences in the language of real closed fields with
+such real constants.
+\end{corollary}
+
+No running time bound is asserted for this general
+procedure. The uniformity here includes the choice of format.
+Computability of the
+exponent has the proof-search meaning of \cite[Lemma
+7.1]{Z}. There is no implementation here. For a fixed
+period tuple the bound applies with a fixed exponent to
+all degrees and heights at once. For example it excludes
+nonzero errors smaller than $2^{-(C_0+\log q)^C}$ in
+approximating a fixed irrational real period by $p/q$
+in a fixed bounded interval, with computable constants.
+This is weaker than a finite irrationality exponent.
+
+\paragraph{Scope and related work.}
+Sert\"oz, Ouaknine and Worrell \cite{SOW} compute the
+algebraic-coefficient linear relations among $1$-periods,
+including an unconditional equality test in that setting.
+Lairez and Sert\"oz \cite{LS} give a computable separation
+bound for periods of a given quartic surface. A previous
+paper in this collection \cite{DA} treats polynomial
+relations among $1$-periods by upper and lower witnesses
+under different hypotheses. The method here uses no
+enumeration of motivic witnesses. For a semi-canonical
+volume reduction see Viu-Sos \cite{Viu}. Keeping two volumes
+separate avoids a sign oracle or a promise of nonzero output.
+Input by an approximation oracle alone is outside the problem.
+
+\section{The external hypothesis}\label{hyp}
+Write Z for \cite{Z}. The following are external hypotheses.
+Their proofs are outside this paper.
+\begin{enumerate}
+\item Use Z Theorem 7.6(i) and (ii) at precision $g=0$
+in setting R. The systems are fixed finite direct sums
+of top cohomologies of smooth affine families, with unit
+anchor and Tate lines, on fixed smooth bases as in Z
+Definition 6.7. Include level modulo four and the markings
+of Z Section 6.2. Part (i) gives low comparison torsors on
+low points. Part (ii) gives both a representative with gap
+on the comparison graph and submersion on its algebraic
+residue locus. The submersion is needed here for the
+description bound. The separation argument alone uses
+only the representative assertion of (ii).
+\item Use the fixed data and model conventions of Z
+Sections 7.1--7.3, the detector and level facts of
+Lemmas 6.1 and 6.3, the algebraic and residue calculus
+of Lemmas 7.2--7.5 and the standard presentations, chart
+bounds and weights of Section 10.1, Lemma 10.3 and
+Proposition 10.9. In particular the comparison assertions
+must hold in \emph{every} countably saturated model of
+one fixed finite theory of true sentences as in Z
+Section 7.2, with formats and parameters quantified.
+This includes the internal premises specified there,
+in particular Z Theorem 15.3 under its level hypotheses.
+\end{enumerate}
+
+Z Lemma 17.2 already gives the gap test for a single
+polynomial at a fixed algebraic point in its application.
+The argument here uses Z Theorem 7.6 on families.
+No application of Z Proposition 17.1 to a parameter
+space of coefficients is needed.
+
+As in Z Section 7.2, augment the fixed finite theory
+by finitely many true sentences for the internal arguments.
+These include resolution, algebraic and semialgebraic
+comparison and integration, weak Lefschetz, the affine
+bundle construction, algebraic elimination, height facts,
+the usual properties of Mumford--Tate groups and their
+torsors, and correctness of the finite calculations.
+Each is used in a uniform form with the diagrams and
+input data as parameters. Include the elementary coding,
+induction and monotonicity statements for proof search.
+No sentence quantifies over the standard integers of
+a model. No format-dependent constants, period identities
+specific to an input, or additional identification of
+the full numerical period locus are inserted into the
+theory. Write $\mathcal T$ for this one finite theory.
+
+\section{A reduction uniform in the coefficients}\label{volume}
+The comparison requires a fixed presentation. Choosing
+a new system of uncontrolled complexity for each input
+would lose this hypothesis.
+
+\begin{proposition}\label{reduce}
+For a fixed ordinary format the outputs are, on finitely
+many pieces, algebraic linear expressions in entries
+of integration matrices of a fixed finite list of
+smooth affine families in their top degrees, times
+fixed powers of $2\pi i$ of either sign, with a unit
+summand allowed. The bases are smooth algebraic strata
+of the parameter space, with fixed algebraic covers
+and charts allowed. The coefficients are given by
+fixed algebraic functions on these charts. The Betti
+instructions are locally constant in finite semialgebraic
+trivializations, after finite subdivision. In R the
+same list and instructions work on internal inputs of
+the given format. If the parameter tuple has low
+algebraic data at a scale, the parameters for the calls
+and all the coefficients are low there.
+\end{proposition}
+
+\begin{proof}
+\emph{From rational integrals to volumes.}
+For a rational function $f$ on the input domain take
+the sets $0<t<f(x)$ and $0<t<-f(x)$, with poles
+omitted. Their volumes are finite by absolute
+convergence and their difference is the integral.
+Use one extra variable and retain them as separate
+calls. Polynomial sign conditions describe each such
+family. Sets of smaller dimension have measure zero.
+Identically zero polynomials in special fibers are
+handled by testing their coefficient lists first.
+
+\emph{Resolution.}
+Write $n$ for the dimension of a volume integral and
+$\omega=dx_1\wedge\cdots\wedge dx_n$ on the affine
+chart of $\proj^n$, where $\proj^n$ denotes projective
+space. Include the hyperplane at infinity and the zero
+divisors of all the nonzero sign polynomials. Over the
+function field of a parameter stratum take an embedded
+log resolution which is an isomorphism off this union,
+also resolving the divisor of the pulled back top form.
+Work over the field of definition of the real parameter
+family, so the divisors are strict normal crossings over
+that field. One may choose resolution in characteristic
+zero over the ground field with smooth components, by
+the usual strong resolution theorem \cite{Res}. In particular
+distinct geometric components of one smooth divisor
+are disjoint. This ensures ordinary real crossing
+coordinates through each real point, without treating
+a conjugate pair of intersecting branches as two
+real coordinate hyperplanes.
+
+Spread out on a smooth dense open, retaining smooth
+proper fibers, the ordered relative normal crossings
+divisors and their intersections, the multiplicities
+of all the rational functions and the top form, and
+the isomorphism off their support. These are finite
+algebraic data. More explicitly, one can record projective
+embeddings and the fixed sequence of blowups, equations and
+inverse charts off the center, local equations for each
+ordered divisor, and the decompositions of the pullbacks
+into their powers times units. Smoothness and transversality
+are Jacobian rank tests on a finite open cover, and coverage
+and the unit assertions are polynomial emptiness tests. Shrink to retain the unit conditions
+using properness on the resolved compactification.
+Noetherian induction on the base complement gives
+a finite list of such resolutions. This construction
+may start on affine coefficient space over $\Q$ and
+use smooth locally closed strata over $\Q$, resolving
+over their function fields before further subdivision.
+Only existence of resolutions with standard data for each
+fixed format is needed here. Their complexity may depend
+on that format.
+
+In a real chart at a given parameter the strict inequalities
+off the divisors select a union of orthants, since the
+local functions are monomials times units of fixed signs.
+Orient the selected open set by the pullback of the
+ordinary orientation. Up to null sets its closure
+$\Sigma$ computes precisely the original volume by
+change of variables. It misses every polar divisor
+of the top form. Indeed if a boundary point lay on
+one, a whole adjacent small open orthant would be
+included there. The absolute density is a positive
+unit times a product of powers of the local coordinates.
+An integer exponent $\le-1$ makes the integral diverge
+on this orthant, even upon holding all other coordinates
+in small intervals bounded away from zero. This proves
+the assertion, including at corners. Remove all the
+polar divisors, leaving a smooth quasi-projective
+variety $X$ with regular form $\omega$ in relative
+coordinates and a compact real chain $\Sigma$ with
+boundary on the remaining normal crossings divisor
+$D=\bigcup_{i=1}^b D_i$. Only closures of selected
+full-dimensional open cells are used. In families
+this closure is taken fiber by fiber, a semialgebraic
+operation by real quantifier elimination.
+
+\emph{An absolute cycle.}
+Over $X$ take the smooth total space $Z$ with equations
+\[
+ u_i v_i=s_i,\qquad u_i\in\calO,\qquad
+ v_i\in\calO(D_i),\qquad 1\le i\le b ,
+\]
+where $s_i$ cuts out $D_i$. Its relative dimension is
+$n+b$. The Jacobian criterion follows from the independence
+of the differentials of intersecting boundary equations
+where $u_i=v_i=0$. With $\pi:Z\to X$, the form
+\begin{equation}\label{eta}
+        \eta=\pi^*\omega\wedge
+              \frac{\dd u_1}{u_1}\wedge\cdots\wedge
+              \frac{\dd u_b}{u_b}
+\end{equation}
+is algebraic and regular everywhere. In a trivialization
+at each vanishing $u_i$ use the local equation of
+$D_i$ as coordinate. The corresponding factor
+$\dd(u_iv_i)\wedge\dd u_i/u_i$ equals
+$\dd v_i\wedge\dd u_i$. These replacements work
+simultaneously. This is the top-form version of the
+suspension used in \cite[proof of Lemma 8.1]{M}.
+
+Choose semialgebraic Hermitian metrics on the line
+bundles, for example by locally trivializing on finitely
+many charts with a semialgebraic partition of unity.
+Above the interior off $D$ take the oriented circles
+$|u_i|^2=\|s_i(x)\|$, with $v_i=s_i/u_i$.
+Take their product, using the base orientation first,
+and its closure above $\Sigma$. At a zero of $s_i$
+both variables in this pair tend to zero in norm.
+The result is compact and carries an absolute
+semialgebraic homology cycle $\widetilde\Sigma$.
+In fact the added locus over a boundary stratum with
+$j\ge1$ vanishing components has real dimension at most
+$n-j+b-j\le n+b-2$. In a compatible triangulation the
+oriented sum of the top simplices has no boundary on
+the open oriented manifold and no codimension-one face
+supported on the added locus. This also treats a
+selected region on both sides of a deleted hypersurface.
+Integrating over the open part and using the circle
+orientations gives
+\[
+         \int_{\widetilde\Sigma}\eta
+                       =(2\pi i)^b\int_\Sigma\omega .
+\]
+One may work on smooth semialgebraic pieces of the
+metric. Terms differentiating the radii vanish upon
+wedging with the base top form. The compact semialgebraic
+cycle with a smooth integrand admits the usual integration
+pairing by $C^1$ triangulation \cite{OS}, or by the
+finite-chain comparison in Z 10.1. When $b=0$ the construction is the original
+absolute cycle.
+
+\emph{Passage to top affine cohomology.}
+Replace $Z$ by an affine bundle with affine total space
+using Jouanolou's trick \cite{Jou}, working on affine base strata,
+and cut down by general affine hyperplanes to dimension
+$n+b$. In cohomological degree $n+b$ pullback to the
+bundle is an isomorphism and restriction to the section
+is injective by affine weak Lefschetz at every cut.
+Use the construction of \cite[Lemma 8.1]{M}.
+On rational homology the map to the original space is
+therefore onto. Lift the cycle class by rational linear
+algebra and pull back \eqref{eta}. The integral is
+unchanged. The choices over generic points spread over
+opens, with a finite extension of the parameter base
+if needed. One may retain surjectivity by topological
+local triviality on a smaller open, or by constant rank
+of the cohomology map there. Apply induction on the
+complement. Include good relative compactifications of
+the resulting affine families by characteristic zero
+resolution over the generic point and the same induction.
+On affine charts of the base trivialize the cohomology
+bundles algebraically and take the coordinates of the
+class of the regular top form. These are regular after
+shrinking, and are computed in ordinary de Rham
+cohomology by the maps in Z 10.1. Tate factors from
+the displayed integration formula are supplied by the
+Tate matrix and its inverse.
+
+\emph{Markings and standardness.}
+Use finite semialgebraic triviality for the compactified
+families and the specified semialgebraic sets of cycles,
+with their pieces and orientations. Here one can use
+Hardt triviality \cite{Hardt} with finitely many distinguished subsets
+on the real parameter space. Triangulate the compact
+fiber pairs compatibly. Over connected trivializing
+cells the class is constant in the induced Betti
+marking, since the top chain is determined by the open
+pieces and their orientations. To see the constancy precisely,
+retain the topological manifold of uncollapsed circles as a
+distinguished subset. Over a contractible cell the
+trivialization identifies its local orientation groups with
+the pullbacks from a fixed fiber. The chosen product orientation
+is continuous there, as one sees in real crossing charts and
+local angular coordinates. It therefore gives the same sign at
+corresponding points. The difference of two top cycles with
+these local signs would be supported in a subset of smaller
+dimension and is zero in top homology of the support. Orientation signs can
+be fixed by subdividing into connected smooth pieces
+and testing at a point, using the Jacobian sign in
+coordinates. Equivalently transport the local orientation
+class of each open manifold through the trivialization,
+with its sign constant on each connected family.
+The induced maps of the fixed algebraic morphisms on
+homology are constant after further subdivision by
+homotopy in these charts. Thus one fixed rational lift
+per cell suffices. For lifts of base parameters to
+a finite cover one may select any available sheet
+by real elimination. Comparisons between these markings
+and the sectors of Z 6.2 are constant on finitely many
+connected intersections. There is no transport along
+paths of unbounded winding.
+
+\emph{Verification in R.}
+All algebraic data just chosen for a
+standard format can be taken over algebraic numbers
+or their indicated function fields. Spreading
+identities, rank statements and covering assertions
+are verified by finite algebraic calculations, taking
+finite diagrams of compactifications and triangulations
+when a homology rank is used. The filtered bundles,
+comparison presentations and maps have standard
+descriptions by Z 10.1, particularly the finite
+coherent calculations on pp.~45--46. Betti trivializations,
+triangulations, incidence, dimension, signs, compactness
+of fibers and the closure descriptions have standard
+finite verifications over real closed fields as in
+Z 7.3. Top chains in a fixed triangulation have
+standard integral coefficients given by those signs.
+The change of variables, convergence test on an orthant
+and integration of the lifted cycle are internal
+identities valid for every allowed parameter by these
+constructions. Standardness comes from the resolution in
+the parameter family, before the varying input is chosen.
+
+The resulting systems use the unit anchor on a point
+and exactly the affine generators of Z 6.7. The integral
+Betti lattices modulo torsion have the ordinary
+arithmetic realizations from the fixed families.
+The finite covers for level four and their charts can
+be taken with standard presentations by Z 7.3.
+Include the Tate line, use Z 10.9 for the weight
+data and graded polarizations, and choose the finitely
+many slightly enlarged charts of Z 6.2.
+The bound in Z 7.3(iii) is on the fields supporting the
+\emph{fixed families and maps}. Those can be chosen over
+fixed number fields. Integral geometric cohomology modulo
+torsion supplies the lattice, and the finite quotient modulo
+four supplies the level cover. On a chosen connected component
+any necessary constant field extension has degree bounded
+by the size of this fixed finite permutation action. The
+unbounded degree of an input point enters only when evaluating
+this fixed presentation. In particular a low singleton used
+in Lemma~\ref{locus} is a subvariety of that presentation,
+not a new anchor defined over its residue field. For parameters
+in the original coefficient tuple the real and imaginary
+parts are in fixed coordinate slots. Taking charts,
+lifts and evaluating their fixed regular functions
+preserves low algebraic data by Z Lemma 7.2. This
+also handles simultaneous calls by using products
+and common refinements, with only a standard finite
+number of extensions of fields. This proves the proposition.
+\end{proof}
+
+
+\section{Two scale arguments}
+Work in a countably saturated model as in Section~\ref{hyp}
+with a standard format. For a positive infinite real
+$u$, call an internal positive quantity subpower if it
+is bounded by $u^\epsilon$ for every standard rational
+$\epsilon>0$. Use the term low as in Z 7.4 for lists
+with subpower lengths, degrees, common field degrees
+and absolute logarithmic heights. At precision $g=0$
+a nonzero number has moderate size if its positive
+logarithm is subpower, and is negligible if its inverse
+is not moderate. Zero is moderate and negligible.
+For tuples use these conventions entry by entry.
+A moderate tuple has gap if every low polynomial with
+negligible value on it vanishes there.
+
+\begin{lemma}\label{gap}
+If $H$ including the test polynomial is subpower at
+$u$, then $P(z)$ is either zero or has moderate inverse.
+\end{lemma}
+\begin{proof}
+Take the presentations of Proposition~\ref{reduce}.
+The common lifted parameter $x$ is low. The graph
+point $(x,c(x))$ in the affine frame chart, including
+inverse matrices, is moderate. Indeed all nonzero
+algebraic boundary parameters and their inverses have
+logarithmic size at most their absolute degree times
+their height up to fixed factors. Regularized comparison
+and inverse have standard bounds by Z Lemma 10.3,
+and changes from the regularized frames are polynomials
+in the bounded-argument logarithms by nilpotence,
+as in Z (6.1). Thus this argument works even for a
+point tending to the boundary.
+
+Z 7.6(ii) supplies a representative with gap on the
+graph in the same residue class, with the chosen
+continuation in the enlarged sector. Its parameter
+coordinates are exactly those of $x$, because the
+polynomials subtracting those algebraic coordinates
+are low and have negligible values. The chart includes
+the coordinates specifying the lifted base point.
+The branch of the comparison is fixed on the enlarged
+sector. The representative must therefore be
+$(x,c(x))$ itself, so this tuple has gap.
+
+In these frame coordinates $P(z)$ is the value of
+a low polynomial. The number of variables is standard
+and the degree of $P$ is subpower, hence the number
+of monomials is subpower too. Substitution uses
+a fixed number of low algebraic coefficients and
+the Tate and inverse matrix coordinates. Degrees
+add under products. At each finite place bound the
+coefficient norm by the product bound, and at
+infinity include the log of the number of terms in
+each expansion, at most a polynomial in $1+\deg P$
+with fixed exponents. These are the height rules
+of Z 7.4. The original polynomial may have an internal
+number of coefficients, but they belong to one low
+field by hypothesis. This proves the assertion by gap.
+\end{proof}
+
+\begin{lemma}\label{locus}
+If $H$ for the integral parameters alone is subpower
+at $u$, the algebraic locus of the numerical tuple
+over the internal algebraic numbers can be cut out
+set-theoretically by a low list of equations.
+\end{lemma}
+\begin{proof}
+Apply Z 7.6(i) with the low subvariety consisting of
+the single point $x$ in the fixed smooth base. This
+is where the use of a fixed family matters. Write $c=c(x)$ for the joint Betti-to-de Rham frame
+and $M_x$ for the Mumford--Tate group at this point.
+The comparison torsor $cM_x$ has low equations at scale
+$u$ by Z 7.6(i), since a dense open of a point is that
+point. The frame lies on the torsor. The reverse inclusion
+in the algebraic locus requires an argument because an
+arbitrary relation on the frame need not be low at $u$.
+
+Fix \emph{any} internal polynomial $Q$ over the internal
+algebraic numbers with $Q(c)=0$. Choose an infinite
+scale $v$ at which $x$ and $Q$ are low. For instance
+take $v=\exp(u+N)$ with $N\ge 2$ an internal bound on
+the number of coefficients, degrees, joint logarithmic
+height and common field degree of these two lists.
+The geometric presentation and sector have not changed.
+At this scale the argument in Lemma~\ref{gap} makes
+$p=(x,c)$ itself a gap representative. Its base locus
+is the singleton $\{x\}$. By Z Lemmas 7.3 and 7.5 the
+residue low locus $Y$ of $p$ is its exact low locus,
+smooth at $p$. Thus
+\[
+       Y\subseteq \{x\}\times cM_x,\qquad
+       Q(\sigma)=0\quad\text{on }Y .
+\]
+Indeed part (i) applies again at $v$, and both sets of
+equations are now low. The group is unchanged because
+it is defined by the same marked Hodge structure at $x$.
+
+On this fiber the discrepancy map of Z (7.2) is simply
+$\sigma\mapsto c^{-1}\sigma$. Part (ii) says that its
+differential on $T_pY$ surjects onto $\Lie(M_x)_{\C}$.
+Consequently $\dim Y\ge\dim M_x$. The torsor is
+geometrically irreducible by connectedness of the
+Mumford--Tate group, so the inclusion is equality.
+In particular $Q$ vanishes on the torsor. This proves
+that the torsor is the full internal algebraic locus.
+Only the proof of equality changed scales. The low
+equations at the \emph{original} scale $u$ still describe
+that same locus.
+
+Map to the output coordinates by the expressions of
+Proposition~\ref{reduce}. These are polynomials on
+the chart including inverse matrices, with low
+algebraic coefficients. The closure of the image is
+the algebraic locus of $z$, since any equation on $z$
+pulls back to one on the frame and conversely. Use
+Z Lemma 7.2 for projection and Zariski closure in
+a standard number of variables. One may also take
+bounded-degree torsor equations explicitly from Z 6.1
+and the low images of the detecting basis. The operations
+need no compositum across an unbounded list of
+components.
+
+For precision on converting the resulting low
+description to equations, the output locus is
+irreducible over the algebraically closed internal
+field. Use its low Chow form in the affine embedding
+followed by projective closure. A point is on this
+projective variety if and only if every tuple of
+$\dim X'+1$ hyperplanes through it has incidence
+with $X'$, where $X'$ is the projective variety.
+Outside $X'$ general such hyperplanes have empty
+intersection with it by dimension. In the affine
+chart substitute the constant terms of the hyperplanes
+to make them pass through the variable point and
+equate the coefficients in their free parameters to
+zero. Degrees, number of coefficients and heights
+are low in fixed dimension. For the full ambient
+space use the empty list. This gives set-theoretic
+equations as claimed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose that in this model no standard positive integer
+suffices for separation for the chosen format. By
+countable saturation and monotonicity one internal
+instance with test polynomial has nonzero value
+violating the bound for every standard integer $C$.
+Put
+\[
+                   u=-\log_2|P(z)| .
+\]
+It is infinite and greater than $H^C$ for all such
+$C$, hence $H$ is subpower at $u$. The logarithm of
+the inverse value is $(\log 2)u$, which is not subpower.
+This contradicts Lemma~\ref{gap}.
+
+For the description assertion suppose again there
+is no standard exponent, and take one simultaneous
+counterexample by saturation. Let $u$ be the least
+internal positive integer bounding list size, degrees,
+joint logarithmic affine height and common field degree
+in a set-theoretic presentation of the actual locus.
+It exists internally by the basis theorem and finiteness
+of the coefficients of a finite description. Then
+$u>H^C$ for all standard $C$. Lemma~\ref{locus} gives
+a subpower presentation at that same scale. Rounding
+its maximum complexity up still gives less than $u$,
+a contradiction.
+
+It follows that in every countably saturated
+model of $\mathcal T$ a standard exponent works in
+both assertions for all internal instances of each
+given standard format. An integer bound on a logarithmic
+height can equivalently be expressed using the
+multiplicative height and a power of two, adjusting
+the exponent for the fixed conversion. All the tests
+are first-order formulas in set theory. Apply the
+proof search of Z Lemma 7.1 to the format numeral.
+Concretely enumerate formal proofs from the one
+finite theory until one proves the joint assertion
+for a particular positive integer numeral. If none
+existed, compactness applied to the negations for all
+standard exponents and a countably saturated elementary
+extension would give a forbidden model. Soundness
+for the finite theory gives the bound in ordinary
+mathematics. By monotonicity of
+both requirements, a counterexample for the largest numeral
+in a finite list is a counterexample for every smaller one.
+Thus the exponent is computable uniformly
+in the format. This is the existence of a Turing
+machine with a fixed finite theory hard-coded. A
+different unspecified true sentence for each input
+would give no such conclusion.
+\end{proof}
+
+\section{From separation to a complete ideal}
+The decision procedure takes a format and exact input data.
+It needs no test of formal derivability.
+
+\paragraph{Certified approximations.}
+For each actual input, one can compute its values
+to arbitrary absolute error. Here is a direct version
+using the volume construction that does not have to
+recover the family diagrams. For each of the two
+nonnegative volumes take a resolution as above on
+the individual input over the real algebraic numbers.
+One can enumerate embedded blowup sequences with
+smooth centers and verify the divisor, unit, smoothness
+and isomorphism conditions by finite algebraic
+calculations. Strong resolution guarantees success.
+Remove the polar divisors and compute the compact
+real closure of the selected full-dimensional cells
+by real elimination. The absolute density in any
+nonsingular real coordinate chart is continuous and
+semialgebraic near that compact set. Cover it by
+finitely many relatively compact inverse-coordinate
+boxes with algebraic data. They can be found by
+enumerating charts of nonvanishing Jacobian, small
+rational boxes with specified inverse sheets and
+slightly larger certified boxes, testing covering
+and uniqueness by real elimination. Choose sheets
+isolated by auxiliary boxes in ambient charts.
+Local inversion and compactness guarantee a finite
+cover. Partition among charts by first membership.
+On each closed box the pulled-back density has a
+computable bound by real elimination. The piece to
+be integrated is semialgebraic, with boundary of
+measure zero. Rational lower and upper sums on box
+subdivisions, bounding the density by real elimination
+and using zero on the exterior, converge by Riemann
+integrability. Refine to the requested error.
+This also handles the zero volume case, with lower
+dimensional sets discarded. Taking differences and
+linear combinations gives certified intervals as
+needed. No effective modulus of convergence at a
+pole of the original rational function is assumed.
+
+\begin{proof}[Proof of Corollary~\ref{algorithm}]
+Choose $H$ by effective number-field arithmetic,
+using overestimates. Given $P$ compute the threshold
+in \eqref{sep} and approximate $P(z)$ with error
+less than a quarter of it. Comparing the modulus with
+half the threshold decides vanishing. Use the same
+test for real sign, refining in the nonzero case.
+Conjugate coordinates are represented by the same
+real data and conjugated coefficients.
+
+For the ideal take $B=H^C$ from the description bound,
+using only the parameter height. Enumerate a finite
+superset of the polynomials of degree at most $B$
+and joint logarithmic height and field degree at most
+$B$. Indeed each coefficient has degree at most $B$
+and logarithmic height at most $B$. The primitive
+integer minimal polynomial has coefficients bounded
+in absolute value by $2^B\exp(B^2)$ by the Mahler
+measure formula. Enumerate polynomials with a rounded-up
+integer bound and isolate all their complex roots.
+Take all possible coefficient lists from this finite
+set, including zero. For each of the resulting test
+polynomials compute a \emph{new} bound on the degree
+and height of a common field and coefficients with
+the input, and apply separation with that bound.
+It is harmless if a spurious list has very large
+compositum. The vanishing polynomials retained cut
+out exactly the locus because a defining list is among them
+and every retained polynomial vanishes on the locus.
+Compute the radical of their ideal over $k$ and a
+Gr\"obner basis, using ordinary effective algebraic
+geometry in characteristic zero. The radical step is
+necessary for a set-theoretic bound. This is the
+entire relation ideal by the Nullstellensatz.
+
+For rational expressions adjoin inverse denominators
+and output variables with their graph equations, then
+eliminate. Use dimension and linear algebra on the
+quotient for the independence tests. Quantifier
+elimination for real closed fields leaves Boolean
+combinations of polynomial sign tests on the given
+real constants, already decidable. This completes the
+algorithmic implications.
+\end{proof}
+
+\section{The role of the model hypothesis}
+\begin{remark}[Version in the ordinary enlargement]\label{ordinary}
+If one drops computability of $C$, the uniform assertions
+of Theorem~\ref{main} for each fixed format already
+follow in the ordinary enlargement U of Z. Take an
+ordinary sequence of counterexamples with exponents
+tending to infinity and form its ultrapower, or use
+countable saturation on the failures of all standard
+bounds. In the ultrapower the families, charts, fixed
+algebraic data, finite triangulations and comparison
+presentations of Proposition~\ref{reduce} are the
+enlargements of the ordinary ones. All fixed finite
+constructions transfer. The same two contradictions
+in Lemmas~\ref{gap} and~\ref{locus} apply using Z 7.6
+in U. This gives existence of an integer for each format.
+The passage from these separate existences to a
+computable choice in this paper uses R.
+\end{remark}
+
+The assertion of a uniform, computable exponent uses
+the version of the comparison assertion over all models in Z,
+with the component results of R on the indicated
+unit-anchor families. The nonstandard parameters of
+a single test need not have standard heights, degrees
+or description lengths. They enter only through the
+low point, the test polynomial and the exact locus at
+the counterexample scale. In contrast, the rank,
+families, charts, sign formulas, number of coefficient
+slots for the integrals and topological instructions
+are standard. Allowing a growing number of input
+variables in a single use of the comparison would
+exceed the argument. Varying the standard format by
+running the uniform proof search separately is allowed.
+
+At a fixed point Z already gives the separation mechanism,
+so the decision result should be assessed as an extension
+of that argument. The new issues for explicitly supplied
+integrals are uniformity in the parameters, the passage
+from real integrals to standard geometric charts in
+every model, and controlling the ideal as well as
+one polynomial. The decision theorem does not compare
+the numerical torsor with the Nori motivic torsor and
+does not imply the rational Hodge conjecture.
+
+\small
+\paragraph{Provenance.}
+Danny Adkins directs the project. OpenAI Codex developed the mathematical argument and prepared the manuscript.
+The point separation argument is due to \cite[Lemma 17.2]{Z}.
+Here its application to general families and moving tests depends
+on the model hypotheses of Section~2. No formal verification of
+these hypotheses or of the resulting algorithm is claimed.
+\begin{thebibliography}{20}
+\bibitem{Hardt} R.~M.~Hardt,
+\href{https://doi.org/10.2307/2374240}{Semi-algebraic local-triviality in semi-algebraic mappings}, Amer.\ J.\ Math.\ 102 (1980).
+\bibitem{Jou} J.-P.~Jouanolou, Une suite exacte de Mayer--Vietoris en $K$-th\'eorie alg\'ebrique, LNM 341, Springer, 1973, Lemme 1.5.
+\bibitem{Res} J.~Koll\'ar, \emph{Lectures on resolution of singularities}, Annals of Mathematics Studies 166, Princeton, 2007.
+\bibitem{KZ} M.~Kontsevich and D.~Zagier,
+\href{https://repo-archives.ihes.fr/FONDS_IHES/I_Prepublications/KONTSEVICH/Depuis_1994/M_01_22/M_01_22_web.pdf}{Periods}, Problem 1.
+\bibitem{SOW} E.~C.~Sert\"oz, J.~Ouaknine and J.~Worrell,
+\href{https://arxiv.org/abs/2505.20397}{Computing transcendence and linear relations of $1$-periods}.
+\bibitem{LS} P.~Lairez and E.~C.~Sert\"oz,
+\href{https://doi.org/10.2140/ant.2023.17.1753}{Separation of periods of quartic surfaces}.
+\bibitem{DA} Vibemath,
+\href{https://github.com/dannyadkins/vibemath/blob/4c8137d5cf6d6733306fc61ec7151b8c518d7c89/notes/abelian-varieties/periods/periods.tex}{Algebraic independence of $1$-periods}.
+\bibitem{Viu} J.~Viu-Sos,
+\href{https://arxiv.org/abs/1509.01097}{A semi-canonical reduction for periods of Kontsevich--Zagier}.
+\bibitem{Z} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}{Effective Zilber--Pink for mixed Shimura varieties},
+Sections 6--7, 10, 15 and 17.
+\bibitem{M} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{Monodromy and algebraic relations among periods}, Lemma 8.1.
+\bibitem{OS} T.~Ohmoto and M.~Shiota,
+\href{https://arxiv.org/abs/1505.03970}{$C^1$-triangulations of semialgebraic sets}.
+\end{thebibliography}
+\end{document}

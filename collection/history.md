@@ -4,6 +4,8 @@
 
 ## 13 December 2026
 
+[Deciding equality and algebraic relations of Kontsevich–Zagier periods](ii/period-decision/) states its model-uniform comparison input in §2. A second use of submersion at a larger scale identifies the full numerical locus. This paper treats arbitrary integral presentations and is separate from the earlier 1-period algorithm.
+
 [Torsion growth and Brauer groups of K3 surfaces](iii/brauer-growth/) gives two-sided growth estimates including forms, asymptotic equivalents after fixed enlargement for base changes, and a secondary term for a CM family. The Lean files prove the finite optimization lemma.
 
 [Simply connected varieties and algebraic correspondences](iv/simply-connected/) proves a retraction of rational Chow motives and gives same-dimension reductions for the rational Hodge and Lefschetz standard conjectures. The description of integral descent now makes the coefficient field explicit.

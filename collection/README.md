@@ -22,6 +22,8 @@ The first two papers explain how to choose points in advance. Prescribing simple
 
 ## II. Periods and Transcendence
 
+**Deciding equality and algebraic relations of Kontsevich–Zagier periods.** Assuming OpenAI’s comparison theorem 7.6 in setting R with the hypotheses in §2, a terminating procedure computes all algebraic relations among any finite list of periods given by absolutely convergent integrals. This includes equality in [Problem 1 of Kontsevich and Zagier](https://www.ihes.fr/~maxim/TEXTS/Periods.pdf). [Paper](ii/period-decision/decision.pdf) · [Source](ii/period-decision/decision.tex) · [Proof guide](ii/period-decision/)
+
 **Exponentials over the field of periods.** Assuming OpenAI’s finite-precision comparison theorem 7.6 in setting U for the joint systems in §1, $e$ is transcendental over the field of all ordinary periods. A separate argument computes the relative differential rank for arbitrary tuples. [Short proof](ii/exponentials/exponentials.pdf#page=3) · [Source](ii/exponentials/exponentials.tex) · [Hypothesis and checks](ii/exponentials/)
 
 **A shuffle theorem for elliptic and higher genus integrals.** The formal period algebra admits free Lyndon coordinates under two geometric tests. For the actual integrals the paper assumes OpenAI’s joint period orbit bound, Theorem 7.3. The first page gives an example on $y^2=x^3-25x$. [Paper](ii/shuffle/shuffle.pdf) · [Source](ii/shuffle/shuffle.tex) · [Scope and Lean checks](ii/shuffle/)
