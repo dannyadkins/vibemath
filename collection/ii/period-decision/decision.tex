@@ -805,8 +805,8 @@ algorithmic implications.
 The algorithms in Corollary~\ref{algorithm} also follow
 without any comparison for moving families. Retain the
 model and fixed-data hypotheses of Section~\ref{hyp} on
-systems over a point. Use the entire ordinary input code
-$b$ in Z Lemma 7.1, with validity as antecedent.
+systems over a point. As in Z Lemma 7.1, use the entire
+ordinary input code $b$, with validity as antecedent.
 
 For this one input perform the geometric construction of
 Section~\ref{volume} on the individual varieties over
@@ -821,35 +821,83 @@ frame and inverse, with a Tate slot. These matrices have
 standard bounds by Z Lemma 10.3. The comparison graph
 over the point is a singleton.
 
-If $0<|w|<2^{-n}$ for every standard positive integer $n$,
-use $u=-\log_2|w|$. The polynomial is low and its value
-negligible at this infinite scale. A gap representative on
-the graph can only be the original frame, a contradiction.
-Z Lemma 7.1 therefore supplies a computable $n$ for this
-input. More explicitly, enumerate proofs from the one
-fixed theory of the implication from validity of the original
-input numeral to the separation disjunction
-$w=0$ or $|w|\ge 2^{-n}$ for a particular numeral $n$.
-The geometric records chosen for this input serve only to
-verify the premise of Z Lemma 7.1 in every saturated model.
-They are not extra axioms or inputs to the search.
-Certified approximation now decides equality. This
-argument needs only the graph representative assertion of
-Z 7.6(ii), in addition to the model and fixed-data assumptions.
-Products and sums give individual polynomial tests.
+In fact one can search for proofs of the identities themselves.
+Fix a deterministic implementation of the approximations
+of Section~5 and include its correctness on valid inputs in
+the one finite theory $\mathcal T$. Each ordinary computation at a
+standard precision has a finite trace, so it gives the same
+rational enclosure in every model in which the input is valid.
+If $w=0$ in ordinary mathematics, its internal value is thus
+smaller in modulus than $2^{-n}$ for every standard $n$.
+If that value were nonzero, take $u=-\log_2|w|$ internally.
+At this infinite scale the fixed polynomial is low and its
+value negligible. A representative with gap on the graph
+can only be the original frame, a contradiction.
+Conversely a nonzero ordinary value is separated from zero
+by some standard enclosure.
 
-For the ideal assume also Z (7.3) and the low-locus
-calculus. On the same singleton base the argument of
-Lemma~\ref{locus} gives a low description at every infinite
-scale. The least integer bounding the four costs of an
-internal description must be standard, since otherwise
-taking it as scale gives a strictly cheaper description.
-Use Z Lemma 7.1 with the tuple code $b$ to find a bound
-and finish by the finite enumeration and radical calculation
-above. Both proof searches use the same finite theory for
-all $b$. This proof yields no uniform power of $H$ for
-a whole format.
+Thus each countably saturated model of $\mathcal T$ in which
+$\bar b$ is valid agrees on the equality. By elementary
+extension and completeness, for each true equality there is
+a proof from $\mathcal T$ of
+\[
+      \text{validity of }\bar b\quad\Longrightarrow\quad w(\bar b)=0 .
+\]
+Search for that proof in parallel with a numerical certificate
+of inequality. The proof search needs no geometric records
+as input. For any fixed algebraic polynomial $P$, apply the
+same argument directly to $P(z(\bar b))$. Approximate the
+original tuple, then evaluate by interval arithmetic with
+the specified isolated roots. This uses only validity of
+$\bar b$. The comparison step uses
+only the graph representative assertion of Z 7.6(ii) in
+addition to the model and fixed-data hypotheses.
 
+For the full ideal assume also Z (7.3) and the low-locus
+calculus. Fix an ordinary valid tuple code $b$, and let $G$
+be any finite generating list of its true relation ideal.
+In any countably saturated model where $b$ is valid, the
+internal relation ideal $I$ contains $G$ by the preceding
+agreement. It has a set-theoretic description of standard
+bounded complexity. Indeed if the least integer bounding
+the four costs were infinite, Lemma~\ref{locus} over the
+point at that very scale would give a cheaper description.
+
+Such a list $D$ admits a representation by standard codes.
+Standard integers bound the number of variables, the degrees
+and the list length. The coefficient estimate of Section~5 puts all
+coefficients in a standard finite set of isolated algebraic
+roots. Each polynomial in $D$ therefore vanishes on the actual
+tuple, so its expression in $(G)$ has an ordinary finite
+witness that remains valid internally. Hence, internally,
+\[
+                   I=\sqrt{(D)}\subseteq\sqrt{(G)}\subseteq I .
+\]
+This excludes even additional relations of nonstandard degree.
+In fact take $G$ to be the ordinary reduced Gr\"obner basis
+in lexicographic order. Include uniform correctness of the
+radical and Gr\"obner calculations in $\mathcal T$. The ordinary
+finite computation comparing the reduced bases of $(G)$ and its
+radical certifies equality in every model. The basis test for
+$G$ itself has the same property. Write $R=k[X_1,\ldots,X_m]$
+for a tuple of length $m$. By completeness, for the numeral
+coding this particular $G$ there is a proof from $\mathcal T$ of
+\[
+ \operatorname{Valid}(\bar b)\Longrightarrow
+ \Bigl(G\text{ is a reduced Gr\"obner basis}\ \land\
+  \forall Q\in R\ \bigl(Q(z(\bar b))=0\ \longleftrightarrow\
+                              Q\in(G)\bigr)\Bigr).
+\]
+Here $R$ and ideal membership are internal. Enumerate proofs
+until this formula occurs for some explicit well-formed list,
+and return the list and proof. Soundness is as in Z Lemma~7.1.
+Both searches use one $\mathcal T$ for every $b$. Termination
+holds for each ordinary valid input. The argument does not show
+that $\mathcal T$ proves termination for all internal codes.
+These are proofs in set theory with the indicated
+premises. The argument supplies neither derivations by the
+formal rules of integration nor a uniform power of $H$ for a
+whole format.
 \begin{remark}[Version in the ordinary enlargement]\label{ordinary}
 If one drops computability of $C$, the uniform assertions
 of Theorem~\ref{main} for each fixed format already
@@ -900,6 +948,7 @@ The point separation argument is due to \cite[Lemma 17.2]{Z}.
 Here its application to general families and moving tests depends
 on the model hypotheses of Section~2. No formal verification of
 these hypotheses or of the resulting algorithm is claimed.
+\clearpage
 \begin{thebibliography}{20}
 \bibitem{Hardt} R.~M.~Hardt,
 \href{https://doi.org/10.2307/2374240}{Semi-algebraic local-triviality in semi-algebraic mappings}, Amer.\ J.\ Math.\ 102 (1980).
