@@ -4,6 +4,8 @@
 
 ## 13 December 2026
 
+[Uniform multiplicity for a prescribed set of bad primes](iii/exact-support/) treats simplicity over the ground field and includes the squarefree modular consequence. Section 10 gives a reduction from the truncated inequality to its empty-divisor case for the qualitative results.
+
 [Ramification and integral Mumford–Tate groups](iii/ramification/) gives the prescribed-prime result and a conditional finiteness theorem. Corollary 8 gives a second route to the trace-discriminant bound in the surface paper.
 
 [Comparison at a fixed Hodge fiber](i/comparison/) brings together two conditional papers on conjugation and Mumford–Tate groups, with the supporting proofs of finite restriction, signed energy and marked radius bounds. The guide distinguishes the external inputs for each assertion and lists the seven Lean modules.

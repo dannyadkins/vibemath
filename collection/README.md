@@ -39,6 +39,8 @@ The contents below include earlier papers under their original hypotheses. A lin
 
 ## III. Uniformity in Arithmetic Geometry
 
+**A prescribed set of bad primes.** Assume bounded-degree Vojta with empty divisor. Over a fixed number field the number of simple semistable abelian varieties of bounded dimension with exactly the prescribed bad support is uniformly bounded up to isomorphism. Over the rationals this bounds the number of weight-two newforms of trivial character and bounded coefficient degree at each squarefree level. [Paper](iii/exact-support/support.pdf) · [Source](iii/exact-support/support.tex) · [Scope and checks](iii/exact-support/)
+
 **Ramification and integral Mumford–Tate groups.** In bounded dimension and degree, sufficient ramification of a high marked Siegel point forces a uniform subgroup on one normal factor at any prescribed finite set of primes. Separately, assuming bounded-degree Vojta with empty boundary, the full groups occupy finitely many integral positions and the endomorphism trace discriminants are bounded. [Paper](iii/ramification/ramification.pdf) · [Source](iii/ramification/ramification.tex) · [Hypotheses and checks](iii/ramification/)
 
 **Sharp multiplicity bounds for elliptic conductors.** Assuming the stated rational-point cases of truncated Vojta, squarefree conductors have bounded multiplicity over each fixed number field $k$. For a prescribed conductor with $a$ additive primes the bound is $O_k(5^a)$, or $O_k(2^a)$ away from $j=0,1728$. The matching lower constructions are unconditional. [Paper](iii/elliptic-conductors/conductors.pdf) · [Source](iii/elliptic-conductors/conductors.tex) · [Proof guide and Lean scope](iii/elliptic-conductors/)
