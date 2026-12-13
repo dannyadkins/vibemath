@@ -26,6 +26,12 @@ In degree one the eigenwave sends $\sum_i\gamma_i\otimes v_i$ to $\sum_i\gamma_i
 2. [Pages 12–19](integral.pdf#page=12) treat the ends and pass from local fillings to saturation. The affine coefficient algebra retains the constant terms. Its first differential measures the wave. Higher differentials vanish under the stated hypotheses.
 3. [Pages 24–33](integral.pdf#page=24) use separate exterior products in the two lattices. The construction on the product with the dual torus retains the identity in each off-diagonal block. The final diagram result uses [Engel, de Gaay Fortman and Schreieder](https://arxiv.org/abs/2507.15704v4) and concerns compatible rooted graphs.
 
+## A dimension check before determinants
+
+In the [finite test on page 21](integral.pdf#page=21), first compare the dimensions of each source and target. The [first edition](https://github.com/dannyadkins/vibemath/blob/06d51703674a4d28c508abc64a7e9a2926586b5e/collection/iv/integral-tropical/integral.tex#L1771-L1775) omitted this step. A rectangular matrix rules out (HL) immediately.
+
+For example, take the quotient of the plane by $(x,y)\mapsto(x+1,y)$ and $(x,y)\mapsto(x+y,y+1)$. Replacing $x$ by $x-y(y-1)/2$ turns the action into translations topologically. The unit square glues by integral affine maps and admits a compatible rational subdivision. Thus $h^{0,1}=2$. Only multiples of $dy$ are invariant covectors, so $h^{1,0}=1$. Duality gives $h^{1,2}=1$. The map from $H^{0,1}$ to $H^{1,2}$ therefore has one row and two columns. Corollary 4 applies independently of (HL).
+
 ## Reproducing the checks
 
 Run in this directory with Python 3.10 or newer and Tectonic.
@@ -34,10 +40,12 @@ Run in this directory with Python 3.10 or newer and Tectonic.
 python3 -B curves.py
 python3 -B fans.py
 python3 -B periods.py
+python3 -B lefschetz.py
 tectonic --untrusted integral.tex
 ```
 
 - [curves.py](curves.py) constructs formal segments in dimensions one through five and compares the four-dimensional list with [fourfold.json](fourfold.json). It checks all 2,489 signed segments in that list for balance, period jumps and displacement.
+- [lefschetz.py](lefschetz.py) computes the cohomology dimensions for twenty nonzero shears and the translation case. It checks the preliminary dimension test alone.
 - [fans.py](fans.py) tests 24 finite fan calculations modulo small primes. [periods.py](periods.py) tests the symmetric-period example in 35 cases through dimension seven.
 
 From the repository root using the [pinned Lean 4.36.0 environment](../../../notes/abelian-varieties/verification/), run

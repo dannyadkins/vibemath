@@ -4,6 +4,8 @@
 
 ## 14 December 2026
 
+**Correction to [Integral tropical Hodge classes, §10](iv/integral-tropical/integral.pdf#page=21).** The finite test for hard Lefschetz now checks the dimensions of each source and target before taking determinants. Poincaré duality gives equality in complementary total degrees. An individual bidegree map can be rectangular. The [example and regression check](iv/integral-tropical/#a-dimension-check-before-determinants) cover the shear on an affine two-torus. The statements of the cycle theorems are unchanged.
+
 [Integral tropical Hodge classes](iv/integral-tropical/) gives the signed integral theorem on translation tori, saturation on the specified compact manifolds and split embeddings in graph Jacobians. Corollary 4 treats a common rational scale independently of hard Lefschetz. The general projective application and numerical pairings specify separate cup-product and definiteness inputs.
 
 [Specialization on arithmetic curves](iii/specialization/) treats arbitrary fixed families, including those with constant factors. The paper gives the isogeny graph and simultaneous Frobenius arguments in full. A Lean proof checks the compact lifting step at the inverse image of the simply connected residual group.
