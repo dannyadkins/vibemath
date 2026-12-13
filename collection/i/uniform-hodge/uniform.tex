@@ -1026,6 +1026,128 @@ a lower bound $m+\dim T-\dim T_0-\dim P'$, contradicting
 Bounding every finite sublist proves the assertion.
 \end{proof}
 
+\paragraph{A lower bound from Kummer extensions.}
+Even at moving rank four and input degree one, no polynomial in
+$a$ bounds any of the three sums in Theorem~\ref{main}.
+This example is independent of \textup{(U)}.
+For $z\in\C^\times$ let $K(z)$ be the extension of $\Q(0)$ by
+$\Q(1)$ given by a path from $1$ to $z$ on $\Gm$. In the path and
+loop basis the two integrals of $\dd t/t$ are $\log z$ and $2\pi i$,
+as in \cite[\S10.1]{Z}. The extension class is thus given by
+$\log z/(2\pi i)$ modulo $\Q$, up to sign. It splits precisely at
+roots of unity, with $K(1)$ taken split.
+
+Fix any constant $C$ with $d(C)\le a$ and adjoin $\Q(1)$ to it.
+This does not change $d(C)$, since the flag of the Tate line is fixed.
+Set
+\[
+ \Gamma_C=\{z\in\C^\times:d(C\oplus K(z))=d(C)\}.
+\]
+For a tuple $z_1,\ldots,z_r$ the kernel of the joint Mumford--Tate
+group over $\MT(C)$ is a rational vector subgroup $J$ of the
+translations of the $r$ extensions. Its dimension equals the flag
+increment by strictness, since the translations have type $(-1,-1)$.
+For a row $h\in\Z^r$ the kernel for $K(\prod z_i^{h_i})$ over
+the same constant is $h(J)$. Indeed diagonal pullback and pushout
+by $h$ add the logarithm parameters, and the joint group maps
+onto the group for this construction. Thus $\Gamma_C$ is a subgroup,
+closed under taking roots. The rows giving products in $\Gamma_C$
+are exactly the integral annihilator of $J$. By rationality the
+increment equals the multiplicative rank of the tuple modulo
+$\Gamma_C$.
+
+For $C=\Q(1)$ this subgroup consists precisely of roots of unity,
+since representations of the Tate torus split. Forgetting all of
+$C$ except the Tate line can only decrease the joint orbit dimension.
+Consequently every tuple in $\Gamma_C$ has multiplicative rank at
+most $d(C)$. Choosing a maximal independent tuple shows that
+$\Gamma_C$ is the group of all roots of elements of a group on
+at most $a$ generators. In particular it is countable.
+
+On $S=(\Gm\setminus\{1\})^2$ take the two admissible Kummer
+variations $U=K(x)\oplus K(y)$, with their integral path lattices,
+and the line $Y=\{x+y=1\}$ in the usual affine embedding.
+The generic increment on both $S$ and $Y$ is two. Indeed
+$x^r(1-x)^s$ has orders $r,s$ at $0,1$, so every nontrivial
+monomial is nonconstant even on $Y$. There are only countably
+many relations to exclude. The two generic groups agree by
+inclusion and the full translation kernel. The period rank on $Y$
+is one by the logarithm formula. Thus for $U\oplus C$,
+\[
+ b(Y)=e(Y)=d(C)+1.
+\]
+At a point both defects equal $d(C)$ plus the increment. The
+proper optima for either defect are therefore exactly the
+solutions in $\Gamma_C^2$ of $x+y=1$. Each is ambient special,
+since on any positive-dimensional enlargement a coordinate varies
+and the generic increment is positive. The line itself is not
+ambient special. Corollary~\ref{contained} now gives precisely
+these points for item 3.
+
+Writing $N_C$ for the number of solutions, the three sums are
+$N_C+1,N_C+1,N_C$. The square of $\Gamma_C$ is the rational
+closure of a finitely generated subgroup of rank at most $2a$.
+By \href{https://matwbn.icm.edu.pl/ksiazki/aa/aa78/aa7826.pdf}{Beukers
+and Schlickewei, Theorem 1.1}, $N_C\le 2^{16a+8}$.
+
+\paragraph{How many points can occur?}
+For every sufficiently large integer $a$ there is a constant
+with $d(C)=a$ and, writing $\eta=\sqrt2-1$,
+\[
+ N_C\ \ge\ \exp\!\left(\frac{a^{2-\sqrt2}}{48(\log a)^\eta}\right).
+\]
+Here is the parameter count in the construction of
+\href{https://arxiv.org/pdf/math/0604453#page=2}{Konyagin and
+Soundararajan, Theorem 1, \S2}. Put $H=a\log a$,
+$k=\lfloor a/(24H^\eta)\rfloor$ and $h=\lfloor\eta k\rfloor$.
+By the prime number theorem take two disjoint sets of
+$\lfloor a/5\rfloor$ primes each in $[H/2,H]$. Form the
+squarefree products of $k$ primes from the first set and of $h$
+from the second. The two counts $L,M$ are at least
+$(4H^\eta)^k$ and $(4H^\eta)^h$, by $\binom nr\ge(n/r)^r$.
+
+For each second product $m$, the number of pairs of first
+products $\ell_1>\ell_2$ congruent modulo $m$ is at least
+$(L^2/m-L)/2\ge L^2/(4m)$ by Cauchy--Schwarz, since $L\ge2m$.
+The positive integer $u=(\ell_1-\ell_2)/m$ is at most
+$2^hH^{k-h}$. Some fixed $u$ therefore occurs at least
+\[
+ \frac{ML^2}{4\cdot2^h H^k}
+ \ \ge\ \frac{4^{2k}}{4H^\eta}\ >\ \exp(k)
+\]
+times, since $\eta(2+\eta)=1$ and $k/\log H\to\infty$.
+The solutions $(\ell_2/\ell_1,mu/\ell_1)$ are distinct. Dividing
+the second coordinate by $u$ recovers the reduced fraction
+$m/\ell_1$ by disjointness of the prime sets, and hence also
+$\ell_2$. The primes of $u$ add at most $k\log_2 H=o(a)$
+to the two sets. Pad their union to $a$ primes and take the sum
+of their $K(p)$ for $C$. Independence of primes gives $d(C)=a$
+and all these solutions lie in $\Gamma_C^2$. The lower bound
+follows from $k\ge a/(48H^\eta)$.
+
+\paragraph{Sharpness of the common section argument.}
+Even with $B$ a point and $R=Y$, simultaneous recovery by a
+single prefix in the proof of Lemma~\ref{constant} can require
+$a+1$ copies. For $j\ge1$ let $z_j$ be the unique solution in
+$(0,1)$ of $z_j+z_j^j=1$. These solutions increase strictly with
+$j$. Any $a$ distinct points $(z_j,1-z_j)$ become simultaneously
+optimal after adjoining their $K(z_j)$, of total flag dimension
+at most $a$. These ordered tuples are Zariski dense in $Y^a$.
+
+For a finite list on $Y^m$ fixed independently of $C$ and a
+position $i$, the isolated points in the projected sections
+form a constructible family with finite fibers over $Y^{i-1}$,
+by the fiber dimension theorem. Taking $a$ copies over the
+same prefix gives an image of dimension at most $i-1$ in
+$Y^a$. If $m\le a$, the finite union over positions cannot
+contain the dense set above.
+
+This necessity concerns the common prefix. For the numerical
+inequality alone one copy fails at $a=1$, since without a
+constant only the two primitive sixth roots give point optima,
+while $K(2)$ adds $(1/2,1/2)$. For large $a$ the degree $a!$
+of $Y^a$ in the Segre embedding already exceeds $2^{16a+8}+1$.
+
 \begin{proposition}\label{PG}
 For a fixed PG system on $P/k$, the sum for $b_{U\oplus C}$ in
 all complex inputs of bounded degree is uniformly bounded for

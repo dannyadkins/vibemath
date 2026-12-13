@@ -60,6 +60,8 @@ A divisor has codimension one. Products of divisor classes give rational Hodge c
 
 A period map records how a Hodge structure varies with a parameter. Different parameters can give the same structure. Counting independent parameters on the base and counting independent values of the map can therefore give different predictions about the size of an exceptional set.
 
+How quickly can the number of exceptional points grow? On the line $x+y=1$ the [Kummer example](i/uniform-hodge/#why-the-constant-matters) turns the count into a question about products of powers of primes. Increasing the number of primes in a constant summand produces more points than any polynomial in that number can bound. This example requires no comparison assumption.
+
 The [blowup example](i/uniform-hodge/uniform.pdf#page=8) replaces a point on a surface with a curve. The entire new curve maps to one point. Its period defect agrees with the surface’s, yet the full Hodge locus is just the union of the new curve and the strict transform of the original special curve. Both curves have base defect 13, while the surface has base defect 14.
 
 [Uniform Hodge Zilber–Pink](i/uniform-hodge/) bounds the sums of degrees of both lists of optimal subvarieties under comparison (U) and the geometric condition (G). Fix the base and its embedding, and bound the rank of the variation, the degree of the input and the dimension of the constant summand’s flag orbit. Only that extra constant summand can have arbitrary rank. The input degree matters even for the trivial variation. In the affine plane the curve $y=x^N$ is an optimum in itself and has degree $N$.

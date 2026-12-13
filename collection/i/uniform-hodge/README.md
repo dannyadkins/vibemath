@@ -1,6 +1,6 @@
 # Uniform Hodge Zilber–Pink with arbitrary constant parameters
 
-[Paper · 27 pages](uniform.pdf) · [Source](uniform.tex) · [Collection](../../)
+[Paper · 29 pages](uniform.pdf) · [Source](uniform.tex) · [Collection](../../)
 
 As a family varies, a fiber may acquire extra rational Hodge tensors. A single family can have infinitely many places where that happens. Is there a bound on the complexity of the exceptional subvarieties that are larger than dimension counting predicts? Can the same bound work after varying the family?
 
@@ -12,9 +12,17 @@ For an irreducible subvariety $Z$ let $d$ be the dimension of the complex orbit 
 
 - Each list of optima has bounded sum of degrees. For a closed input the third list consists of maximal special subvarieties of the base **entirely contained** in it.
 - [Corollary 2](uniform.pdf#page=2) bounds a single list containing the maximal special subvarieties for every selection by the pair $(b,e)$, with the input itself eligible. In particular it bounds the degree sums for strict excess and for the two-sided condition $e(Z)\ne e(Y)$. Including the singular-image exception gives finiteness, with a degree bound if the exceptional set also has bounded degree.
-- [Corollary 3](uniform.pdf#page=3) gives algebraicity of the entire Hodge locus for pure variations of level at least three in the stated range. The [mixed version](uniform.pdf#page=24) requires perfect connected monodromy Lie algebra and the level condition on every rational simple graded factor.
+- [Corollary 3](uniform.pdf#page=3) gives algebraicity of the entire Hodge locus for pure variations of level at least three in the stated range. The [mixed version](uniform.pdf#page=25) requires perfect connected monodromy Lie algebra and the level condition on every rational simple graded factor.
 
 **An important distinction for density.** A proper special with the same base defect as the base forces Zariski density of the full Hodge locus, and analytic density in the pure case. This implication uses neither (G) nor (U). Equality of period defects alone fails. In the [blowup on page 8](uniform.pdf#page=8), the exceptional divisor contracts to a point. The full Hodge locus is the union of that divisor and the strict transform of the special curve. Both have base defect 13, while the base has defect 14. Under (G) and (U), density is equivalent to equality of period defects on some proper special meeting the open of maximal period rank. This equivalence by itself gives no algorithm for finding one.
+
+## Why the constant matters
+
+The [example on pages 13–15](uniform.pdf#page=13) is unconditional. Take one Kummer variation on each factor of $(\mathbb{G}_m\setminus\{1\})^2$ and restrict to $x+y=1$. The proper optima for each defect are exactly the solutions with both coordinates in a multiplicative group of rank at most $a$. The input line itself adds one to each of the first two degree sums.
+
+For every sufficiently large integer $a$, some constant of flag-orbit dimension $a$ gives at least $\exp(a^{2-\sqrt{2}}/(48(\log a)^{\sqrt{2}-1}))$ points. The count follows the construction of [Konyagin and Soundararajan, §2](https://arxiv.org/pdf/math/0604453#page=2). The [Beukers–Schlickewei upper bound](https://matwbn.icm.edu.pl/ksiazki/aa/aa78/aa7826.pdf) concerns this unit equation. The growth rate of the general bound remains open.
+
+When the parameter space is a point, the common section in [Lemma 12](uniform.pdf#page=12) can require all $a+1$ copies. This is sharpness for that proof step. The numerical inequality can hold with fewer copies.
 
 ## Inputs and proof route
 
@@ -24,9 +32,9 @@ For an irreducible subvariety $Z$ let $d$ be the dimension of the complex orbit 
 
 1. [Lemma 8](uniform.pdf#page=10) moves inside a comparison fiber and returns to the original point by analytic continuation. This passes from a finite-precision locus to the ordinary algebraic locus.
 2. [Lemma 12](uniform.pdf#page=12) uses $t+a+1$ copies for a parameter space of dimension $t$ and a constant of orbit dimension at most $a$. The constant contributes only once to the dimension count.
-3. [Sections 5–6](uniform.pdf#page=14) pass to geometric families and then to a single generator at bounded rank. Control of the kernels of period differentials permits the change of defect.
-4. [Theorem 20](uniform.pdf#page=19) proves an equivalence without comparison assumptions. Qualitative nondensity for all integral variations would imply the corresponding uniform bounds for all of them, and conversely. The equivalence leaves the unrestricted assertions open.
-5. [Theorem 22](uniform.pdf#page=21) lists the whole Hodge locus in the high-level pure case given a valid effective presentation on level. This needs **(R) in addition to (U)**, the model-uniform input on pages 22–23. For a valid record over the algebraic numbers the [same algorithm on page 23](uniform.pdf#page=23) also lists the two numerical atypical loci without the high-level condition. It gives no algorithm uniform over arbitrary filtrations from a rank bound alone.
+3. [Sections 5–6](uniform.pdf#page=15) pass to geometric families and then to a single generator at bounded rank. Control of the kernels of period differentials permits the change of defect.
+4. [Theorem 20](uniform.pdf#page=21) proves an equivalence without comparison assumptions. Qualitative nondensity for all integral variations would imply the corresponding uniform bounds for all of them, and conversely. The equivalence leaves the unrestricted assertions open.
+5. [Theorem 22](uniform.pdf#page=22) lists the whole Hodge locus in the high-level pure case given a valid effective presentation on level. This needs **(R) in addition to (U)**, the model-uniform input on pages 23–24. For a valid record over the algebraic numbers the [same algorithm on page 25](uniform.pdf#page=25) also lists the two numerical atypical loci without the high-level condition. It gives no algorithm uniform over arbitrary filtrations from a rank bound alone.
 
 ## Checking the two-sided bound
 

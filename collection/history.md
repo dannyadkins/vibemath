@@ -4,6 +4,8 @@
 
 ## 14 December 2026
 
+**[A lower bound for Uniform Hodge Zilber–Pink](i/uniform-hodge/uniform.pdf#page=13).** Two Kummer extensions on a line show that no polynomial in the flag-orbit dimension of the constant can bound any of the three degree sums. The [unit equation calculation](i/uniform-hodge/#why-the-constant-matters) is unconditional. The optimal number of copies for the common section argument is a separate statement. The general upper bound retains hypotheses (G) and (U).
+
 **[Conjugation on complex fibers](i/comparison/).** Section 7 of the first paper now constructs the free lattice at finite levels even at primes dividing the torsion order. [Corollary 3 of the second](i/comparison/mixed.pdf#page=18) specifies the common rational conjugate for rational Hodge subquotients and morphisms. Under the additional arithmetic hypotheses the kernel defining the connectedness field is taken after forgetting the Tate line. [A quadratic twist](i/comparison/mixed.pdf#page=20) shows how two components can merge. The fixed-prime and marked-locus inputs remain external.
 
 **[Proofs of period identities](ii/period-decision/decision.pdf#page=10).** Under the point hypotheses of §6 in setting R, a single finite theory suffices for a search that produces proofs of true identities conditional on validity of the integral codes. With the exact tangent image and the algebraic calculus, it also certifies a reduced Gröbner basis for the full ideal of relations. The [named-periods paper](ii/named-periods/definitions.pdf#page=2) now obtains (Eq) from the point gap assertion and explains how to certify validity of each retained name. Uniform bounds for a whole format still use families. [Remark 6](ii/period-decision/decision.pdf#page=11) has moved to page 11.
