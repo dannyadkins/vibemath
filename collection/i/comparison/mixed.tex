@@ -340,8 +340,8 @@ and $w$ is uniform. Predict $g$ from the top address of $b$,
 translate lower words by the predicted integer offsets, and use a
 second hot block of the same width as buffer. For offset $tM+u_0$,
 $0\le u_0<M$ below an address, the new lower word $z'$ gives
-address increment $t+\mathbf1_{z'<u_0}$. It is uniform conditional on
-the old addresses and $h$. Only one buffer cell can straddle the threshold.
+address increment $t+\mathbf1_{z'<u_0}$. The translated lower word $z'$ is uniform
+conditional on the old addresses and $h$. Only one buffer cell can straddle the threshold.
 The predicted new addresses and $g$ paired with the new buffer
 are exponentially close in total variation to uniform by coupling
 to the actual permutation. For each buffer keep one preimage of

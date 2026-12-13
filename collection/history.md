@@ -4,6 +4,8 @@
 
 ## 14 December 2026
 
+**Three proof details.** The [Eisenstein construction](iv/eisenstein/) now explains how derived existence gives a bounded perfect complex. The [exponential paper](ii/exponentials/) specifies the Tate twist for paths and the projection to effective coordinates before polynomial continuation. [Mixed moduli, §3](i/comparison/mixed.pdf) identifies the translated lower word as the uniform variable in the carry calculation. The theorem statements are unchanged.
+
 **Stronger [Corollary 2 on Hodge loci](i/uniform-hodge/uniform.pdf#page=2).** One list now gives a uniform total-degree bound for maximal special subvarieties selected by either sign of the period-defect difference. Lemma 7 replaces the marked-component induction with a rank-stratum argument. The [Lean proof](i/uniform-hodge/Defects.lean) checks the final order argument assuming the geometric inequalities. Additional closed exceptional sets carry their own degree cost. The comparison hypotheses are unchanged.
 
 [Simultaneous selection in Lean](i/comparison/kernel/Selection.lean) checks how one sample sequence can satisfy countably many admissibility conditions and retain unboundedly many successful replica counts. The proof constructs the limiting law. The [guide](i/comparison/#one-sample-sequence-for-two-embeddings) lists the analytic inputs that remain outside Lean.

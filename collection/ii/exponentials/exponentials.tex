@@ -7,7 +7,7 @@
   pdftitle={Exponentials over the field of periods},pdfdisplaydoctitle=true,bookmarksopen=true]{hyperref}
 \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
 \fancyhead[L]{\footnotesize\color{deep}Hodge Classes, Periods, and Arithmetic \quad / \quad II}
-\fancyhead[R]{\footnotesize\color{ink}13 December 2026}
+\fancyhead[R]{\footnotesize\color{ink}14 December 2026}
 \fancyfoot[C]{\small\thepage}
 \setlength{\parindent}{0pt}\setlength{\parskip}{4.4pt}
 \setlength{\emergencystretch}{2em}\linespread{1.05}\raggedbottom
@@ -187,9 +187,11 @@ dimension is smaller the group vanishes. Thus the periods needed
 above belong to the field of entries of fixed generators, using the
 unit anchor and Tate twists \cite[Definitions 6.4--6.7]{ZP}. For
 the moving pair $(\T,\{1,y\})$ the same construction on the generic
-fiber spreads after shrinking and finite cover. Its dual is a Tate
-twist by the determinant sequence. See \cite[\S10.1]{ZP} for the
-Kummer convention, with the two coordinates interchanged here.
+fiber spreads after shrinking and finite cover. Write
+$L_y=H^1(\T,\{1,y\})$. Since $\det L_y=\Q(-1)$, the path realization
+is $L_y^\vee=L_y(1)$. In the preceding suspension with $b=2$ this
+uses the projected $H^3(3)$. See \cite[\S10.1]{ZP} for the Kummer
+convention, with the two coordinates interchanged here.
 
 
 If the base is a point there is only one representative
@@ -254,8 +256,10 @@ Thus the joint Lie algebra contains a nonzero translation in this
 block, zero on the fixed blocks.
 
 Take a tangent on $Y$ mapping to it under $d\Phi_q$.
-Then $d\sigma_0=0$ in constant frames. The equation
-$P(\sigma_0,y)=0$ on $Y$ implies $dy=0$. The upper right frame
+Write $\sigma_0$ for the joint fixed frames with the same coordinate
+projections used to obtain $C_0$, including inverse entries if needed.
+The fixed components of the tangent image vanish, so $d\sigma_0=0$.
+Thus $P(\sigma_0,y)=0$ on $Y$ and $P_y\ne0$ at $q$ imply $dy=0$. The upper right frame
 coordinate $Z$ is identically $1$ there and the lower right is
 identically $1$. On this tangent the upper right entry of $d\Phi_q$
 is $(dZ-dy/y)/\theta=0$, a contradiction. Only transcendence
@@ -537,7 +541,11 @@ of the $\ell_i$. Thus $a$ is a polynomial over $k$ in entries of $P$.
 The Kummer blocks of $P$ are
 $\left(\begin{smallmatrix}1&\ell_i\\0&\theta\end{smallmatrix}\right)$.
 
-Let $G$ be the joint Mumford--Tate group. Its projection to the Kummer
+Let $G$ be the joint Mumford--Tate group on these effective blocks.
+If the comparison uses a separate $\Q(1)$ detector, project the orbit
+to the displayed blocks first. The joint group surjects onto $G$.
+The polynomial continuation below takes place only in the effective
+coordinates, retaining $\Q(-1)$. The projection of $G$ to the Kummer
 and Tate blocks has full translation subgroup. Indeed the extension
 classes in $\C/\theta\Q$ are independent. A proper rational translation
 space would give, by pushing out the extension with common quotient

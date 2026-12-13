@@ -1410,10 +1410,23 @@ The square family gives a compatible single row by the product
 argument. Pull the compatible formal objects back along $[2]$ using the
 compatible sections above. Choose successive isomorphisms of
 the restrictions. The resulting system of perfect complexes on
-the projective family over the complete Noetherian local ring
-$\C[[t,w]]$ algebraizes by \cite[Prop.~3.6.1]{L}. The resulting
-bounded coherent complex is perfect since the total space is
-smooth over a regular ring. Its character is algebraic and restricts to the
+the projective family over the complete Noetherian local ring $\C[[t,w]]$
+algebraizes by \href{https://stacks.math.columbia.edu/tag/0DIQ}{the derived
+existence theorem (Stacks, Tag 0DIQ)}. Compare \cite[Prop.~3.6.1]{L}.
+Indeed the family is smooth and proper of finite presentation. The
+transition maps are from each complex to the pushforward of the
+preceding one, inducing isomorphisms on derived restriction.
+The theorem gives a pseudo-coherent complex. Its closed fiber is
+perfect with a finite Tor-amplitude interval. At any point of that
+fiber the same interval bounds the stalk cohomology upstairs.
+To see this, take a bounded-above finite free resolution over the
+local ring and split off unit entries from the top down. Reduction
+to the residue field leaves zero differentials, so the remaining
+terms vanish outside the interval. Each coherent cohomology sheaf
+outside it has closed support disjoint from the closed fiber, hence
+empty by properness over a local base. The bounded complex is perfect
+since the total space is regular.
+Its character is algebraic and restricts to the
 pullback of the central character. To spell out propagation, choose
 the rational projector to the two extreme weights in degree $2n$
 using the $K^\times$ action. It is a rational polynomial in endomorphism
@@ -1543,10 +1556,8 @@ and specialized to the algebraic closure of the field of definition
 on the constant variety, preserving the class by smooth proper
 base change. For invariants over the original number field use
 a common finite Galois extension of definition and average the
-cycles by trace with rational coefficients. This implication does
-not replace the cycle construction with an invariant-space count.
-
-
+cycles by trace with rational coefficients.
+\clearpage
 \section*{Scope and checks}
 The ingredients developed here are the variation test, its explicit
 second-order realization, the use of the partial permutation in
@@ -1570,7 +1581,6 @@ the linear algebra of Lemma~\ref{equations} given its geometric
 inputs. The construction of the bundle, the deformation theory
 and the resulting algebraic cycles are proved in the text.
 
-\clearpage
 \begin{thebibliography}{10}\small\setlength{\itemsep}{5pt}\setlength{\parskip}{0pt}
 \bibitem{M} E. Markman,
 \href{https://arxiv.org/abs/2509.23403v2}{Secant sheaves and Weil classes on abelian varieties},
