@@ -1,0 +1,876 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.05in,right=1.05in,top=1.02in,bottom=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{145D61}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Simply connected varieties and algebraic correspondences}}
+\hypersetup{pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}Simply connected varieties and algebraic correspondences}
+\fancyhead[R]{\small Chow motives}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Hdg}{\operatorname{Hdg}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sp}{\operatorname{span}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\HS}{\operatorname{HS}}
+\newcommand{\gr}{\operatorname{Gr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\av}{\operatorname{avg}}
+\newcommand{\Ler}{\mathcal L}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ol}{\overline}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\uc}{\mathsf u}
+\newcommand{\Alb}{\operatorname{Alb}}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\ev}{\mathrm{ev}}
+\newcommand{\odd}{\mathrm{odd}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\free}{\mathrm{free}}
+\newcommand{\dd}{\mathrm d}
+\raggedbottom
+\widowpenalty=10000\clubpenalty=10000
+\displaywidowpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Simply connected varieties\\[3pt]
+and algebraic correspondences\par}
+\vspace{7pt}
+{\large A retraction of Chow motives in the same dimension\par}
+\vspace{7pt}
+{\small\color{sea}Series IV \quad Developed with OpenAI Codex \quad 13 December 2026}
+\end{center}
+
+\begin{abstract}
+For every smooth connected projective $n$-fold $X$ over the complex
+numbers, $n\ge2$, the rational Chow motive of $X$,
+apart from the two pieces in degrees $1$ and $2n-1$, is a summand
+of the motive of a simply connected smooth projective $n$-fold
+with ample canonical bundle. The construction uses a fiber of addition to
+the Albanese variety on a high power of $X$, cut by symmetric
+divisors and divided by permutations. In a normalized
+intersection matrix the leading terms cancel precisely in
+the two excluded degrees when $H^1(X)\ne0$. The transpose
+composition differs from a nonzero scalar by a correspondence
+factoring through twists of the Albanese variety. This gives
+a Chow splitting using nilpotence only on motives of abelian
+type. The construction reduces the rational Hodge conjecture
+and the Lefschetz standard conjecture in each dimension to
+the indicated simply connected varieties. It leaves the
+existence of algebraic representatives there open.
+\end{abstract}
+
+\section{Statement}
+
+Cohomology is rational singular cohomology unless otherwise
+indicated. The proof uses Chow groups with rational coefficients and
+correspondences from $X$ to $Y$ of codimension $\dim X+j$
+for degree $j$. Write $h(X)$ for the Chow motive and use
+the twist convention
+$\Hom(h(X),h(Y)(j))=\CH^{\dim X+j}(X\times Y)_\Q$.
+Products of correspondences denote composition, with the
+rightmost applied first.
+
+\begin{theorem}\label{main}
+Let $X$ be a smooth connected projective complex $n$-fold,
+$n\ge2$. There are a smooth simply connected projective
+$n$-fold $Y$ with ample canonical bundle, a Chow idempotent
+$P$ on $X$ and degree-zero correspondences
+$U:X\rightsquigarrow Y$, $V:Y\rightsquigarrow X$ with
+\begin{equation}\label{retract}
+       V U=P\quad\text{in }\CH^n(X\times X)_\Q,\qquad
+       P_*|_{H^i(X)}=
+       \begin{cases}0&i=1,\,2n-1,\\
+                     \id&\text{otherwise}.\end{cases}
+\end{equation}
+The motive $(X,P)$ is a direct summand of $h(Y)$. Its
+complement in $h(X)$ is isomorphic to
+$h^1(A)\oplus h^1(A)(1-n)$, where $A=\Alb(X)$.
+If $H^1(X)=0$ one has $P=\Delta_X$ in Chow.
+If $X$ is defined over an algebraically closed subfield
+$k\subset\C$, all data can be taken over $k$.
+For a number field one may use a finite extension.
+\end{theorem}
+
+Put $H^\circ(X)=\bigoplus_{i\notin\{1,2n-1\}}H^i(X)$.
+The two exclusions are necessary when $H^1(X)\ne0$, since
+a simply connected smooth projective $Y$ has
+$H^1(Y)=H^{2n-1}(Y)=0$. The maps in \eqref{retract} are
+correspondences. Pullback by a single dominant morphism
+from a simply connected variety would force $H^1(X)=0$.
+The proof requires no finite-dimensionality assumption on $h(X)$.
+
+The argument uses three features of addition on a high power.
+The critical locus has high codimension even in the special
+fibers. This allows computation of the fundamental group before
+passage to a permutation quotient. The number of slots
+occupied by the class of a fiber controls a determinant
+in cohomology. Finally, in the Chow ring, distinct slots
+contribute through the Albanese motive. This last observation
+localizes the use of Kimura's nilpotence theorem to a motive
+known to be finite-dimensional.
+
+Here is one application to the intersection problem. For
+$n=2r$ put
+\[
+ T(X)=\bigcap_{W\subsetneq X}
+        \ker\big(H^n(X)\longrightarrow H^n(W)\big),
+\]
+where $W$ is closed algebraic. A class is called invisible
+when it belongs to $T(X)$.
+\begin{corollary}\label{witness}
+For any nonzero $x\in H^{2r}(X)$ one has $U_*x\ne0$.
+A cycle pairing nontrivially against $U_*x$ gives one
+against $x$ by the transpose of $U$, and conversely using
+the transpose of $V$. When $n=2r$ and $x$ is invisible,
+$U_*x$ is invisible on $Y$.
+\end{corollary}
+\begin{proof}
+The pairing assertions follow by adjunction. Taking a
+component suffices if an integral subvariety is desired.
+For the last assertion, every degree-zero correspondence
+between smooth projective $n$-folds preserves this kernel.
+It suffices to test on resolutions of integral proper
+subvarieties, by weights. Indeed, for a proper closed subset $Z$ take
+a resolution of its components as the first term of a smooth
+proper hyperresolution. In degree $n$, all terms of positive
+simplicial degree have weight below $n$. Hence the kernel
+of restriction from $H^n(Z)$ to the first term has weight
+at most $n-1$, and strictness kills the image of the pure
+source in this kernel (Deligne \cite{Deligne}). On pulling a correspondence
+back to $X\times W'$ for such a resolution $W'\to Y$, its
+dimension is $\dim W'<n$. Resolve its components and use
+the projection formula. On each resolution the map to $X$
+factors through a proper closed subset.
+\end{proof}
+
+\section{Connectivity for addition on high powers}
+
+Choose a base point of $X$, write $a:X\to A=\Alb(X)$
+for the Albanese map, $g=\dim A$, and put
+\[
+             f:X^m\longrightarrow A,\qquad
+             (x_i)\longmapsto\sum_{i=1}^m a(x_i),
+             \qquad D=mn-g.
+\]
+Take $m\ge 2g+5$, eventually arbitrarily large.
+For $g=0$ the base is a point. Put $G=\pi_1(X)$ and
+$\Lambda=H_1(X,\Z)/\mathrm{torsion}=\pi_1(A)$.
+
+\begin{lemma}\label{fibre}
+All fibers of $f$ are connected normal projective local
+complete intersections of dimension $D$. For a smooth fiber
+$F$ over a regular value the inclusion identifies
+\begin{equation}\label{kernel}
+       \pi_1(F)=K:=\ker\left(G^m\longrightarrow\Lambda\right),
+\end{equation}
+where the homomorphism adds the images of the factors.
+\end{lemma}
+\begin{proof}
+Suppose $g>0$. At a critical point some nonzero invariant
+one-form on $A$ pulls back to zero at every $x_i$.
+Its pullback on $X$ is a nonzero global form by the
+Albanese property, so its zero set has dimension at most
+$n-1$. Projectivizing the choice of form gives
+\begin{equation}\label{crit}
+       \dim\operatorname{Crit}(f)\le m(n-1)+g-1
+                        =D-(m-2g+1).
+\end{equation}
+In particular $f$ is dominant and proper, hence onto.
+Each component of every fiber has dimension at least $D$,
+so meets the submersion locus, and has dimension $D$.
+The $g$ local equations therefore form a regular sequence
+in the smooth source. The fibers are Cohen--Macaulay and
+regular in codimension one by \eqref{crit}, hence normal.
+
+In Stein factorization the finite map to $A$ is \'etale.
+Indeed any divisorial ramification on the normal intermediate
+space would, near the general point of that divisor, give
+a divisor of critical points upstairs by the chain rule.
+Use purity of the branch locus over the smooth target.
+The image of $\pi_1(X^m)$ in $\pi_1(A)$ is all of $\Lambda$
+by the Albanese property on one factor. Thus the connected
+finite \'etale cover has degree one. This proves connectedness.
+
+Injectivity requires care, since connected fibers
+alone do not give it. Pull the proper map back to the
+universal cover $\C^g\to A$, and write $p:M\to\C^g$ for
+the result. Its source is connected by the surjection on
+fundamental groups. Let $\Delta$ be the inverse image in
+$\C^g$ of the critical values, a proper analytic subset.
+The regular restriction is a smooth proper fiber bundle.
+For any open convex box or ball $B$ and regular $b\in B$
+one has a surjection
+\begin{equation}\label{surj}
+      \pi_1(F_b)\longrightarrow\pi_1(p^{-1}B).
+\end{equation}
+Indeed the total space over $B\setminus\Delta$ surjects
+on the fundamental group over $B$ by general position.
+The group of $B\setminus\Delta$ is normally generated by
+meridians of the smooth parts of its hypersurface components,
+by perturbing bounding disks transverse to a stratification.
+Each such meridian has a lift nullhomotopic over $B$, by
+a local section through a regular point of the corresponding
+fiber, available by \eqref{crit}. Paths to such lifts can
+be chosen using the connected regular fibers. The homotopy
+sequence of the bundle now gives \eqref{surj}.
+
+Every $b_0\in\C^g$ has a small ball $B$ about it on which
+\eqref{surj} is an isomorphism for every regular $b$.
+First the compact fiber $F_{b_0}$ retracts from a neighborhood
+in $M$ by triangulation of the pair, which may be performed
+in a local copy of $X^m$. By properness one may shrink $B$
+until $p^{-1}B$ lies in that neighborhood. Choose successive
+general very ample sections cutting $F_{b_0}$ to a smooth
+connected surface $S_0$, avoiding the critical set by
+\eqref{crit}. By the Lefschetz theorem for projective local
+complete intersections \cite[Theorem 36]{KK}, the map
+\[
+                      \pi_1(S_0)\longrightarrow\pi_1(F_{b_0})
+\]
+is an isomorphism. Each intermediate general cut is a
+local complete intersection. The hyperplanes can be taken
+from the ambient projective embedding of $X^m$. After
+shrinking the ball, the same cuts give a smooth proper
+family of surfaces $S_b$ by transversality along $S_0$.
+For a nearby regular $b$, $\pi_1(S_b)\to\pi_1(F_b)$ is
+an isomorphism as well. One can use the smooth Lefschetz
+theorem with the smooth complete intersection, or perturb
+the tuple in the open of smooth surface sections to a
+general tuple and transport by isotopy. Transport of $S_b$
+to $S_0$ followed by the neighborhood retraction shows
+that the composite
+\[
+            \pi_1(S_b)\to\pi_1(p^{-1}B)\to\pi_1(F_{b_0})
+\]
+is an isomorphism, up to base paths. This proves
+injectivity in \eqref{surj}. Transport on the connected
+regular open gives it at every regular $b$ in the ball.
+
+For clarity, one can pass from these balls to all of
+$\C^g$ with ordinary van Kampen. A smaller convex box in
+a good ball inherits injectivity by composition and
+surjectivity by \eqref{surj}. Cover a bounded open box
+by a fine finite rectangular grid of overlapping open
+boxes inside good balls, using compactness of its closure.
+Use successive intervals in each coordinate with only
+neighboring intervals overlapping. Merge the boxes along
+the first coordinate, then the second, and so on. At each
+merge the overlap is itself a box known to have the property
+by the previous coordinate steps, applied also to the short
+overlap intervals. The two maps on fundamental groups from
+the overlap are isomorphisms by using the same regular
+fiber there. Van Kampen gives the assertion on the union.
+Exhaustion by bounded boxes now gives
+$\pi_1(F_b)\simeq\pi_1(M)$, since loops and homotopies
+have compact image. This proves \eqref{kernel}. When
+$g=0$ the assertions are immediate.
+\end{proof}
+
+\section{Forgetting the order}
+
+Fix a general regular value and its fiber $F$. The symmetric
+group $\Sym_m$ acts on $F$ by permutation. For each partition
+of the slots into $h$ blocks, the partial diagonal is $X^h$
+with addition weighted by the positive block sizes. Its
+fiber over the chosen value is either empty or smooth of
+dimension $hn-g$, by generic smoothness simultaneously for
+the finitely many partitions. With $h=m-1$ it is nonempty,
+since the dimension estimate for critical points works also
+with nonzero weights. Thus each transposition occurs as the
+exact stabilizer generator on a nonempty open of its
+fixed locus. All collisions have codimension at least
+$n\ge2$ in $F$.
+
+Let $H=\sum_i\pr_i^*h$ on $X^m$ with $h$ the class of a
+very ample line bundle on $X$. A positive power of the
+corresponding symmetric line bundle on $F$ descends to
+a very ample line bundle on $F/\Sym_m$, by finite group
+descent after killing all stabilizer characters and taking
+a further power. Write $k_0 H|_F$ for its pullback.
+Cut $F$ by $D-n$ general members of this pulled-back system,
+obtaining a smooth connected $n$-fold $W$. Indeed the system
+is base point free and ample, so successive general sections
+are smooth by Bertini and connected by ampleness.
+Lefschetz gives $\pi_1(W)=K$ by Lemma~\ref{fibre}.
+
+All collision strata except ordinary pair collisions have
+dimension at most $D-2n$, so are missed. Each transposition
+has a nonempty finite reduced fixed locus on $W$, since
+its fixed locus on $F$ has dimension $D-n$ and the cuts
+are ample and transverse on its open of ordinary collisions.
+Here one applies Bertini to the restricted base point free
+systems as well. In tangent spaces at such a point the
+transposition acts by $-1$ on $T W$, since there is no
+invariant tangent direction remaining.
+
+\begin{lemma}\label{quot}
+Blow up the collision points on $W$, obtaining
+$b:\widehat W\to W$. The quotient $q:\widehat W\to
+R=\widehat W/\Sym_m$ is finite of degree $m!$ with smooth
+projective target. The fundamental group of $R$ is a quotient
+of $H_1(X,\Z)_{\tor}$.
+\end{lemma}
+\begin{proof}
+The action near a collision is analytically linearizable
+and the stabilizer acts by simultaneous sign on $\C^n$.
+On the blowup it acts only by sign on the line coordinate
+of $\mathcal O_{\PP^{n-1}}(-1)$. The quotient is therefore
+smooth, with local model $\mathcal O_{\PP^{n-1}}(-2)$
+along the zero section. Over the ordered free open
+$W^\circ$ one has $\pi_1(W^\circ)=K$ by general position.
+A loop represented upstairs by
+a half turn of a small normal vector dies in the resolution,
+since the square of its radial coordinate bounds a disk
+in the line bundle. Based paths to the ordinary collisions
+can be chosen in the ordered free space up to the local
+normal segment. Thus for every transposition there is a
+lift in $\pi_1(W^\circ/\Sym_m)$ dying in $\pi_1(R)$.
+
+Now $\pi_1(W^\circ/\Sym_m)$ is an extension of $\Sym_m$
+by $K$ and surjects onto $\pi_1(R)$ by general position.
+The killed lifts show that $K$ already surjects, and that
+its image is unchanged on conjugating by products of
+these lifts. On $K\subset G^m$ such conjugation permutes
+the slots up to inner conjugation in the individual copies
+of $G$, by transport along the paths in $X^m$.
+
+The group $K$ is generated by elements with at most two
+nonidentity slots. Indeed one can transfer the image of
+each slot to the last by multiplying by elements with $u$
+in that slot and $u^{-1}$ in the last. The remaining last
+entry has image zero in $\Lambda$. For any two generators
+one can move the second to slots disjoint from the first,
+preserving its image in $\pi_1(R)$. They now commute.
+Thus $\pi_1(R)$ is abelian.
+
+For the integral abelianization,
+\[
+            [K,K]=[G,G]^m,\qquad
+            K^\ab=\ker(H_1(X,\Z)^m\to\Lambda).
+\]
+For the first equality take the commutator of an element
+supported on $i,j$ with entries $u,u^{-1}$ and one on
+$i,k$ with entries $v,v^{-1}$, for three distinct slots.
+This gives just $[u,v]$ in slot $i$. The other inclusion is
+immediate. On the abelianization the action above is ordinary
+permutation. Splitting $H_1(X,\Z)$ as a free part and torsion,
+the free sum-zero lattice has zero coinvariants. Indeed the
+differences between any two slots die by holding a third
+slot fixed and permuting the other two. The torsion part
+has coinvariants one copy of the torsion group. This proves
+the lemma.
+\end{proof}
+
+\section{The intersection calculation}
+
+With $h,H$ as above, write
+\[
+ H=\sum_{i=1}^m h_i\ \text{on }X^m,\qquad
+ s(u)=\left.\sum_i\pr_i^*u\right|_F,\qquad
+ h_i=\pr_i^*h .
+\]
+Let $E_a\subset H^{2a}(X)$ be the kernel of $u\mapsto
+\int_X u h^{n-a}$. Then $H^{2a}(X)=\Q h^a\oplus E_a$,
+and Poincar\'e duality pairs $E_a,E_{n-a}$ perfectly.
+
+\begin{lemma}\label{mass}
+For all sufficiently large $m$ the pairing
+\[
+   H^{2a}(X)\times H^{2n-2a}(X)\longrightarrow\Q,\qquad
+         (u,v)\longmapsto\int_F s(u)s(v)H^{D-n}
+\]
+is perfect for every $a$.
+\end{lemma}
+
+\begin{proof}
+Set $\lambda=\int_X h^n/n!>0$, and write $[o]$ for
+the cohomology class of a point of $A$. Denote the addition
+map on $b$ factors by $f_b$. For $b=0$ use the point mapping
+to the identity. In integrals involving $e^H$, only the top
+degree is taken. Define
+\[
+            P(b)=\lambda^{-b}\int_{X^b}
+                        e^{\sum_{i\le b} h_i}\, f_b^*[o].
+\]
+This is a polynomial in $b$ of degree exactly $g$, with
+positive leading coefficient $p$. Indeed $[o]$ is a product of
+$2g$ degree-one classes and pullback by addition sends each
+one to the sum over slots. In a nonzero integral each occupied
+slot must receive an even positive number of those factors.
+There are at most $g$ occupied slots. The unoccupied ones
+give $\lambda$ each. After normalization, the contribution
+from exactly $l$ occupied slots is $\binom bl$ times a
+constant independent of $b$, including the exterior signs.
+The coefficient of $\binom bg$ is
+\[
+       \lambda^{-g}\int_{X^g} f_g^*[o]\,
+                          \prod_{i=1}^g\frac{h_i^{n-1}}{(n-1)!}.
+\]
+It is positive. Take a smooth complete intersection curve
+$C\subset X$ from a large multiple of $h$. Its map to $A$
+generates $A$ by weak Lefschetz on $H^1$. Hence $C^g\to A$
+by addition is dominant. Indeed the successive sums must
+increase in dimension until they fill $A$, since equality
+would give stability under differences of points of $C$.
+The top degree on $C^g$ is therefore positive. For $g=0$
+use $P=1$.
+
+By the formula $[F]=f^*[o]$ and symmetry, the pairing in
+the lemma divided by $(D-n)!\,m\lambda^{m-1}$ is
+\begin{equation}\label{formula}
+       P(m-1)\int_X uv
+       +\frac{m-1}{\lambda}\,B_{u,v}(m-2),
+\end{equation}
+where
+\[
+ B_{u,v}(m-2)=\lambda^{-(m-2)}
+          \int_{X^m}\pr_1^*u\,\pr_2^*v\,e^H f^*[o].
+\]
+For the diagonal term $uv$ already fills its slot. In the
+second term each of $u\in E_a$ and $v\in E_{n-a}$ forces
+the corresponding slot to be occupied. Otherwise the
+integral in that slot vanishes. The even degrees force at
+least two degree-one factors in each occupied slot. Thus
+$B_{u,v}$ has degree at most $g$ minus the number of these
+two conditions satisfied, with a negative bound meaning
+the zero polynomial. Its degree-$g$ coefficient comes from
+leaving both marked slots unoccupied. That part is exactly
+\[
+                   P(m-2)\int_Xu e^h\int_Xv e^h.
+\]
+
+Use bases starting with $h^a,h^{n-a}$ and continuing with
+bases of $E_a,E_{n-a}$. In \eqref{formula} the top left entry
+has degree $g+1$ with leading coefficient
+\[
+                 \lambda^{-1}p
+                 \left(\int_X h^a e^h\right)
+                 \left(\int_X h^{n-a} e^h\right)>0.
+\]
+The two off-diagonal blocks have degree at most $g$.
+The lower right block has degree at most $g$, with
+coefficient in degree $g$ equal to $p$ times the perfect
+Poincar\'e matrix on $E_a\times E_{n-a}$. Expanding the
+determinant, its highest term therefore cannot cancel.
+Only finitely many integers $m$ can fail, simultaneously
+for the finitely many pairs of degrees.
+\end{proof}
+
+\begin{lemma}\label{odd}
+If $1\le a\le n-2$, the pairing
+\[
+  H^{2a+1}(X)\times H^{2n-2a-1}(X)\longrightarrow\Q,\qquad
+       (u,v)\longmapsto \int_F s(u)s(v)H^{D-n}
+\]
+is also perfect for all sufficiently large $m$.
+\end{lemma}
+\begin{proof}
+Keep the order $u,v$ throughout. Equation \eqref{formula}
+is unchanged in odd degrees, since the ordered pairs of
+distinct slots form a single permutation orbit and the cup product
+keeps the two classes in the given order. Write
+\[
+ H^{2a+1}(X)=h^a H^1(X)\oplus E'_a,\qquad
+ E'_a=\{u:\ \int_X u\,\theta\, h^{n-a-1}=0
+                            \text{ for every }\theta\in H^1(X)\}.
+\]
+This is the orthogonal splitting against the complementary
+$h^{n-a-1}H^1(X)$ by hard Lefschetz in degree one. The two
+complementary $E'$ spaces pair perfectly.
+
+In $B_{u,v}$ each of the two marked slots must now have
+an odd number of degree-one factors. Thus $\deg B_{u,v}\le
+g-1$. If either $E'$ condition holds, its slot needs at least
+three factors, so $\deg B_{u,v}\le g-2$. For the coefficient
+of degree $g$ in \eqref{formula}, the off-diagonal correction
+therefore affects only the block
+\[
+             u=h^a\alpha,\qquad v=h^{n-a-1}\beta,
+                     \qquad\alpha,\beta\in H^1(X).
+\]
+If $g=0$ there is no such block. Otherwise the contribution
+to that coefficient from distinct slots uses exactly one
+degree-one factor in each of them. Its ratio of factorial
+weights to the same contribution at $a=0$ is
+\[
+        \frac{(n-1)!}{(n-a-1)!\,a!}=\binom{n-1}{a}.
+\]
+Indeed the powers in the two exponentials are respectively
+$n-a-1$ and $a$, instead of $n-1$ and zero. All other
+factors agree, including the signs since the shifted powers
+of $h$ have even degree. The diagonal contribution to this
+coefficient is always $p\int_X\alpha\beta h^{n-1}$.
+
+At $a=0$ the full pairing vanishes. Every $\alpha\in H^1(X)$
+comes from $A$, so $s(\alpha)$ is restriction of a class
+from the base of $f$ and is zero. Thus the coefficient of
+degree $g$ of the full block for general $a$ is
+\[
+        p\left(1-\binom{n-1}{a}\right)\int_X\alpha\beta h^{n-1}.
+\]
+This is a perfect pairing in the stated range. On the
+complementary $E'$ spaces the leading block is just $p$
+times Poincar\'e duality. The mixed blocks have zero leading
+coefficient. The determinant argument proves the lemma.
+\end{proof}
+
+\section{The transpose composition in Chow}
+
+There is a finite range in which to choose $m$. Write
+$b^\circ=\dim H^\circ(X)$. The product of the normalized
+determinants over the retained degrees has degree at most
+$g b^\circ+n+1$, by the block bounds above (the extra one
+in each even degree comes from a single row).
+Thus among $g b^\circ+n+2$ consecutive integers beginning
+at $2g+5$, at least one works. The polynomial $P(m-1)$
+is positive throughout this range by dominance of addition
+on $m-1$ factors and ampleness.
+
+Choose $m$ satisfying Lemmas~\ref{mass} and~\ref{odd}
+and the earlier lower bound, with $D>n$. Use $W,\widehat W,R$
+as in Lemma~\ref{quot}. Let $r_i:\widehat W\to X$ denote the
+coordinate maps. Define $S=\sum_i{}^t\Gamma_{r_i}$, the sum
+of the pullback correspondences, and set
+\[
+                    U_0=\frac{1}{m!}\Gamma_q S .
+\]
+There is an exact identity in rational Chow groups
+\begin{equation}\label{pairing-chow}
+       {}^t U_0 U_0=\frac{1}{m!}{}^t S S
+          =\frac{1}{m!}\sum_{i,j}(r_i,r_j)_*[\widehat W].
+\end{equation}
+Indeed $\,{}^t\Gamma_q\Gamma_q=\sum_{\sigma\in\Sym_m}
+\Gamma_\sigma$. The two graphs intersect properly in the
+composition since $q$ is finite. Every component of the
+fiber product of dimension $n$ dominates the base and its
+multiplicity is one over the free open. There is no further
+term over the branch locus. The sum $S$ is invariant, proving
+the first equality. The second is graph composition, with
+both indices summed.
+
+To obtain the final $Y$, take the universal cover $R'\to R$.
+It is finite \'etale by Lemma~\ref{quot} and Riemann existence.
+In $R'\times\PP^1$ take a general smooth divisor $Y$ in
+$|L\boxtimes\mathcal O(d)|$, with $L$ sufficiently ample
+on $R'$ and $d\ge n+1$. The $d+1$ coefficients have no
+common zero for general choice, so projection $Y\to R'$
+is finite of degree $d$. By Lefschetz $Y$ is simply
+connected, and adjunction makes $K_Y$ ample. Write
+$\rho:Y\to R$ for the composite of degree $\delta$, and put
+\[
+                     U={}^t\Gamma_\rho U_0,\qquad
+                     B={}^t U U=\delta\,{}^t U_0 U_0 .
+\]
+These equalities are in Chow by push-pull. In particular
+for complementary degrees the pairing is
+\[
+     \int_Y U_*u\,U_*v
+       = \frac{\delta\, k_0^{D-n}}{m!}
+                        \int_F s(u)s(v)H^{D-n}.
+\]
+Consequently $B_*$ is invertible on $H^\circ(X)$ and zero
+in the two excluded degrees.
+
+\begin{proposition}\label{abelian}
+One has, in rational Chow correspondences,
+\begin{equation}\label{factor}
+       B=c\Delta_X+R_1,\qquad c>0,\qquad
+       R_1\ \text{factors through }\
+                   \bigoplus_{v=0}^n h(A)(-v).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The summands with $i=j$ in \eqref{pairing-chow} are positive
+multiples of the diagonal. Indeed the degree of $r_i$ is
+\[
+         k_0^{D-n}(D-n)!\lambda^{m-1}P(m-1)>0
+\]
+by the same-slot term of \eqref{formula}, evaluated with
+the class of a point. Here $P(b)$ denotes the polynomial in
+Lemma~\ref{mass}, independent of the Chow projector in
+Theorem~\ref{main}.
+
+For each other summand use slots $1,2$ by symmetry.
+The blowup has degree one, and in $\CH_*(X^m)_\Q$ one has
+\[
+              [W]= k_0^{D-n} H^{D-n} f^*[a_0],
+\]
+where $a_0\in A$ is the chosen regular value.
+Write $Z=X^{m-2}$, $N=\dim Z$, $H_Z$ for the polarization
+sum there, and put
+\[
+ l:Z\to A,\quad l(z)=a_0-f_{m-2}(z),\qquad
+ k:X^2\to A,\quad k(x,y)=a(x)+a(y).
+\]
+For a monomial of exponents $u,v,w$ on $h_1,h_2,H_Z$,
+with $u+v+w=D-n$, its contribution up to the multinomial
+and fixed scalars is
+\begin{equation}\label{graphformula}
+            h_1^u h_2^v k^*\xi_w,\qquad
+            \xi_w=l_* H_Z^w\in\CH^{g-N+w}(A)_\Q
+                                   =\CH^{n-u-v}(A)_\Q .
+\end{equation}
+Indeed $f^*[a_0]=(\id_{X^2}\times l)^*[\Gamma_k]$.
+The graph is cut out by the difference map to $A$,
+and the pullback is the regular fiber with its multiplicity.
+Push by $\id_{X^2}\times l$, use the projection formula
+for the graph, and project to $X^2$. This requires no
+flatness of $a$ or $l$.
+
+To see the factorization directly, set
+$k'(x,b')=a(x)+b'$ on $X\times A$. Use successively
+\[
+       \pr_X^* h^u\,(k')^*\xi_w\in\CH^{n-v}(X\times A)_\Q,
+       \qquad {}^t\Gamma_a\cdot\pr_X^*h^v
+                                \in\CH^{g+v}(A\times X)_\Q .
+\]
+Their composition is \eqref{graphformula} by graph pullback.
+For a fixed $v$ the second arrow is common to the terms,
+so they combine through one summand. This proves
+\eqref{factor}.
+\end{proof}
+
+\section{Removing the error in rational equivalence}
+
+Use two theorems on finite-dimensional Chow motives in the
+sense of Kimura. Motives of abelian varieties, Tate twists,
+finite sums and their summands are finite-dimensional.
+A numerically trivial endomorphism of a finite-dimensional
+motive is nilpotent \cite{Kimura,FD}. This step takes place in Chow groups
+modulo rational equivalence.
+
+\begin{lemma}\label{nil}
+If a homologically trivial endomorphism $E$ of any Chow
+motive factors through a finite-dimensional motive $M$,
+then $E$ is nilpotent.
+\end{lemma}
+\begin{proof}
+Write $E=uv$ with $v$ mapping to $M$. Then
+$(vu)^2=vEu$ is homologically, hence numerically, trivial
+on $M$. Nilpotence there gives $(vu)^{2b}=0$ for some $b$,
+so $E^{2b+1}=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose a polynomial $R_0(t)\in\Q[t]$ with $R_0(0)=0$,
+$R_0(c)=1$, and $R_0(B_*)=1$ on $H^\circ(X)$. This is
+possible by the Chinese remainder theorem since the minimal
+polynomial on this space has nonzero constant term. Require
+$R_0-1$ to be divisible by the least common multiple of
+that minimal polynomial and $t-c$.
+Thus $Q=R_0(B)$ is the desired projector in cohomology.
+Moreover $Q-1$ factors through the motive in
+\eqref{factor} since $R_0(c)=1$. So does $Q^2-Q$,
+which is nilpotent by Lemma~\ref{nil}. Take $b$ with
+$(Q^2-Q)^b=0$, and a polynomial $e$ congruent to $0$
+modulo $t^b$ and $1$ modulo $(t-1)^b$. Then
+\[
+         P=e(Q)=R(B),\qquad R=e\circ R_0,\qquad
+                   P^2=P\quad\text{in Chow}.
+\]
+Indeed $e^2-e$ is divisible by $t^b(t-1)^b$.
+Since $R(0)=0$, write $R(t)=t\,J(t)$. Set
+$V=J(B){}^t U$, giving $V U=P$. The maps $UP$ and $PV$
+exhibit $(X,P)$ as a summand of $h(Y)$.
+
+Write $P'=1-P$. Since $R(c)=1$, $P'$ factors through
+the same finite-dimensional motive as in \eqref{factor}.
+Thus $(X,P')$ is a direct summand of that motive by
+idempotence, hence finite-dimensional. When $H^1(X)=0$,
+$P'$ itself is a homologically trivial idempotent factoring
+through that motive and is zero by Lemma~\ref{nil}.
+
+Suppose $g>0$. Use the degree-one Chow summand of $A$,
+a summand of $h^1(C)$ for a smooth projective curve by
+\cite[Section 4]{Scholl}. For $g=1$ take $C=A$.
+To identify the remaining motive, consider maps
+\[
+ h^1(A)\oplus h^1(A)(1-n)\ \rightleftarrows\ (X,P').
+\]
+In the forward direction use $a^*$ and $h^{n-1}a^*$
+followed by $P'$, writing powers of $h$ for multiplication.
+They give isomorphisms in the two degrees by the Albanese
+property and hard Lefschetz. In reverse use
+$D_A a_* h^{n-1}$ and $D_A a_*$, restricted to the source
+summand and projected to the two targets. Here $D_A$ is a
+divisor on $A^2$ acting as the inverse of the $(g-1)$-st
+power of a polarization from $H^1(A)$ to $H^{2g-1}(A)$.
+Its existence follows from Poincar\'e duality and the
+Lefschetz theorem on $(1,1)$ classes. These reverse
+maps also give isomorphisms in the indicated degrees,
+since $a_*:H^{2n-1}(X)\to H^{2g-1}(A)$ is dual to $a^*$
+on degree one, with the appropriate twists.
+
+Both motives are finite-dimensional. Each of the two
+composites is invertible in realization, so a polynomial
+in that composite is an inverse modulo homological equivalence.
+The error is nilpotent, hence the composite itself is
+invertible by the finite geometric series. Thus the forward
+map is an isomorphism in Chow.
+
+All general choices can be made in nonempty opens over an
+algebraically closed field of definition $k\subset\C$.
+The finite \'etale cover also descends to $k$ by invariance
+of the geometric \'etale fundamental group in characteristic
+zero. The divisor for the degree-one inverse can be chosen
+over $k$ by spreading and specialization on a connected
+stratum. The nilpotence argument applies over $k$ with
+the same Betti realization. Over a number field the finite
+data, including the finitely many rational equivalences,
+descend to a finite extension.
+\end{proof}
+
+\begin{corollary}\label{chow}
+For $2\le r\le n-1$ the maps $U_*,V_*$ realize
+$\CH^r(X)_\Q$ as a direct summand of $\CH^r(Y)_\Q$.
+The same conclusion holds for the kernel of the Albanese
+map on zero-cycles of degree zero with rational coefficients.
+Finite dimensionality of Chow motives in dimension $n$ reduces
+to simply connected $n$-folds with ample canonical bundle.
+\end{corollary}
+\begin{proof}
+Since $h^1(A)$ is a summand of $h^1(C)$, its Chow groups
+are zero except possibly in codimension one. The twist
+$1-n$ moves this to codimension $n$. Thus $P'$ acts as
+zero in the indicated interior range. In codimension $n$
+the corresponding map to the curve summand on degree-zero
+cycles factors through $\Alb(X)$, since it is given by a
+divisor correspondence to $C$. Indeed after clearing
+denominators the line bundle defines a family of classes
+in $\operatorname{Pic}(C)$, and differences give a map to $\operatorname{Pic}^0(C)$
+factoring through the Albanese. Thus $P$ acts as the
+identity on the Albanese kernel. Degree-zero correspondences
+between $n$-folds preserve this kernel by functoriality of
+the Albanese map on cycles. The last assertion follows
+from the two summands in Theorem~\ref{main}.
+\end{proof}
+
+\section{Consequences for algebraic cycles}
+
+\begin{corollary}\label{hc}
+In every fixed dimension $n\ge2$ and fixed codimension,
+rational Hodge for simply connected $n$-folds with ample
+canonical bundle implies rational Hodge for all smooth
+projective $n$-folds. The same holds over the algebraic
+numbers. In the same dimension the identical reduction
+holds for equality of numerical and homological equivalence.
+\end{corollary}
+\begin{proof}
+A rational Hodge class goes by $U_*$ to a rational Hodge
+class in the same degree and returns by $V_*$. Algebraic
+correspondences preserve algebraicity. For the other assertion
+a numerically trivial cycle remains numerically trivial by
+adjunction, so its image has zero cohomology class under
+the hypothesis. Apply \eqref{retract}.
+\end{proof}
+
+\begin{corollary}\label{b}
+For a fixed $n\ge2$, the Lefschetz standard conjecture on
+all simply connected smooth projective $n$-folds with
+ample canonical bundle implies it on every smooth projective
+$n$-fold.
+\end{corollary}
+\begin{proof}
+Fix $X$ of dimension $n$ with ample class $L$. Use
+Theorem~\ref{main} and write $F=L^s$ on $X$ for $1\le s\le n$.
+The algebraic correspondence $D=U F V$ on $Y$ raises
+cohomological degree by $2s$.
+
+Under the Lefschetz standard conjecture on $Y$ there is an
+algebraic $D'$ shifting cohomological degree by $-2s$ with $D D' D=D$ in realization.
+Algebraic Lefschetz inverses
+give degree projectors and primitive projections, by the following induction. Starting in degree zero and
+proceeding up to the middle, sandwich $L_Y^{n-i}$ and its
+given inverse between complements of the projectors already
+obtained in degrees below $i$ and above $2n-i$. Their two
+composites are precisely the degree projectors in $i,2n-i$,
+since the sandwiched power has only one possible nonzero block.
+Use the residual projector in the middle. In degree $i\le n$,
+the projection onto $L_Y H^{i-2}$ along the primitive space is
+$L_Y (L_Y^{n-i+2})^{-1} L_Y^{n-i+1}$ for $i\ge 2$.
+Iterate, and transfer to degrees above the middle by hard
+Lefschetz. The Lefschetz
+decomposition and the Hodge--Riemann signs then give
+polarizations with algebraic duality maps and inverses.
+In each degree take the adjoint for the source and target
+polarizations, with the target twisted by $s$.
+It is algebraic by transpose and the two duality maps.
+It is also the adjoint for the associated positive Hermitian
+forms since the map commutes with the Weil operators after
+twisting. Thus the adjoint times the map is semisimple,
+with kernel the kernel of the map. If $D^\dagger$ denotes this adjoint, take
+$D'=q(D^\dagger D)D^\dagger$ with $q$ a rational polynomial
+inverting the nonzero spectrum of $D^\dagger D$ and
+vanishing at zero.
+The polynomial exists by the relatively prime factors
+of the minimal polynomial. Sum over degrees.
+
+For $s\ne n-1$ the two degrees $n-s$ and $n+s$ both
+occur in $H^\circ(X)$. Consequently $G=V D'U$ satisfies
+$F G F=F$ on $H^{n-s}(X)$ by \eqref{retract}. Hard Lefschetz
+then identifies $G$ on $H^{n+s}(X)$ with the required inverse.
+For $s=n-1$ the inverse gives a rational $(1,1)$ class in
+$H^1(X)\otimes H^1(X)\subset H^2(X^2)$ by Poincar\'e
+duality and the Hodge property of the inverse with twists.
+Use the Lefschetz theorem on divisors.
+\end{proof}
+
+No step constructs a complementary cycle on the simply
+connected target for an arbitrary nonzero rational Hodge
+class. The transfer both ways in Corollary~\ref{witness}
+is also a warning against attributing that existence to
+the topology alone.
+
+\paragraph{Credit.}
+Danny Adkins directs the vibemath project. OpenAI Codex developed
+the argument and carried out the computational checks on products
+of elliptic curves.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{Kimura} S.-I.~Kimura,
+\href{https://doi.org/10.1007/s00208-004-0577-3}
+{Chow groups are finite dimensional, in some sense},
+Math. Ann. 331 (2005), 173--201, Proposition 7.5.
+\bibitem{FD} C.~Vial,
+\href{https://arxiv.org/abs/1112.1080}
+{Remarks on motives of abelian type}, introduction.
+\bibitem{Scholl} A.~J.~Scholl,
+\href{https://www.dpmms.cam.ac.uk/~ajs1005/preprints/classical_motives.pdf}
+{Classical motives}, Theorem 4.4 and the remark after Section 4.6.
+\bibitem{KK} M.~Kapovich and J.~Koll\'ar,
+\href{https://arxiv.org/pdf/1109.4047\#page=16}
+{Fundamental groups of links of isolated singularities},
+Theorem 36, citing Goresky--MacPherson, \emph{Stratified
+Morse Theory}, II.1.2.
+\bibitem{Deligne} P.~Deligne, \href{https://www.numdam.org/item/PMIHES_1974__44__5_0/}
+{Th\'eorie de Hodge III}, Publ. Math. IH\'ES 44 (1974), 5--77,
+Sections 8--9.
+\end{thebibliography}
+\end{document}
