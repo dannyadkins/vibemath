@@ -1,0 +1,261 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=30mm,right=30mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163951}
+\definecolor{accent}{HTML}{086967}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,
+  pdftitle={Hilbert irreducibility along a sequence of Pisot units},
+  pdfdisplaydoctitle=true,bookmarksopen=true]{hyperref}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\color{accent}Hodge Classes, Periods, and Arithmetic \quad / \quad III}
+\fancyhead[R]{\footnotesize\color{ink}13 December 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.8pt}
+\setlength{\emergencystretch}{1.5em}\linespread{1.117}\raggedbottom
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\PP}{\mathbf P}\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\sect}[1]{\pdfbookmark[1]{#1}{s\thepage}{\Large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\lead}[1]{\smallskip\par{\bfseries\color{ink}#1.}\enspace}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Hilbert irreducibility along a sequence\\[3pt] of Pisot units}
+\end{center}
+
+Hilbert irreducibility gives specializations preserving a given finite
+Galois group. Can the points be chosen in advance, one in every degree,
+with height tending to zero? The following construction works for
+every fixed cover, including covers with a nontrivial field of constants.
+
+A \emph{Pisot unit} is a real algebraic unit greater than one whose
+other conjugates all have absolute value less than one. Write $h$
+for the absolute logarithmic Weil height.
+
+\begin{theorem}\label{th}
+Let $b(d)$ be any sequence of positive integers tending to infinity.
+There are Pisot units $z_d$ of degree $d$ for every $d\ge2$ with
+\[
+        d\,h(z_d)=\log z_d<\min\{\log d,\ b(d)\log 2\}
+                   \qquad\text{for all sufficiently large }d .
+\]
+Their minimal polynomials are computable from $d$ and $b(d)$.
+
+For every number field $k$, every nonempty open $U\subset\PP^1_k$
+and every connected finite \'etale cover $Y\to U$, eventually
+\[
+  [k(z_d):k]=d,\qquad z_d\in U(k(z_d)),\qquad
+  Y_{z_d}\ \text{is connected over } k(z_d).
+\]
+\end{theorem}
+
+The threshold may depend on the cover. For a finite quotient of
+the arithmetic fundamental group, use its connected Galois cover.
+The specialized image then equals the whole quotient, since it
+acts transitively by translations on that quotient.
+
+\lead{Example}
+For each fixed $a\ge2$, the polynomial $X^a-z_d$ is irreducible over
+$k(z_d)$ for all sufficiently large $d$. Apply the theorem to the
+power map on the multiplicative group. The same sequence works for
+all $a$, with no assertion of a common threshold.
+
+\lead{Beyond finite covers}
+On a curve with a map of degree $e$ to the line, the fibers give points
+of degree $ed$ over $k$. For a fixed finite set of coefficient primes,
+these points eventually preserve the full joint image of any fixed
+integral representation at those primes, simultaneously at all depths
+(Corollary~\ref{curve}). In particular this applies to the joint Galois action on the
+Tate modules of a fixed abelian scheme over an open of the curve.
+The set of primes must be fixed first.
+
+\lead{Idea}
+Force every nonzero residue at each small prime to be a simple root.
+Only a short initial block of coefficients is needed. A single dominant
+coefficient then supplies both the degree and the height bound.
+
+\newpage
+\sect{1. A short block of coefficients}
+
+For $d\ge2$ take the largest integer $l$ with
+\[
+   0\le l\le\lfloor d/2\rfloor,\qquad
+            (2l+3)l!\le\min\{d,2^{b(d)}\}.
+\]
+If the set is empty take $l=0$. Each fixed integer is eventually
+admissible, so $l\to\infty$. Put $M=l!$ and $A=(2l+3)M$.
+The polynomial will be
+\[
+   P_d(X)=X^d-A X^{d-1}+1+C(X),\qquad
+   C(X)=\sum_{i=1}^{\max(0,2l-2)} c_i X^i .
+\]
+The short block ends at or before degree $d-2$.
+
+For each prime $p\le l$, write $d=r+k(p-1)$ with
+$1\le r\le p-1$. Put $V=X^{p-1}-1$. Prescribe
+\[
+              C(X)\equiv-X^{p-1}-X^r(1+kV)\pmod p.
+\]
+The right side has zero constant term and degree at most $2p-2$.
+For each coefficient use the least nonnegative simultaneous residue
+modulo the product of these primes. The empty product is one.
+In particular $0\le c_i<M$.
+
+\lead{Local roots}
+Modulo $p$ the coefficient $A$ vanishes. In $\F_p[X]$ one has
+\[
+      X^d=X^r(1+V)^k\equiv X^r(1+kV)\pmod{V^2},
+      \qquad P_d\equiv -V\pmod{V^2}.
+\]
+Thus each element of $\F_p^\times$ is a simple root of $P_d$,
+including for $p=2$.
+
+\lead{One large root}
+On the unit circle,
+\[
+       |X^d+1+C(X)|\le2+\max(0,2l-2)(M-1)<A .
+\]
+By Rouch\'e's theorem $P_d$ has $d-1$ roots in the open unit disk
+with multiplicity, and none on its boundary. Since $P_d(1)<0$ and
+$P_d(A)=1+C(A)>0$, the remaining root $z_d$ belongs to $(1,A)$.
+
+The polynomial is irreducible over $\Q$. Otherwise a nonconstant
+monic integral factor would have all its roots in the open unit disk.
+Its constant term would be a nonzero integer of absolute value less
+than one. The constant term of $P_d$ is one, so $z_d$ is a unit.
+Only $z_d$ contributes to the logarithmic height. This proves the
+degree and height assertions of Theorem~\ref{th}.
+
+\lead{An example}
+For $d=120$ and $b(d)=7$ the cutoff is $l=3$ and the result is
+\[
+        P_{120}(X)=X^{120}-54X^{119}+4X^4+3X^2+3X+1 .
+\]
+The term $3X^2$ is needed modulo two even though it vanishes
+modulo three.
+
+\lead{The useful consequence}
+Write $K_d=\Q(z_d)$. For each prime $p\le l$ and each
+$a\in\F_p^\times$, Hensel's lemma supplies a root in $\Z_p$ reducing
+to $a$. By irreducibility this gives an embedding $K_d\hookrightarrow\Q_p$
+sending $z_d$ to that root. Different primes may use different embeddings.
+
+\newpage
+\sect{2. A finite set of local tests}
+
+First take $k=\Q$. It suffices to prove surjectivity on a fixed
+finite quotient $G$ of $\pi_1(U)$, by the action on the sheets of a
+connected cover [3]. Let $W\to U$ be its connected $G$-torsor.
+It is integral since it is connected and smooth over $\Q$.
+Shrink $U$ to a principal open of the affine line omitting zero.
+The restriction of $W$ remains integral. Eventually $z_d$ belongs to
+this open since its degree tends to infinity.
+
+By Hilbert irreducibility [1] choose $y\in U(\Q)$ with connected
+fiber in $W$. Thus $W_y$ is the spectrum of a Galois extension
+with group $G$. No geometric connectedness assumption is needed.
+The open, the torsor and the point extend over $\Z[1/N]$ for
+some $N$, with $y$ a unit there. Indeed one may shrink once more
+before choosing $y$ to make the finite algebra free, then clear
+denominators in the multiplication table, the group action, the
+inverse torsor isomorphism and the inverse trace pairing. The perfect trace form gives \'etaleness since every geometric fiber
+is reduced. Enlarge $N$ for the section and the defining polynomial of the open.
+
+For each conjugacy class of $G$ choose, by Chebotarev [2], a prime
+$p\nmid N$ with that Frobenius class at $y$. Once $l$ exceeds all
+these primes, use the embedding on page 2 with $a=y\bmod p$.
+In $\Z_p$ the two sections given by $y$ and $z_d$ reduce to the
+same point. In particular the latter belongs to the integral open.
+The two pulled-back finite \'etale $G$-torsors over $\Z_p$ are
+isomorphic, by the equivalence with finite \'etale algebras over
+$\F_p$ and its full faithfulness for the group action [3].
+
+Consequently the arithmetic image at $z_d$ over $K_d$ meets the
+chosen class. Indeed the local action is obtained from the global
+one by restriction up to conjugacy. The different embeddings
+cause no ambiguity about conjugacy classes.
+
+A proper subgroup of a finite group misses some conjugacy class.
+In the action on its left cosets, the sum of the numbers of fixed
+cosets over all group elements is the group order, by summing
+the stabilizer orders. The identity fixes more than one coset,
+so some element fixes none. This proves surjectivity.
+
+\lead{A certificate for a given torsor}
+It suffices to exhibit one good pair $(p,a)$ with $a\in\F_p^\times$
+for each class, at which the reduced torsor has that Frobenius class.
+The pairs need not come from a common $y$. They give a finite test
+using only the cutoff $l$ and membership of $z_d$ in the open.
+
+\lead{Change of ground field}
+Choose an open $U_0$ of the rational line over $\Q$ with
+$(U_0)_k\subset U$ by deleting the images of the finitely many
+excluded points. Apply the rational result first to
+$(U_0)_k\to U_0$. The fiber $K_d\otimes_\Q k$ is a field,
+necessarily $k(z_d)$ of degree $d$ over $k$. Apply it also to
+the restriction of $Y$ composed with this same finite \'etale map.
+The restricted total space is connected by integrality. Its fiber
+over $K_d$ is precisely the required fiber over $k(z_d)$ as a
+scheme. This proves Theorem~\ref{th}. \hfill$\square$
+
+\newpage
+\sect{3. Curves and all powers of fixed primes}
+
+\begin{corollary}\label{curve}
+Let $C/k$ be a smooth projective geometrically integral curve over
+a number field and $u:C\to\PP^1_k$ a map of degree $e>0$.
+Eventually $u^{-1}(z_d)$ gives a single closed point $P_d$ of
+degree $ed$ over $k$. On any fixed nonempty open $C^0$ of $C$, fix
+a continuous representation
+\[
+             \pi_1(C^0)\longrightarrow
+                   \prod_{p\in S}\GL_{n_p}(\Z_p)
+\]
+for a finite set of primes $S$. Then eventually $P_d$ belongs to
+$C^0$ and the image at $P_d$ over its residue field is the full image
+of the representation, up to the choice of path.
+\end{corollary}
+
+Remove branch values and the image of $C-C^0$ from the line. Apply
+Theorem~\ref{th} to the resulting finite \'etale map and then to its
+composite with any fixed connected finite \'etale cover of $C^0$
+restricted to the smaller open. The latter stays connected since
+it is integral. This gives the degree assertion and surjectivity
+at $P_d$ on every fixed finite quotient, each for its own tail.
+
+\lead{A finite test}
+Let $\Gamma$ be the compact image. Its open normal subgroup
+$D$ cut out by the congruences $1\bmod p^2$ for $p\in S$ is the
+product of its projections $D_p$. Indeed the ambient kernels are
+pro-$p$, and any finite joint reduction has order divisible by
+the orders of its projections, hence by their product. Pass to the
+limit. The same reasoning applies to every closed subgroup of $D$.
+
+Write $D_{p,i}=D_p\cap(1+p^i\operatorname{Mat}_{n_p}(\Z_p))$ for $i\ge2$.
+The images of $D_{p,i}$ under $1+p^i X\mapsto X\bmod p$ form an
+increasing sequence of subspaces. Taking the $p$th power carries
+the leading matrix to the same matrix at level $i+1$ by the binomial
+formula, also for $p=2$. Choose $i_p$ where the sequence has stabilized.
+A closed subgroup of $D_p$ surjecting modulo $D_{p,i_p+1}$ is all
+of $D_p$. It hits the whole layer at $i_p$ and hence every subsequent
+layer by powering. Successive correction and closedness give equality.
+
+Therefore surjectivity onto the single finite quotient
+$\Gamma/\prod_{p\in S}D_{p,i_p+1}$ suffices. The denominator is
+normal by congruence. The intersection of the specialized image with
+$D$ then passes every local test, hence contains $D$. This proves
+the corollary. \hfill$\square$
+
+{\small\raggedright
+\lead{References}
+[1] J.-P. Serre, \href{https://www.math.mcgill.ca/~darmon/pub/Articles/Serre/c.pdf}{\emph{Topics in Galois Theory}},
+Prop.~3.3.1 and Thm.~3.4.1.
+[2] A. V. Sutherland, \href{https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf}{18.785, Fall 2021, Lecture 28}, Thm.~28.9.
+[3] Stacks Project, \href{https://stacks.math.columbia.edu/tag/0BND}{0BND}
+and \href{https://stacks.math.columbia.edu/tag/04GK}{04GK}.\par}
+
+\smallskip
+{\footnotesize\color{ink}Part of the vibemath project directed by Danny Adkins.
+The construction, proof and computational checks were developed with OpenAI Codex.}
+\end{document}

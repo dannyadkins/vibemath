@@ -1,5 +1,11 @@
 # vibemath
 
+## [Hodge Classes, Periods, and Arithmetic](collection/)
+
+[Hilbert irreducibility along a sequence of Pisot units](collection/iii/pisot/pisot.pdf) gives a point of every degree, with height tending to zero. Each fixed connected finite étale cover of an open rational line over a number field eventually has connected fiber at these points. On curves the same construction preserves the joint Galois image at every power of any fixed finite set of primes.
+
+[Four-page paper](collection/iii/pisot/pisot.pdf) · [LaTeX](collection/iii/pisot/pisot.tex) · [Proof guide and code](collection/iii/pisot/) · [Collection history](collection/history.md)
+
 ## [Abelian varieties and 1-periods](notes/abelian-varieties/)
 
 **13 December 2026** · Three papers and a supplement for review
