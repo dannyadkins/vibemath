@@ -8,6 +8,8 @@ Filling the cusp of a hyperbolic three-manifold with one cusp gives infinitely m
 
 [Theorem 1](volumes.pdf) gives more. Choose a field $E\subset\mathbb C$ of transcendence degree at most $r$. At most $B(V,r)$ connected complete finite-volume hyperbolic three-manifolds without boundary have volume in $E$ at most $V$, up to isometry. The same bound works as $E$ varies, including for nonorientable manifolds. Take $E=\mathbb Q(v)$ for a single value. The relative version uses the coefficient field in §1, with weight width at most three **per system**. No effective value of the bound is given.
 
+The bounded interval is essential. A hyperbolic knot complement has cyclic covers of every positive degree, obtained from its abelianization. Their volumes are the positive integer multiples of one volume. This unbounded set lies in a field of transcendence degree at most one.
+
 ## Which hypothesis gives which conclusion?
 
 | Inputs in §2 | Consequence |
