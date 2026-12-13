@@ -1,0 +1,475 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathrsfs,mathtools,microtype,xcolor}
+\definecolor{pine}{HTML}{125749}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}\newcommand{\G}{\mathbb G}
+\newcommand{\A}{\mathcal A}\newcommand{\HH}{\mathcal H}
+\newcommand{\End}{\operatorname{End}}\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\GL}{\operatorname{GL}}\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Sp}{\operatorname{Sp}}\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\Lie}{\operatorname{Lie}}\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\disc}{\operatorname{disc}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ov}{\overline}\newcommand{\der}{\mathrm{der}}
+\newcommand{\qp}{\Q_p}\newcommand{\zp}{\Z_p}\newcommand{\fp}{\F_p}
+\newcommand{\fsp}{\mathfrak{sp}}\newcommand{\fsl}{\mathfrak{sl}}
+\newcommand{\mat}{\operatorname{Mat}}
+\newcommand{\hF}{h_{\rm F}}
+\newcommand{\exc}{\mathcal E}
+\newcommand{\ord}{\mathscr R}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\cD}{\mathcal D}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\raggedbottom
+\clubpenalty=7000 \widowpenalty=7000
+\begin{document}
+
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\PSp}{\operatorname{PSp}}
+\newcommand{\PGSp}{\operatorname{PGSp}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Weyl}{\mathcal W}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\Nm}{\operatorname N}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calS}{\mathcal S}
+\begin{center}
+{\LARGE\bfseries Detecting small Galois images by Frobenius\par}
+\vspace{5pt}
+{\large A determinant argument on the Siegel moduli space\par}
+\vspace{4pt}
+{\small\color{pine}Galois specialization and uniformity \enspace$\cdot$\enspace 14 December 2026}
+\end{center}
+
+\textbf{Abstract.}
+Adelic uniformity admits an unconditional counting form for abelian varieties with full symplectic similitude Mumford--Tate group in every dimension. Given a field degree bound $d$ and $\epsilon>0$, one can remove a single set of $O_{g,d,\epsilon}(X^\epsilon)$ geometric classes up to stable Faltings height $\log X$ in dimension at most $g$. For the remaining classes, over all number fields of degree at most $d$, the joint adelic commutator on any bounded list of pairwise geometrically nonisogenous factors contains one principal symplectic level. There is no hypothesis on the field discriminant, bad reduction or polarization degree. The level can depend on $\epsilon$.
+
+The central result is a sieve on symmetric powers for points admitting a common congruence on their Frobenius polynomials. It also gives a small place with maximal Weyl group on the Frobenius roots, of norm polynomial in the logarithmic height outside $X^{o(1)}$ exceptions at height $X$ on a fixed fine level. In the sieve, high-degree subvarieties cost little by real parametrization. On every low-degree subvariety through a relevant point, variation in at least one coordinate gives strong congruence restrictions by counting over finite fields. The proof accounts for Frobenius permuting the coordinates, even if their monodromies are diagonally linked.
+
+\paragraph{Why the associative order does not suffice.}
+For example, the standard two-dimensional representation of
+$\SL_2$ tensored with the standard three-dimensional representation
+of $\mathrm{SO}_3$ is absolutely irreducible and symplectic. The
+associative algebra it generates is the full matrix algebra.
+Its rank is only two, whereas $\Sp_6$ has rank three. The
+ratios of eigenvalues detect the difference. Sections 2--5
+produce a Frobenius test that works even when the coefficient
+prime varies with the point. Section 6 constructs a single
+polynomial test in each dimension. Section 7 combines the two
+arguments with the integral order bound.
+
+\section{Results}
+Let $\mathscr V_g$ be the geometric isomorphism classes of abelian varieties over $\ov\Q$ of dimension $g$ with Mumford--Tate group equal to the full symplectic similitude group for a polarization. This implies geometric endomorphism ring $\Z$. Write $H(A)=2+\max(0,\hF(A))$ with stable logarithmic Faltings height. Let $S_A$ be the product over $p$ of the integral symplectic groups on $T_pA$ with the primitive polarization and $S_A(m)$ its principal congruence kernel of level $m$. The level here is on the original lattice. On a product of varieties use the product of these groups and the integral similitudes having one common multiplier.
+
+\begin{theorem}[Uniform adelic images outside a sparse set]\label{main}
+For each $g,d\ge1$ and $\epsilon>0$ there is a set $\exc_{g,d,\epsilon}\subset\bigcup_{j\le g}\mathscr V_j$ with
+\[
+       \#\{[A]\in\exc_{g,d,\epsilon}:\ \dim A\le g,\ \exp H(A)\le X\}
+              \ll_{g,d,\epsilon}X^\epsilon.
+\]
+Fix $s,J\ge1$. Let $K$ have absolute degree at most $d$ and $A_1,\ldots,A_s$ over $K$ have pairwise geometrically nonisogenous classes in $\bigcup_{j\le g}\mathscr V_j$ outside $\exc_{g,d,\epsilon}$. For the joint adelic image and every closed subgroup $U$ of it of index at most $J$,
+\[
+           \prod_i S_{A_i}(m)\subset\ov{[U,U]}
+\]
+with one $m=m(g,d,s,J,\epsilon)$. The index of $U$ in the common-multiplier group is bounded in terms of the same data.
+\end{theorem}
+
+In particular this applies to abelian threefolds with geometric endomorphism ring $\Z$, including semistable threefolds over varying quadratic fields. It applies in every odd dimension with the same endomorphism condition by the classical full-group results of Serre and Pink \cite{Pink}. The hypothesis on the Mumford--Tate group is Hodge-theoretic. No general equality with the rational $p$-adic groups is needed.
+
+The first input is the ordinary order assertion of \cite[Theorem 1(1)]{Sparse}, which requires only the scalar-endomorphism argument of Sections 2--4 there. That argument uses the isogeny theorem, monodromy of bounded-degree curves and the geometry of powers. Its conclusion alone cannot exclude the absolutely irreducible symplectic action on a plane tensored with an orthogonal three-space. The scalar-invariant spectral test in Section~\ref{group} detects proper absolutely irreducible symplectic Lie algebras without a local Hodge-theoretic projector estimate.
+
+\subsection*{The sieve statements}
+Fix $Y$ the Siegel moduli space of principally polarized $g$-folds with full level three, taking the union of the symplectic components over $\Q$ with the primitive root allowed to vary. One may use any fixed sufficiently fine full level instead. Let $\mathcal B/Y$ be the universal abelian scheme. Use an absolute multiplicative height $H_Y$ from a fixed projective embedding over $\Q$. Call $z\in Y(\ov\Q)$ generic if its fiber has full symplectic similitude Mumford--Tate group. Its conjugates are generic as well by absoluteness of Hodge cycles on abelian varieties \cite{Del}. Equivalently one can impose genericity at every conjugate throughout.
+
+For $T\in\GL_{2g}$ consider a fixed regular scalar-invariant conjugacy function $P(T)$ over $\Z$ given by a polynomial in characteristic coefficients and inverse determinant, not identically zero on $\Sp_{2g}$. Use arithmetic Frobenius. At good places $P$ can be evaluated by the integral characteristic polynomial, independently of the auxiliary prime. For $X\ge2$ write $L=\log(2X)$.
+
+\begin{theorem}[Frobenius congruences]\label{frobenius}
+Fix $g,d,P$ and $\epsilon,\eta>0$. There is a constant $B$ such that at most $O(X^\epsilon)$ generic $z$ with $H_Y(z)\le X$ and $[\Q(z):\Q]\le d$ have the following property. For some prime power $p^a>B$,
+\begin{equation}\label{bad}
+       P(\Frob_v)\equiv0\bmod p^a
+\end{equation}
+at every good place $v\nmid p$ of $\mathcal B_z/\Q(z)$ of norm at most $X^\eta$.
+\end{theorem}
+Thus outside the stated set, even the common divisor of these Frobenius values is bounded, in the sense of testing prime powers while omitting the coefficient prime. A fixed power $T\mapsto T^b$ may be inserted in the test, since powering is dominant on the connected group. This will account for changes of field.
+
+Write $\Weyl_g=(\Z/2)^g\rtimes\mathfrak S_g$ for the signed permutation group on $g$ pairs.
+\begin{theorem}[Small Frobenius with maximal Weyl group]\label{weyl}
+For fixed $g,d$ there is $C=C(g,d)$ such that apart from $O_{g,d,\epsilon}(X^\epsilon)$ generic points in the same range, there is a place of good reduction of $\mathcal B_z/\Q(z)$ of norm $\le L^C$ with separable Frobenius polynomial having Galois group $\Weyl_g$ on the reciprocal pairs of roots. The same statement holds for the polynomial on any prescribed fixed positive power of Frobenius, with implied constants also depending on the power. Here $C$ is independent of $\epsilon$.
+\end{theorem}
+
+The fine level matters for the good-place assertion. A variable twist of a single variety can introduce bad reduction at an arbitrarily long list of primes. Theorem~\ref{main} itself accommodates all twists. The power of $\log(2X)$ in Theorem~\ref{weyl} is qualitative.
+
+The results concern absolute counts over all bounded-degree fields. Related large-image specializations and Frobenius sieves include Zywina \cite{Zyw}, Chavdarov \cite{Chav} and Kowalski \cite{Kow}. The determinant arguments use the real parametrization theorem of Binyamini--Novikov \cite{BN} and the global determinant method of Salberger \cite{Sal}. The exceptional sets may be infinite, and the adelic cutoff may vary with $\epsilon$.
+
+\begin{corollary}[Free Frobenius group]\label{free}
+In Theorem~\ref{weyl}, after a fixed bounded residue extension
+at the chosen place, the eigenvalues generate a free abelian
+group of rank $g+1$. The extension bound depends only on $g$.
+The exponent of the norm bound can be increased by this factor.
+\end{corollary}
+\begin{proof}
+Take $b$ a common multiple of the orders $m$ with
+$\varphi(m)\le (2g)!$. The group generated by the roots of
+a degree-$2g$ Frobenius polynomial has torsion killed by $b$,
+by its splitting field degree. Its subgroup of $b$-th powers
+is torsion free. Use Theorem~\ref{weyl} for the $b$-th
+power. Write the new roots as $\alpha_j,Q/\alpha_j$
+with $Q$ the new residue cardinality. If
+\[
+                     Q^a\prod_j\alpha_j^{a_j}=1,
+\]
+apply the sign change at just $j$ and divide to see that
+$(\alpha_j^2/Q)^{a_j}=1$. Distinctness of the two roots
+and torsion freeness force $a_j=0$, and $a=0$ follows.
+This also treats $g=1$.
+\end{proof}
+
+\section{A determinant argument with a dimension drop}\label{det}
+All degree statements in this section refer to a fixed projective space $\PP^N$. The variable $X$ bounds the height scale, and the primitive integral coordinates may have size at most $X^h$, for fixed $h\ge1$. A bounded description of an integral variety $W$ will mean a bounded number of equations of bounded degree cutting it out set-theoretically, with rational coefficients of logarithmic height $O(1+\log X)$. The constants in this description may depend on a fixed degree bound for $W$.
+
+\begin{lemma}[One small-degree step]\label{global}
+Let $W$ be a geometrically integral projective variety over $\Q$ of dimension $r>0$ and bounded degree. Let $\mathcal T$ be rational points of the indicated size on it. For a finite set of primes $q$ suppose that, with the possible omission of some points at each $q$, the points reduce to at most $\lambda_q q^r$ classes in a smooth relative dimension $r$ open of a model of $W$ in $\PP^N_{\Z_q}$. Assume $0<\lambda_q\le1$ and $q\le X^{\beta/2}$ for some fixed $0<\beta<1$. Suppose each point is omitted only at primes whose sum of log primes is at most $C\log(2X)$. Assume also
+\[
+       \max_q\frac{\lambda_q^{-1/r}}{q}=o(1),\qquad
+       \sum_q\lambda_q^{-1/r}\frac{\log q}{q}
+                           \ \ge\ A_{N,h}\log X
+\]
+for a sufficiently large constant $A_{N,h}$. For large $X$, $\mathcal T$ lies on a hypersurface of degree $\le 2X^\beta$ not containing $W$.
+\end{lemma}
+\begin{proof}
+Take $t=\lceil X^\beta\rceil$. Choose $m=\binom{t+r}{r}$ independent degree-$t$ monomials on $W$, using a dominant linear projection to $\PP^r$ and then choosing a basis from coordinate monomials. Consider the evaluation determinant at any $m$ points in primitive integral coordinates. If there are fewer points or every determinant vanishes, a nonzero linear combination of the selected monomials suffices. Otherwise its absolute logarithm is at most
+\[
+                       htm\log X+\log(m!).
+\]
+At a smooth class with $n$ rows the valuation is at least $c_r n^{1+1/r}-C_r n$. Indeed divide each row by a unit coordinate to the power $t$, using one common chart for the class. In formal smooth coordinates centered at a lifting point each function has a power series over $\Z_q$ in $r$ parameters evaluated in $q\Z_q$. Multilinearity shows that the selected monomials within a class must be distinct for a nonzero term. The sum of the first $n$ total degrees has the indicated lower bound by counting monomials. Equivalently work to each fixed precision and then pass to the limit. This proves the valuation bound even with the omitted rows present.
+
+Write $m_q$ for the number of retained rows. By convexity, when $m_q\ge m/2$ the valuation is at least
+\[
+                 c'_r m^{1+1/r}\lambda_q^{-1/r}/q-C_r m .
+\]
+Since $m^{1/r}\gg_N t$ and $q\le X^{\beta/2}$, the error is absorbed for large $X$. For the primes where $m_q<m/2$, charging the omitted rows shows that $\sum\log q\le 2C\log(2X)$. Their weighted contribution to the hypothesis is $o(\log X)$. Comparing the resulting lower bound with the absolute upper bound contradicts nonvanishing once $A_{N,h}$ is sufficiently large.
+\end{proof}
+
+\begin{lemma}[Recursive form]\label{recursive}
+Let $V$ be a fixed projective variety with a fixed open region for counting points of height at most $X^h$. Write $\mathcal T_X$ for a subset of the rational points in this region. Fix $\epsilon>0$. There exist $D_0$ and $\beta>0$ depending only on $N,h,\epsilon$ with the following property. Suppose that on every positive-dimensional geometrically integral $W\subset V$ of degree at most $D_0$ with a bounded description and containing a point under consideration, the conditions of Lemma~\ref{global} hold for the points in a dense open of $W$. The omitted closed part must have uniformly bounded degree and smaller dimension. Then
+\[
+                            \#\mathcal T_X\ll X^\epsilon.
+\]
+It suffices to use descriptions obtained by linear interpolation in degrees $\le D_0$. All assertions must hold uniformly in these $W$.
+\end{lemma}
+\begin{proof}
+In the large-degree step the cost depends on the degree $D$ of the current complex irreducible variety. Fix $0<\gamma<\epsilon/(4N)$. There is a fixed large $t_0$ such that when $D>t_0$, the points can be covered by
+\[
+                    O(D^A X^\gamma)
+\]
+proper hypersurface sections of degree at most $t_0$, with $A$ fixed. This is the real determinant argument in \cite[Lemma 4]{Sparse}. The following details specify the recursion. For dimension $r\ge1$ at least $m=\binom{t_0+r+1}{r+1}$ coordinate monomials of degree $t_0$ are independent on the variety by general projection birationally to a hypersurface of degree $D$. On charts with a largest coordinate set to one, the real locus has dimension at most $r$ and polynomial complexity in $D$. Indeed equations of degree at most $D$ cut out a projective variety of degree $D$ set-theoretically, by projection separating each exterior point, and one can take a vector space basis. On the real chart a single sum of squares of the real and imaginary parts has degree at most $2D$. Rescale to a box inside the open unit cube. Real dimension is at most complex dimension by stratifying into smooth real loci of the intersection with the conjugate.
+
+Set $l=\lfloor m^{1/r}/4\rfloor$. Apply \cite[\S1.1.1, Thm.~1]{BN} at the actual real dimension. This gives polynomially many charts in $D$, with constants and exponent depending only on $N,t_0$, on boxes of dimension at most $r$ and with bounded derivatives through order $l$. On subboxes of side $cX^{-3ht_0/l}$ Taylor expansion through order $l-1$ gives a rank at most $\binom{l+r-1}{r}\le m/2$ contribution to any evaluation determinant of $m$ monomials. Each remainder is $O(X^{-3ht_0})$ with an arbitrarily small fixed coefficient. The determinant is therefore smaller than $X^{-ht_0m}$, the minimum nonzero value by clearing rational denominators. Since $3ht_0 r/l$ tends to zero, take $t_0$ large enough for all dimensions. This proves the stated covering cost.
+
+Take $D_0=t_0$. On a complex irreducible component $W$ of degree $D\le D_0$ use the evaluations at the points being counted to recover all equations of degree $D$ vanishing on them. If one such equation does not vanish identically on $W$, cut with it. Otherwise the degree-$D$ equations so recovered cut out exactly $W$ set-theoretically. Their vector space has a rational basis of height $O(\log(2X))$ in logarithmic convention by minors of a bounded number of evaluation rows. Thus $W$ is defined over $\Q$ with the required bounded description. This also handles components originally taken over $\C$. Apply the assumed small-degree step and retain the lower-dimensional omitted part as well. If $W$ meets the point region in a dense open the argument applies there, and components disjoint from the points can always be ignored.
+
+Start from the finitely many components of $V$ and pass to irreducible components at each stage. By B\'ezout each positive-dimensional step costs at most $O(D^{A+2}X^{\gamma+\beta})$ children, and every degree on the tree is $O(X^{N\beta})$ since a branch has at most $N$ steps. The number of zero-dimensional leaves is therefore $O(X^{N(\gamma+\beta+(A+2)N\beta)})$. Choose $\beta$ sufficiently small \emph{after} $t_0,A$ to make this at most $O(X^\epsilon)$. Taking $\beta<1$ entails no loss. This proves the recursion.
+\end{proof}
+
+The lemma applies separately for classes of points selected by a prime or prime power. All constants used to choose $\beta$ are fixed before this selection. A subsequent sum over $O(X^\tau)$ possible coefficient primes can be paid by reducing the exponent in Lemma~\ref{recursive} first and then taking $\tau$ sufficiently small.
+
+\section{Uniform reduction along curves}\label{curves}
+Encode an orbit of size $e\le d$ of $z\in Y(\ov\Q)$ by the product of the corresponding linear forms in homogeneous coordinates, as in \cite[Proposition 5]{Sparse}. The unordered configuration of distinct points is an open part of a fixed locally closed variety over $\Q$. The product map from the ordered product is finite by properness and unique factorization. For the configuration open use the symmetric power itself in a fixed projective embedding, so this step needs no assertion that the map to split forms is an isomorphism onto its image. The quotient map from the ordered product is defined over $\Q$, and the height of the image is bounded by a fixed power of the height bound for the tuple. Write $V_e$ for the projective closure and $U_e$ for the open configuration variety. The ordered configuration cover is finite \'etale with group $\mathfrak S_e$ on this open. There is also the degree-$e$ finite \'etale cover given by choosing a single point. Use fixed integral models after inverting finitely many primes.
+
+The orbit gives a rational point $y\in U_e$ of height at most $X^h$, with $h$ fixed, and there are at most $e$ choices for $z$ above that point in the single-point cover. If $y$ extends to $U_e(\Z_q)$, the single-point algebra over $\Z_q$ is unramified and has generic algebra $\Q(z)\otimes\Q_q$. Thus the cycles of Frobenius on its $e$ geometric points correspond to the primes $v\mid q$ of $\Q(z)$. A cycle of length $f$ gives the good abelian variety over $\F_{q^f}$ at $v$. The return on its torsion around that cycle is arithmetic Frobenius there. No prime splitting assumption on $\Q(z)$ is used.
+
+For each integer $l\ge2$ there is over $U_e$ a finite \'etale local system of $e$ possibly permuted symplectic modules modulo $l$, supplied by the universal family. Equivalently choose all frames on the ordered cover. For $q\nmid l$ sufficiently large the same holds over $\Z_q$. The monodromy acts by permuting the slots and using symplectic similitudes in them. All multipliers of an arithmetic Frobenius are $q$ at one step if the pairings are marked with a common root of unity. Geometric monodromy uses symplectic matrices. A crude bound for the order of the full finite group is
+\[
+                              e!\,l^{4g^2e}.
+\]
+
+\begin{lemma}[Curves of uniformly bounded type]\label{curve}
+Fix $e$ and the bounds for the descriptions in Lemma~\ref{recursive}. Let $W\subset V_e$ be a positive-dimensional geometrically integral variety over $\Q$ with such a description and containing an orbit point in $U_e$ as above, all of whose slots are generic. Write $r=\dim W$. One may use a dense smooth open $W^0\subset W\cap U_e$, with complement of bounded degree, and a map
+\[
+                         W^0\longrightarrow\mathbb A^{r-1}
+\]
+with the following properties.
+\begin{enumerate}
+\item Apart from primes whose sum of log primes is $O(\log(2X))$, the open and map have smooth models over $\Z_q$ on which all nonempty fibers over $\F_q$-points of the parameter space are smooth geometrically connected curves. Their compact genera and numbers of punctures are bounded. At each rational point of $W^0$ being counted, failure to reduce in this open costs a further $O(\log(2X))$ in sum of log primes.
+\item For any such fiber and each $l$ with $e!\,l^{4g^2e}<q$, its geometric monodromy modulo $l$, including permutations of labels, is obtained by reducing a member of a fixed finite list of integral groups, up to change of symplectic frames. For each group on the list the subgroup fixing every label has Zariski-dense projection in $\Sp_{2g}$ on each individual slot.
+\end{enumerate}
+All constants and the finite list are independent of the coefficients of $W$ within the given bounds. The conclusion applies when $r=1$ with one base point.
+\end{lemma}
+\begin{proof}
+The singular locus may be put in the lower-dimensional step.
+When all points being tested are singular, this costs bounded
+degree and the open count is empty. The assertion on Hodge
+groups below also follows by lifting the given point on a
+resolution of a component of the full ordered cover over
+$W\cap U_e$, before removing the singular locus.
+
+On each complex component of the ordered cover of the smooth part, every projection to $Y$ is nonconstant. To see this, the set of constant values among the slots is independent of the component, since the symmetric group permutes the components transitively. It is stable under Galois since $W$ is defined over $\Q$. The values are algebraic in the constant case and are among the given point's conjugates by finiteness over $W\cap U_e$ and closure. A nonempty such set would exhaust the transitive orbit, making $W$ a point. Transitivity of the given orbit is essential here. A very general point on each component has generic slots, since the exceptional Hodge loci are countably many closed algebraic loci and there is a point with all slots generic \cite{CDK}. At a singular point work on the resolution just described. The
+closure of each dominating component maps onto $W\cap U_e$
+by finiteness and dominance. Its resolution still has a
+preimage of the specified point. The Hodge loci of fixed
+tensors on that resolution then give the same conclusion on
+the dense open.
+
+Take a general linear projection on an affine chart giving curve fibers, shrinking the source and base. The geometric generic fiber is integral by successive Bertini applications, including on each component of the ordered cover by the irreducibility form of Bertini for a base-point-free system of image dimension at least two. Only the ordered cover over the smooth open is needed. Each projection of each component to $Y$ remains nonconstant on a very general fiber. Indeed a general kernel direction in the tangent space at a general point avoids the kernel of the differential of every one of the finitely many nonconstant maps on the \'etale cover. A very general fiber meets the locus of very general Hodge group on each component, by dominance and the countable list of proper closed subsets. It follows that on each labelled slot of these curves the connected algebraic monodromy is $\Sp_{2g}$. By Andr\'e's theorem \cite{Andre} it is normal in this simple derived group. Trivial connected monodromy would give finite monodromy and a lift after a finite cover to a bounded Siegel domain, hence a constant map by extension to the compact curve.
+
+A height-dependent loss in specialization would change the conclusion. The following construction keeps the complexity uniform. In a bounded description, the tuples of defining polynomials are parameterized by a fixed finite-dimensional coefficient space. In characteristic zero stratify this space into finitely many locally closed sets so that one has the reduced families on the geometrically integral locus of specified dimension and degree, with a fiberwise dense smooth open. This follows by generic flatness, geometric integrality on an open, removing components with empty generic fiber, and Noetherian induction, or by passing to the corresponding Hilbert strata. More explicitly, on each irreducible parameter base take the reduced geometric generic fiber, defined in characteristic zero over the generic field when geometrically integral. Spread its equations and remove the closed locus where its point set differs from the given equations, using constructibility. Geometric reducibility at the generic point can likewise be spread on a finite extension and that stratum of reducible fibers discarded. Continue on smaller parameter bases. The operations take place on a fixed collection of families.
+
+On the parameter space of projections, generic smoothness and Bertini give the required open condition for geometrically integral curve fibers and nonconstant projections on the ordered cover. The latter condition can be tested by nonvanishing of the relative differential on a dense open of every component. One can check it at a geometric generic point and spread its validity, after a finite extension separating the components, then descend the open condition. By shrinking and stratifying once more, use a smooth projective completion of the curve family over an open in the affine base with boundary a finite \'etale relative divisor. Indeed the nonsingular projective model over the characteristic-zero function field, the open immersion and the reduced missing points spread out after shrinking. Remove any extra closed part of the affine open over the smaller base. This can first be done generically in the coefficient and projection parameters and then on their remaining strata by Noetherian induction. A rational projection of bounded coefficients works for each allowed $W$. In each stratum require a nonzero polynomial condition in the projection parameters that gives the open conditions for the generic curve, passing to a finite list of choices of nonzero coefficients if necessary. A fixed finite integer grid meets every such nonempty open by the polynomial zero bound. Equivalently choose one rational projection at each generic parameter, spread it, and continue on the complement.
+
+These finitely many diagrams and locally closed conditions spread over an open of $\operatorname{Spec}\Z$. Smoothness, the smooth projective completion with disjoint geometric boundary points, and geometric connectedness hold there after shrinking. The affine base open can be taken principal on each chart used. At a rational tuple of logarithmic height $O(\log(2X))$ every required nonzero value and denominator of a fixed polynomial or rational function contributes only $O(\log(2X))$ to the sum of log primes. Use a nonvanishing witness for each open condition. This applies also to reduction of individual points in the chosen dense open, in their bounded coordinates. The complement in $W$ has bounded degree by the fixed equations. This proves part 1.
+
+For the integral list one may apply Hardt triviality \cite{Hardt} to the complex open fibers of these bounded families and the maps into $U_e$. Trivialize over finitely many path-connected semialgebraic strata. Along a path the maps from a fixed open surface are homotopic, identifying the permutation and symplectic monodromy of the integral local systems up to transport of a frame. Here surface refers to the underlying real surface of a complex curve. On each fixed $W$, one may use the groups on very general fibers for every base point in its smooth family of pointed compact curves, by topological local triviality for a proper smooth family with disjoint sections after local labelling of the boundary. Equivalently lift each residue parameter to a characteristic-zero generic parameter.
+
+For precision, take the latter lift over a strictly henselian discrete valuation ring above $q$ with algebraically closed residue field, keeping the coefficients of $W$ fixed. Lift the affine base coordinates in their residue classes, choosing them algebraically independent over $\ov\Q$ when there are parameters. These choices are possible in the completed unramified ring. The geometric generic fiber has the same finite-cover monodromy as a very general complex fiber by algebraically closed field extension and comparison. One may make this comparison over the common finitely generated field of the parameters and choose a very general complex embedding. Any extension needed to identify connected components is harmless.
+
+The finite frame cover over the open relative curve has group order prime to $q$ by hypothesis. Specialization preserves its geometric monodromy up to conjugacy. This is the prime-to-residue-characteristic specialization theorem for smooth pointed curves \cite{SGA}. One can see the connectedness assertion by normalizing the smooth completion in the frame cover. Along each missing section a prime-to-$q$ root of a boundary parameter removes the ramification by Abhyankar's lemma and purity. Strictly locally the normalized covers are the corresponding tame power maps, so their completions are smooth over the trait. Proper smooth base change for connected components identifies the components and their permutation action, hence the geometric subgroups by choosing a frame. This proves part 2.
+\end{proof}
+
+\begin{lemma}[Counting a condition in one fiber]\label{cheb}
+Let $C$ be a fiber as in Lemma~\ref{curve}, $G$ its geometric image on the finite frames, and $G\sigma$ the coset of arithmetic Frobenius. For a conjugacy-stable condition of fraction $\lambda$ in that coset,
+\[
+           \#\{t\in C(\F_q):\text{condition at }t\}
+                       \le \lambda q+O(|G|\sqrt q).
+\]
+The implied constant depends only on the bounds on genus and punctures.
+\end{lemma}
+\begin{proof}
+Choose a connected geometric component of the frame torsor with deck group $G$. For each element $u$ of the coset, compose arithmetic Frobenius on the torsor with inverse right translation by $u$ to preserve that component, in a choice of frame. This is the descent defining a twist of that geometric curve. Its number of rational points is $q+O(|G|\sqrt q)$ by tame Riemann--Hurwitz, the Weil bound and the bound on the number of punctures upstairs. Sum over the elements satisfying the condition and divide by $|G|$. Each qualifying point has $|G|$ choices of geometric frame on the component, each counted once. This gives the claim.
+\end{proof}
+
+\section{Frobenius in a permutation coset}\label{cosets}
+Put $S=\Sp_{2g}$ and $G_0=\GSp_{2g}$. Consider one of the finitely many integral groups in Lemma~\ref{curve}. Let $\Delta$ be the subgroup fixing every label, viewed in $S(\Z)^e$. In each slot its projection is Zariski dense. Arithmetic Frobenius may permute the slots and the projection to several slots may have much smaller dimension than their product.
+
+\begin{lemma}[Returns]\label{return}
+For each of these groups and away from a fixed finite set of primes, the following holds in reduction modulo $\ell$, or simultaneously modulo two distinct such primes. In the Frobenius coset, condition on a coset of the reduction of the intersection of $\Delta$ with its connected algebraic closure. Fix any slot $i$, and let $f$ be the length of its permutation cycle. For a uniform element $u$ of this coset, the return $u^f$ at $i$, up to scalar and fixed conjugation by a similitude, is distributed as
+\[
+                     (x b)^j,\qquad x\ \text{uniform in }S(\F_\ell),
+           \quad b\in G_0(\F_\ell)\text{ fixed},\quad 1\le j\le e.
+\]
+For two primes the variables $x$ are independent. The assertion concerns every coset arising from Lemma~\ref{curve}, including ones with no fixed slot.
+\end{lemma}
+\begin{proof}
+Let $D$ be the connected Zariski closure of $\Delta$, meaning the identity component. It projects onto every factor. Its Lie algebra is a subdirect product of simple Lie algebras and is therefore a product of diagonal copies indexed by a partition of the slots into blocks. Indeed the radical projects to zero, and each simple target receives exactly one simple ideal isomorphically. All identifications descend to $\Q$ by the rational projections. Every automorphism of $\fsp_{2g}$ is inner over the algebraic closure, including $g=1,2$. A rational isomorphism is conjugation by a rational similitude, since its one-dimensional space of standard intertwiners is cut out by rational linear equations and any nonzero intertwiner is a similitude. After these fixed changes of frames, $D$ is the product of ordinary diagonal groups $S$ on the blocks, by equality of Lie algebras for connected groups. All changes are integral invertible away from fixed primes.
+
+Put $\Delta_0=\Delta\cap D$. Its reduction is the whole product of diagonal groups simultaneously at all sufficiently large primes by strong approximation for finitely generated Zariski-dense subgroups of simply connected semisimple groups \cite{MVW}. Finite generation follows from finite type of the curve and finite index. The independence also follows from the simple quotients of the symplectic groups at different large primes. The group $\Delta$ normalizes $D$ with no permutation. Thus its entries on the same block differ by central signs in these coordinates. At the large primes the diagonal product is perfect, and it is precisely the derived group of the reduction of $\Delta$. It is therefore preserved by the arithmetic and geometric permutations and similitudes normalizing this labelled kernel. In the reduction of the full geometric group the labelled kernel is exactly the reduction of $\Delta$, since the permutation is retained as part of the data.
+
+Write the fixed coset representative as $v$. It permutes the blocks. The similitudes along arrows from a given block to its successor agree up to scalars because they induce the same conjugation on the standard diagonal factor, whose centralizer is scalar. These assertions also follow by observing which coordinate projections of the diagonal product are linked. Choose a slot in block $B$. Its block cycle has length $c$ dividing the slot length $f$. For a random element $u=xv$, with $x$ independent on the diagonal factors, one circuit of the block cycle gives a product of fixed similitudes interleaved with $c$ independent uniform symplectic matrices. Its projective distribution is that of $x_B b$ with $b$ fixed, since $S$ is normal in $G_0$. Every later circuit has exactly the same projective product. Consequently the return is the indicated power with $j=f/c$. Strong approximation at the two primes proves the last assertion.
+\end{proof}
+
+Here are three consequences for the fraction of good tests on that return.
+
+\begin{lemma}\label{fraction}
+For fixed $P$ as in Theorem~\ref{frobenius} the fraction where $P(u^f|_i)=0\bmod\ell$ is $O(1/\ell)$, uniformly at the large primes of Lemma~\ref{return}. At each fixed prime $p$, the fraction where $P(u^f|_i)=0\bmod p^a$ tends uniformly to zero as $a\to\infty$, over the reductions and Frobenius cosets of Lemma~\ref{curve} with $e!\,(p^a)^{4g^2e}<q$.
+\end{lemma}
+\begin{proof}
+For large $\ell$ the test on $(xb)^j$ cuts out a proper hypersurface on $S$ of bounded degree. Over the algebraic closure, rescale $b$ to multiplier one. Powering on a maximal torus is surjective, the test is scalar-invariant, and the fixed nonzero restriction remains nonzero outside finitely many primes. Counting by the degree bound over the finite field proves the claim.
+
+For a fixed $p$ use the closure of the integral group in the product of the local symplectic groups with permutations. Its labelled subgroup has a finite-index subgroup given by the closure of $\Delta_0$. This last subgroup is open in $D(\Q_p)$ locally at the identity. Indeed its analytic Lie algebra is stable under $D$ by Zariski density, hence an ideal. Each simple projection is nonzero because a compact $p$-adic Lie group of dimension zero is finite. Equivalently one may use strong approximation at this fixed prime. The rational changes of frame above may now have denominators but are fixed.
+
+If uniform decay failed, take a subsequence of primes $q$, powers $a\to\infty$, a fixed integral group from the finite list, and a fixed slot. Lift the coset representatives in the compact group of permutations and integral similitudes at $p$, passing to a convergent subsequence. Such lifts exist by smoothness. Their limit normalizes the geometric closure, since normalization holds modulo every fixed level eventually. Thus it normalizes the labelled kernel and its connected Zariski closure $D$ with the indicated permutation action. The argument with circuits of blocks is valid over $\Q_p$ after the fixed rational changes. On each coset of the open subgroup just found, the test on the return is a nonzero regular function on the corresponding translate of $D$. Indeed by varying one factor the block product runs through a full multiplier coset algebraically, and the power and scalar argument applies. Such a function has zero set of Haar measure zero in any open part, by analytic coordinates or the big cell and induction in the variables. This holds for all the finitely many cosets of the open subgroup.
+
+The proportions modulo $p^a$ in the alleged sequence are bounded above in the limit by the Haar proportion for the limiting coset modulo $p^k$ for every fixed $k$. This follows by pushing Haar measure to the finite quotients and using convergence of the representatives. Letting $k\to\infty$ contradicts the failure of decay.
+\end{proof}
+
+\begin{lemma}[Weyl tests]\label{types}
+Fix $b_0\ge1$ and a conjugacy class $\mathcal D\subset\Weyl_g$. For large $\ell$ the fraction satisfying the following test at a slot $i$ is
+\[
+                   \kappa+O(1/\ell),\qquad
+                   \kappa=|\mathcal D|/|\Weyl_g|.
+\]
+The characteristic polynomial of the $b_0$-th power of the return must have distinct roots, and the $\ell$-power map on the roots paired by the multiplier must have signed permutation class $\mathcal D$. For two distinct large primes the simultaneous fraction is $\kappa^2+O(1/\ell+1/\ell')$.
+\end{lemma}
+\begin{proof}
+In Lemma~\ref{return}, conjugation and multiplication by a scalar in $\F_\ell^\times$ preserve the test, using the changed multiplier for the scalar. It suffices to prove the estimate on any one multiplier coset of $S(\F_\ell)$, with the variable raised to the fixed power $b_0j$. Failure of distinct roots after that power has proportion $O(1/\ell)$ by the same hypersurface argument. Otherwise the map on roots raising to that power is an equivariant bijection preserving the reciprocal pairs. Thus it suffices to count without powering.
+
+For the torus count see also \cite{JKZ,Kow}. Maximal rational tori in the split group $S$ have types the conjugacy classes of the Weyl group, by Lang's theorem applied to the normalizer sequence. For type $w$ the number of tori is
+\[
+           |S(\F_\ell)|/(|T_w(\F_\ell)|\,|C_{\Weyl_g}(w)|).
+\]
+Indeed the rational normalizer modulo the torus is the Frobenius-fixed Weyl centralizer, by Lang on the torus. In $G_0$ the corresponding torus is the product with the scalar torus, meeting $S$ in $T_w$. It has exactly $|T_w(\F_\ell)|$ elements of each multiplier, again by Lang. A regular element with distinct standard eigenvalues gives a unique such torus, with type read from the paired roots. On each torus the fraction with repeated eigenvalues is $O(1/\ell)$ since the removed equations have bounded degree in diagonal coordinates and are proper there. The degree bound is uniform after geometric linear conjugation, and $|T_w(\F_\ell)|=\ell^g+O_g(\ell^{g-1})$ by the usual torus order formula. This gives $1/|C_{\Weyl_g}(w)|$ up to $O(1/\ell)$. The two-prime assertion follows by conditioning as in Lemma~\ref{return} and using independence there.
+\end{proof}
+
+\section{From finite-field tests to arithmetic points}\label{sieves}
+Apply Lemma~\ref{recursive} on $V_e$ with the height bound of Section~\ref{curves}. Increase the common projective dimension bound $N$ across $1\le e\le d$. Constants in this section may depend on all fixed data, including $\epsilon$, except for the exponents in the polylogarithmic interval below. Use the open and projection of Lemma~\ref{curve} at a small-degree step. There are at most $q^{r-1}$ parameter values, so an upper bound $\lambda_q q$ per curve gives the required $\lambda_q q^r$ for retained classes. The omitted strata in characteristic zero are passed to the recursion. Failure to stay on the integral open at a given rational point is paid for separately as in Lemma~\ref{global}. Throughout, the finitely many bad primes of the models and those from the parameter descriptions cost $O(\log(2X))$ in sum of log primes.
+
+\subsection*{Two estimates on a short scale}
+Set $B_0=4N+8$, $R=L^{B_0}$, and take the rational primes in
+\[
+                      L^{D_0'}\le q\le L^{2D_0'},
+     \qquad D_0'=100(1+4g^2d)B_0 .
+\]
+The exponent here does not depend on the bounds on the descriptions. Although the thresholds in strong approximation may depend on those bounds, $R$ eventually exceeds them. The interval provides $\sum(\log q)/q\gg \log L$ by the prime number theorem, also after omissions of total logarithmic size $O(L)$.
+
+First consider points for which at all good $v$ of norm $\le L^{2dD_0'}$ the rational value of $P(\Frob_v)$ is zero. At a retained class this forces the test to vanish on every return modulo any prime $\ell\in[R,2R]$. On a fiber in Lemma~\ref{curve} the fraction in the Frobenius coset satisfying this conjugacy-stable condition is $O(1/\ell)$ by looking at one slot and using Lemma~\ref{fraction}. Lemma~\ref{cheb} bounds the number of such classes by
+\[
+                     O\big(q/R+ (2R)^{4g^2e}\sqrt q\big)
+                         \ \ll\ q/R .
+\]
+Thus for all sufficiently large $X$ the choice $\lambda_q=R^{-1/2}$ suffices. In Lemma~\ref{global} the weighted sum is $\gg R^{1/(2r)}\log L$, which dominates $\log X$, and the maximum individual weight without $\log q$ tends to zero. The primes lie below $X^{\beta/2}$ for every fixed $\beta>0$ eventually. Lemma~\ref{recursive} gives $O(X^\epsilon)$ such points.
+
+\paragraph{Proof of Theorem~\ref{weyl}.} For a place with return multiplier $q^f$ consider the polynomial for the $b_0$-th power. If it is separable its Galois group acts on reciprocal pairs. A fixed point of the reciprocal involution would give an eigenvalue of multiplicity at least two by the nondegenerate alternating form on its generalized eigenspace. Thus the action is in $\Weyl_g$. A proper subgroup misses a conjugacy class, by the existence of a derangement in the transitive action on its cosets. Reduction at any auxiliary prime $\ell\ne q$ with separable reduced polynomial gives an element of this same subgroup on the paired roots by the Frobenius factorization theorem. If the original polynomial is inseparable, every such reduction is inseparable. Hence a slot failing the desired conclusion misses at least one test class $\mathcal D$ of Lemma~\ref{types} at \emph{all} auxiliary primes.
+
+Here is a second moment calculation which keeps the same slot at every prime. On a fixed fiber $C$ take $\mathcal L$ the set of primes in $[R,2R]$ and $s=|\mathcal L|\gg R/\log R$. Average over $t\in C(\F_q)$ with weight $1/q$ and over the $e$ slots with weight $1/e$. For a given slot let $I_\ell$ be the indicator of the test class $\mathcal D$ at $\ell$, and put $Z=\sum_{\ell\in\mathcal L} I_\ell$. Both the slot average of $I_\ell$ and the slot average of $I_\ell I_{\ell'}$ for the \emph{same} slot are conjugacy-invariant functions of the frame action, at level $\ell$ and $\ell\ell'$ respectively. Lemma~\ref{cheb} applies to these functions by linearity or the twisting proof. It applies also to their complements. The total mass is $1+O(q^{-1/2})$. By Lemma~\ref{types} the means are
+\[
+      \kappa+O(1/R),\qquad \kappa^2+O(1/R)\quad(\ell\ne\ell'),
+\]
+respectively. Indeed even the two-prime error $O((2R)^{8g^2e}/\sqrt q)$ is $O(1/R)$ and the frame order bound is less than $q$. Consequently
+\[
+     \mathbb E\big((Z-\kappa s)^2\big)\ll s+s^2/R,\qquad
+              \mathbb E(1_{Z=0})\ll 1/s+1/R .
+\]
+Sum over the fixed finite set of classes. If every slot fails the desired polynomial condition, the slot average of the sum of missing-class indicators is at least one. The number of such base points is therefore $\ll q(\log R)/R$. Take $\lambda_q=R^{-1/2}$ once more. This proves Theorem~\ref{weyl} by the determinant argument, with $C=2dD_0'$. The estimate counts points with no qualifying place in the entire indicated norm range. It does not require selecting a single auxiliary prime at which every Weyl class occurs.
+
+\subsection*{Prime powers of arbitrary size}
+\begin{proof}[Proof of Theorem~\ref{frobenius}]
+For all good $v$ write $w=\Nm v$. By the Weil bounds the rational number $P(\Frob_v)$ becomes an integer of absolute value at most $C_P w^{C_P}$ after multiplication by a fixed nonnegative power of $w$. This uses only the integrality of the characteristic coefficients, determinant $w^g$ and the fixed polynomial defining $P$. Hence if $p>L^{C_1}$ for a sufficiently large fixed $C_1$ and \eqref{bad} holds, all the values in the preceding short-scale test are zero as rational numbers. Indeed $w\le L^{2dD_0'}<p$ there, and even one factor $p$ exceeds the absolute bound for the numerator. This gives the required count for all those primes together.
+
+Now use Lemma~\ref{recursive} with exponent $\epsilon/2$, and let $\beta$ be its resulting parameter. Choose $0<\theta<\min(\beta/4,\eta/(2d))$ and take
+\[
+                           X^\theta\le q\le X^{2\theta}.
+\]
+Throughout $p\le L^{C_1}$ the inequality $p<q$ holds eventually. Each return has norm at most $X^\eta$. Take $\lambda>0$ constant so small that
+\[
+             \lambda^{-1/r}\theta/2>A_{N,h}\qquad(1\le r\le N).
+\]
+The prime number theorem gives $\sum(\log q)/q\ge(\theta/2)\log X$ in the retained interval for large $X$. All geometric lists for the bounded-degree steps have been fixed. For sufficiently large $p$ below the polylogarithmic cutoff, apply Lemmas~\ref{fraction} and~\ref{cheb} with $l=p$ to the condition on all slots. The proportion relative to $q$ is bounded by
+\[
+                      O(1/p)+ O(p^{4g^2e}/\sqrt q)\le\lambda
+\]
+once the lower threshold for $p$ and then $X$ are sufficiently large. For each of the finitely many smaller primes, fix a power $p^{a_p}$ so large that Lemma~\ref{fraction} gives coset proportion below $\lambda/2$ at this level. Use this power in the same argument for all $a\ge a_p$. Ignore the remaining bounded prime powers by increasing $B$. All the required comparisons with $q$ hold for large $X$.
+
+Thus Lemma~\ref{global} applies with $\lambda_q=\lambda$. The recursive bound applies once per prime, simultaneously for all the powers under consideration at it. Even $L^{C_1}$ such counts cost $O(X^\epsilon)$ in total. This proves the theorem.
+\end{proof}
+
+For clarity, the role of the two intervals is different. On the short interval the denominator-free equality is tested at a growing auxiliary coefficient prime. The long interval is used only for primes below a power of $L$, and the congruence being tested at these primes can be fixed as $X$ increases. The same reasoning also works with an intermediate cutoff $X^\tau$ for sufficiently small $\tau>0$, using a smaller long interval for the equality test.
+
+\section{A spectral identity for every proper irreducible Lie algebra}\label{group}
+Write $n=2g$. One function of the kind used in Theorem~\ref{frobenius} suffices for each $g$. The argument will use neither Hodge--Tate weights nor classification of maximal subgroups of $\GSp_n$.
+
+\begin{lemma}\label{rank}
+In characteristic zero a proper Lie subalgebra $\mathfrak h\subset\mathfrak{sp}_n$ acting absolutely irreducibly on the standard representation has rank less than $g$. There is a single regular scalar-invariant conjugacy function $P_g$ as above, nonzero on $\Sp_n$, which vanishes on the entire similitude normalizer of every such $\mathfrak h$. The same vanishing implication for proper irreducible Lie subalgebras holds over algebraically closed fields of sufficiently large characteristic.
+\end{lemma}
+\begin{proof}
+Work over the algebraic closure. The radical acts by scalars by irreducibility, hence $\mathfrak h$ is semisimple. If the ranks agree, choose a common Cartan. The roots of $\mathfrak h$ are a closed symmetric subsystem of those of $\mathfrak{sp}_n$, by the root space decomposition and brackets. All differences of weights on the standard representation are in the lattice generated by the subsystem, since the restriction is irreducible. In particular the lattice contains every ambient root, since each root space acts nontrivially.
+
+A closed symmetric subsystem contains every root in its lattice. Indeed write an ambient root as a sum of a minimal number of subsystem roots, allowing signs. Distinct terms of this expression have pairwise nonnegative inner products, since otherwise they cancel or their sum is a root of the subsystem. If the length is greater than one, subtract a term having positive inner product with the sum. The remainder is an ambient root by the root string property, hence is a subsystem root by induction on the minimal length. Closure now gives the original root. Thus equal ranks imply equality.
+
+Only finitely many possibilities for $\mathfrak h$ with its representation occur up to linear conjugacy, by the dimension bound for the semisimple algebra and the highest weight dimension formula. The normalizer acts by automorphisms with a bounded outer group and has scalar centralizer. Consequently for a fixed integer $b=b_g$ every normalizing matrix raised to $b$ belongs to the product of scalars and the connected semisimple group with Lie algebra $\mathfrak h$.
+
+Consider the eigenvalues $z_1,\ldots,z_{n^2}$ of conjugation by $x^b$ on matrices. For a normalizing $x$ these are evaluations of a fixed list of torus characters of rank $<g$, using the semisimple part. For every ordered $g$-tuple of eigenvalues there is a nonzero integral multiplicative relation of coefficients bounded by some $c_g$ by finiteness of the lists. Define
+\[
+       F(t_1,\ldots,t_g)=
+       \prod_{\substack{a\in\Z^g\\0<\|a\|_\infty\le c_g}}
+                        (t^{a^+}-t^{a^-}),\qquad
+       P_g(x)=\sum_{i_1,\ldots,i_g} F(z_{i_1},\ldots,z_{i_g})^2 .
+\]
+Take $c_g\ge1$ also when the list is empty. Symmetry and the eigenvalue ratios give a polynomial over $\Z$ in characteristic coefficients and inverse determinant. On a positive real symplectic torus one can choose $g$ multiplicatively independent entries, whose $2b$-th powers occur among the ratios. The summands are real nonnegative there and one is positive. Thus $P_g$ has the required properties. Finally the implication about a proper irreducible Lie subalgebra and a normalizing similitude is constructible in bases of subspaces in fixed dimension. The locus of violations has empty geometric characteristic-zero fiber, so its image lies over finitely many primes. This transfers the polynomial identity without any classification in positive characteristic.
+\end{proof}
+
+\begin{lemma}\label{largegroup}
+For sufficiently large $p$ let $H\subset\GSp_n(\F_p)$ have the property that every subgroup of index at most $J_n$ spans the full matrix ring, for a sufficiently large constant $J_n$. If $H$ does not contain $\Sp_n(\F_p)$ then $P_g$ vanishes identically on $H$.
+\end{lemma}
+\begin{proof}
+Let $N_p$ be the normal subgroup generated by the order-$p$ elements. It acts absolutely irreducibly. Indeed over $\ov\F_p$ its socle is $H$-stable and hence everything. Its isotypic components are permuted, so there is only one by the index test. If the multiplicity exceeds one, the action on the multiplicity space is projective and factors through $H/N_p$ by innerness of matrix automorphisms. This quotient has order prime to $p$ since $p>n$ and every $p$-element has order at most $p$. The inverse image of the finite projective group in the special linear group still has order prime to $p$. Jordan's theorem gives a common eigenline on a subgroup of bounded index, contradicting the spanning property.
+
+The linear span of truncated logarithms of order-$p$ elements is an $H$-normalized Lie subalgebra of $\fsp_n$. Indeed the exponential lines lie in $\Sp_n$ and conjugation by them preserves the span, by interpolation on integral powers with degrees bounded in terms of $n$. Differentiate at the origin. The Lie algebra acts absolutely irreducibly by exponentiating. If it is proper, Lemma~\ref{rank} proves the assertion. If full, choose a basis of logarithms and form the product of their exponential lines with independent parameters. Its differential has full rank at zero. Project to a nonsingular minor of entries. Outside $O_g(1/p)$ of the parameter tuples the Jacobian remains nonsingular, and each fiber has only boundedly many such points by B\'ezout. Thus $H\cap\Sp_n(\F_p)$ has bounded index. For $p$ larger than this bound the coset action is trivial by generation by transvections of order $p$, proving the claim.
+\end{proof}
+
+\section{Simultaneous levels on the surviving classes}
+\begin{proof}[Proof of Theorem~\ref{main}]
+First remove the exceptional set from the ordinary order theorem \cite[Theorem 1(1)]{Sparse} with an exponent smaller than $\epsilon$. On the remaining classes the primitive polarization kernels have bounded exponent. Every bounded-index restriction of each joint image spans the whole product of standard matrix rings up to one integer, allowed to depend on the index and product length. This last conclusion holds for every fixed index with the same surviving set.
+
+\textit{Principally polarized representatives.}
+For a single class take a principal quotient by a geometric maximal isotropic subgroup of the primitive kernel. It has bounded isogeny degree and is defined over a bounded extension since the kernel order is bounded. Take a full fine level as in Section 1 over a further bounded extension $K'/K$. The resulting point $z$ has degree at most $d'$ depending only on $g,d,\epsilon$. Its field $F=\Q(z)$ lies in $K'$ and the universal fiber becomes the principal quotient there after base change to $K'$. By the fixed theta height comparison \cite{Paz} and the isogeny height inequality,
+\[
+                      \log H_Y(z)\le c H(A)
+\]
+with a fixed $c$ after increasing it. The comparison holds in any fixed projective embedding, using finitely many polynomial charts for the change of moduli coordinates. Conversely a given $z$ comes from at most boundedly many underlying original classes by reverse isogenies of bounded degree and the finite subgroup count in bounded torsion.
+
+Use Theorem~\ref{frobenius} with $\eta=1$, degree bound $d'$ and the function $P(T)=P_j(T^{b'})$ for dimension $j\le g$, with $b'$ the factorial of a bound on $[K':F]$. Delete each original class having such a representative on which for some $p^a>B$ the function vanishes modulo $p^a$ on the entire image over $F$. These points satisfy \eqref{bad} for every height cutoff, so the number of deleted classes is $O(X^\epsilon)$ upon choosing the counting exponent smaller than $\epsilon/c$ and using the reverse count. The deletion does not choose a model for the remaining classes. It covers a witness over \emph{any} field of degree at most $d$, and all possible principalizations as above.
+
+On the principal quotient over $K'$ there is now, for every prime power $p^a>B$, an element on which $P_j$ is nonzero modulo $p^a$. Indeed the $b'$-th powers of elements of the image over $F$ belong to the image over $K'$ by the coset action. This test is on the actual $p$-adic matrices, and is unchanged by rational conjugation since it uses only characteristic coefficients and inverse determinant. The matrices are integral invertible also on the original Tate lattices. Thus the same nonvanishing holds over $K$ for the original variety. This last observation avoids any transfer of depth through an unbounded change of lattice.
+
+\textit{Single-factor images.}
+The large-prime conclusion now follows immediately from Lemma~\ref{largegroup} and the ordinary order bound. Unimodular symplectic bases are available outside a fixed finite set of primes. At a fixed prime pass to a convergent subsequence of local images, meaning stabilization in every finite reduction, choosing one fixed elementary divisor type for the polarization. The elementary divisors are bounded. Denote the compact limiting group by $C$. Every open subgroup of $C$ spans the full rational matrix algebra. It suffices to intersect with a fixed principal kernel and use the uniform order bound on the approximants at that fixed index. Containment of a fixed multiple in the span passes to the limit by reduction at every depth.
+
+Let $L$ be the identity component of the Zariski closure of $C$. The intersection with $L$ is open in $C$, so $L$ acts absolutely irreducibly and is reductive with scalar center. Its derived Lie algebra acts absolutely irreducibly. If this algebra is proper in the symplectic Lie algebra, the entire $C$ normalizes it and $P_j$ vanishes there by Lemma~\ref{rank}. This contradicts stabilization modulo a single $p^a>B$ and the nonvanishing just proved. The derived group is therefore full symplectic. The analytic Lie algebra of $C$ is stable under $L$ by density and has nonzero projection to the adjoint group since otherwise that compact projection would be finite. Its derived Lie algebra is thus the full symplectic Lie algebra. The closed commutator contains a deep symplectic principal kernel. Once the kernel is sufficiently deep, the next layer is its $p$-th power subgroup by the logarithm chart, including at two. Agreement of commutators modulo this next layer implies containment of the same kernel on the approximants by the Frattini argument. This proves uniform depth, since any countersequence would have such a convergent subsequence.
+
+At large primes the perfect residual symplectic group lifts in the commutator to the entire integral symplectic group. To recall the argument, lift any residual transvection $1+T$ and take the $p$-th power modulo $p^2$, using a square-zero integral lift of $T$. The result is $1+pT$, since the error term is $p$ times a sum over the residue field of degree at most two in the summation index. The transvection directions span $\fsp_n$ and successive powering fills the higher layers. A subgroup of fixed bounded index retains these large-prime conclusions by the coset action, and retains deep kernels at fixed primes by taking factorial powers and then commutators. Thus restricting to the $U$ in the theorem needs no additional deletion.
+
+\textit{Joint images.}
+For growing $p$, apply the logarithm construction to the product. It projects onto each full symplectic Lie algebra because the projected groups contain the full symplectic groups and an order-$p$ element lifts to an order-$p$ element by taking the $p$-part of a lift, adjusting the exponent to preserve the projection. Here $p$ exceeds the total dimension. A proper subdirect Lie algebra links two equal-dimensional blocks by an isomorphism, using simplicity. These isomorphisms are conjugations by similitudes over the algebraic closure for large $p$, by transfer of the characteristic-zero statement. The joint image normalizes the Lie algebra, so the two matrices on that pair agree after the chosen conjugation up to a scalar character. The common multiplier forces this character to have order at most two. This contradicts the ordinary product span on index-two subgroups. Consequently the full product occurs, and the exponential product and transvection arguments give the full integral product in the local closed commutator.
+
+At fixed $p$, any compact limit after bounded restriction still has open symplectic commutator on each projection by the single-factor conclusion. The connected closure has full derived projections. A proper subdirect derived algebra gives a graph as above and contradicts the rational product span on an open subgroup of the limit. Thus the joint derived algebra is the full product, and the same analytic Lie and Frattini steps give a uniform deep kernel.
+
+\textit{Independence across primes.}
+The large local commutator factors are perfect and their finite simple quotients are projective symplectic groups in the corresponding characteristic. For sufficiently large $p$ none of these characteristic-$p$ groups is a section of a closed subgroup of $\GL_{2gs}(\Z_l)$ for any $l\ne p$, by Serre's disjointness and Jordan bounds \cite[Theorems 4--5]{Serre}. Indeed the pro-$l$ kernel contributes no such section. More explicitly, apply Larsen--Pink \cite[Thm.~0.2]{LP} to the preimage subgroup in the reduction. Its nonabelian composition factors either have bounded order or are of Lie type in characteristic $l$. The characteristic separation excludes the latter possibility, and the former is too small. A finite simple quotient from the complementary product comes from a section of one factor by passage to a finite product and the coordinate kernel series. Profinite Goursat and closure therefore give the independent product of the large factors.
+After removing them, on the remaining finite block the simultaneous first kernel has bounded index and is a product of its pro-$p$ projections by coprimality. These still contain uniform deep kernels by taking a fixed factorial power. Finally the common multiplier has index at most $dJ$ by cyclotomy and the images at the boundedly many remaining levels have bounded order. This proves both conclusions.
+\end{proof}
+
+\begin{corollary}\label{odd}
+A single exceptional set works for all fixed field-degree and dimension bounds on the union of dimensions $j$ satisfying Pink's numerical condition \cite[Thm.~5.14]{Pink}. Namely, $2j$ is neither a $k$th power nor $\binom{2k}{k}$ for any odd $k>1$. This includes every odd dimension and dimension two. The constants may depend on the bounds. The same strengthening holds on the full collection in Theorem~\ref{main} if one assumes individual adelic openness for every member.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{main} for $g=d=i$, $i\ge1$, with counting exponent $\epsilon/2$. Retain each deletion only above a height threshold so large that its count there is bounded by $2^{-i}X^\epsilon$. On the complement of their union the discarded exceptions at any fixed $i$ form a finite list by the theorem. Here a deletion counting geometric classes includes any
+chosen low-height exceptions only through the finite lists.
+For the ordinary product orders retain also the single global deletion of \cite[Theorem 1(1)]{Sparse}. For each member of the finite list one model suffices, since a geometric isomorphism is defined over an at most quadratic extension of the compositum, by the scalar geometric endomorphism ring. The bounded-degree restrictions therefore preserve a common level for that list by individual openness, known in this numerical range. Indeed \cite[Thm.~5.14]{Pink} gives the rational comparison and full similitude group in these dimensions for geometric endomorphism ring $\Z$. The symplectic similitude datum is maximal, so \cite[Thm.~5.3, Example 5.5]{CM} gives adelic openness. To see the inclusion of odd $j$, the 2-adic valuation of $2j$ is one, whereas the valuation of an even $k$th power is at least $k$ and that of $\binom{2k}{k}$ equals the number of ones in the binary expansion of $k$, by the factorial valuation formula. The joint argument above uses only the single-factor levels and ordinary product orders, so it also covers products mixing those classes with other surviving classes.
+\end{proof}
+
+\section{Limits of this method}
+The main proof uses the full symplectic Hodge hypothesis to guarantee large geometric monodromy on every moving slot of the small-degree sections. It also uses absence of diagram automorphisms to identify the Frobenius return with a power in a multiplier coset. For a general adjoint group, a permutation of conjugate slots could act through an outer automorphism on a linked simple factor. The resulting twisted norm need not be dominant. This issue arises for varying fields even if the connected monodromy is known exactly.
+
+For general $g$ the counting constant in Theorem~\ref{main}
+can depend on $d$, as can the prime-power threshold. The
+proof of Corollary~\ref{odd} needs individual openness to
+restore the finitely many discarded small classes at each step.
+The argument controls how many points can fail a sufficiently generous fixed bound. It cannot give finiteness of the exceptions by letting $\epsilon$ tend to zero, since the thresholds can change. It also does not give polynomial dependence of the common level on $d$. Even an extremely sparse sequence with unbounded indices remains a potential obstruction to full uniformity.
+
+\paragraph{Provenance and verification.}
+This paper is part of the vibemath project directed by
+Danny Adkins. OpenAI Codex contributed to the proofs, exposition,
+verification and computational tests.
+The theorem on free Frobenius groups is derived from the
+powered Weyl test. The accompanying \texttt{Sieve.lean} checks
+seven elementary steps involving group circuits, the loss
+of determinant rows, two numerical comparisons and the
+missing-class bound. The file \texttt{SameSlot.lean} proves
+the second-moment deduction for a common choice of slot
+from diagonal and off-diagonal bounds. The recursion, specialization, uniform
+finite-field estimates and group-theoretic applications use
+the written arguments above.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{Andre} Y. Andr\'e, \href{https://www.numdam.org/article/CM_1992__82_1_1_0.pdf}{Mumford--Tate groups of mixed Hodge structures and the theorem of the fixed part}, Compos. Math. 82 (1992).
+\bibitem{BN} G. Binyamini and D. Novikov, \href{https://arxiv.org/pdf/1802.07577#page=2}{Complex cellular structures}, Ann. Math. 190 (2019). See also \href{https://arxiv.org/abs/2009.02082}{The Yomdin--Gromov algebraic lemma revisited}.
+\bibitem{CM} A. Cadoret and B. Moonen, \href{https://arxiv.org/abs/1508.06426}{Integral and adelic aspects of the Mumford--Tate conjecture}, Theorem 5.3.
+\bibitem{CDK} E. Cattani, P. Deligne and A. Kaplan, \href{https://arxiv.org/abs/alg-geom/9402009}{On the locus of Hodge classes}, J. Amer. Math. Soc. 8 (1995).
+\bibitem{Chav} N. Chavdarov, \emph{The generic irreducibility of the numerator of the zeta function in a family of curves with large monodromy}, Duke Math. J. 87 (1997).
+\bibitem{Del} P. Deligne, \emph{Hodge cycles on abelian varieties}, in Hodge cycles, motives, and Shimura varieties, LNM 900, Springer (1982).
+\bibitem{SGA} A. Grothendieck et al., \href{https://arxiv.org/abs/math/0206203}{Rev\^etements \'etales et groupe fondamental (SGA 1)}, Expos\'es X and XIII. See also the tame covering argument via Abhyankar's lemma and purity.
+\bibitem{Hardt} R. Hardt, \emph{Semi-algebraic local-triviality in semi-algebraic mappings}, Amer. J. Math. 102 (1980).
+\bibitem{JKZ} F. Jouve, E. Kowalski and D. Zywina, \href{https://people.math.ethz.ch/~kowalski/characteristic-polynomials.pdf}{Splitting fields of characteristic polynomials of random elements in arithmetic groups}, Section 4.
+\bibitem{Kow} E. Kowalski, \emph{The large sieve and its applications}, Cambridge Univ. Press (2008).
+\bibitem{LP} M. Larsen and R. Pink, \href{https://people.math.ethz.ch/~pinkri/ftp/LP5.pdf}{Finite subgroups of algebraic groups}, J. Amer. Math. Soc. 24 (2011), Theorem 0.2.
+\bibitem{MVW} C. R. Matthews, L. N. Vaserstein and B. Weisfeiler, \href{https://web.osu.cz/~Zusmanovich/files/weisfeiler/1984-plms.pdf}{Congruence properties of Zariski-dense subgroups I}, Proc. London Math. Soc. 48 (1984).
+\bibitem{Paz} F. Pazuki, \href{https://arxiv.org/abs/0907.1458}{Theta height and Faltings height}, Bull. Soc. Math. France 140 (2012).
+\bibitem{Pink} R. Pink, \href{https://people.math.ethz.ch/~pink/ftp/AMT-v3.pdf}{$\ell$-adic algebraic monodromy groups, cocharacters, and the Mumford--Tate conjecture}, Table 4.2 and Section 5.
+\bibitem{Sal} P. Salberger, \href{https://doi.org/10.1112/plms.12508}{Counting rational points on projective varieties}, Proc. London Math. Soc. (2023).
+\bibitem{Serre} J.-P. Serre, \href{https://arxiv.org/abs/1006.2442}{Un crit\`ere d'ind\'ependance pour une famille de repr\'esentations $\ell$-adiques}, Sections 5--6.
+\bibitem{Zyw} D. Zywina, \href{https://arxiv.org/abs/1910.14174}{Families of abelian varieties and large Galois images}, Theorems 1.1--1.2 and Section 7.
+\bibitem{Sparse} D. Adkins (project director), OpenAI Codex (mathematics and exposition), \href{https://github.com/dannyadkins/vibemath/tree/f9ee916dac7b48e3796e876cae4cbe0a60fc1276/collection/iii/sparse-orders}{Sparse exceptions to uniform Galois orders}, Sections 2--4 and Theorem 1(1).
+\end{thebibliography}
+
+\end{document}

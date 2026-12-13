@@ -4,6 +4,8 @@
 
 ## 14 December 2026
 
+[Detecting small Galois images by Frobenius](iii/frobenius/) adds the simultaneous group bound under the full symplectic similitude hypothesis. Corollary 14 states the common-set extension in Pink’s numerical range. The Lean checks include the second-moment deduction for one conjugate at both auxiliary primes.
+
 [Sparse exceptions to uniform Galois orders](iii/sparse-orders/) proves the counting results for torsion maps, including a single exceptional set across degree bounds. The proof specifies the fixed polarization and the rational normalizer argument in Lemma 15. Lean checks the common deletion step from the separate counts.
 
 [Abelian quotients in semisimple adelic groups](iii/commutators/) determines the local commutator-index ratio at every prime, including two and three. This yields the leading constant with no unspecified local factors. The same subgroups give the sharp commutator level. The finite checks include all subgroups modulo 8 and 9.
