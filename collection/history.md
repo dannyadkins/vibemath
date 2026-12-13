@@ -4,6 +4,8 @@
 
 ## 14 December 2026
 
+**Correction to the [Uniform Hodge Zilber–Pink guide](i/uniform-hodge/).** The [initial summary](https://github.com/dannyadkins/vibemath/blob/7dca670a6ab5cd2c3a292711bb791eeb925948e1/collection/i/uniform-hodge/README.md#L17) omitted the strict transform of the special curve. The Hodge locus in the example has two components, as stated on [page 9](i/uniform-hodge/uniform.pdf#page=9). The paper and its density criterion are unchanged.
+
 [Uniform Hodge Zilber–Pink](i/uniform-hodge/) gives conditional degree bounds for both defects. A contracted divisor shows why equality of period defects needs a maximal-rank qualification in the density criterion. Theorem 20 gives a qualitative equivalence independently of the arithmetic comparison input. Theorem 22 uses an additional model-uniform hypothesis.
 
 **Correction to [Integral tropical Hodge classes, §10](iv/integral-tropical/integral.pdf#page=21).** The finite test for hard Lefschetz now checks the dimensions of each source and target before taking determinants. Poincaré duality gives equality in complementary total degrees. An individual bidegree map can be rectangular. The [example and regression check](iv/integral-tropical/#a-dimension-check-before-determinants) cover the shear on an affine two-torus. The statements of the cycle theorems are unchanged.
