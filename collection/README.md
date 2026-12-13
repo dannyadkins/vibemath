@@ -81,6 +81,8 @@ The contents below include earlier papers under their original hypotheses. A lin
 
 ## IV. Algebraic Cycles
 
+**Integral tropical Hodge classes.** On every real translation torus the real eigenwave kernel on integral diagonal homology is represented exactly by balanced cycles with signed integer weights. On the compact matroidal manifolds of §6 the cycle image is saturated. The general projective application uses (CP). Every polarized tropical abelian variety of positive dimension embeds as an integral direct factor of a graph Jacobian at every sufficiently large polarization multiplier. [Paper](iv/integral-tropical/integral.pdf) · [Source](iv/integral-tropical/integral.tex) · [Proof guide and checks](iv/integral-tropical/)
+
 **Weil classes for the Eisenstein field.** The rational Weil plane is algebraic on every complex split eightfold of Weil type for $K=\mathbb Q(\sqrt{-3})$ and every sixfold of Weil type for $K$, of any discriminant. If the rational endomorphism algebra is exactly $K$, all rational Hodge classes on all self-powers are algebraic. [Paper](iv/eisenstein/jet.pdf) · [Source](iv/eisenstein/jet.tex) · [Further hypotheses and checks](iv/eisenstein/)
 
 **Simply connected varieties and algebraic correspondences.** Except for the Picard and dual Picard pieces, the rational Chow motive of a smooth connected projective complex variety of dimension $n\ge 2$ splits off that of a simply connected variety of the same dimension with ample canonical bundle. This reduces the rational Hodge conjecture in each dimension to these targets. [Paper](iv/simply-connected/simply.pdf) · [Source](iv/simply-connected/simply.tex) · [Proof guide](iv/simply-connected/)

@@ -8,6 +8,7 @@ Can a single algebraic point preserve a family’s full Galois image? How large 
 
 | Selected papers | Main result |
 |---|---|
+| [Integral tropical Hodge classes](collection/iv/integral-tropical/) | On every real translation torus, in every degree, signed integral balanced cycles represent exactly the integral diagonal classes killed by the real eigenwave. |
 | [Weil classes for the Eisenstein field](collection/iv/eisenstein/) | Rational algebraic cycles span the Weil plane on every split eightfold and every sixfold of Weil type for $\mathbb Q(\sqrt{-3})$, with arbitrary discriminant in dimension six. |
 | [The first exceptional Hodge class](collection/i/exceptional/) | Sharp asymptotic growth of the first power on which divisors fail to generate the rational Hodge ring, maximized over finite indices in bounded dimension for simple abelian varieties. |
 | [Specialization on arithmetic curves](collection/iii/specialization/) | For each fixed abelian scheme over a curve over a number field, an adelic index bound of $d^{3+o(1)}$ in the family image outside one sparse set for each degree bound $d$. |

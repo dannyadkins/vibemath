@@ -1,0 +1,2834 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.97in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\definecolor{pine}{HTML}{126256}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine]{hyperref}
+\hypersetup{pdftitle={Integral tropical Hodge classes},
+  pdfsubject={Translation tori, a Lefschetz criterion and split Jacobian embeddings}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 0.25pt minus 0.25pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\heading}[2]{%
+  \begin{center}
+  {\Large\bfseries #1\par}\vspace{5pt}
+  {\large #2\par}\vspace{5pt}
+  {\small\color{pine}Algebraic cycles
+    \enspace$\cdot$\enspace 14 December 2026\par}
+  \end{center}}
+
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\mathrm{id}}
+
+\newcommand{\Jac}{\operatorname{Jac}}
+
+\newcommand{\Cone}{\operatorname{Cone}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\proj}{\operatorname{pr}}
+
+\newcommand{\bd}{\partial}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\Ff}{\mathcal F}
+\newcommand{\lin}{\operatorname{lin}}
+\newcommand{\w}{\bigwedge}
+\newcommand{\Cyc}{\operatorname{Cyc}}
+\newcommand{\Cs}{\mathsf C}
+\newcommand{\Ds}{\mathsf D}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\heading{Integral tropical Hodge classes}
+{Translation tori, a Lefschetz criterion and split Jacobian embeddings}
+
+\begin{abstract}
+On every real translation torus the kernel of the eigenwave on
+integral diagonal homology consists exactly of classes of balanced
+polyhedral cycles with signed integer weights. The periods are arbitrary
+and no polarization is required. An integral
+filling on a fan, followed by a transverse slice, controls the
+denominators in the construction. On compact integral matroidal
+manifolds with the specified product ends the cycle image is saturated.
+The full kernel description holds when the affine data are
+rational up to a common scale, or when a rational class killed
+by the wave satisfies hard Lefschetz. The application to projective
+compactifications with arbitrary offsets uses a cup-product
+assertion on rational models. Finally, every polarized tropical
+abelian variety embeds as a split integral subtorus of a graph
+Jacobian at every sufficiently large polarization multiplier.
+All these conclusions concern tropical cycles.
+\end{abstract}
+
+\section{Results}
+
+Let $N$ be a free lattice of rank $n$, $\Gamma\subset N_\R$
+any full discrete lattice, and $X=N_\R/\Gamma$, where
+$N_\R=N\otimes_\Z\R$. The two
+lattices have different roles. The tangent lattice $N$
+specifies the allowed directions and multiplicities. The
+period lattice $\Gamma$ marks ordinary homology. In this
+paper a rational direction means a subspace defined over
+$\Q$ in $N$. Affine offsets may be arbitrary real numbers.
+
+An integral straight $p$-cycle is a finite polyhedral
+$p$-cycle with rational face directions and signed integer
+weights, balanced with primitive
+quotient normals. Equivalently on the cover one requires
+a locally finite periodic complex with finitely many orbits
+of bounded cells. The weight of a top cell multiplies the
+primitive oriented exterior generator of its tangent lattice.
+The resulting homology class lies in
+\[
+      H_{p,p}(X,\Z)=\w^p\Gamma\otimes\w^p N .
+\]
+The first index in tropical homology will denote coefficient
+degree and the second chain degree. On a torus the period factor appears first. For $p>0$ define
+\[
+ \begin{split}
+ W_p:\w^p\Gamma\otimes\w^p N
+   &\longrightarrow \w^{p-1}\Gamma\otimes_\Z\w^{p+1}N_\R,\\
+ (\gamma_1\wedge\cdots\wedge\gamma_p)\otimes\beta
+   &\longmapsto
+     \sum_i(-1)^{i-1}\gamma_{\widehat i}\otimes
+                      (\gamma_i\wedge\beta) ,
+ \end{split}                                                    \tag{1}
+\]
+where $\gamma_{\widehat i}$ omits the indicated factor and
+$\gamma_i$ on the right is the actual period vector. This
+is the eigenwave, up to sign. Indeed, capping with the
+displacement cocycle evaluates on a marked loop as its
+period. The exterior coproduct on the homology of the
+torus gives the alternating sum in (1). Put $W_0=0$.
+
+\begin{theorem}[Translation tori]\label{torus}
+In every dimension and for all $0\le p\le n$ the image of
+the integral straight cycle class map is exactly $\ker W_p$.
+One can use the original torus and the prescribed class
+itself. If $S\subset\R$ is the rational span of the
+coordinates of a period basis, all vertices on the cover
+can be taken in $N\otimes S$.
+\end{theorem}
+
+This includes all tropical abelian varieties. To see the
+arithmetic content, consider $p=1$. A tensor
+$\sum_i\gamma_i\otimes v_i$ passes the test when
+$\sum_i\gamma_i\wedge v_i=0$ in $\w^2 N_\R$. The conclusion
+gives a balanced graph with that tensor, even when none of
+the individual period lines has rational direction.
+In higher degree the same issue persists. Clearing
+denominators of a cycle with rational weights would
+produce only a multiple of the prescribed tensor.
+
+The second result concerns the passage from rational
+to integral weights. Use compact tropical manifolds of pure dimension $d$ with
+integral matroidal charts and finite compatible polyhedral
+structures as in \cite[Definitions 2.1, 2.2 and 5.1]{JRS}.
+Ordinary charts without infinity are allowed. At infinity
+use the product convention of Section~\ref{infinity},
+which includes closures of the admissible cycles of
+\cite[\S3]{AP} for a fixed unimodular recession fan.
+The rational polyhedra of \cite[\S2.A]{JRS} have integral
+defining normals and allow real offsets. Write
+$\Cyc_p(X;R)$ for the resulting
+group of balanced cycles with weights in $R$.
+For a finite coefficient ring balancing is an equation
+in the quotient lattice tensored with that ring.
+
+\begin{theorem}[Integral saturation]\label{sat}
+For such $X$, let $c\in H_{p,p}(X,\Z)$. Then
+\[
+   c\in\im\big(\Cyc_p(X;\Z)\to H_{p,p}(X,\Z)\big)
+    \quad\Longleftrightarrow\quad
+   c_\Q\in\im\big(\Cyc_p(X;\Q)\to H_{p,p}(X,\Q)\big).
+\]
+In particular torsion classes have integral representatives.
+With coefficients $\Z/m$ every diagonal homology class is
+represented by a cycle balanced modulo $m$, for every $m>1$.
+\end{theorem}
+
+\paragraph{A general Lefschetz criterion.}
+Write $H^{u,v}$ for tropical cohomology with rational
+coefficients and $W$ for the real-target homological
+eigenwave of \cite[Definition 2.9]{JRS}. Use $\phi$ for
+the cohomological version. A class $L\in H^{1,1}$ is
+Lefschetz here if, with $d=\dim X$, cup product gives
+\[
+ L^{d-u-v}: H^{u,v}\ \xrightarrow{\ \sim\ }\ H^{d-v,d-u}
+                    \qquad (u+v\le d).                      \tag{HL}
+\]
+
+\begin{theorem}[From hard Lefschetz to integral cycles]\label{HL}
+In the setting of Theorem~\ref{sat}, suppose there is a
+Lefschetz class $L$ with $\phi L=0$. For every $p$,
+the image of the integral cycle class map is precisely
+\[
+          \ker\big(W:H_{p,p}(X,\Z)\to H_{p+1,p-1}(X,\R)\big).
+\]
+The same assertion holds with rational weights and domain.
+There is no rational triangulability condition.
+\end{theorem}
+
+There is a second sufficient condition. Say that the affine
+data are \emph{rational up to scale} if in some such finite
+description all chart translations, cell offsets and finite
+vertex coordinates are rational multiples of one fixed
+positive real number.
+
+\begin{corollary}[Rational affine data up to scale]\label{onescale}
+If the affine data are rational up to scale, the kernel
+description of Theorem~\ref{HL} holds for every $p$ without a
+Lefschetz hypothesis. Representatives can be chosen over
+the same scale.
+\end{corollary}
+
+The new step beyond local filling is to retain the
+\emph{constant terms} of affine functions. Their exterior
+algebra, restricted separately to each local branch,
+has a filtration by the number of slopes. Its first
+differential measures the wave. With just one scale there
+are at most two nonzero filtration quotients in each exterior
+degree. For arbitrary offsets, a lift of $L$ acts on
+the whole filtration. The first differential preserves
+total tropical degree, so its homology still satisfies
+hard Lefschetz. Every subsequent differential lowers
+that degree, hence vanishes. Section~\ref{HLproof} proves
+this and explains why the resulting edge map detects
+actual cycles.
+
+\begin{corollary}[Projective compactifications]\label{ap}
+Consider a finite polyhedral complex in a vector space
+with rational face directions, arbitrary real offsets
+and smooth integral matroidal support. Suppose its
+recession cones form a unimodular quasi-projective fan.
+Assume the rational-model cup-product input \textup{(CP)}
+of Section~\ref{projective}. On the canonical compactification
+the conclusion of Theorem~\ref{HL} holds.
+\end{corollary}
+
+This is the integral version of the kernel statement in
+\cite[Conjecture 1.2]{AP} for these compactifications, subject
+to the indicated input. Corollary~\ref{onescale} already
+covers the rationally triangulable case of \cite[\S2.5]{AP}
+independently of that input.
+
+\paragraph{Correspondences.}
+Under the hypotheses of Theorem~\ref{HL},
+integral tropical correspondences realize every integral
+cohomology map of a fixed diagonal shift whose real extension
+intertwines the waves. The maps can be prescribed on torsion
+as well. The same conclusion holds for any two translation
+tori. Theorem~\ref{cor} specifies the action.
+
+\paragraph{An effective consequence.}
+Theorem~\ref{split} gives a consequence for the Schottky
+problem. For every fixed polarized tropical
+abelian variety $(X,\lambda)$ and every sufficiently large
+integer $m$, the construction gives a metric graph $G$ with an integral
+split injection $X\to\Jac(G)$ inducing $m\lambda$.
+The retraction need not respect polarizations. In particular
+the underlying integral torus is a direct factor. Section~\ref{effective} also gives effective representatives of
+all sufficiently large multiples of every normalized
+polarization power. Theorem~\ref{strong} makes the graph threshold uniform in
+fixed dimension and polarization determinant, with a genus
+bound for fixed multiplier. Corollary~\ref{uniformpowers}
+gives uniform effectivity independently of the polarization type.
+Theorem~\ref{piece} constructs finitely many linear
+formulas covering entire cones of period forms. The obstruction
+of \cite{EGS} explains why the formulas can fail to glue.
+
+\paragraph{Relation to earlier work.}
+The homology theory is that of Itenberg, Katzarkov,
+Mikhalkin and Zharkov \cite{IKMZ}. Mikhalkin and Zharkov
+\cite[Proposition 4.3 and Theorem 5.4]{MZ} defined the eigenwave and showed that it
+annihilates straight cycle classes. Jell, Rau and Shaw
+\cite[Theorems 1.1 and 5.3]{JRS} proved the integral
+codimension-one theorem and integral Poincar\'e duality.
+Amini and Piquerez proved the rationally triangulable
+projective result \cite[Theorem 1.1]{AP} and treated the
+integral case of canonical compactifications of unimodular
+Bergman fans \cite[\S4]{AP}. In 2024 Amini announced an
+outline of a proof with Piquerez \cite{Talk}. The abstract
+does not specify the precise hypotheses or coefficients.
+The arguments below are independent of that announcement.
+
+Jihao Liu's manuscript generated with Danus \cite[Theorems 1.1 and 7.2]{Liu}
+gives the rational assertion on all translation tori.
+That work supplies the incidence chains, endpoint
+moments, the logarithmic change of Koszul differential and
+the periodic refinement construction used here. The arguments
+are included in full. In the integral problem the coefficient
+sum must stay in its lattice. The key is that all the
+positive moment components already range over entire
+rational vector spaces with \emph{integer} chain weights.
+This distinction makes the logarithmic change invertible
+over the required abelian group.
+
+The starting point is an integral local
+filling procedure. Move all the independent real parameters
+at once inside a rational cone. Encode the movement in
+extra tangent directions. On a unimodular refinement,
+resolve the incidence condition by exterior multiplication
+and symmetric powers. The nonconstant monomials see local
+Borel--Moore homology in just the top degree. A transverse
+slice then returns integral coefficients in the original
+space. The construction is local even for a branching
+matroidal chart, which allows a separate saturation argument.
+Theorem~\ref{torus} uses only the linear-space case of this
+calculation, where the local duality reduces to ordinary
+homology with constant coefficients. The results do not imply a lift to an
+algebraic cycle.
+
+\paragraph{Organization and verification.}
+Sections~\ref{chain}--\ref{tori} prove the torus theorem.
+The coface calculation of Lemma~\ref{ordinary} controls
+the relative filling, and Theorem~\ref{loc} recovers the
+original weights by slicing. Sections~\ref{infinity}
+and \ref{global} prove saturation. The detection of actual
+cycles in Lemma~\ref{detect} and the grading argument in
+Lemma~\ref{degenerate} give the general criterion.
+The uniform graph construction can be read independently,
+starting with Lemma~\ref{dominate}, identities (16) and (17),
+and the segments of Lemma~\ref{universal}.
+
+Danny Adkins directs the project. OpenAI Codex developed the
+arguments, prepared the manuscript and carried out the checks. The accompanying
+Lean file verifies auxiliary algebraic statements, including
+passage of Lefschetz isomorphisms to homology and vanishing
+for strictly weight-lowering maps. The local geometry, the
+sheaf and spectral sequence constructions, and the main
+theorems as a whole have no such formal verification.
+
+\section{Two chain complexes}\label{chain}
+
+First work inside a vector space with lattice $N$, on the
+support of a rational matroidal fan $\Sigma$ of pure
+dimension $d$, including the case of a whole vector space.
+Ordinary Euclidean factors are allowed. Center the fan
+at zero. On a face $\tau$ use the integral multitangent
+groups
+\[
+ \Ff_j(\tau)=\sum_{\eta\supseteq\tau}
+      \w^j N_\eta\subseteq \w^j N,\qquad
+ N_\eta=N\cap\lin(\eta).
+\]
+Subdivisions use the original carrier. For a point $x$
+write $\Ff_j(x)$ for its group. Toward a smaller face
+the maps are inclusions. For a polytope $P$, $\lin(P)$
+means the direction of its affine hull and $N_P$ is
+the saturated direction lattice.
+
+Use oriented compact convex polytopes with rational face
+directions, modulo orientation and subdivision, and allow
+finite chains. Require the relative interior of each
+polytope to lie in one fan stratum and refine whenever
+needed. The ordinary complex $\Ds_{q,p}$ uses coefficient
+$\beta\in\Ff_p(P)$ on a $q$-cell. The complex
+$\Cs_{q,p}\subseteq\Ds_{q,p}$ imposes the extra condition
+\[
+             v\wedge\beta=0\qquad(v\in N_P).                \tag{2}
+\]
+The differentials are oriented boundaries with coefficient
+specialization. These are well defined, and (2) persists
+on passing to a face. On opens take compact support.
+One may require vertices in $N\otimes S$ for a nonzero
+finite-dimensional $\Q$-subspace $S\subset\R$ containing
+all relevant offsets. Intersections, cuts by rational
+hyperplanes with constants in $S$ and solution of rational
+linear systems retain this property.
+
+The complex $\Cs_{\bullet,p}$ ends in degree $p$. Indeed
+(2) means the coefficient contains all tangent factors,
+by completing a basis of $N_P$ to a lattice basis.
+For $q=p$ this gives precisely the primitive tangent
+generator times an integer. A closed $p$-chain is exactly
+a balanced cycle. At each facet divide the boundary
+identity by its primitive exterior generator, using a
+lattice splitting. The remaining vectors are the primitive
+inward normals with weights, up to a common sign.
+The inclusion into $\Ds$ gives the usual homology class.
+Ordinary polyhedral chains with these coefficients compute
+cellular tropical homology. Subdivision invariance follows
+by filtering by original skeleta and taking the relative
+chains in each old cell with its constant coefficient group.
+
+The same descriptions with $\Z/m$ coefficients use
+reduction of these chain groups. To see the local algebra
+integrally, split $N=N_P\oplus N'$ in a stratum containing
+the cell. Every incident larger tangent lattice contains
+$N_P$ and splits with the same projection. Consequently
+$\Ff_\bullet(P)$ decomposes into an exterior factor on
+$N_P$ times the sum of the exterior groups on the complements.
+In particular the top tangent factor in (2) is split.
+The chain groups are torsion-free, as can also be seen by
+taking common refinements. For finite coefficients
+use the multitangent groups tensored with the coefficient
+ring.
+
+
+At a facet of a $p$-cycle the balancing test modulo $m$
+also agrees with the ambient lattice test. In the preceding
+splitting only the top tangent factor times the sum of
+normal directions occurs. This latter sum is saturated for
+an integral matroidal chart. Indeed in the local fan modulo
+lineality the primitive singleton-flat directions generate
+the lattice of the simplified matroid, and the same statement
+applies to the factors for flags of flats. Equivalently one
+can do the calculation in the intrinsic lattice at the point.
+
+\paragraph{Comparison of integral lattices.}
+Definition 2.3 of \cite{JRS} saturates the sum defining
+$\Ff_j$. The two conventions agree integrally.
+Here is the no-broken-circuit argument, included because a
+rational identification would be insufficient for the next section.
+
+First work before quotienting a Bergman fan by the all-ones
+line, in $\Z^E$ with an order on the ground set. A maximal flag
+of flats, including the ground set, gives a lattice spanned by
+the indicator vectors of its successive layers. On any circuit
+$C$, two elements enter in the last occupied layer together,
+since a flat cannot contain all but one element of a circuit.
+Thus the alternating boundary of the coordinate wedge on $C$
+vanishes on every flag lattice. Indeed this boundary is, up to
+sign, the wedge of differences with one fixed coordinate from
+$C$, and two coordinates agree on the lattice. These relations
+express the restrictions of all degree-$j$ monomials as integral
+combinations of those indexed by sets containing no broken
+circuit. Whenever a set contains $C$ minus its least element,
+the relation either kills the monomial or replaces it by
+lexicographically earlier ones.
+
+For each surviving $I=\{i_1<\cdots<i_j\}$ take the wedge, in
+that order, of the indicators of
+$F_k=\operatorname{cl}\{i_k,\ldots,i_j\}$. This belongs to the
+sum in question, by extending the flag. The set $I$ is independent
+and $i_k$ is the least element of $F_k$, since an earlier element
+in the closure would give a broken circuit in $I$. Subtracting
+successive columns gives the disjoint layers
+$F_k\setminus F_{k+1}$ with $F_{j+1}=\varnothing$. A nonzero
+minor selects one element in each layer, hence a sorted list
+componentwise at least $I$. The minor on $I$ is one. The resulting
+triangular matrix shows that the displayed wedges span a primitive
+sublattice, and the straightening argument bounds the rank of
+the entire sum by their number. This proves saturation.
+Split off the common all-ones line in every flag by the same
+coordinate. The exterior splitting gives the assertion on the
+quotient. The same proof applies to stars, which are products
+of fans of minors and linear spaces by refining a flag in each
+interval. Products preserve the assertion by the exterior direct
+sum formula. This also covers nonessential ambient coordinates
+by passing to the saturated span.
+
+\section{An integral calculation on a fan over a cone}\label{fan}
+
+Fix a positive integer $s$, a pointed full-dimensional
+rational simplicial cone $B\subset\R^s$, and a rational
+linear form $l$ positive on $B\setminus\{0\}$. Fix a
+polyhedral norm $\rho$ with rational linear pieces on $N_\R$,
+for example a coordinate maximum norm. In the lattice
+$L=N\oplus\Z^s$ consider
+\[
+ \begin{split}
+   U&=\{(x,b): b\in B,\ x\in|\Sigma|,\ \rho(x)\le l(b)\},\\
+   U_0&=\{(x,b)\in U:b\in\bd B\}.
+ \end{split}                                                     \tag{3}
+\]
+The effective dimension of $U$ is $D=d+s$. Take a finite
+unimodular fan $\Delta$ on $U$, refining all the indicated
+faces, with $U_0$ a subfan. More prescribed rational cones
+can first be cut in. Such a refinement exists by unimodular
+subdivision of rational fans \cite[\S2.6]{Ful}. One can
+also first cut a complete fan by all supporting hyperplanes,
+then subdivide and take the indicated subfan.
+
+Use everywhere the groups $G_j$ of the \emph{ambient}
+fan support $|\Sigma|\times\R^s$, including at the side
+$\rho(x)=l(b)$. Thus $G$ is the exterior sum of the
+horizontal multitangent groups with the full parameter
+lattice. Its restriction to faces is constant on each
+relative interior. Denote ordinary relative cellular
+chains on the fan pair by $A_j(G_a)$, with cone dimension
+$j$ and coefficients $G_a$. Use the oriented facet
+boundary of cones, including the vertex for a ray before
+passage to the relative quotient. These are Borel--Moore
+chains. Write $I_j(a)\subset A_j(G_a)$ for the condition
+that every coefficient be killed by wedging with every
+tangent to its cone, as in (2).
+
+\begin{lemma}\label{ordinary}
+The complex $A_\bullet(G_a)$ has homology only in degree
+$s$, where the identification with $G_a(0)$ uses summation
+into the group at the origin and projection to the parameter
+cone with its fixed orientation.
+
+Fix a nonzero cone $\delta$ of $\Delta$. In $A_\bullet(G_a)$
+retain only cofaces of $\delta$, discarding all boundary
+terms not containing $\delta$. The resulting quotient
+complex has homology only possibly in degree $D$.
+\end{lemma}
+\begin{proof}
+Intersect (3) with $l(b)=1$. The pair on this slice is
+\[
+    \left(K\times B_1,\ K\times\bd B_1\right),\qquad
+    K=|\Sigma|\cap\{\rho\le1\},\qquad B_1=B\cap\{l=1\}.
+\]
+Here $B_1$ is a closed simplex of dimension $s-1$.
+Fan chains relative to the sides are the chains of this
+pair shifted up one, since the origin has been removed
+in the quotient. This includes $s=1$, when the base slice
+is a point with empty boundary. On $K$ the coefficient
+groups contract to the group at zero. Indeed subdivide
+radially as a cone on the outer link. A face on the link
+and its open cone have the same coefficient group, and
+the ordinary cone homotopy uses that identity and
+specialization to zero. The parameter simplex contributes
+its relative fundamental class. This proves the first
+assertion, including the indicated map. All subdivisions
+can be compared by the relative cell argument of
+Section~\ref{chain}.
+
+The coface complex computes Borel--Moore homology of
+the local open star of $\delta$ relative to its base
+sides. Indeed the open star is the union of the relative
+interiors of the cofaces, and its cellular chains omit
+all boundary terms outside that union. Quotient further
+by the cells in $U_0$. Near a relative interior point of
+$\delta$ the tangential directions give an open ball
+and the transverse directions give the cone on the link.
+The resulting cellular complex is the coface complex,
+with the degree of the open ball included. If $\delta$
+lies in $U_0$, the corresponding sides remain relative
+throughout this calculation. In particular take
+the open star relative to its sides even when the chosen
+point belongs to one of them.
+
+The parameter $b$ here is nonzero by (3). Away from the
+outer truncation the local model is an open matroidal
+fan neighborhood times a parameter ball or a sector.
+A sector has all its boundary faces relative, so gives
+the same top relative degree as a ball. For the matroidal
+factor, integral Borel--Moore homology with any fixed
+multitangent coefficient degree is concentrated in the
+top chain degree by \cite[Proposition 5.5 and the cellular
+description preceding it]{JRS}. Indeed ordinary cohomology
+on a fan vanishes in positive chain degree. This applies
+to its local stars, which are again matroidal up to
+Euclidean factors. The parameter exterior factors are free.
+
+At $\rho(x)=l(b)$ one has $x\ne0$. The radial direction
+through $x$ provides a local half-interval with endpoint
+\emph{not} made relative. Its local boundary operator from
+the open half-interval to that endpoint is the identity,
+up to sign. It therefore makes the complex acyclic. More
+explicitly, moving a small amount parallel to $x$ does
+not change the carrier in $\Sigma$, and all active linear
+pieces of $\rho$ have the same positive derivative along
+$x$. Use the distance in that direction to the truncation
+as the half-interval coordinate, keeping the projection
+transverse to $x$ and the parameter coordinates. This is
+a piecewise linear product chart with constant coefficients
+along the half-interval and with the base sides unchanged.
+This proves the second assertion.
+\end{proof}
+
+\begin{theorem}[Relative filling]\label{fanfill}
+For $0<p\le d$, set $a=p+s$. Then
+\[
+           H_j(I_\bullet(a))=0\quad (s<j<a),\qquad
+           H_s(I_\bullet(a))\hookrightarrow G_a(0).            \tag{4}
+\]
+The injection is induced by the ordinary map in
+Lemma~\ref{ordinary}. These assertions hold over $\Z$.
+\end{theorem}
+
+\begin{proof}
+For each cone $\sigma$ let $\sigma(1)$ be its rays and
+$v_\rho$ their primitive generators, using $\rho$ also as
+a ray index in this proof. Write $P_k(\sigma)$ for the
+free group of homogeneous degree-$k$ polynomials in
+variables $z_\rho$ indexed by these rays. The restriction
+to a face sets the missing variables to zero.
+On the coefficient groups form the complex in degrees
+$k=0,\ldots,D-a$ with terms
+\[
+       G_{a+k}(\sigma)\otimes P_k(\sigma),\qquad
+       d(\beta f)=\sum_{\rho\in\sigma(1)}
+                         (v_\rho\wedge\beta)z_\rho f.           \tag{5}
+\]
+Here the lattice operation is integral. Every incident
+maximal tangent space contains $\sigma$, and $d^2=0$ by
+the exterior identity. Equation (5) commutes with face
+restriction.
+
+The kernel at zero is the incidence group, and the complex
+is exact in positive degrees. To check this, extend the
+unimodular ray generators to a basis of $L$. Each incident
+maximal tangent lattice splits over the ray sublattice
+using this same basis projection. The sum of the exterior
+groups is therefore an exterior algebra on the rays
+tensored, degree by degree, with the sums on the
+complements. On each fixed complementary part (5) is a
+strand of the exterior cochain Koszul complex on polynomial
+variables. Its only cohomology is at full ray exterior
+degree and polynomial degree zero. This follows also by
+tensoring the one-variable two-term complexes over $\Z$.
+There is no higher term suppressed at $D-a$, since
+$G_{D+1}=0$.
+
+Take the cellular double complex using (5) on each
+relative cell, with total chain degree $j-k$ and the
+usual sign to anticommute the two maps. Computing (5)
+first identifies its homology with that of $I_\bullet(a)$.
+Now remove column zero by taking the subcomplex of strictly
+positive $k$. At fixed $k>0$ the cellular differential
+splits by monomial. Its support is a nonempty collection
+of rays spanning a face $\delta$, and the summand is
+exactly the coface quotient of Lemma~\ref{ordinary}
+with coefficients $G_{a+k}$. In particular the homology
+of this column is concentrated at $j=D$. Thus the positive
+columns together have no total homology below
+$D-(D-a)=a$. All filtrations are finite. The quotient by
+them is the ordinary column $A_\bullet(G_a)$. Its long
+exact sequence proves (4), with the stated map.
+\end{proof}
+
+The use of an integral lattice basis in (5) matters.
+Replacing the ray generators of a singular cone by a basis
+of their rational span would not prove integral exactness.
+
+
+\section{Filling integral chains with irrational vertices}\label{local}
+
+Work on the whole fan support or on an open box around
+its center, intersected with the support. Use compact
+chains in the open. The box is a ball for a rational
+polyhedral norm. Fix the parameter space $S$ as in
+Section~\ref{chain}. Choose a basis $t_1,\ldots,t_s$,
+write $t=(t_i)$, and express each vertex uniquely as
+$x=\sum t_i x_i$ with $x_i\in N_\Q$. Denote the matrix
+of these columns by $B_x$.
+
+For a zero-chain with coefficients of degree $p$ consider
+the following moment in the ambient rational exterior power.
+The letters $e_i$ below are the parameter basis in
+$N_\Q\oplus\Q^s$.
+\[
+ \mathcal J([x]\beta)=
+       (e_1+x_1)\wedge\cdots\wedge(e_s+x_s)\wedge\beta .
+                                                               \tag{6}
+\]
+If an edge has direction $v$ then the columns at its two
+ends differ by multiples of $v$. Thus (2) makes (6)
+zero on boundaries.
+
+\begin{theorem}[Local calculation]\label{loc}
+For $1\le p\le d$ one has
+\[
+ H_q(\Cs_{\bullet,p})=0\quad(0<q<p).
+\]
+The moment (6) is injective on $H_0$. Ordering the terms
+by the number of parameter vectors replaced by horizontal
+ones, its image, with exterior signs in these coordinates,
+is
+\[
+ \Ff_p(0)\ \oplus\
+  \bigoplus_{i=1}^{\min(s,d-p)}
+            \w^i_\Q S\otimes_\Q \Ff_{p+i}(0)_\Q .            \tag{7}
+\]
+The coordinate for the original wedge of all parameter
+vectors is the integral sum of the coefficients. More
+explicitly, identify $\w^{s-i}(\Q^s)$ with
+$\w^i((\Q^s)^\vee)$ by the ordered volume form and send
+$e_j^\vee$ to $t_j$.
+All fillings use the original $S$.
+\end{theorem}
+
+\begin{proof}
+The proof gives vanishing in positive degree and injectivity at
+zero together. Let $z$ be a finite closed $q$-chain with
+$0\le q<p$, imposing $\mathcal J(z)=0$ if $q=0$.
+Use a common finite face presentation, including the
+hyperplanes of the chart if necessary.
+
+\emph{Vary the vertices.}
+Clear denominators of the finitely many matrices by a
+common integer $D_0>0$, putting $A_x=D_0 B_x$,
+$b_* =t/D_0$. Then $A_x b_*=x$ and all $A_x$ are integral.
+This changes the parameter basis for the construction
+only. In (6) the terms of moment degree $i$ scale by
+$D_0^i$, so vanishing is unchanged.
+
+For each input polytope $P$ replace its vertices $x$ by
+$A_x b$ near $b_*$. They form the vertices of a polytope
+$P(b)$ with the same face incidences and the same rational
+face directions in a sufficiently small open conical
+neighborhood. Here are details to account for equalities,
+which need not be open conditions. A rational functional
+constant on a face is constant on the moving vertices of
+that face for \emph{every} $b$, since its differences
+annihilate $b_*$ and the coordinates of $b_*$ are linearly
+independent over $\Q$. Use supporting inequalities of
+facets in the moving affine hull. All strict comparisons
+remain strict nearby. More explicitly, each possible vertex
+is found by solving a full-rank subsystem with fixed rational
+rows and linear right hand sides. Its tests against the
+other constraints are rational linear forms in $b$.
+Those zero at $b_*$ vanish identically. All other signs,
+for all finitely many tests, persist in a common chamber.
+This applies also to membership in fan strata and to
+any auxiliary cuts used for the presentation.
+
+Take a closed full-dimensional rational simplicial cone
+$B$ containing $b_*$ in its interior, sufficiently narrow
+that the tests hold away from its apex. Choose a positive
+rational linear $l$ on $B$ such that $\rho(x)<l(b_*)$ at
+all original vertices and $l(b_*)$ is less than the open
+box radius when one is specified. Rational linear forms
+can attain values dense in $\R$ at $b_*$. Shrink $B$ again
+to ensure the analogous bounds on moving vertices.
+Then
+\[
+                 \widehat P=\{(y,b):b\in B,\ y\in P(b)\}
+\]
+is a rational cone inside (3), using the origin at $b=0$.
+Its non-side facets correspond exactly to the facets of $P$.
+Orient it with the original directions first and base
+directions last.
+
+\emph{Move the coefficient.}
+For $P$ of coefficient $\beta$ use
+\[
+       \widehat\beta
+          =\beta\wedge(e_1+A_x e_1)\wedge\cdots
+                       \wedge(e_s+A_x e_s),                  \tag{8}
+\]
+where $x$ is any vertex of $P$ and $A_x e_i$ denotes its
+$i$-th horizontal column. The columns at different vertices
+differ in $\lin(P)$, so this is independent of the choice
+by (2). These columns lie in the linear span of the
+original fan carrier of $P$, by the same rational equation
+test. Thus (8) lies in $G_{p+s}$, is integral, and contains
+the directions of $\widehat P$ in the sense of (2).
+At every common facet one may choose the same vertex for
+all incident terms. All cancellations therefore hold
+with the full new coefficient, relative to the base sides.
+
+Take a common unimodular refinement as in (3).
+The result is a relative cycle
+$\widehat z\in I_{s+q}(p+s)$. For $q=0$ its class in
+the ordinary column of Lemma~\ref{ordinary} is the sum
+of (8), since each graph projects once with the chosen
+orientation. This is zero by (6) with the rescaled
+coordinates, up to the common exterior sign. For all the
+specified $q$, (4) now gives an integral relative filling
+of $\widehat z$.
+
+\emph{Slice the filling.}
+Intersect with $b=b_*$ and contract coefficients with
+the top parameter covector, using the exterior convention
+that extracts the coefficient of $e_1\wedge\cdots\wedge e_s$
+written on the right. Every contributing face projects
+with full rank to the parameter space. Indeed lower rank
+images lie in proper rational subspaces and miss $b_*$.
+In each contributing cone orient the fiber by putting
+its directions before a positive lift of the base basis.
+Intersection commutes with the relative boundary, since
+no base side meets this slice and every sliced facet
+has the ordinary fiber boundary orientation. This can be
+checked by first taking the outgoing normal in the fiber,
+then the oriented facet directions, and finally the base
+basis. No index multiplies the \emph{oriented polyhedral
+chain} in this step.
+
+On coefficients, extracting the indicated component is
+an integral homomorphism $G_{p+s}\to\Ff_p$. It preserves
+(2) on horizontal directions. It can introduce a lattice
+index on a general filling cell when its tangent lattice
+does not map onto $\Z^s$. There is no division by that
+index. On (8) it returns precisely $\beta$. Thus the sliced
+chain fills $z$ itself. It is compact in the desired box,
+and its vertices solve rational systems with right hand
+sides in $S$. This proves the vanishing and injection.
+
+\emph{Image of the moment.}
+All the columns at a point lie in its fan carrier span,
+so (6) has the prescribed components in (7). To isolate a
+positive degree $i$, take $i$ distinct parameter coordinates
+and choose rational vectors $v_1,\ldots,v_i$ in a common
+maximal cone. Take a constant integral $p$-vector $\beta$
+in its tangent lattice. Use the alternating sum over
+subsets of the $i$ small displacements $t_j v_j$, changing
+the signs of basis parameters in advance to make them
+positive. Each term is a permissible point with coefficient
+$\beta$. Inclusion-exclusion leaves just the chosen component
+with value $\pm v_1\wedge\cdots\wedge v_i\wedge\beta$.
+The vectors of the cone span its rational space. All rational
+multiples are available by shrinking vectors by rational
+factors and using integral sums and signs. Vary the cone.
+At degree zero use the origin. This proves (7).
+\end{proof}
+
+For $p=0$ only the image calculation of (6) is needed, still
+valid by the same inclusion-exclusion. There is no assertion
+of injectivity on the free group of point chains in this
+case. With arbitrary real offsets take the filtered union
+over finite parameter spaces. Formula (7) is intrinsic
+using exterior powers of $S$ over $\Q$. For example the
+degree-$i$ terms are the minors of the position matrix
+wedged with the original coefficient. Extension of $S$
+therefore gives the indicated exterior inclusions.
+
+
+\section{From local fillings to a cycle on the original torus}\label{tori}
+
+Theorem~\ref{torus} follows from the local calculation
+for $\Sigma=N_\R$. Descent requires care because
+an unmarked period cover, or a transfer of nonunit degree,
+would change the question.
+
+\begin{lemma}\label{period}
+For $S$ as in the theorem, finitely many bounded
+rational-faced polytopes with vertices in $N\otimes S$
+have a common $\Gamma$-periodic refinement with bounded
+rational-faced cells projecting injectively, finitely many
+orbits and vertices in the same space.
+\end{lemma}
+\begin{proof}
+Use the construction of \cite[Theorem 6.1]{Liu}.
+Use lattice coordinates and choose $h>0$ in $S$ with
+$10h$ less than every nonzero period length in the maximum
+norm. Choose finitely many centers in $S^n$ whose boxes
+of radius $h/2$ cover the quotient. The radius-$4h$ box
+at each center is embedded. In its centered coordinates
+$z$ take the block of functions
+\[
+  b=\min(h,\max(0,4h-\|z\|_\infty)),\qquad
+  f_i=\min(b,\max(-b,z_i)).
+\]
+Extend by zero on the quotient. The blocks together embed
+the torus. Indeed in a small box its own block has
+$b=h$, $|f_i|<h$ and recovers the coordinates uniquely
+even among points outside the small box. Use open small
+boxes for the cover.
+
+On the closed small boxes make cuts so that all blocks
+are affine and record also intersections with translates
+of the prescribed cells. Only finitely many translates
+matter per box. In the target of the embedding refine all
+these image polytopes simultaneously by a finite hyperplane
+arrangement, retaining cells of the image. All equations
+have rational linear parts and constants in $S$, since on
+each such chart the affine inverse is a coordinate
+projection followed by translation. Lift each cell by one
+of its charts and take all period translates. Lifts on
+any common face differ by a single period by continuity,
+so this gives the required face-to-face complex.
+\end{proof}
+
+For the rest of this section let $C_\bullet$ and $D_\bullet$
+be the complexes $\Cs_{\bullet,p}$ and $\Ds_{\bullet,p}$
+on $N_\R$ with these vertices. Both consist of compact
+chains on the cover. Their terms are flat over $\Z[\Gamma]$.
+Indeed by Lemma~\ref{period} they are filtered colimits of
+cell groups over periodic refinements, free on orbit
+representatives with free coefficient lattices. A bounded
+cell has trivial translation stabilizer. Relations among
+any finite list of cells are tested on a common refinement,
+since the subdivision quotient identifies exactly chains
+with the same multiplicities on relative interiors of
+a common subdivision of the appropriate dimension.
+Coinvariants are computed by taking the same colimits of
+quotient cell chains. In particular
+\[
+   H_p((C_\bullet)_\Gamma)=
+       \{\text{integral balanced $p$-cycles with these vertices}\}.
+\]
+There are no incoming boundaries in top degree.
+The ordinary complex $D_\bullet$ resolves the constant
+module $B_0=\w^p N$, by contractibility of the cover or the
+ordinary cellular calculation on a periodic refinement.
+Thus the homology of its coinvariants is ordinary marked
+homology with coefficients $B_0$, and the map from
+$C_\bullet$ is the cycle class map.
+
+\begin{lemma}[Descent to the marked torus]\label{edge}
+For $p>0$ put $M_p=H_0(C_\bullet)$. The image of the
+cycle class map is exactly the image of
+\[
+                H_p(\Gamma,M_p)\to H_p(\Gamma,B_0)            \tag{9}
+\]
+under coefficient sum.
+\end{lemma}
+\begin{proof}
+Tensor both complexes with the group ring Koszul resolution
+of the trivial module on an ordered period basis. Computing
+in the group direction first gives the complexes of
+coinvariants by flatness. Augmentation of $C_\bullet$ to
+$M_p$ has kernel complex with zero homology through
+degree $p-1$ by Theorem~\ref{loc}. Tensoring that kernel
+with the bounded free resolution and taking total homology
+preserves this vanishing range. Hence total degree $p$
+maps onto $H_p(\Gamma,M_p)$. For $D_\bullet$ the analogous
+augmentation is a quasi-isomorphism. The square with the
+inclusion commutes, proving (9).
+
+To check the normalization, the Koszul resolution itself
+is the cubical resolution of the universal cover in the
+period basis. With increasing orientations its boundary
+uses $\gamma_i-1$ and the alternating deletion signs.
+The quotient cube indexed by $I$ represents $\gamma_I$
+with multiplicity one. This is a comparison of ordinary
+resolutions, so the cubes need no rational tangent
+directions. In particular no factorial or lattice index
+enters (9).
+\end{proof}
+
+\paragraph{Translation action and integral logarithmic correction.}
+Use (7) and write $U=\Q^s$ with the parameter basis. For
+a period $\gamma=\sum t_i g_i$ define an endomorphism of
+$N_\Q\oplus U$ by sending $e_i$ to $g_i$ and $N_\Q$ to
+zero. Let $D_\gamma$ be its induced \emph{derivation} on
+the exterior algebra. It replaces one parameter vector
+at a time by a horizontal vector, increasing the moment
+degree by one. The derivations commute. Formula (6)
+shows that translation acts by $\exp(D_\gamma)$,
+the exterior action of the shear sending $e_i$ to $e_i+g_i$.
+These formulas can be computed in the rational exterior
+power. On the subgroup (7), every positive-degree term
+of a power series in $D_\gamma$ with rational coefficients
+lands in a full rational vector space. The constant term
+alone acts on the integral coefficient sum.
+
+Choose a basis $\gamma_1,\ldots,\gamma_n$ of $\Gamma$
+and write $D_i=D_{\gamma_i}$. As in
+\cite[Theorem 3.3]{Liu}, use the commuting operators
+\[
+                 P_i=\sum_{j\ge0}\frac{D_i^j}{(j+1)!},
+              \qquad \exp(D_i)-1=D_iP_i .                  \tag{10}
+\]
+All sums are finite by nilpotence. Both $P_i$ and its
+finite geometric-series inverse have constant term one,
+so both are automorphisms of the abelian group $M_p$,
+including its integral degree-zero condition. This is
+where knowing the \emph{entire} positive-degree image in
+(7) is needed.
+
+In the Koszul summand indexed by an increasing set $I$,
+multiplication by $\prod_{i\in I}P_i$ identifies the
+translation differential with the differential using
+$D_i$. Indeed deletion of $i$ on the first side uses
+$D_iP_i$ and the remaining product on the smaller
+summand. This change preserves coefficient sum. In the
+new differential the degree-one moment of a boundary
+expression on a chain comes only from its degree-zero
+input. For an element
+$w=\sum_{|I|=p}\gamma_I\otimes\beta_I$ the obstruction is
+\[
+     \sum_I \sum_{i\in I}(-1)^{\operatorname{pos}(i,I)-1}
+              \gamma_{I\setminus i}\otimes
+              D_i(e_1\wedge\cdots\wedge e_s\wedge\beta_I).
+                                                               \tag{11}
+\]
+Under the degree-one identification it is (1) with
+parameter coordinates in $S$, up to one common sign.
+The real test and the parameter test agree because
+$t_1,\ldots,t_s$ are independent over $\Q$.
+
+If (11) vanishes, $w$ with just its degree-zero moment
+is already a cycle for the new differential. Apply the
+inverse change to get the desired integral lift in (9).
+Conversely every cycle upstairs gives (11) zero.
+In particular, if $P_I=\prod_{i\in I}P_i$, the desired
+class in (9) is represented before taking homology by
+\[
+   \sum_I \gamma_I\otimes
+       P_I^{-1}(e_1\wedge\cdots\wedge e_s\wedge\beta_I).
+\]
+Every summand has coefficient sum $\beta_I$ and hence
+an integral point-chain representative by (7).
+This proves Theorem~\ref{torus} for the fixed parameter
+space. An arbitrary finite cycle can be tested using
+the larger space obtained by adjoining its vertex
+coordinates, so necessity has no restriction on offsets.
+For $p=0$ a point suffices. The same proof includes
+$p=n$.
+
+\begin{remark}
+The existence proof can be run by finite operations once
+the period coordinates, their rational relations and
+comparisons of the real offsets are available. Use (10)
+and the point chains of (7) to start in Koszul degree $p$.
+The first Koszul boundary has zero moment and can be
+filled in chain degree one. At each subsequent step fill
+the new closed chain by (4) and slicing, with total complex
+signs. At the last step pass to period coinvariants.
+The only integer linear solves are consistent lattice
+systems by the filling theorem. In particular offsets may
+acquire rational denominators even when the output weights
+are integral.
+\end{remark}
+
+
+\paragraph{Example. A primitive class in every degree.}
+Take $N=\Z^n$ with basis $e_i$, and let the periods
+$\gamma_i$ be the columns of a positive definite symmetric
+matrix whose upper triangular entries are linearly
+independent over $\Q$. Put $e_I=\bigwedge_{i\in I}e_i$
+and use increasing order in both exterior factors. Then
+\[
+              \ker W_p=\Z\,z_p,\qquad
+              z_p=\sum_{|I|=p}\gamma_I\otimes e_I .
+\]
+Indeed keep the marking fixed and write a tensor as
+$\sum_I\gamma_I\otimes\beta_I$. The wave test is linear
+in the matrix entries, so it must hold separately for
+each symmetric matrix unit. The diagonal tests force
+$e_i\wedge\beta_I=0$ for each $i\in I$, hence
+$\beta_I=b_I e_I$. For $i,j\notin K$ distinct and
+$|K|=p-1$, the symmetric off-diagonal test in the
+$\gamma_K$ component gives
+\[
+            (b_{K\cup\{i\}}-b_{K\cup\{j\}})
+                       e_j\wedge e_i\wedge e_K=0.
+\]
+All coefficients coincide by successive exchanges, and
+equal coefficients pass every test. The endpoint degrees
+are immediate. For example on a four-torus the six terms
+of $z_2$ together give a primitive integral class. Theorem~\ref{torus}
+represents it with signed integral weights. With the
+polarization and sign conventions of Section~\ref{effective}
+it is dual to $\theta^2/2$ for the principal pairing
+$\gamma_i\mapsto e_i^\vee$.
+
+\section{Local charts at infinity}\label{infinity}
+
+Here and in the next section allow all real offsets. The following
+chain conventions apply to Theorem~\ref{sat}.
+Take a compact tropical manifold with integral matroidal
+charts and a finite compatible polyhedral structure.
+At a point of sedentarity $h$ the local model has the form
+\[
+        V\times\prod_{i=1}^h (a_i,+\infty] ,                \tag{12}
+\]
+with the distinguished point given by the center of an
+open matroidal chart $V$ and the $h$ infinite coordinates.
+Signs of these coordinates are a matter of convention.
+Use cycles given by closures from the finite stratum, with
+polyhedra compatible with the boundary cones. Locally after
+cutting, every unbounded end in a coordinate direction
+is a product with a terminal interval in that coordinate.
+Use the same convention for lower-dimensional chains.
+On a canonical compactification with a fixed
+unimodular recession fan this convention concerns the
+directions of the ends. The open stratum need not have a rational
+triangulation or rational vertices. The fan remains fixed.
+
+For precision, in a bounded horizontal box with normal
+coordinates bounded below, these chains are locally finite
+in the extended chart, finite on compact supports. One
+can subdivide into cells which are bounded or are products
+of bounded cells with coordinate tails, up to faces. To
+see this for a cell with recession cone a coordinate face,
+the coordinates outside the face are bounded, and inequalities
+are nonincreasing along each recession coordinate when
+written with upper bounds. Beyond one large constant the
+inequalities strictly decreasing in a given coordinate are
+automatic, uniformly since all remaining recession coordinates
+are bounded below. Cut at such constants. Conversely product
+ends are of this kind. This convention excludes, for example,
+a separate diagonal recession ray in the interior of a
+two-dimensional boundary cone. The product condition is
+local at infinity. In overlapping integral affine product
+charts the infinite directions are permuted, with possible
+shears by bounded coordinates after shrinking. Indeed both
+linear normal maps preserve the orthant in both directions
+and are inverse integral maps there. Such changes preserve
+the convention by cutting again. All assertions with a
+boundary concern this fixed structure.
+
+The complex $\Ds$ uses all strata, with the usual projection
+of tangent coefficients on passing to infinity. Use
+$\Cs$ on finite cells only, with compact closure in the
+open set under consideration. Extend to $\Ds$ by the
+same finite cells with their closures. A boundary at
+infinity projects the coefficient of an unbounded cell
+to zero since it contains the recession direction in (2).
+This gives a chain map. Its top cycles are the indicated
+balanced cycles. Ordinary extended cellular chains compute
+tropical homology by the cellular description in \cite{JRS}.
+One can make the product cuts above first, then subdivide
+the compactified cells. The subdivision comparison uses
+the constant group on each relative interior, including
+on each fixed sedentarity stratum.
+
+\begin{lemma}\label{ends}
+On a basis of neighborhoods (12), for $p>0$,
+\[
+ \begin{array}{ll}
+ H_q(\Ds_{\bullet,p})=0 &(q>0),\\
+ H_q(\Cs_{\bullet,p})=0 &(0<q<p).
+ \end{array}
+\]
+The map on $H_0$ is onto $\Ff_p(0)$ in the finite
+horizontal chart. Its kernel is a rational vector space.
+More precisely $H_0(\Cs_{\bullet,p})$ is (7) for that
+horizontal chart with $S=\R$ as a rational vector space,
+and the map is projection to the first component.
+\end{lemma}
+
+\begin{proof}
+For ordinary chains contract the product ends to their
+infinite faces using the coefficient projections, then
+contract radially in $V$. In one product factor the chain
+of an interval identifies its lower point and the
+projected upper point. Equivalently, in a product cell
+complex the finite point groups cancel against the
+interval groups by the identity, beginning at the finite
+end. Compact supports allow a lower cut in each interval.
+On a small centered box in a fan, radial coning computes
+ordinary homology as in Lemma~\ref{ordinary}.
+
+For incidence chains use induction on $h$. For $h=0$
+apply Theorem~\ref{loc}, taking the filtered union in $S$.
+Intervals that have two finite endpoints can be treated
+as centered boxes by translation. In this argument one
+may use rectangular boxes with arbitrary radii in place
+of the norm ball. Indeed any compact input fits in a
+strictly smaller box with positive radii rational multiples
+of a common real number, and the zero-moment criterion
+does not depend on this shrinking. Translating the origin
+acts on moments by an invertible shear.
+
+Write $Y$ for the product omitting the last end, $J=(a,\infty)$,
+and $e$ for the last coordinate vector. Taking the
+eventual tail in the last direction gives an exact sequence
+\[
+ 0\to \Cs_{\bullet,p}(Y\times J)
+   \longrightarrow \Cs_{\bullet,p}(Y\times J^{+})
+   \longrightarrow \Cs_{\bullet-1,p-1}(Y)\to0,\qquad
+                         J^+=(a,\infty].                     \tag{13}
+\]
+Orient the product with the last direction first and
+remove the exterior factor $e$. The shifted differential
+carries a minus sign. A tail is constant beyond a high enough
+cut by the product convention, and any tail is realized
+by a product. Its kernel consists of chains bounded away
+from the infinite end. The connecting map is represented,
+up to sign, by placing the chain in a finite horizontal
+slice and wedging with $e$.
+
+The first term is a union over bounded subintervals
+of $J$. The induction hypothesis applies there with one
+extra Euclidean coordinate and gives the same moment
+description in the union. For $p>1$ the connecting map
+on zero-dimensional chains, taken in homology, identifies
+the horizontal moments of $Y$ in degree $p-1$ with the
+entire part containing $e$ of the moments in degree $p$
+on $Y\times J$. Indeed projection along the previous ends
+commutes with taking the slice and wedging with $e$.
+Formula (6) now drops the finite height terms because
+they wedge with $e$. The exterior splitting of
+$\Ff_\bullet$ for a product proves both injectivity and
+the image assertion. For $p=1$ the same image assertion
+suffices, by the degree-zero point calculation after
+Theorem~\ref{loc}. The quotient gives exactly the moments
+without $e$. The long exact sequence of (13) proves both
+the vanishing and the stated $H_0$ formula. This also
+explains why one should not add independent copies of
+the incidence chains supported entirely at infinity.
+\end{proof}
+
+\section{Saturation and finite coefficients}\label{global}
+
+\begin{proof}[Proof of Theorem~\ref{sat}]
+For $p=0$ use points on the finite stratum of each component.
+Suppose $p>0$. Form the chain mapping cone
+\[
+              \Kk=\Cone(\Cs_{\bullet,p}\to\Ds_{\bullet,p})
+\]
+on each open set using the compact support conventions
+above. The key assertion is that
+\[
+                  H_i(\Kk(X)) \text{ is a rational vector
+                             space for }i\le p .             \tag{14}
+\]
+Locally on the basis of Lemma~\ref{ends}, the only
+possible group in these degrees is $H_1$, the kernel
+of coefficient sum on $H_0$. This kernel is a rational
+vector space even for $p=1$.
+
+Here are details of the local-to-global step. Each chain
+group gives a cosheaf on opens, with injective extension
+maps. Indeed support a chain on a compact subset of a
+union of opens. Subdivide its finitely many cells until
+every piece, including its closure, lies in one member of
+the cover. This can be done using finitely many small
+coordinate boxes whose interiors cover the compact set.
+Use boxes with product ends in extended charts. Cut first
+at the ends and then on the bounded pieces. On shared
+product tails make the same cuts on their bases. Equivalently
+one can cut each cell separately in its own chart by
+finitely many closed subboxes of members of the cover
+whose interiors cover the cell. Each such box is specified
+by rational affine inequalities, using only a lower cutoff
+in any far infinite coordinate. After transition and
+restriction to a compact cell the subsets are finite
+unions of polyhedra of the indicated type. Boolean cuts
+admit common refinements by the product description and
+ordinary finite hyperplane arrangements on bounded parts.
+Cancellations in a sum of extended chains are detected on
+a common subdivision. For every piece with zero total
+coefficient the relation is a sum of differences on
+pairwise overlaps. The same argument shows injectivity
+by testing a single chain on relative interiors. This
+proves the cosheaf assertion degree by degree, without
+a choice of subdivision commuting with boundary.
+
+Dualize these groups into $\Q/\Z$. This gives a bounded
+complex of flabby sheaves because $\Q/\Z$ is injective
+and extension of chains is injective. On an open set the
+cohomology of the dual complex of sections is the character
+group of chain homology. Stalks are obtained by filtered
+colimits. The cohomology sheaves in degrees at most $p$
+are therefore uniquely divisible, since the character
+group of a rational vector space is uniquely divisible
+by precomposition with division. Their sheaf cohomology
+groups are uniquely divisible too, since multiplication
+by each positive integer is an isomorphism on the sheaf.
+Good truncation of the sheaf complex at degree $p$
+does not change hypercohomology through that degree,
+by the first-quadrant spectral sequence. On the truncated
+complex multiplication by any positive integer is a
+quasi-isomorphism. Thus hypercohomology is uniquely
+divisible. Flabbiness computes the answer by global
+sections of the original complex. Since $\Q/\Z$ is an
+injective cogenerator, multiplication by each positive
+integer on the original homology is an isomorphism as
+well. This proves (14).
+
+The obstruction to representing $c$ is its image in
+$H_p(\Kk(X))$ by the mapping cone sequence. Rational
+representability kills it after tensoring with $\Q$ and
+hence integrally by (14). Conversely integral representatives
+give rational ones. For coefficients modulo $m$ use the
+exact sequence of chain complexes for multiplication by
+$m$, which is injective termwise. By (14) both the cokernel
+in degree $p$ and the kernel in degree $p-1$ on homology
+are zero. Hence $H_p(\Kk(X)\otimes\Z/m)=0$. The mapping
+cone sequence and the top chain description prove the
+last assertion.
+\end{proof}
+
+
+\section{The affine coefficient algebra}\label{affine}
+
+For the proof of Theorem~\ref{HL}
+work over $\Q$ until the last use of saturation. Choose
+a nonzero finite dimensional $\Q$-subspace $S\subset\R$
+containing all offsets in a finite chart and cell description
+of $X$, including chart translations and finite coordinates
+of vertices. Enlarge it if needed. An $S$-point means
+that its coordinates in its own stratum belong to $S$.
+Fix a basis $t_1,\ldots,t_s$ and write
+$\omega=t_1\wedge\cdots\wedge t_s\in\w^s_\Q S$.
+
+Use $\Ff^u=\Hom(\Ff_u,\Q)$ for the sheaf of tropical
+cotangent coefficients. Thus $H^{u,v}=H^v(X,\Ff^u)$.
+Define $\A^1$ to consist of affine functions with rational
+slopes and constants in $S$, as germs on the support.
+Functions at a point at infinity must be real valued and
+continuous there, so their slopes annihilate the infinite
+directions. There is an exact sequence of sheaves
+\[
+              0\to\underline S\to\A^1\to\Ff^1\to0.           \tag{A}
+\]
+Indeed a germ is the restriction of an affine function
+in a local chart. A linear functional on the span of the
+incident tangent spaces extends to the ambient space over
+$\Q$. Centering at a nearby $S$-point of the same open
+cell splits (A) at the germ.
+
+Form an exterior algebra $\A^\bullet$ over $\Q$ by
+taking the exterior algebra of $\A^1$ and dividing by
+the forms that restrict to zero on \emph{each} incident
+maximal piece. Here restriction retains the constant as
+an element of the vector space $S$. More explicitly, in
+a chart in the stratum of the point, choose an $S$-point
+$o$ in the relatively open carrier, sufficiently close.
+The local maximal pieces have affine spans $o+V_\eta$.
+Write $V$ for the rational span of their directions.
+Use the image of
+\[
+    \w^\bullet(S\oplus V^\vee)
+        \longrightarrow
+    \bigoplus_\eta \w^\bullet(S\oplus V_\eta^\vee).
+\]
+The two entries of an affine function in this splitting
+are its value at $o$ and its slope. Products are
+componentwise. On passing to a more general point nearby
+one retains the incident branches there and restricts
+functions. When leaving an infinite face first pull back
+by projection in the lost infinite directions. These
+operations preserve the relations by the product model.
+Changing the origin to $o'$ acts by the shear
+$(c,u)\mapsto(c+u(o'-o),u)$ in the indicated coordinates.
+This describes a constructible sheaf of algebras, independent
+of origins. Equivalently its sections are locally given
+by sums of wedges of affine functions with these relations.
+The description works also in a redundant ambient lattice.
+
+Filter $\A^k$ increasingly by allowing at most $u$ slope
+factors, denoting this step by $P_u$. The shears preserve
+the filtration. There are canonical isomorphisms
+\[
+         \operatorname{gr}_u\A^k
+            =\w^{k-u}_\Q S\otimes\Ff^u.                     \tag{B}
+\]
+Indeed on a fixed number of slope factors the image of
+exterior restriction on slope forms is dual to the sum
+of incident tangent exterior powers. An impossible exterior degree gives zero. In particular the bottom step
+of $\A^{s+p}$ is $\Ff^p$ via wedging with $\omega$ on
+the left. This map $j$ is independent of the lifts of
+the slopes.
+
+\begin{lemma}[Detection of actual cycles]\label{detect}
+Let $p>0$. The codimension in $H_{p,p}(X,\Q)$ of the
+image of rational balanced cycles with $S$-coordinates
+equals the dimension of
+\[
+             \ker\big(j:H^{p,p}\longrightarrow
+                                  H^p(X,\A^{s+p})\big).
+                                                               \tag{C}
+\]
+\end{lemma}
+\begin{proof}
+Take the chain cosheaves of Sections~\ref{infinity}
+and \ref{global} with rational coefficients and vertices
+over $S$. The box
+cuts in the cosheaf proof can have thresholds in $S$ by
+density. A finite point in any open carrier has arbitrarily
+small centered fan neighborhoods containing it whose
+centers are $S$-points of that same carrier. Indeed the
+affine span is defined by rational rows and constants
+in $S$, hence its $S$-points are dense by linear elimination.
+In a fixed small neighborhood the inactive inequalities
+remain strict, and translation along the carrier preserves
+the active ones. Thus one can move the center much less
+than the chosen radius. The same applies in the horizontal
+part of an end chart. Use interval cuts at $S$-points
+in (13), and take bounded intervals centered at $S$-points
+in the exhaustion there. This proves the local calculations
+of Lemma~\ref{ends} with $S$ in place of $\R$.
+Ordinary cellular homology is unchanged, using the given
+cell structure and common refinements by such cuts.
+
+Dualize compact chains now into $\Q$. Denote the resulting
+complexes of flabby sheaves by $\Ds^*$ and $\Cs^*$,
+with the fixed $p$ understood. The local calculation
+gives $\cH^0(\Ds^*)=\Ff^p$ and zero higher cohomology
+sheaves for $\Ds^*$. For $\Cs^*$ the cohomology sheaves
+in degrees $1,\ldots,p-1$ vanish. In degree zero the descriptions are
+\[
+          \cH^0(\Cs^*)=\A^{s+p},\qquad
+          \cH^0(\Ds^*)\to\cH^0(\Cs^*)\text{ is }j .          \tag{D}
+\]
+To check the claim at a centered chart let an affine
+function $(c,u)$ act on the direct sum of the parameter
+space and the horizontal tangent space by the covector
+whose values on the $e_i$ are the coordinates of $c$
+in the basis $t_i$, and whose horizontal part is $u$.
+Evaluate exterior products of these covectors on (6)
+using coordinates relative to the center. At a point
+in the chart a parameter slot $e_i+x_i$ thereby returns
+the $i$-th coordinate of the \emph{value} of the function
+at the point. A horizontal slot returns its slope.
+At infinity project both point and coefficient to the
+horizontal chart. This prescription is invariant under
+a change of center or chart and kills edge boundaries
+by (6). It respects the branch relations since each
+coefficient is a sum from incident pieces, and the displacement
+columns lie in those pieces' directions. Thus it defines
+a sheaf map to closed dual zero-cochains.
+
+In the splitting at the center its matrix pairs complementary
+parameter exterior powers by the determinant and the
+horizontal powers by evaluation. Formula (7), now rational
+on all summands, proves it is an isomorphism there.
+For a basis shrinking to a point that is not an $S$-point,
+use centers in the same carrier as above. The transition
+maps are exactly the invertible changes of origin, so the
+same assertion holds on the stalk. Inserting $\omega$
+forces all parameter slots and leaves coefficient evaluation
+alone. This proves (D).
+
+The natural map
+$H^p(X,\cH^0(\Cs^*))\to\mathbb H^p(X,\Cs^*)$
+is injective. Indeed the quotient complex by closed
+degree-zero sections has cohomology sheaves only from
+degree $p$ on. The analogous map for $\Ds^*$ is an
+isomorphism. By functoriality and flabbiness the kernel of
+the map on degree-$p$ global dual cohomology is therefore
+the kernel in (C). Dualization over a field is exact.
+In degree $p$ the original incidence homology consists
+of actual balanced chains, since there is no term in
+degree $p+1$. Thus the dimension of the kernel in (C) is the
+codimension claimed. This dimension argument requires no comparison
+between two duality pairings.
+\end{proof}
+
+
+\section{Why the higher obstructions vanish}\label{HLproof}
+
+Use the cohomology spectral sequences of (B) for
+\emph{all} $k$ together. Index a term by its exterior
+degree $k$, filtration step $u$ and sheaf cohomology
+degree $v$. Then
+\[
+ \begin{split}
+ E_1(k,u,v)&=\w^{k-u}_\Q S\otimes H^{u,v},\\
+ d_r:E_r(k,u,v)&\longrightarrow E_r(k,u-r,v+1).
+ \end{split}                                                   \tag{E}
+\]
+They are bounded. One can compute with \v Cech cochains on
+open stars of a sufficiently fine stratified triangulation.
+Use barycentric flags ordered from smaller to larger
+carriers, so that the last vertex is in the stratum of
+the simplex interior. Choose the flag points to be $S$-points.
+Here the auxiliary triangulation is topological and does
+not require straight simplices of rational direction. One
+can cone the subdivided boundaries of the closed cells to
+interior points, using product coordinates at the ends, or
+move the interior flag points within their cells. The stars
+and their intersections are acyclic for the graded pieces
+by the cellular sheaf calculation of
+\cite[Lemma 3.3 and Remark 3.4]{JRS}. They are therefore
+acyclic for all filtration steps. On each such intersection
+the maps to successive quotients are onto on sections.
+This also gives the usual filtered cup products by
+restriction, exterior multiplication and the simplicial
+cup formula.
+
+\begin{lemma}[The first differential]\label{first}
+On $H^{u,v}$ at $k=u$ the first differential is, up to
+a sign, the cohomological wave with values in
+$S\otimes H^{u-1,v+1}$. For general $k$ one wedges its
+$S$-value with the input constant factors, up to sign.
+\end{lemma}
+\begin{proof}
+Represent a cocycle by its slope forms on ordered
+simplices. On each simplex lift the form by taking
+affine factors normalized to vanish at the last vertex.
+This is a splitting on forms by the branch description
+above, even if a form has several presentations. The
+last vertex lies in the same carrier as the simplex
+interior. Equivalently, work in one chart on the star
+and restrict to the incident branches. The normalization
+extends to the open star, using the same affine formulas
+on all the relevant pieces and projection from shallower
+sedentarity if necessary.
+
+In the coboundary on $[i_0,\ldots,i_{v+1}]$ all terms
+except the deletion of the last vertex already have the
+common normalization at $i_{v+1}$. For that deletion
+change the origin from $i_v$ to $i_{v+1}$, projecting
+the latter to the sedentarity stratum of $i_v$ first.
+Write $w$ for the resulting displacement, with coordinates
+in $S$. It need not be tangent to the smaller face.
+For each incident maximal branch of the larger carrier,
+the projected branch contains the earlier point in its
+closure. Both $w$ and the specialized exterior vectors
+from that branch lie in its direction space and exterior
+powers, respectively. Wedge there and sum over branches.
+This makes evaluation independent of the extension of
+a slope form off the support.
+On $u_1\wedge\cdots\wedge u_u$ the part replacing one
+slope by a constant is
+\[
+        \sum_j(-1)^{j-1}u_j(w)\otimes
+              u_1\wedge\cdots\widehat{u_j}\cdots\wedge u_u.
+\]
+The all-slope part cancels by the cocycle equation.
+This is precisely the dual edge formula of
+\cite[Definition 2.9]{JRS}, up to the common sign from
+deletion and exterior order. It extends the calculation
+of \cite[Proposition 3.5]{JRS}. Constant factors remain
+constant and can be put in front throughout.
+\end{proof}
+
+\begin{lemma}[Degeneration at the second page]\label{degenerate}
+Under the hypothesis of Theorem~\ref{HL}, all $d_r$
+for $r\ge2$ in (E) vanish.
+\end{lemma}
+\begin{proof}
+The connecting map from (A) on $H^{1,1}$ is the map of
+Lemma~\ref{first}. Since $S\hookrightarrow\R$ is injective
+over $\Q$, its value on $L$ is zero. Thus $L$ lifts to a
+closed degree-one cochain with values in $\A^1$, after
+choosing a representative on the star cover. Cup product
+by this lift carries filtration step $u$ into step $u+1$
+and acts on (E) by
+\[
+                 (k,u,v)\longmapsto(k+1,u+1,v+1).
+\]
+For definiteness give an affine cochain total degree $k+v$,
+use $(-1)^k$ times the \v Cech differential and insert
+$(-1)^{v k'}$ in the product with a second cochain of
+exterior degree $k'$. The lift has total degree two, so
+multiplication by it commutes with the differential.
+On the first page the leading action is cup product by $L$
+up to bidegree signs from ordering the constant factors.
+These signs do not change the isomorphism tests below.
+
+Give the direct sum of the terms weight $w=u+v$.
+For each number $k-u$ of constant factors, the first page
+contains a \emph{full} copy of tropical cohomology tensored
+with that constant exterior power. In particular the
+operator, denoted by $T$, raises weight by two and satisfies
+\[
+        T^{d-w}:E_1[w]\xrightarrow{\sim}E_1[2d-w]
+                  \qquad(w\le d),
+\]
+where brackets denote weight. Keeping just one exterior
+degree $k$ would lose this symmetry. The map $d_1$
+preserves weight. The displayed isomorphisms therefore
+induce isomorphisms on $d_1$-homology, since they carry
+kernels and images onto the corresponding kernels and
+images. This proves the same Lefschetz property on $E_2$.
+
+For clarity, in any such graded system every map commuting
+or anticommuting with $T$ and strictly lowering weight by a
+fixed amount is zero. For $w\le d$ take a primitive vector
+$x$ of weight $w$, killed by $T^{d-w+1}$. Its image has
+weight $w'<w$ and is killed by the same power. But this
+power is injective there since $d-w+1\le d-w'$. Primitive
+vectors generate under $T$. Indeed for $w\le d$ subtract
+$Ty$ from any vector of weight $w$ to make it primitive,
+solving for $y$ by the isomorphism $T^{d-w+2}$ at weight
+$w-2$. Above the middle use the isomorphisms from below.
+Thus the map vanishes everywhere.
+
+Now $d_r$ has weight shift $1-r$. The preceding argument
+kills $d_2$ and inductively every later differential.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{HL} and Corollary~\ref{onescale}]
+For Theorem~\ref{HL} use Lemma~\ref{degenerate}.
+For Corollary~\ref{onescale}, take $S=\Q t$ with the
+given scale $t$. In each exterior degree $k$ the only
+possible steps of (B) have $u=k$ or $u=k-1$, since
+$\w^i_\Q S=0$ for $i>1$. Thus again $d_r=0$ for $r\ge2$.
+
+For $p>0$ the edge at $(k,u,v)=(s+p,p,p)$ is the map
+in (C) with its image viewed as the bottom filtration
+step in cohomology. It has no outgoing differential.
+In both cases its kernel is just the image of
+\[
+   \w^{s-1}_\Q S\otimes H^{p+1,p-1}
+       \xrightarrow{\ d_1\ }
+   \w^s_\Q S\otimes H^{p,p}.
+\]
+After identification by $\omega$, Lemma~\ref{first}
+says that this image is the sum of the images of the
+coordinate components of the cohomological wave. Indeed
+wedging against $\w^{s-1} S$ gives all linear functionals
+on $S$ times $\omega$. Its annihilator is the common
+kernel of their transposes. By the dual edge formula this
+is exactly the homological wave kernel with real target,
+since the $t_i$ are rationally independent.
+
+Now use the codimension in Lemma~\ref{detect}.
+All balanced classes are in the kernel by the edge formula
+on a subordinate triangulation. On each top cell the last
+edge displacement after projection wedges to zero with
+the specialized tangent generator. The calculation above
+gives equality of the dimensions. This also proves
+necessity for arbitrary offsets, by enlarging $S$.
+Theorem~\ref{sat} now gives the integral assertion.
+Indeed its proof works verbatim with the $S$-coordinates of
+Lemma~\ref{detect}. The local kernels are the positive terms
+of (7), still rational vector spaces, and the same cuts
+give the cosheaf property. Thus the integral representatives
+retain the chosen $S$. For $p=0$ take $S$-points.
+\end{proof}
+
+\paragraph{Two parameters.}
+The proof also gives a useful test when $\dim_\Q S=2$.
+For fixed $p>0$ the kernel description holds if the map
+\[
+    \phi_S\colon H^{p+2,p-1}\longrightarrow
+                   S\otimes_\Q H^{p+1,p}
+\]
+is injective. Here $\phi_S$ is the wave before evaluating the coordinates
+in $\R$. Indeed the only further differential that could
+enter the edge is $d_2$ from $(s+p,p+2,p-1)$. Its source on
+the first page has no constant factors, and its outgoing
+$d_1$ is precisely the displayed map up to sign. The source
+is therefore zero on the second page. Injectivity after composition with a
+single functional $S\to\Q$ suffices.
+
+\paragraph{Dual convention.}
+Under tropical Poincar\'e
+duality the cohomological and homological kernel versions
+agree. For example, apply the calculation of
+Lemma~\ref{first} to a cup product. It makes the wave
+a derivation with the exterior and cochain signs.
+On a product in bidegree $(d+1,d-1)$ the result is zero,
+so after evaluation in $(d,d)$ the two wave actions
+are adjoint up to sign.
+
+
+\section{Projective compactifications and the cup product}\label{projective}
+
+\paragraph{The external input.}
+Let $Z$ be the canonical compactification of a rational
+polyhedral complex of dimension $D$ with smooth integral
+matroidal support and unimodular quasi-projective recession
+fan $\Delta$. Here rationality includes the offsets. Choose
+a strictly convex integral support function on $\Delta$.
+Denote by $L$ its restricted toric class in $H^{1,1}(Z,\Q)$.
+Write $P=(\mathbb{TP}^1)^D$, and let $M$ be the sum of
+the positive generator classes of the factors, with the
+same support-function sign convention. Suppressing
+pullbacks, the precise input for Corollary~\ref{ap} is
+\[
+ (L+M)^{2D-u-v}\colon H^{u,v}(Z\times P,\Q)
+        \longrightarrow H^{2D-v,2D-u}(Z\times P,\Q)
+ \quad\text{injective for }u+v\le D .                     \tag{CP}
+\]
+This means ordinary tropical cup product. For a particular
+application it suffices to have (CP) for one rational model
+with the face data specified below and one such support
+function.
+
+The source for (CP) is the hard Lefschetz assertion in
+the preprint \cite[Theorem 1.4]{HL}, applied in dimension $2D$ in
+exactly its printed range. The product fan uses the
+coordinate orthants on the second factor. It is unimodular
+and quasi-projective, with strictly convex support function
+the sum of the two functions. For the required unimodular
+polyhedral structure one can apply \cite[Theorem 4.2]{HL}
+to this rational product with its given recession fan.
+The common change from $N$ to $\frac1m N$ preserves all
+rational tangent spaces and maps. A common positive multiple
+clears the denominators in the support function.
+
+There is a distinction between this input and the comparison
+of graded vector spaces. The latter identifies
+$H^{v-u}(\mathrm{ST}_1^{\bullet,2u})$ with $H^{u,v}$ for
+a unimodular triangulation. The proof of
+\cite[Theorem 5.8 and Remark 5.23]{HL} distinguishes the
+canonical associated graded comparison from the choice of
+a splitting. The Lefschetz operator in
+\cite[Theorem 6.19]{HL} acts on the Steenbrink groups.
+To use it here one needs the assertion about multiplication
+by the toric class on tropical cohomology itself.
+Here (CP) is an external input. Neither
+that operator comparison nor the comparison of monodromies
+enters Theorems~\ref{torus}--\ref{HL} or
+Corollary~\ref{onescale}.
+
+\begin{proof}[Proof of Corollary~\ref{ap}]
+\emph{Recover the full range.}
+Fix $w=u+v\le D$. Suppose $L^{D-w}x=0$ for
+$x\in H^{u,v}(Z,\Q)$. Then
+\[
+                 (L+M)^{2D-w}(x\otimes1)=0.
+\]
+Every term with at most $D$ powers of $M$ contains at
+least $D-w$ powers of $L$, and $M^{D+1}=0$ by dimension.
+By (CP) the pullback of $x$ is zero, hence $x=0$ by
+restriction to a slice. The dimensions in total degrees
+$w$ and $2D-w$ agree by Poincar\'e duality
+\cite[Theorem 5.3]{JRS}. The direct sum of these injections
+is therefore an isomorphism. Its distinct source bidegrees
+map to distinct target bidegrees, giving (HL).
+
+\emph{Preserve the cohomology ring.}
+Keep fixed all the rational
+linear parts of the equations and inequalities describing
+the given cells. Vary the finitely many right hand sides.
+All feasibility and face tests can be preserved by a
+rational choice of these offsets. Indeed form the sign
+decomposition of the ambient space by all the supporting
+hyperplanes. For each sign vector, feasibility is a
+system of rational linear equalities, strict inequalities
+and weak inequalities with variable offsets, projected
+off the space variables. Eliminate those variables,
+retaining equality cases. Preserve the signs of all
+resulting rational linear expressions at the given
+offsets. The conditions give a relatively open rational
+polyhedral region containing the given data, so have a
+rational solution. Include the tests on every stratum
+at infinity as well. They are of the same type, by
+projection along the fixed recession faces, discarding
+inequalities strict in the recession direction before
+projecting.
+
+This procedure preserves the cells with their incidence,
+their tangent spaces, their recession faces and their
+projected incidences at infinity. Indeed a cell is the
+union of the same sign pieces, and the faces correspond
+to making inequalities active. Recession cones depend
+only on the linear parts. Local stars in each stratum
+are consequently unchanged, so the new support is
+smooth. More explicitly, the germ above a recession cone $\sigma$
+is a product after a bounded transverse cut. Cells whose
+recession contains $\sigma$ give their projections times
+the far coordinate tails, by the inequality test in
+Section~\ref{infinity}. Other cells miss the point. At a
+common sufficiently large finite height the transverse star
+is the quotient of a smooth star by the indicated primitive
+linear factor. This proves the required chart assertion as
+well. No hyperplanes used just for the tests need to
+be added to the recession fan. The two spaces have
+identical face diagrams of multitangent groups, including
+the projections, hence identical rational tropical
+cohomology rings by the flag cochains and their cup
+products.
+
+\emph{Transport the class and lift it.}
+Choose integral linear extensions $m_\sigma$ of the
+support function on the cones $\sigma$ of $\Delta$.
+On overlaps of the toric charts the differences
+$m_\sigma-m_\tau$ annihilate the common recession face.
+They extend to finite affine functions there and give a
+cocycle lifting the slope cocycle of the toric class.
+
+For clarity, on a unimodular model this is the sum of
+the classes of ray divisors weighted by the values at
+the primitive generators, up to a common sign
+\cite[\S8.2 and \S9]{HL}. It suffices by linearity to
+take the support function with value one at a ray $\rho$
+and zero on the other rays, choosing zero extensions
+on cones missing $\rho$. On an oriented edge the slope
+cocycle is the difference of the two endpoint extensions
+pulled back to its stratum. This follows by subdividing at
+a flag point and adding the two differences. Edges off
+the divisor contribute zero unless they run out to it,
+in which case the difference takes value one on the
+primitive outgoing ray. On edges in the divisor it is
+the difference of the forms on the two outgoing edges
+of the adjacent quadrilateral. These are exactly the
+three cases of the representative in \cite[\S8.2]{HL}.
+The sign is fixed by orienting the outgoing edges.
+
+On restriction to the compactification, the slope cocycle
+depends only on the cones and tangent maps. Thus (HL)
+holds for the original offsets. The affine lift gives
+$\phi L=0$ by Lemma~\ref{first}. Theorem~\ref{HL} applies.
+\end{proof}
+
+\paragraph{Monodromy and the eigenwave.}
+For rationally triangulable smooth projective varieties,
+\cite[Theorem 1.1]{AP} identifies the space of rational
+cycle classes with the kernel of monodromy. The identification with the eigenwave
+is \cite[Theorem 5.2]{AP}, referring to
+\cite[Theorem 6.20 and Corollary 6.21]{HL}. The separate
+comparison in \cite[Theorem 3.14]{Jell} is over $\R$ for
+tropical subvarieties of tropical toric varieties. It relates
+the wave to \emph{Dolbeault} monodromy up to sign via the
+de Rham map. It makes no assertion about the Steenbrink
+cup operator. The test here applies the real-target wave to rational classes.
+
+The weights constructed in \cite[\S8]{AP} are admissible in the sense
+of \cite[\S3]{AP}. They give the same signed tangent chains
+used here. With those inputs, Poincar\'e duality and
+Theorem~\ref{sat} give a second route to the integral
+statement in that case. Corollary~\ref{onescale} gives it
+directly, since a rational model has a description over
+$\Q$. For arbitrary real offsets the wave kernel can grow
+under specialization.
+
+For two parameters the preceding injectivity test offers
+another route. Choose a single $\Q$-linear map $S\to\Q$
+close to the inclusion on a basis and apply it to the
+offsets and flag points. The finite sign tests above,
+including relative interior membership of the flag points,
+persist. Lemma~\ref{first} then identifies the specialized
+operator with the wave on the rational model. In particular
+it suffices here to use the weight-monodromy assertion for
+that wave, in the form
+$\phi^3\colon H^{p+2,p-1}\xrightarrow{\sim}H^{p-1,p+2}$
+when $p+2\le D$ \cite[Theorems 5.1, 5.2 and 5.4]{AP}.
+This alternative uses the operator identification, independently
+of the cup-product input.
+
+\paragraph{A finite test for (HL).}
+Given the rational relations among the chart constants,
+one can test the hypothesis of Theorem~\ref{HL}
+on $X$ itself. Compute a basis $L_i$ for the simultaneous
+kernel of the components of $\phi_S$ on $H^{1,1}$.
+On flag cochains form the matrices on cohomology of
+$(\sum_i z_i L_i)^{d-u-v}$ for $u+v\le d$.
+The product of the determinants is a polynomial over $\Q$.
+The required class exists exactly when this polynomial is
+nonzero, since $\Q$ is infinite. In particular a real
+Lefschetz class in the real span of the $L_i$ suffices.
+The kernel of the single operator on real cohomology
+can be larger than that span. For instance, take a
+two-torus with tangent lattice $\Z^2$ and periods
+$(1,\sqrt3)$ and $(\sqrt2,\sqrt5)$. The four coefficients
+of $W_1$ are $-\sqrt3,1,-\sqrt5,\sqrt2$, which are
+rationally independent. The rational kernel is zero even
+though the real linear extension has a three-dimensional
+kernel. Duality gives the same distinction in cohomology.
+
+\section{Correspondences, including torsion}\label{correspondences}
+
+All actions below
+are on cohomology. An idempotent action does not assert
+idempotence modulo rational equivalence of cycles.
+
+Use the total-degree sign convention, so that the product
+of bidegrees $(u,v),(u',v')$ uses the sign $(-1)^{vu'}$
+on exterior times cochain product, and the cochain
+differential has sign $(-1)^u$. For the affine algebra
+use $k$ in place of $u$. Normalize the cohomological
+wave $\nu$ by taking $d_1$ on $k=u$ in this convention,
+placing its single constant on the left and evaluating
+that constant in $\R$. It differs from the edge convention
+only by bidegree signs. In this convention $\nu$ is a
+derivation of total degree zero. Indeed in the second
+term of the Leibniz rule for $d_1$ the sign of moving
+the constant to the left cancels the differential sign.
+The formula also proves the sum rule on products since
+the construction commutes with pullback from the factors.
+Integration of $\nu$ is zero by bidegree.
+
+\begin{theorem}[Integral correspondences]\label{cor}
+Let $X,Y$ be as in Theorem~\ref{sat}. Suppose either that
+each satisfies the hypotheses of Theorem~\ref{HL}, that
+both have affine data rational up to the same scale, or
+that both are translation tori. Put $d=\dim X$ and fix an
+integer $b$. Suppose given
+homomorphisms
+\[
+          f^{u,v}: H^{u,v}(X,\Z)\longrightarrow
+                                 H^{u+b,v+b}(Y,\Z)
+\]
+in all bidegrees. They are induced by a single signed
+integral tropical cycle of codimension $d+b$ on $X\times Y$
+if and only if after extension to $\R$ the resulting map
+intertwines $\nu_X$ and $\nu_Y$. The assertion also holds
+over $\Q$. The maps on integral torsion are unrestricted.
+\end{theorem}
+
+\begin{proof}
+First check the cycle theorem on $X\times Y$.
+For two translation tori this follows from Theorem~\ref{torus},
+and in the common-scale case from Corollary~\ref{onescale}
+using product charts. In the Lefschetz case use the sum
+of the two pulled-back Lefschetz classes on the product. Its wave vanishes. The rational K\"unneth
+formula and hard Lefschetz on each factor give (HL) on
+the product. Indeed each primitive string of length $l+1$
+is the usual $\mathfrak{sl}_2$-string with weights
+$-l,-l+2,\ldots,l$ and raising operator cup product.
+The tensor product decomposes into such strings for
+the sum operator, centered at the sum of the dimensions.
+This proves the total-weight isomorphisms, hence those in
+each bidegree since the difference of the indices is
+preserved. Products have the required integral charts
+and product ends.
+
+Over a field the kernel-to-action isomorphism is
+Poincar\'e duality and K\"unneth. It sends a class $K$
+of bidegree $(d+b,d+b)$ to the map
+\[
+          x\longmapsto(\proj_Y)_*(\proj_X^*x\smile K),
+\]
+where the pushforward integrates over $X$. In particular
+the kernel $\nu_{X\times Y}K$ acts by
+$\nu_Y f-f\nu_X$, by the derivation and integration rules.
+The kernel-to-action correspondence is injective also
+for the shifted bidegree of this last class. The cycle
+theorem on the product and duality therefore give both
+directions over $\Q$.
+
+It remains to show that integral cohomology kernels realize
+\emph{every} prescribed integral action before the wave
+test. This step cannot simply assume a tensor product
+formula for integral cohomology groups. Let $C_u(X)$ be
+a bounded finite free cellular cochain complex for
+$H^{u,*}(X,\Z)$, placing cochains of index $v$ in total
+degree $u+v$. Use analogous notation for $Y$.
+The product complex in slope degree $d+b$ is represented by
+\[
+         \bigoplus_u C_{d-u}(X)\otimes C_{u+b}(Y).
+\]
+Indeed the multitangent lattice of a product is the direct
+sum of the tensor products, by expanding the exterior powers
+on each pair of incident pieces. Use product cells and
+the product boundary, or subdivide these cells to compare
+with the simplicial external product. On relative cells
+the comparison is the usual oriented product generator,
+so it is a quasi-isomorphism by the skeletal filtration.
+
+The cup and trace pairing identifies $C_{d-u}(X)$ up to
+quasi-isomorphism with the integral dual complex of
+$C_u(X)$ shifted by $-2d$. This is precisely cap with
+the fundamental class, a quasi-isomorphism by
+\cite[Theorem 5.3]{JRS}. In a simplicial model take the
+cup diagonal splitting the ordered simplex into front
+and back faces. Evaluation against the fundamental chain
+is the cap formula of \cite[Definition 4.11]{JRS}.
+Consequently kernels in degree $2(d+b)$ correspond to
+degree $2b$ cochain maps
+$C_u(X)\to C_{u+b}(Y)$ up to homotopy, with action the
+induced map on cohomology. Indeed tensoring with the
+finite free complex preserves the quasi-isomorphism,
+and dual tensor target is the Hom complex. Under this
+identification evaluation is cup on the first factor
+followed by trace. One can equally use this chain
+description to define the integral action.
+
+For bounded complexes of finite free abelian groups
+every graded map on cohomology lifts to a cochain map.
+In each degree split off a complement to the cocycles
+mapping isomorphically onto the next boundary group,
+which is free. The complex becomes a direct sum of
+two-term free resolutions of the cohomology groups,
+shifted to their degrees. Lift on these resolutions by
+freeness, then restrict to the relation groups. This
+also handles maps into and out of torsion. Thus choose
+an integral kernel inducing the prescribed maps. Its
+real class is forced by its real action. If the
+intertwining condition holds, that class is killed by
+the wave. The integral cycle theorem on the product
+and integral duality supply a cycle with this very kernel. Conversely
+the real wave test is necessary as above.
+\end{proof}
+
+\begin{corollary}\label{standard}
+If $(X,X)$ satisfies any of the conditions of
+Theorem~\ref{cor}, integral tropical cycles on $X\times X$
+induce the projectors onto each total cohomological
+degree, including torsion. For a class $L$ as in
+Theorem~\ref{HL}, rational tropical cycles induce the
+inverses of its hard Lefschetz isomorphisms on each total
+degree, extended by zero on other degrees.
+\end{corollary}
+\begin{proof}
+Total-degree projections commute with $\nu$. Multiplication
+by $L$ commutes with $\nu$ since $\nu L=0$. Its powers
+on the specified degrees are isomorphisms over $\Q$, so
+the inverse maps intertwine as well. Apply
+Theorem~\ref{cor}.
+\end{proof}
+
+
+\paragraph{Numerical pairings and a second input.}
+A numerical conclusion requires an additional hypothesis.
+For the rational model $Z$ in Section~\ref{projective}
+use its ordinary tropical trace and cup product. For
+$2a\le d=\dim Z$ assume definiteness, up to a sign
+depending on the degree, of
+\[
+ x\longmapsto\int_Z x\smile L^{d-2a}\smile x
+ \quad\text{on}\quad
+ H^{a,a}(Z,\Q)\cap\ker\phi\cap\ker L^{d-2a+1}.           \tag{HR}
+\]
+This is the diagonal input from
+\cite[Theorems 1.4 and 6.23]{HL}. The primitive condition
+in \cite[Theorem 6.19]{HL} has two kernels. In Steenbrink
+bidegree $(0,2a)$ they are the kernels of $N$ and of
+$L^{d-2a+1}$. Formulation (HR) requires the wave, the cup
+operator and the trace pairing on tropical cohomology
+itself. It does not follow from an isomorphism of graded
+vector spaces. A change of product conventions by bidegree
+signs affects only the overall sign here.
+
+\begin{proposition}[Numerical pairings]\label{numerical}
+In Corollary~\ref{ap} suppose \textup{(CP)} and
+\textup{(HR)} hold for the same support function and
+a rational model obtained by a single linear specialization
+as below. Then rational
+cycle-class spaces in complementary codimensions pair
+perfectly by integration. If the same hypotheses hold
+for $X\times X$, the algebra of rational bidegree-preserving
+cohomology actions on $X$ commuting with the wave is
+semisimple.
+\end{proposition}
+
+The first assertion is the pairing version of
+\cite[Theorem 1.3]{AP} extended to the indicated real
+offsets. Numerical equivalence here means equality of pairings
+against all complementary cycle classes.
+
+\begin{proof}
+Choose the rational model in Section~\ref{projective}
+by applying a single $\Q$-linear map $S\to\Q$ close to the
+inclusion on a basis to all offsets and flag points.
+All the finite sign tests persist and all equalities
+are retained. Include the tests for the flag points in
+their carrier interiors. Use the same ordered flags on
+both spaces. By Lemma~\ref{first}, any rational class
+killed by the original real wave is killed by the wave
+on this rational model. In fact the edge displacements
+specialize linearly, including after the fixed projections.
+The cup ring, trace and $L$ agree via the face diagrams
+using the original lattice. A common rescaling for
+unimodularity, if used, only changes the normalizations
+by positive factors. Thus the asserted definiteness
+holds on the original rational wave-kernel primitive
+spaces. No continuity of kernels under specialization
+is being assumed.
+
+For a nonzero diagonal cycle class $\alpha$ of codimension
+$c$, decompose $\alpha=\sum_j L^j x_j$ into Lefschetz
+strings. Each primitive $x_j$ is rational, diagonal and
+killed by the wave since $\nu$ commutes with $L$ and
+preserves total degree, so preserves the decomposition.
+Choose $x_j\ne0$ and put $a=c-j$. Then
+$L^{d-2a-j}x_j$ is a complementary rational cycle class
+by Theorem~\ref{HL}. It pairs nontrivially with $\alpha$
+by definiteness. The other summands pair to zero since
+the total power on the more highly graded primitive
+vector exceeds its string length. This proves perfection.
+
+For the assertion about the algebra, apply the pairing
+result to $X\times X$ under the additional product hypotheses. By
+Theorem~\ref{cor} its middle cycle classes identify with
+the algebra. Pairing with the transposed kernel is the
+supertrace of the composite, up to the common choice of
+trace sign. This follows by expanding in homogeneous dual
+bases, with the sign $(-1)^{u+v}$ from interchanging
+the two factors. The transpose preserves the cycle-class
+space. The radical of a finite-dimensional algebra is a
+nilpotent ideal, so every element of it has zero supertrace
+after multiplication by every other element. Perfection
+forces this radical to vanish.
+\end{proof}
+
+\section{Effective cycles and split Jacobian embeddings}\label{effective}
+
+From here on use the exterior identifications of
+Gross and Shokrieh \cite[(6-1)--(6-3)]{GS}. Cup products
+wedge the two factors separately and cap products contract
+them separately. There is no crossing sign between period
+and tangent factors. For instance the square of the product
+principal polarization on two circles has degree $+2$.
+The total-degree convention of
+Section~\ref{correspondences} applies to the cohomology
+actions there.
+
+For this section let $X=N_\R/\Gamma$ have a polarization
+$\lambda$. Write $\theta$ for its first Chern class,
+and denote by $E$ the positive symmetric real form on
+$N_\R$ with $E(\Gamma,N)\subseteq\Z$ defining it.
+In the convention of \cite{GS} a concave local
+potential defines an effective divisor. Homology and
+cohomology are identified by Poincar\'e duality when
+discussing classes of intersections.
+
+\begin{lemma}\label{dominate}
+If $Z$ is any signed integral tropical cycle of
+codimension $c\ge1$ on $X$, there is an effective integral
+tropical cycle $D$ of class $b\theta^c$, $b\ge0$ an integer,
+such that $Z+D$ is effective. Moreover every larger $b$
+works.
+\end{lemma}
+\begin{proof}
+Fix a point in a lifted affine $p$-plane of rational
+direction, $p=n-c$. Choose a lattice basis $u_1,\ldots,u_c$
+of its primitive normal lattice. Use coordinates $z$ centered
+at the point. For $u=0$ or one of these covectors, set
+\[
+ G_u(z)=\min_{\gamma\in\Gamma}
+   \big\{u(z-\gamma)-kE(\gamma,z)
+                              +\tfrac k2 E(\gamma,\gamma)\big\}.
+\]
+These are locally finite minima with integral slopes.
+For translation by $\delta\in\Gamma$, reindex by
+$\gamma+\delta$ to get the common change
+$-kE(\delta,z)-kE(\delta,\delta)/2$.
+Thus $\min(G_0,G_{u_j})$ gives a divisor of class $k\theta$,
+by the tropical factor of automorphy description
+\cite[Proposition 7.1]{GS}. Changing the center affects
+only constant terms in the factors.
+
+For all sufficiently large integers $k$ the zero index
+is the unique minimizer for every $G_u$ near the origin.
+Indeed at zero the positive quadratic term dominates the
+linear term uniformly on the nonzero lattice, and only
+finitely many indices can enter on a fixed small ball.
+The local potential is therefore $\min(0,u_j(z))$.
+The stable intersection of the $c$ divisors is effective
+and agrees with the specified plane with weight one in a
+neighborhood of the point. This follows from the local
+displacement definition of stable intersection, since
+the normals form a primitive system. The class is
+$k^c\theta^c$ by compatibility of divisor intersection
+and cycle classes \cite[Theorem 3.3]{GS}.
+
+Use compactness of each closed negative cell, including
+its faces, to cover it by finitely many such neighborhoods,
+always using its affine carrier. Add these intersections
+with sufficient multiplicities for every negative cell.
+After common refinement all negative weights have been
+canceled. Finally a single effective divisor of class
+$\theta$ is supplied by $G_0$ at $k=1$. Its $c$-fold
+stable intersection increases $b$ by one.
+\end{proof}
+
+\begin{corollary}\label{large}
+On every fixed polarized tropical abelian variety, in
+each codimension $1\le c\le n$, every sufficiently large
+integer multiple of $\theta^c/c!$ has an effective integral
+representative.
+\end{corollary}
+\begin{proof}
+The normalized class is integral by exterior expansion
+(the coefficients are the complementary signed minors
+after duality). Its real eigenwave is zero since
+$\theta^c$ is represented by a divisor intersection.
+Use Theorem~\ref{torus} to represent the multiples
+$0,\ldots,c!-1$ by signed integral cycles. Apply
+Lemma~\ref{dominate} to each residue separately.
+\end{proof}
+
+To state the splitting result, write
+a real torus with integral structure as $(N,\Gamma,\iota)$
+where $\iota:\Gamma_\R\to N_\R$ is the period identification.
+Its dual is
+$(\Gamma^\vee,N^\vee,\iota^\vee)$.
+An integral homomorphism is a pair of integer maps on the
+two lattices which commute over $\R$ with the period maps.
+The dual uses the two transposes in exchanged order.
+The polarization has period map
+$E:\Gamma\to N^\vee$ and tangent map $E^t:N\to\Gamma^\vee$,
+using the same letter for the lattice pairing.
+
+\begin{theorem}[Split embeddings]\label{split}
+Given any positive-dimensional polarized tropical abelian
+variety $(X,\lambda)$, for every sufficiently large integer
+$m$ there are a connected compact metric graph $G$ and
+integral homomorphisms
+\[
+                 X\xrightarrow{j}\Jac(G)\xrightarrow{r}X
+\quad\text{such that}\quad
+                 rj=\id_X,\qquad
+                 j^\vee\lambda_G j=m\lambda .                \tag{15}
+\]
+Here $\lambda_G$ is the principal graph polarization.
+The retraction is taken in the category of integral tori.
+There is no assertion that it is the polarized adjoint.
+In particular the unpolarized underlying integral torus
+is a direct factor of a tropical Jacobian.
+\end{theorem}
+
+\begin{proof}
+For $A=(N_A,\Gamma_A,\iota_A)$ a one-cycle class
+$B\in\Gamma_A\otimes N_A$ is a map
+$B:N_A^\vee\to\Gamma_A$. The condition $W_1(B)=0$ is
+precisely symmetry of $\iota_A B$, so such a class is the
+period part of a symmetric integral homomorphism
+$A^\vee\to A$, with tangent part $B^t$.
+
+Two formulas will be useful. First, for a polarization with
+pairing $H:\Gamma_A\to N_A^\vee$ and $a=\dim A$, the
+one-cycle class of its $(a-1)$-st power has matrix
+\[
+             (a-1)!\,|\det H|\,H^{-1}.                       \tag{16}
+\]
+Choose oriented bases compatible with the period map.
+Expand the first Chern class in the two dual bases, use
+exterior product in both factors and cap with the
+fundamental class. Each complementary minor occurs
+$(a-1)!$ times, with its cofactor sign. This gives (16)
+with the positive normalization of the cycle class.
+This calculation also follows from the exterior conventions
+of \cite[\S9]{GS}. For $a=1$ the cycle is the whole torus.
+
+Second, every effective weighted one-cycle gives
+$F:\Jac(G)\to A$ with
+\[
+                   F\lambda_G^{-1}F^\vee=B,                 \tag{17}
+\]
+where the right side denotes the homomorphism just described.
+Here are the details, to keep track of both lattices.
+Subdivide and replace an edge of weight $w$ by $w$ parallel
+copies. Take integral affine length $l_e$ so that the edge
+displacement is $l_e n_e$ for its oriented primitive tangent
+$n_e$. Balancing says that the vectors $n_e$ form a
+conserved flow. Thus $[e^\vee]\mapsto n_e$ defines a map
+from the graph tangent lattice $H^1(G,\Z)$ to $N_A$.
+On the graph period lattice $H_1(G,\Z)$ send a cycle
+$(b_e)$ to the period with displacement
+$\sum_e b_e l_e n_e$. It is a period since each closed
+walk maps to a closed path in the torus. These maps
+intertwine the graph length pairing and $\iota_A$.
+If several components occur, join them by identifying
+one point from each after subdivision. Graph homology,
+cohomology and the length form are then direct sums.
+On periods the left side of (17) takes a covector $u$ to
+the image of the graph cycle $(u(n_e))_e$. This is the
+contraction of the weighted fundamental chain with $u$,
+hence $B(u)$ by \cite[\S3E]{GS}. The tangent identity
+follows either by duality or by the period identification.
+
+Now use $A=X\times X^\vee$. Its tangent and period lattices
+are $N\oplus\Gamma^\vee$ and $\Gamma\oplus N^\vee$.
+The homomorphism on periods
+\[
+       B_0:N^\vee\oplus\Gamma\longrightarrow
+                       \Gamma\oplus N^\vee,\qquad
+                  (\alpha,\gamma)\longmapsto(\gamma,\alpha)
+\]
+satisfies the wave test, as its displacement matrix has
+off-diagonal blocks $\iota,\iota^\vee$. Represent it by
+a signed integral curve using Theorem~\ref{torus}.
+Give $X^\vee$ the polarization with period map
+$H=d_0E^{-1}$, choosing a positive integer $d_0$ clearing
+denominators. This is a polarization since it is a
+positive multiple of the rational inverse of $\lambda$.
+Use the product polarization on $A$. By
+Lemma~\ref{dominate} make the curve effective by adding a
+positive multiple of the $(2n-1)$-st power of this
+polarization. In (16) the added matrix is block diagonal,
+so the exchange blocks remain the identities, and the
+bottom right block becomes $m_0 E$ with $m_0$ an integer.
+Indeed $(2n-1)!\,|\det E\det H|/d_0=(2n-1)!\,d_0^{n-1}$.
+
+On $X^\vee$ the integral class $E$ passes the wave test.
+The $(n-1)$-st power of $H$ has matrix $q E$ for some
+positive rational $q$ by (16). Take a positive integral
+multiple of that power so that $q$ becomes an integer.
+Represent each of $0,E,\ldots,(q-1)E$ by signed curves.
+Apply Lemma~\ref{dominate}, choosing the correcting
+multiples divisible by the same clearing integer and
+increasing them arbitrarily. This gives effective curves
+of class $kE$ for all sufficiently large $k$. For $n=1$
+use positive multiples of the whole dual circle directly.
+
+Add such a curve in the second factor of $A$ to reach
+any sufficiently large bottom right block $mE$. Apply
+(17) to the resulting effective cycle and write
+$F=(F_1,F_2)$. Then $j=\lambda_G^{-1}F_2^\vee$ and $r=F_1$
+satisfy (15) by the off-diagonal and bottom right blocks.
+In particular the identity in the splitting is literal on
+both integral lattices. The complement is the image of the
+integral idempotent $1-jr$.
+\end{proof}
+
+\paragraph{Consequence for degeneration arguments.}
+For a principal polarization one can also realize
+$[m]_X$ by a polarized graph factorization for all large
+$m$. Thus a test on just one polarized tropical torus
+which asks for such a factorization with odd scalar cannot
+obstruct a curve class in algebraic geometry. A family
+of graphs required to be compatible across degenerations
+is a different problem. In particular this is consistent
+with the integral algebraic obstructions of \cite{EGS}.
+The construction here supplies neither simultaneous
+algebraic models of the graphs nor correspondences on
+the original abelian varieties.
+
+
+\section{An explicit curve over a symmetric matrix}\label{explicit}
+
+An explicit curve will make the threshold in Theorem~\ref{split} uniform.
+This also gives a second construction for Theorem~\ref{torus}
+in curve dimension, independent of the fan argument.
+
+\begin{lemma}\label{universal}
+Fix a tangent basis $e_1,\ldots,e_a$ of an integral torus
+$A$ of dimension $a$. Let $B:N_A^\vee\to\Gamma_A$
+have symmetric displacement matrix $S=\iota_A B$ in
+these coordinates. There is an integral signed curve of
+class $B$ given by projecting a finite list of oriented
+segments from the cover. In this initial list the number
+of segments and the sum of absolute weights are bounded
+solely in terms of $a$. This bound precedes any cuts needed
+to embed the projected cells. Each segment has
+displacement
+\[
+        (S_{ij}/D)\,u,\qquad
+      u\in\{e_i,e_j,e_i+e_j\},                               \tag{18}
+\]
+where $D$ is a positive integer depending only on $a$,
+and for $i=j$ use $e_i$ only. Endpoints are rational linear
+forms in the entries of $S$, reduced modulo periods if desired.
+Before projecting, endpoint imbalances cancel in pairs of
+translated point chains. In the measured class the
+individual period columns are exactly $B e_i^\vee$.
+\end{lemma}
+\begin{proof}
+Work with formal point chains $[x]v$, with $v\in N_A$,
+and let $T_w$ translate their points by $w$. Use the
+following integral segment boundaries at any starting
+point, with $h$ any scalar and $i\ne j$.
+Write $A_j=T_{h e_j}-1$, and similarly for $A_i$.
+The expression $A_j e_j$ denotes the difference of
+point chains of coefficient $e_j$. The expressions
+\[
+       A_j e_j,\qquad A_j e_i+A_i e_j,\qquad A_j^2 e_i       \tag{19}
+\]
+are all boundaries of sums of segments in the three
+directions of (18). The first is one segment. The second
+is the diagonal with coefficient $e_i+e_j$ minus the
+$i$-segment starting at $h e_j$ and the $j$-segment
+starting at $h e_i$. For the third apply $A_j$ to the
+second and subtract $A_i$ times the first. Also
+$A_i^2 e_i$ is the translate difference of the first type.
+Here and below a segment from $x$ to $x+hu$ carrying $u$
+has signed weight $\operatorname{sign}(h)$ in the
+primitive-framed convention. A zero displacement contributes
+nothing. Translating any of these identities is allowed.
+
+For row $i$ put $T_j=T_{S_{ij}e_j/D}$ and $X_j=T_j-1$,
+using row-dependent notation only in this paragraph.
+Set $\gamma_i=\sum_j S_{ij}e_j=\iota_A B e_i^\vee$.
+Let $b_0=1$ and choose $b_k$ recursively by
+\[
+           \sum_{k=0}^{r-1}\binom rk b_k
+                         =\begin{cases}1&r=1,\\0&2\le r\le a.
+                           \end{cases}                        \tag{20}
+\]
+These are the Bernoulli numbers with $b_1=-1/2$.
+Choose $D$ clearing the denominators through $b_{a-1}$.
+With $X_J=\prod_{j\in J} X_j$ define
+\[
+           U_i=\sum_{|J|<a} D^{|J|} b_{|J|} X_J.
+\]
+This is an integral translation operator with augmentation
+one. In the quotient by all squares $X_j^2$ one has
+\[
+       (T_{\gamma_i}-1)U_i
+       =\left(\prod_j(1+DX_j)-1\right)U_i
+       =D\sum_j X_j .                                        \tag{21}
+\]
+Indeed a squarefree coefficient of degree $r$ is
+$D^r\sum_{k<r}\binom rk b_k$.
+
+Apply (21) at zero with coefficient $e_i$, keeping the
+discarded square terms as genuine boundaries by (19).
+After summing over $i$ the remaining linear terms are
+also boundaries by (19), using $S_{ij}=S_{ji}$. This gives a finite signed segment chain with boundary
+\[
+                       \sum_i (T_{\gamma_i}-1)U_i[0]e_i .
+\]
+Projection to $A$ closes it. Its class is $B$, since for
+each covector the total displacement is obtained by summing
+the endpoint differences with that covector applied to the
+coefficients. The augmentation of each $U_i$ is one. The
+period inclusion is injective, so the displacement recovers
+the integral marking. Equivalently cut segments into
+injectively projected pieces, choose one lift per endpoint
+and count the period jumps. The identities used have fixed
+finite expansions depending only on $a$, proving the bounds.
+\end{proof}
+
+\paragraph{Reproducible instance.}
+The accompanying program \texttt{curves.py} reduces the
+translations one coordinate at a time. For a squarefree
+expression $F+X_jG$ with the two coefficients independent
+of $X_j$, it replaces $T_j^D(F+X_j G)$ by
+$F+X_j(G+DF)$ and retains the exact remainder
+\[
+    X_j^2\sum_{t=0}^{D-1}T_j^t\big((D-1-t)F+G\big).
+\]
+It then expands by (19). In dimension four $D=6$.
+The file \texttt{fourfold.json} specifies $2489$ signed
+segments after combining equal terms. A separate check
+uses the formal endpoints to test balancing, marked
+period jumps and every coefficient of the symmetric
+displacement. It does not use numerical period values.
+
+\section{Uniformity in the polarization type}\label{uniform}
+
+\begin{theorem}[Uniformity]\label{strong}
+For $n,d\ge1$ there exists $M(n,d)$ with the following
+property. Every polarized tropical abelian variety of
+dimension $n$ with polarization pairing of absolute
+determinant $d$ satisfies Theorem~\ref{split} for
+\emph{every} $m\ge M(n,d)$. For fixed $n,d,m$ in that
+range the graph genus is bounded in terms of these
+integers alone. Consequently every polarizable integral
+torus of these data is a direct factor of a graph Jacobian
+of bounded genus. No restriction on the shape of the
+period lattice is imposed.
+\end{theorem}
+
+The notation
+$\ll$ in this section allows positive constants depending
+only on $n,d$, or on explicitly fixed auxiliary bounds.
+They can be enlarged finitely many times. In particular
+none depends on the ratio of the largest to smallest
+eigenvalues of a period form.
+
+\begin{lemma}\label{reduce}
+Write $P$ for the period matrix of $X$ and $E$ for its
+polarization pairing as above. There are bases with
+\[
+                  P=Q E,\qquad Q=Q^t>0 ,
+\]
+in which $E$ is upper triangular with bounded integral
+entries and positive diagonal. There exist positive real
+$h_1,\ldots,h_n$, with $h_i\ll h_j$ for $i\le j$, such that
+\[
+  Q[x]\asymp\sum_i h_i x_i^2,\qquad
+                      |Q_{ij}|\ll\min(h_i,h_j).             \tag{22}
+\]
+The matrices $P$ and $P^t$ have the same entrywise
+estimate. The matrix $E^t Q E$ satisfies both estimates
+of (22).
+\end{lemma}
+\begin{proof}
+The form $Q=P E^{-1}$ is inverse to the positive real
+polarization form, and tangent basis changes act by
+unimodular congruence. Use a reduced basis, so that
+$Q=U^t\operatorname{diag}(h_i)U$ with $U$ upper unitriangular,
+$|U_{ij}|\le1/2$ above the diagonal and $h_i\le 2h_{i+1}$.
+These are the usual size and Lov\'asz conditions with
+parameter $3/4$ \cite{LLL}. They hold for real positive
+forms too. Size reductions preserve the product of the
+leading Gram determinants, and each necessary interchange
+reduces it by a factor less than $3/4$. For the fixed
+lattice this product is bounded below by positivity of the
+shortest nonzero vectors of its exterior lattices.
+Then take column Hermite form by a period basis change,
+leaving $Q$ fixed. Entries of $E$ are bounded by $d$.
+
+The matrices $U,E$ and their inverses are bounded upper
+triangular. For any such matrix $T$ with bounded inverse,
+conjugation by $\operatorname{diag}(\sqrt{h_i})$ preserves
+boundedness of $T$ and its inverse, since nonzero entries
+use only $i\le j$. This proves both quadratic comparisons.
+In the entrywise expansions each common row index is
+at most $\min(i,j)$. This gives the other estimates.
+\end{proof}
+
+
+\begin{lemma}\label{boxes}
+Equip $A=X\times X^\vee$ with the product polarization
+$J=E\oplus d E^{-1}$ in the bases of Lemma~\ref{reduce}.
+Put $h_{n+i}=h_i$ and $a=2n$. Suppose $B$ is an
+integral one-cycle tensor with symmetric displacement
+$S$ satisfying $|S_{ij}|\le C\min(h_i,h_j)$.
+In making the curve of Lemma~\ref{universal} effective
+as in Lemma~\ref{dominate}, the required multiple of the
+$(a-1)$-st polarization power is bounded in terms of
+$n,d,C$. For any fixed upper bound on that multiple,
+the resulting effective graph can be taken of bounded
+genus with the same dependencies and this extra bound.
+\end{lemma}
+
+\begin{proof}
+Write $\Pi=P\oplus P^t$ for the period matrix of $A$.
+The inverse real polarization form is
+\[
+       R=\Pi J^{-1}=Q\oplus(E^t Q E/d).
+\]
+Thus $R[x]\asymp\sum h_i x_i^2$, the entries of $R$ and
+$\Pi$ are $O(\min(h_i,h_j))$, and $J,J^{-1}$ are bounded.
+With $D_h=\operatorname{diag}(h_i)$, the matrices
+$D_h^{-1} R,D_h^{-1}\Pi$ and their inverses have bounded
+entries. Indeed the entries are bounded directly, and
+the determinants are bounded away from zero by quadratic
+comparison and $\Pi=RJ$.
+
+Consider centered boxes $|z_i|\le\epsilon h_i$.
+For uniform small $\epsilon>0$ they project injectively,
+by the bound on $(D_h^{-1}\Pi)^{-1}$. Write $u$ in the
+potential of Lemma~\ref{dominate} as a column, and write
+a period as $R b$ with $b\in J\Z^a\subset\Z^a$.
+For a nonzero index the difference from the zero branch
+of that minimum is
+\[
+               \tfrac{k}{2} b^t R b-k b^t z-u^t R b .
+\]
+For $u$ in a fixed finite set,
+$|u^t R b|\ll\sum h_i|b_i|$. This same sum controls
+$|b^t z|/\epsilon$ and is at most $\sum h_i b_i^2$ by
+integrality. Thus a uniform small $\epsilon$ and then
+a uniform large integer $k$ make the difference positive
+throughout each such box. In (18) only finitely many
+directions occur, so for their primitive normal bases
+a fixed finite list of $u$ suffices.
+
+Every segment of Lemma~\ref{universal} is covered by a
+bounded number of these boxes centered on the segment.
+In each active coordinate its length is bounded by a
+constant times the height in that coordinate. The
+intersection construction in Lemma~\ref{dominate} therefore
+requires a bounded total multiplicity of divisor products.
+If a segment wraps, first take the indicated small pieces
+and count their negative contributions separately.
+This proves the first assertion.
+
+Here are details for the size of the resulting graph.
+Use the fundamental parallelepiped $\Pi[0,1]^a$ and
+choose the centers in it. In a bounded number of adjacent
+period boxes, all centered coordinates have $|z_i|\ll h_i$.
+If $b$ minimizes the potential, compare with
+$b\pm J e_j$. This gives, coordinate by coordinate,
+\[
+    |(J^t(Rb-z-Ru/k))_j|\le \tfrac12 (J^tRJ)_{jj}
+                                                        \ll h_j .
+\]
+The operation $J^{-t}$ preserves the bounds
+$|x_i|\ll h_i$. In the first block it is lower triangular
+and in the second block it is a bounded multiple of
+$E^t$, also lower triangular. Hence $|(Rb)_i|\ll h_i$
+and $b$ is bounded by the bound on $(D_h^{-1}R)^{-1}$.
+Only a bounded number of affine branches of bounded
+integral slope are relevant, including for small
+translations used to compute stable intersections.
+Their hyperplane arrangements have a bounded number
+of cells in fixed dimension, and the transverse
+multiplicities are bounded lattice determinants.
+Taking limits cannot increase their total number and
+multiplicity beyond a bound from these finite arrangements.
+Segment pieces meet only boundedly many translates of the
+fundamental box by the inverse bound for $\Pi$.
+Refinement of the finite signed sum, followed by replacing
+positive weights by parallel edges, therefore uses a
+bounded number of edges. This bounds the genus.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{strong}]
+Set $q=(2n-1)!\,d^{n-1}$. For $0\le t<q$ use the symmetric
+homomorphism on $A^\vee$ to $A$ given on periods by
+\[
+        B_t=\begin{pmatrix}0&I\\ I&t E\end{pmatrix},
+ \qquad \Pi B_t=\begin{pmatrix}0&P\\ P^t&t E^t Q E\end{pmatrix}.
+\]
+By Lemma~\ref{reduce} the displacement satisfies the
+hypothesis of Lemma~\ref{boxes} uniformly. Add $b$ copies
+in class of the $(2n-1)$-st polarization power for any
+integer $b$ beyond its uniform bound. Formula (16) gives
+an effective curve with exchange blocks still identities
+and bottom right block $(t+bq)E$. Thus every sufficiently
+large $m$ occurs. Apply (17) exactly as in
+Theorem~\ref{split}. For fixed $m$ the correcting multiple
+is bounded, so Lemma~\ref{boxes} gives the genus assertion.
+\end{proof}
+
+\begin{corollary}\label{uniformpowers}
+For fixed $n$ and $1\le c\le n$, on \emph{every}
+polarized tropical abelian $n$-fold, every
+integer multiple of $\theta^c/c!$ beyond a bound depending
+only on $n,c$ has an effective integral representative.
+\end{corollary}
+\begin{proof}
+First suppose the polarization is principal. Put $p=n-c$.
+For $p=0$ use a point. For $p\ge1$ apply
+Theorem~\ref{strong} to two consecutive sufficiently large
+multipliers $b,b+1$. The adjoints of the resulting embeddings
+give effective curve cycles of these multiples of the
+minimal curve class. In detail, for a homomorphism from a
+graph Jacobian, map edges by its tangent vectors, beginning
+at a chosen root. The period condition makes the map
+well defined and conservation gives balancing. Push the
+oriented edges forward with their integral expansion
+factors, omitting contracted edges. The proof of (17)
+computes their classes. For a principal polarization the
+inverse polarization has period matrix equal to the minimal
+curve tensor by (16) divided by $(n-1)!$.
+
+The $p$-fold Pontryagin product of an effective curve
+of multiplicity $b$, divided by $p!$, is an effective
+\emph{integral} tropical cycle. Indeed take products of
+oriented edge cells and apply addition. Only tuples of
+independent edge directions contribute in dimension $p$.
+Their permutation orbits have size $p!$ and give identical
+images with identical lattice multiplicities. After common
+refinement the weights therefore divide exactly. By
+\cite[Proposition 6.2]{GS} or the exterior product on
+both lattices, its class is $b^p\theta^c/c!$. In dual
+principal bases this is the sum over all $p$-subsets
+of matching exterior generators with coefficient $b^p$.
+The same holds with $b+1$. The two integers $b^p$ and
+$(b+1)^p$ are coprime, so their nonnegative combinations
+contain every sufficiently large integer.
+
+For arbitrary polarization use $P=QE$ as in
+Lemma~\ref{reduce}. The integral affine covering
+\[
+   N_\R/P\Z^n\longrightarrow N_\R/Q\Z^n
+\]
+has identity derivative and pulls the principal polarization
+form $Q^{-1}$ back to the given form. Take the full inverse
+image of the cycle downstairs. The weights and primitive
+normals are unchanged in each local sheet. Its dual class is
+the pullback, by lifting the cap product with the fundamental
+chain sheet by sheet. Thus the same multiplier works for
+every polarization type, independently of the degree of the
+cover.
+\end{proof}
+
+
+\section{Splittings in families and failure of gluing}\label{family}
+
+There is a stronger distinction between a single tropical
+fiber and the diagrams in \cite{EGS}. Even finite piecewise
+linear solvability, up to every boundary face, is compatible
+with the obstruction of that paper.
+
+Let $y_1,\ldots,y_l\in N$ span $N_\Q$ and consider the
+marked family of principal period forms
+\[
+          Q(x)=\sum_{i=1}^l x_i y_i y_i^t,\qquad x_i\ge0.     \tag{23}
+\]
+Use $N$ as tangent lattice, $N^\vee$ as periods and $Q(x)$
+as period map wherever it is positive definite.
+For a graph $G$ write $H=H^1(G,\Z)$ and
+\[
+         R_G(z)=\sum_{e} z_e e^* (e^*)^t:H^\vee_\R\to H_\R
+\]
+for the graph period form in edge lengths $z_e$, with
+$e^*$ the coedges. A formula on a cone consists of one
+connected graph, rational linear length functions nonnegative
+on the cone, positive in its relative interior, and fixed
+integer matrices
+\[
+   s:N\to H,\quad r,h:H\to N,\quad h':H^\vee\to N^\vee
+\]
+satisfying
+\[
+  sQ=R_G r^t,\qquad rs=m\,\id,\qquad
+  hR_G=Qh',\qquad hs=\id .                                    \tag{24}
+\]
+Thus $s$ gives the embedding on tangent lattices, $r$
+is its polarized adjoint there, and $h$ gives an integral
+retraction. On periods the embedding uses $r^t$.
+Equations at singular $Q$ are just matrix identities.
+
+\begin{theorem}[Finite families of formulas]\label{piece}
+For every sufficiently large $m$ there is a finite
+rational fan subdividing the orthant, with one formula
+on each closed maximal cone. No agreement of different
+formulas is imposed on overlaps. The threshold can depend
+on the list in (23). For simple regular matroids in
+unimodular realization it can be chosen in terms of rank
+alone, and the number of cones and graph genera are then
+bounded in terms of rank and $m$ alone.
+\end{theorem}
+\begin{proof}
+Order the parameters in decreasing order and greedily
+select independent $y_i$ in that order. Choose a basis
+of $N$ adapted to the successive saturated spans, extending
+one primitive flag step at a time. Make these choices once
+per ordering. There are only finitely many bases. Let $h_j$
+in this proof denote the parameter at the $j$-th selection.
+On the open orthant the estimates (22) hold in these bases,
+with constants depending on the list and with the heights
+now decreasing. In fact the selected columns form a fixed
+invertible upper triangular matrix $U$. Their contribution
+$U\operatorname{diag}(h_j)U^t$ is comparable to
+$\operatorname{diag}(h_j)$ since conjugating $U$ by
+$\operatorname{diag}(h_j^{-1/2})$ on the left and its
+inverse on the right bounds both the matrix and its inverse.
+Any column with last nonzero coordinate $j$ has parameter
+at most $h_j$. This proves the upper bound for all columns
+and the entrywise minimum bound. For a positive definite
+form on a wall the same argument works with zero unused
+parameters.
+
+Apply Lemma~\ref{boxes} and the proof of Theorem~\ref{strong}
+with $E=I$. Only the comparability and entry bounds matter
+when $J=I$, so the reversed ordering does not affect the
+argument. They supply, for every fixed sufficiently large
+$m$, a finite list of possible graphs \emph{and matrices}
+in (24). To see the last point, recall that $h,r$ are
+the two components of the map from the constructed graph
+to the product. Its edge tangent vectors are bounded.
+Indeed the primitive tangent of a transverse intersection
+is obtained from minors of the bounded slope differences,
+divided by their common divisor. The segment list also
+has bounded directions. Thus the tangent maps are bounded
+in graph bases from spanning trees. Each oriented edge
+piece has displacement bounded coordinatewise by a constant
+times the corresponding height, by the fundamental boxes
+in Lemma~\ref{boxes}. A fundamental circuit has boundedly
+many pieces, so applying the bounded inverse of
+$D_h^{-1}Q$ gives bounded integer period coordinates.
+This bounds $h'$ and $s$, the latter by transpose.
+Returning to the original finite basis choices preserves
+finiteness.
+
+For each list entry the pairs $(x,z)$ satisfying (24)
+and $x,z\ge0$ form a rational polyhedral cone. The images
+in $x$ are closed polyhedral cones, and the images with
+all $z_e>0$ are described by finitely many weak and
+strict homogeneous inequalities by elimination. Refine
+the orthant by all those supporting hyperplanes. For each
+maximal cone $C$ choose data allowing positive lengths on
+its interior. They allow nonnegative lengths on the closure.
+In the barycentric subdivision choose rational lifts of
+each chosen ray generator in $C$ to the solution cone for
+these data, strictly positive in lengths for the ray in
+the interior of $C$. Extend linearly on each flag cone.
+Every maximal flag in $C$ contains the interior ray,
+giving the required positivity. At a wall with $Q>0$ one
+can contract zero edges. Indeed the image of $R_G$ is
+the real span of the surviving coedges, containing $sN$
+over $\R$ by (24). That coedge lattice is saturated,
+as follows by contracting the zero edges and using the
+surjection on graph homology. The identities descend
+by restriction and dual quotient, since $Q$ is invertible.
+
+For a simple unimodular list take the greedy columns
+themselves as basis. In any one such basis every column
+has entries in $\{0,1,-1\}$ by the determinant test.
+Up to integral basis choice and ordering there are only
+finitely many lists of fixed rank. This proves the
+uniform assertion.
+\end{proof}
+
+
+\paragraph{The price of compatibility.}
+Suppose now that the columns form a unimodular realization
+of a regular matroid. For a nonzero face $\tau$ of the
+subdivision let $I(\tau)$ be the set of parameters positive
+on its relative interior and $N_\tau=\sum_{i\in I(\tau)}\Z y_i$.
+For a maximal cone containing it, contract all edges of
+length zero on $\tau$. Under pullback the first cohomology
+of the contraction identifies with the sublattice
+$H_\tau\subset H$ spanned by the surviving coedges.
+Then
+\[
+               s(N_\tau)\subset H_\tau,\qquad
+               r(H_\tau)\subset N_\tau .                     \tag{25}
+\]
+Indeed at an interior point of $\tau$, $Q$ has image
+$(N_\tau)_\R$ and $R_G$ has image $(H_\tau)_\R$.
+Use $sQ=R_G r^t$ and its transpose, then saturation of
+both lattices. Unimodularity gives saturation of $N_\tau$,
+since an independent sublist can be extended to a basis
+from the list. This argument needs neither $h$ nor $h'$.
+
+Call the formulas compatible as rooted graphs if one can
+identify these contractions on common faces to give a
+diagram of connected rooted graphs with root-preserving
+contraction maps, functorial along all flags, and the two
+maps of (25) agree under the identifications. The extra
+retractions may differ.
+
+\begin{proposition}[Using the diagram theorems of
+Engel, de Gaay Fortman and Schreieder]\label{compatible}
+For a regular matroid in unimodular realization,
+compatible rooted formulas for some odd $m$ on some
+finite rational subdivision exist if and only if the
+matroid is cographic. In that case $m=1$ suffices.
+Consequently in the noncographic case none of the finite
+covers in Theorem~\ref{piece} for odd $m$ can be made
+compatible in this sense, even by replacing all the
+graphs and allowing further rational subdivisions.
+\end{proposition}
+\begin{proof}
+The essential obstruction here is entirely that of
+\cite{EGS}. Take a unimodular refinement of the given fan.
+Pull the diagrams back by carrier. For the toric
+modification of affine $l$-space with its coordinate
+boundary associated to this refinement, the map on strata
+is precisely $\tau\mapsto I(\tau)$ on nonzero cones.
+It is a proper birational map of smooth pairs with simple
+normal crossings boundary and simplex as original dual
+complex. The pulled back characteristic lattice diagram of
+\cite[Definition 2.8]{EGS} is $\tau\mapsto N_\tau$.
+By (25) and $rs=m\,\id$ this is a direct summand over
+$\Z_2$ of the first cohomology diagram of the rooted
+graphs, via $s$ and $m^{-1}r$. Theorems 3.20 and 6.1
+and Propositions 3.10 and 3.15 of \cite{EGS} give
+formality at two, first upstairs and then on the original
+simplex. Theorem 8.1 there gives cographicity.
+
+Conversely use a connected realizing graph with coedges
+the columns up to sign and lattice basis, by uniqueness
+of unimodular representations of a regular matroid
+as recalled in \cite[\S2.6]{EGS}. Give its edges lengths
+$x_i$ and choose one root. Then $R_G=Q$, the identity
+maps give (24) with $m=1$, and the quotient contractions
+carry the chosen root consistently.
+\end{proof}
+
+Thus the positive conclusion extends to finitely many
+linear formulas approaching all faces. Gluing poses an
+additional constraint, already for the graphic matroid
+of $K_5$. The proposition makes no claim about arbitrary
+unrooted diagrams or continuous choices in a coarse
+moduli space. In particular Theorem~\ref{piece} cannot
+be used to lift odd minimal classes to very general
+classical principally polarized abelian varieties in
+dimension at least four, where the parity obstruction
+of \cite{EGS} applies.
+
+
+\clearpage
+\begin{thebibliography}{99}\small
+
+\bibitem{Talk} O. Amini.
+\href{https://www.imj-prg.fr/gestion/evenement/affSeance/9851}{Cycles
+alg\'ebriques tropicaux et th\'eorie de Hodge tropicale}.
+S\'eminaire de g\'eom\'etrie alg\'ebrique, IMJ--PRG,
+20 June 2024. Seminar abstract.
+
+\bibitem{AP} O. Amini and M. Piquerez.
+\href{https://arxiv.org/abs/2012.13142v1}{Tropical Clemens--Schmid
+sequence and existence of tropical cycles with a given cohomology
+class}. arXiv:2012.13142v1, 2020. See Theorems 1.1, 1.3, 5.1, 5.2,
+5.4 and Sections 3, 4 and 8.
+
+\bibitem{HL} O. Amini and M. Piquerez.
+\href{https://arxiv.org/abs/2007.07826v1}{Hodge theory for tropical
+varieties}. arXiv:2007.07826v1, 2020. See Theorems 1.4, 4.2, 5.8,
+6.19, 6.20, 6.23, Remark 5.23, Corollary 6.21 and
+Sections 8--9.
+
+\bibitem{EGS} P. Engel, O. de Gaay Fortman and S. Schreieder.
+\href{https://arxiv.org/abs/2507.15704v4}{Matroids and the
+integral Hodge conjecture for abelian varieties}. arXiv:2507.15704v4.
+
+\bibitem{Ful} W. Fulton. \emph{Introduction to Toric Varieties}.
+Annals of Mathematics Studies 131, Princeton University Press, 1993.
+
+\bibitem{GS} A. Gross and F. Shokrieh.
+\href{https://msp.org/ant/2023/17-4/ant-v17-n4-p03-p.pdf}{Tautological cycles on tropical Jacobians}.
+\emph{Algebra \& Number Theory} 17 (2023), 885--921. See especially
+Sections 3, 4, 6, 7 and 9.
+
+\bibitem{IKMZ} I. Itenberg, L. Katzarkov, G. Mikhalkin
+and I. Zharkov. \href{https://doi.org/10.1007/s00208-018-1685-9}{Tropical homology}.
+\emph{Math. Ann.} 374 (2019), 963--1006.
+
+\bibitem{Jell} P. Jell.
+\href{https://arxiv.org/abs/1909.12633v2}{Tropical cohomology with
+integral coefficients for analytic spaces}. arXiv:1909.12633v2,
+2020. See Theorem 3.14.
+
+\bibitem{JRS} P. Jell, J. Rau and K. Shaw.
+\href{https://epiga.episciences.org/4981}{Lefschetz $(1,1)$-theorem
+in tropical geometry}. \emph{\'Epijournal de G\'eom\'etrie
+Alg\'ebrique} 2 (2018).
+Numbering as in \href{https://arxiv.org/abs/1711.07900v4}{arXiv:1711.07900v4}.
+
+\bibitem{LLL} A. K. Lenstra, H. W. Lenstra Jr. and L. Lov\'asz.
+Factoring polynomials with rational coefficients.
+\emph{Math. Ann.} 261 (1982), 515--534.
+
+\bibitem{Liu} J. Liu.
+\href{https://jihaoliu.org/abs/2609.0006/}{Proof of the tropical Hodge conjecture for tropical abelian varieties}.
+Manuscript generated with Danus, 22 September 2026.
+See also \href{https://jihaoliu.org/liuxiv.html}{liuxiv:2609.0006}
+and the \href{https://jihaoliu.org/ai-results}{author's status notes}.
+In particular see Sections 3, 5, 6 and 7 for the rational setting.
+
+\bibitem{MZ} G. Mikhalkin and I. Zharkov.
+\href{https://arxiv.org/abs/1302.0252v2}{Tropical eigenwave and
+intermediate Jacobians}. In \emph{Homological Mirror Symmetry
+and Tropical Geometry}, 2014, 309--349. Numbering as in
+arXiv:1302.0252v2.
+
+\end{thebibliography}
+\end{document}

@@ -60,6 +60,12 @@ A class can be described by topology, by differential forms, or by arithmetic da
 
 Under their [comparison hypotheses](i/comparison/), the papers on conjugation and mixed moduli identify the vector, first at the prime two and then at every prime. For a fixed system they also compare the groups of symmetries. The [proof map](i/comparison/companions/guide.pdf) lists the constructions imported from the December preprints. Finding a subvariety or rational combination of subvarieties representing a Hodge class remains a separate question.
 
+## An integral class on a torus
+
+Draw a network of straight segments on a torus. Require each segment to follow an allowed lattice direction and give it a signed integer weight. At each vertex the weighted outgoing directions must add up to zero. Which winding patterns are possible?
+
+[The tropical paper](iv/integral-tropical/) gives an exact test in every dimension, for graphs and for higher-dimensional cycles. The main difficulty is keeping the prescribed integer class. A construction with rational weights could give a network representing a multiple of that class after clearing denominators. Here the extra coordinates used to construct the network absorb the denominators while its winding stays fixed.
+
 ## Checking a result
 
 Start with the statement and hypotheses in the linked paper. The guide in its directory points to the proof steps, external sources and any reproducible calculations. The [earlier papers](../notes/abelian-varieties/) retain their own [dependency notes](../notes/abelian-varieties/CHECKS.md). For a reproducible citation, use the file history and a link pinned to a specific commit.

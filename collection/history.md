@@ -4,6 +4,8 @@
 
 ## 14 December 2026
 
+[Integral tropical Hodge classes](iv/integral-tropical/) gives the signed integral theorem on translation tori, saturation on the specified compact manifolds and split embeddings in graph Jacobians. Corollary 4 treats a common rational scale independently of hard Lefschetz. The general projective application and numerical pairings specify separate cup-product and definiteness inputs.
+
 [Specialization on arithmetic curves](iii/specialization/) treats arbitrary fixed families, including those with constant factors. The paper gives the isogeny graph and simultaneous Frobenius arguments in full. A Lean proof checks the compact lifting step at the inverse image of the simply connected residual group.
 
 [Defining periods in the real exponential field](ii/named-periods/) gives a conditional decision theorem for named periods and a separate definability algorithm under a joint orbit hypothesis. Section 4 bounds a field giving connected image using the discriminant. The [volume paper](ii/volumes/) now links to the SLMath copy of Thurston’s notes.
