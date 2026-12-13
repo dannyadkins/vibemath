@@ -1,0 +1,456 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.05in,right=1.05in,top=1.02in,bottom=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{145D61}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Integral cycle descent on ninefolds}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}Integral cycle descent on ninefolds}
+\fancyhead[R]{\small Degree four}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Hdg}{\operatorname{Hdg}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sp}{\operatorname{span}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\fr}{\mathrm{free}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\Dp}{\mathcal D_p}
+\newcommand{\eu}{\operatorname{eu}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ol}{\overline}
+\newcommand{\Zt}{\Z_{(2)}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\G}{\mathbb G}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cY}{\mathcal Y}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Integral cycle descent on ninefolds\par}
+\vspace{6pt}
+{\large Unbounded defect modulo torsion over the rational numbers\par}
+\vspace{6pt}
+{\small\color{sea}Series IV \quad Developed with OpenAI Codex \quad 13 December 2026}
+\end{center}
+\begin{abstract}
+On certain smooth projective ninefolds over $\Q$ all rational
+classes of degree four are algebraic, while the defect of integral algebraicity modulo torsion
+is an elementary abelian two-group of unbounded rank. A single
+\'etale double cover removes the defect. The examples use an
+involution of a split conic bundle and a free action of the Klein four-group on a fivefold cut out by six quartics. A degeneration at an odd prime tests an
+integral Euler class against the components of the singular conics.
+The obstruction is proved using ordinary Chow groups on a smooth
+open set of the special fiber. It is killed by two and gives no
+counterexample to the rational Hodge conjecture.
+\end{abstract}
+
+\section{Statement}
+
+For a smooth projective $Y/\Q$ write $L^4(Y)$ for the quotient of
+$H^4(Y(\C),\Z)$ by torsion and put
+\[
+                 D(Y)= L^4(Y) /\cl\big(\CH^2(Y_\C)\big).
+\]
+The general integral Hodge conjecture is false even after quotienting
+cohomology by torsion. For context see the degree obstructions
+discussed in \cite{Paulsen} and the topological and algebro-geometric
+examples in \cite{BO,Benoist}. How large can the defect be when it disappears on a double
+cover? Even in fixed dimension its rank is unbounded, although all
+rational classes already have representatives over the ground field.
+
+\begin{theorem}\label{main}
+For every even $m\ge4$ there is a smooth projective geometrically
+connected $Y/\Q$ of dimension nine with the following properties.
+\begin{enumerate}
+\item $H^4(Y(\C),\Q)$ is spanned by classes of cycles over $\Q$.
+The geometric \'etale fundamental group is $(\Z/2)^2$.
+\item $2D(Y)=0$ and there is a split surjection
+$D(Y)\to(\Z/2)^{m-2}$. The splitting is given by integral Euler
+classes of oriented real bundles of rank four.
+\item There is a connected \'etale double cover $Y'\to Y$ over
+$\Q$ with $D(Y')=0$.
+\end{enumerate}
+\end{theorem}
+
+In particular the full space of degree-four classes is of type
+$(2,2)$. The obstruction uses the free cohomology lattice, so adding
+torsion to a proposed integral representative cannot remove it.
+The proof proceeds by constructing the examples (Section 2), giving
+the elementary Chow calculation responsible for parity (Section 3),
+and specializing a hypothetical representative (Section 4). Section 5
+proves the upper bound and constructs the Euler classes.
+
+\section{Equations and group actions}
+
+Choose a prime $q>\max(13,m)$. All varieties used to define $Y$ have
+equations over $\Q$ and have models over $R=\Z_{(q)}$.
+Write $d=m/2$. On the projective bundle of lines in
+$\cO(d)\oplus\cO(d)\oplus\cO$ over $\PP^1$ take the conic bundle
+\[
+             T\colon xy=f z^2,\qquad
+             f=\prod_{j=1}^m(t_0-jt_1).
+\]
+Here $x,y$ are in the $\cO(d)$ summands and $z$ is in the trivial
+one. The involution $s$ exchanges $x,y$. The roots are distinct
+in both characteristics. The total surface is smooth over $R$,
+since at a node of a singular conic the derivative in the base
+direction is nonzero. It is rational on both geometric fibers.
+In the $j$-th singular fiber use $E_j$ for the component $x=0$.
+It is a projective line. Writing $F$ for the fiber class gives
+\[
+       s^*E_j=F-E_j,\qquad E_i E_j=-\delta_{ij},\qquad F E_j=0.
+                                                                  \tag{1}
+\]
+Indeed the two lines meet transversely in one point.
+
+Projection to $[x:z]$, continued by $[fz:y]$ when necessary,
+exhibits $T$ as a blowup of the ruled surface of lines in
+$\cO(d)\oplus\cO$ at the points $[0:1]$ over the roots. To check this,
+on the base chart with $z$-coordinate of the target line nonzero,
+write $a=x/z$ there. The inverse rational map is
+$[a^2:f:a]$. Its graph is the blowup of $(a,f)$, with the last
+two coordinates giving $[f:a]$. The other chart is regular. Thus
+integral cohomology on the complex surface is free and concentrated
+in even degrees and is generated by algebraic classes over $\Q$.
+The ordinary blowup and projective bundle formulas also show that
+$\CH^2(T^2)$ on either split geometric fiber has an integral basis
+of external products, consisting of the two point classes and pairs
+of divisor classes. In characteristic zero the cycle class map
+in this degree is an isomorphism.
+
+\paragraph{A single auxiliary fivefold.}
+Let $G$ be generated by two commuting involutions $\sigma,\gamma$.
+In $\PP^{11}$ use four blocks of length three, $z=(a,b,c,d')$,
+writing $d_i'$ for the last three coordinates. Let $\sigma$
+negate $b,d'$ and let $\gamma$ negate $c,d'$. Put
+\[
+ D_i=\sum_{j=1}^{12}j^{i-1}z_j^4 \qquad(1\le i\le6)
+\]
+and take the six further invariant quartics
+\[
+\begin{aligned}
+ Q_1&=a_1^3a_2, & Q_2&=a_1^3a_3, &
+ Q_3&=c_1^3c_2, & Q_4&=c_1^3c_3,
+\end{aligned}
+\]
+\[
+ Q_5=a_1^2 b_1 b_3+a_1c_1 b_2 d'_1,\qquad
+ Q_6=a_1c_1(b_1d'_1+b_2d'_2).
+\]
+Here $a_1c_1 b_j d'_l$ is invariant because the four
+characters multiply to one. Take $V$ over $\Q$ defined by
+\[
+                  qD_i+13Q_i=0\qquad (1\le i\le6).              \tag{2}
+\]
+At $13$ the equations reduce to nonzero multiples of the $D_i$.
+Any six Vandermonde columns are independent, so a point of the
+intersection has at least seven nonzero coordinates. The Jacobian
+therefore has rank six. Each of the two eigenspaces of a nonidentity
+element has vector dimension six, so the action is free. Both
+conclusions hold in characteristic zero by properness of the
+projective rank-defect and fixed-point incidences. Nonemptiness
+follows by dimension, and connectedness over $\ol\Q$ by the
+connectedness theorem for complete intersections.
+
+At $q$ keep only the open $\cV$ in (2) where the relative Jacobian
+has rank six and the action is free. It is smooth over $R$.
+Over $k=\ol\F_q$ put $W=\G_{m,k}$ and $U=\A^2_k\setminus\{0\}$.
+The special fiber admits the map
+\[
+ \begin{split}
+ W\times U&\longrightarrow\cV_k,\\
+ (t,x,y)&\longmapsto[1:0:0:x:y:0:t:0:0:0:0:0].
+ \end{split}                                                     \tag{3}
+\]
+Indeed the first four normal derivatives, in $a_2,a_3,c_2,c_3$,
+form the diagonal $(1,1,t^3,t^3)$ after removing the common
+factor $13$. In the columns $b_3,d'_1,d'_2$ the last two rows give
+\[
+                   \begin{pmatrix}x&ty&0\\0&tx&ty\end{pmatrix}.
+\]
+The first two columns suffice if $x\ne0$, and the last two
+if $y\ne0$. The map is equivariant with $\sigma$ negating
+$(x,y)$ and $\gamma$ negating $t$. It lands in the free locus
+since the nonzero coordinates include the trivial character and
+two independent characters. Nothing is required of the rest of
+the projective special fiber. The connected parameter $W$ and
+the punctured plane will have different roles in the Chow calculation.
+
+\paragraph{The quotient.}
+On $P=T^2\times V$ use
+\[
+ \sigma(t_1,t_2,v)=(t_2,t_1,\sigma v),\qquad
+ \gamma(t_1,t_2,v)=(st_1,st_2,\gamma v).
+\]
+Set $Y=P/G$ and $Y'=P/\langle\sigma\rangle$. Both are smooth
+projective geometrically connected ninefolds. The complex cover
+$P$ is simply connected by the blowup description and the
+Lefschetz theorem for smooth complete intersections. Hence
+$\pi_1(Y(\C))=G$ and the geometric \'etale assertion follows by
+comparison. Over $R$ take $\mathcal P=T^2\times\cV$ and
+$\cY=\mathcal P/G$, a smooth model with finite \'etale cover.
+All these quotients exist by quasi-projectivity and freeness.
+
+\section{A Chow computation in characteristic different from two}
+
+Here work over the algebraically closed residue field $k$, keeping
+the same symbols for the fibers. Write $B=U/\{\pm1\}$, the
+complement of the zero section in $\cO_{\PP^1}(-2)$. Let
+$h\in\Pic(B)$ be the class of the character line of the double
+cover $U\to B$. It is the pullback of the hyperplane class up to
+sign. For any smooth $Z$ the projective bundle and localization
+formulas give
+\[
+         \CH^*(Z\times B)=\CH^*(Z)[h]/(h^2,2h).
+                                                                  \tag{4}
+\]
+All Chow groups in the proof use integral coefficients.
+
+For a smooth variety $Z$ put
+$Q(Z)=(Z^2\times U)/\langle\sigma\rangle$ for interchange and
+negation. Let $i_Z\colon Z\times B\to Q(Z)$ be the diagonal map.
+For $A\in\CH^2(Q(Z))$ denote by $D(A)\in\Pic(Z)/2$ the coefficient
+of $h$ in $i_Z^* A$ and by $A_0\in\CH^2(Z^2)$ its pullback along
+the fiber inclusion given by a vector of $U$.
+
+\begin{lemma}\label{line}
+For a morphism $j\colon\PP^1\to Z$ one has
+\[
+               \deg j^*D(A)=\deg (j\times j)^* A_0\pmod 2.       \tag{5}
+\]
+\end{lemma}
+\begin{proof}
+By pullback for smooth schemes it suffices to prove the assertion
+for $Z=\PP^1$. In that case $\CH^2(Q(\PP^1))$ is generated by
+$[\{(\infty,\infty)\}\times B]$. In fact the open with neither
+coordinate infinite is a rank-two vector bundle over $B$ and
+$\CH^2(B)=0$. In the complement, the part with just one coordinate
+infinite is isomorphic to $\A^1\times U$ and has trivial Picard
+group. Localization twice proves generation. The generator has
+degree one on the fiber. Its diagonal pullback has excess line
+the sign line on $\{\infty\}\times B$, since the normal to the
+diagonal in the two tangent lines is their anti-diagonal. The
+excess formula \cite[Section~6.3]{Fulton} therefore gives $[\infty]h$, proving (5).
+\end{proof}
+
+Now let
+\[
+        Q_*=(T^2\times W\times U)/G, \qquad
+        S=(T\times W)/\langle(s,-1)\rangle .
+\]
+Here $\sigma$ negates $U$ and fixes $W$, while $\gamma$ negates $W$ and fixes $U$.
+\begin{lemma}\label{parity}
+For $A\in\CH^2(Q_*)$ let $a\in\CH^2(T^2)$ be its pullback by
+fixing $e\in W(k)$ and $v\in U(k)$ on the cover. Then
+\[
+            \deg(a|_{E_j\times E_j})\pmod2
+                  \quad\text{is independent of }j.               \tag{6}
+\]
+\end{lemma}
+\begin{proof}
+The relative diagonal gives $S\times B\to Q_*$. Its pullback of $A$
+has a coefficient of $h$ represented by a divisor on $S$ by (4).
+Pull the divisor to $T\times W$ and then restrict at $e$. Its
+numerical class on $T$ is $s$-invariant by connectedness of $W$ and
+invariance under $(s,-1)$. It has zero intersection with every
+$E_j-E_l$, since $s$ negates these differences. By functoriality,
+the reduction of that restriction modulo two is exactly the
+coefficient $D$ for the pullback of $A$ to $Q(T)$ using $e$.
+Apply (5) to each line $E_j$.
+\end{proof}
+
+\section{Specializing the intersection numbers}
+
+For $z\in L^4(Y)$ write $\lambda_j(z)$ for the integral of its
+pullback over
+\[
+       E_j\times E_j\times\{v\}\subset P(\C).
+\]
+These numbers are independent of $v\in V(\C)$,
+by connectedness, and annihilate torsion.
+\begin{proposition}\label{special}
+For $z$ the class of an integral algebraic cycle, the numbers
+$\lambda_j(z)$ are all congruent modulo two.
+\end{proposition}
+\begin{proof}
+It suffices to work with cycles over a number field. Indeed, spread
+each integral subvariety over a smooth connected parameter space over
+$\ol\Q$, shrinking for flatness. Its fibers on the fixed variety
+have constant Betti class over the connected complex base, and there
+is a parameter over $\ol\Q$. Equivalently one can use the connected
+component of its Hilbert scheme and the universal flat family.
+A finite extension suffices for the resulting finite list.
+
+Choose a place over $q$. Extend its discrete valuation ring by a
+local \'etale neighborhood if necessary to lift the image of a
+point $(e,v)\in W(k)\times U(k)$ under (3) to a section of $\cV$.
+This is possible by smoothness since the point is defined over
+a finite residue extension.
+Localize at a closed point of such a neighborhood, with fraction
+field still a number field. Choose an embedding extending the one
+used to define the cycle. Use the same letters for the base changed
+schemes and pass to $k$ on the special fiber.
+
+Take the closure of the cycle on the smooth open model $\cY$ and
+specialize to its special fiber. Pull back that class along the map
+$Q_*\to\cY_k$ from (3) to obtain $A$. This is an ordinary Chow
+pullback between smooth varieties. Its pullback to $E_j\times E_j$
+using $e,v$ is the specialization of the generic pullback along the
+lifted section on the cover and the inclusion of the two lines.
+
+Here are details of the compatibility used in this last assertion.
+The map from the relative pair of lines to $\cY$ factors through
+the closed immersion in $\mathcal P$ given by the lines and the
+section, followed by the \'etale cover. The immersion is regular,
+as is its special fiber, and has the same codimension on both
+fibers. Flat pullback and refined Gysin pullback for this immersion
+commute with specialization \cite[Ch.~6 and Section~20.3]{Fulton}. In the latter
+case this also follows by intersecting first with the special fiber
+or first with the relative immersion. The squares are Tor-independent
+by flatness over the trait. A class on the total space extending the
+generic pullback gives its specialization upon intersection with
+the special fiber, since the normal line of the fiber is trivial.
+The relative pair of lines is proper over the trait, so degrees on
+it are preserved. Properness of the ambient open is unnecessary.
+The generic intersection degree is $\lambda_j(z)$ by compatibility
+of cycle classes with pullback and degree. Now use Lemma~\ref{parity}.
+\end{proof}
+
+\section{The double cover and the Euler classes}
+
+By weak Lefschetz the integral cohomology of $V$ in degrees
+at most four is generated by powers of the hyperplane class.
+With (1) and the blowup description the K\"unneth formula gives
+an integral basis for $H^4(P(\C),\Z)$ of external algebraic classes
+defined over $\Q$. There is no Tor contribution, since the cohomology of $T$ is free. Transfer to $Y$ proves the assertion about rational
+classes over $\Q$.
+
+On $Y'$ the image of integral cycles under pullback to $P$ contains
+the whole $\sigma$-invariant lattice in degree four. Indeed the hyperplane line bundle on $V$ descends using its linearization. On $T^2$ the interchange permutes the external
+product basis, and the sum over every orbit of length two is a
+transfer. For a fixed basis element of positive degree occurring in
+this range it suffices to consider $D\boxtimes D$ for a divisor $D$ on $T$.
+One can take actual divisors for the basis. The product is invariant
+as a cycle and descends after multiplication by $V$, since
+the action is free. This descent holds for any invariant integral
+cycle on a finite \'etale torsor, by grouping the components over
+each irreducible image with their common multiplicity. Products
+with the descended hyperplane classes finish the claim.
+Pullback is injective modulo torsion by transfer. Hence
+$D(Y')=0$, and transfer for $Y'\to Y$ gives $2D(Y)=0$.
+
+For $1\le i\le m-2$ put $u_i=E_i-E_m$ and
+$L_i=\cO_T(u_i)$ over $\C$. The topological construction below supplies descent of the
+integral class, which invariance alone would not imply. By (1), $L_i\otimes s^*L_i$ has a trivialization
+$\phi$. Pullback by $s$ and interchange of the factors acts on
+this trivialization by a constant scalar, which is one at any
+fixed point of $s$. Such points exist, for instance the nodes of
+the singular fibers. Thus the pairings
+$\phi_t\colon (L_i)_t\otimes(L_i)_{st}\to\C$ are symmetric under
+interchange of the two points.
+
+Choose a Hermitian norm for which these pairings are isometries.
+Indeed the norm of $\phi_t$ for any initial metric is a positive
+$s$-invariant function, and one multiplies the initial vector norms
+by its square root. With inner product linear in the first variable,
+put
+\[
+       \phi_t(x,\rho_t y)=\langle x,y\rangle_t .
+\]
+The resulting maps $\rho_t\colon(L_i)_t\to(L_i)_{st}$ are
+antiunitary and $\rho_{st}\rho_t=1$, as is seen in unit frames
+paired to one by $\phi_t$.
+
+On $P(\C)$ take the oriented real rank-four bundle underlying
+$\pr_1^*L_i\oplus\pr_2^*L_i$. Let $\sigma$ interchange the lines
+and let $\gamma$ act by the two antiunitary maps. These operations
+commute and are involutions. The swap preserves orientation and
+$\gamma$ reverses it twice. The bundle therefore descends as an
+oriented real bundle to $Y(\C)$. Denote its integral Euler class
+modulo torsion by $\epsilon_i$. Its pullback is $u_i\boxtimes u_i$
+on the surface factors, with the unit on the others. Consequently
+\[
+       \lambda_j(\epsilon_i)=(E_j u_i)^2=\delta_{ij}
+                         \qquad (1\le j\le m-1).                 \tag{7}
+\]
+Proposition~\ref{special} defines a homomorphism
+\[
+        D(Y)\longrightarrow (\Z/2)^{m-2},\qquad
+        z\longmapsto \big(\lambda_j(z)-\lambda_{m-1}(z)
+                                      \bmod 2\big)_{j=1}^{m-2}.
+\]
+Equation (7) gives a right inverse on the basis, which extends
+additively since $2D(Y)=0$. This proves Theorem~\ref{main}.
+
+\section{Arithmetic interpretation and limits}
+
+\begin{corollary}
+The torsion-free quotient of $H^4_{\et}(Y_{\ol\Q},\Z_2(2))$ is
+fixed by the absolute Galois group of $\Q$. Its quotient by the
+image of geometric cycles with $\Z_2$ coefficients admits
+$(\Z/2)^{m-2}$ as a quotient. After a finite extension the same
+lower bound holds for the defect on invariants before removing
+torsion.
+\end{corollary}
+\begin{proof}
+Betti comparison identifies the free lattice after extension to
+$\Z_2$. The rational span proved above implies trivial action on the
+free module since it embeds into its rationalization. Base change
+of geometric cycles to $\C$ and the continuous extensions of the
+$\lambda_j$ give the obstruction. Finally the torsion subgroup is
+finite, and the orbit of each generator of the full module lies in
+a single coset of this subgroup. An open subgroup fixes the finite
+list of generators.
+\end{proof}
+
+The construction separates the problem of lifting a square with
+odd coefficient through a permutation quotient from the problem of
+producing rational algebraic classes. Even all rational classes
+being generated over the ground field does not suffice for the
+first problem. No comparison conjecture is used. In particular the
+Euler classes cannot obstruct rational Hodge, since twice each one
+is algebraic modulo torsion.
+
+\paragraph{Provenance.}
+The descent argument and the Euler classes come from the
+earlier project manuscript \emph{Parity obstructions to cycle
+descent}, which used two auxiliary fivefolds. A subsequent
+version used two threefolds. The single auxiliary fivefold
+and the equivariant family (3) give the dimension here.
+Danny Adkins directs the vibemath project. OpenAI Codex developed
+the arguments and performed the computational checks.
+
+\begin{thebibliography}{9}
+\bibitem{Benoist} O.~Benoist, \emph{Steenrod operations and algebraic
+classes}, \href{https://arxiv.org/abs/2209.03685}{arXiv:2209.03685}.
+\bibitem{BO} O.~Benoist and J.~C.~Ottem, \emph{Two coniveau filtrations},
+\href{https://arxiv.org/abs/2003.02199}{arXiv:2003.02199}.
+\bibitem{Fulton} W.~Fulton, \emph{Intersection Theory}, second
+edition, Springer, 1998.
+\bibitem{Paulsen} M.~Paulsen, \emph{On the degree of algebraic cycles
+on hypersurfaces}, \href{https://arxiv.org/abs/2109.06303}{arXiv:2109.06303}.
+\end{thebibliography}
+\end{document}

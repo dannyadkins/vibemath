@@ -4,6 +4,8 @@
 
 ## 13 December 2026
 
+[Integral cycle descent on ninefolds](iv/ninefold/) constructs unbounded integral defects eliminated by a connected étale double cover. The single auxiliary fivefold replaces two auxiliary varieties in earlier versions.
+
 [Torsion outside the first Betti stratum](iv/betti-torsion/) gives a rational-base example in all codimensions and a local lower bound for exact orders. The introductory text now specifies $d\ge2$ in the Pisot construction and follows the original Coleman paper in stating weak Bombieri–Lang over number fields. Neither theorem statement changed.
 
 [Hilbert irreducibility along a sequence of Pisot units](iii/pisot/) is the first new paper in the collection. Its two results concern finite covers and the full joint image at any fixed finite set of primes. The [proof guide](iii/pisot/README.md#checking-the-proof) describes the external results and exact checks.

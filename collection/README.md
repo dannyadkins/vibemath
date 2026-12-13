@@ -2,12 +2,13 @@
 
 An algebraic point can remember a great deal about the family it belongs to. On a curve, for instance, it can retain the entire Galois action on a finite cover. Yet even when an algebraic cycle varies genuinely in a family, its value at a single point can have finite order.
 
-The two opening papers examine these possibilities. Their proofs use different local descriptions of a point. In the first, it is a root of a polynomial modulo a prime. In the second, it is a pair of real coordinates in a torus.
+Two opening papers examine these possibilities through roots of polynomials modulo primes and local coordinates on a torus. A third asks how much information is lost by allowing rational coefficients. In its examples a single double cover removes arbitrarily many obstructions to an integral cycle class.
 
 | Start here | Result |
 |---|---|
 | [Hilbert irreducibility along a sequence of Pisot units](iii/pisot/pisot.pdf) · 4 pages | One sequence in degrees $d\ge2$ works for every fixed cover, with height tending to zero. [Construction](iii/pisot/) |
 | [Torsion outside the first Betti stratum](iv/betti-torsion/torsion.pdf) · 2 pages | In every codimension, a varying family with an empty first stratum has torsion of every sufficiently large order. [Example](iv/betti-torsion/) |
+| [Integral cycle descent on ninefolds](iv/ninefold/ninefold.pdf) · 6 pages | A connected double cover eliminates an unbounded number of independent integral defects. [Construction](iv/ninefold/) |
 
 [History and credits](history.md) · [Download the repository](https://github.com/dannyadkins/vibemath/archive/refs/heads/main.zip)
 
@@ -26,6 +27,8 @@ The two opening papers examine these possibilities. Their proofs use different l
 **From Bombieri–Lang to Coleman's conjecture.** Assuming weak Bombieri–Lang over number fields, the paper derives finiteness of endomorphism rings in bounded dimension and field degree, with consequences for integral Tate maps and Frey–Mazur. [Paper](../notes/abelian-varieties/coleman/coleman.pdf) · [Source](../notes/abelian-varieties/coleman/coleman.tex) · [Formal scope](../notes/abelian-varieties/verification/)
 
 ## IV. Algebraic Cycles
+
+**Integral descent.** All degree-four rational classes on the ninefolds come from cycles over the rationals. Modulo torsion, the quotient of integral cohomology by cycle classes has exponent two and unbounded rank. [Paper](iv/ninefold/ninefold.pdf) · [Source](iv/ninefold/ninefold.tex) · [Checks](iv/ninefold/check.py)
 
 **Exact orders in Chow groups.** Can a cycle have finite order at a point where its normal function has a discrete Betti fiber? The answer is yes, even over a rational base. The example concerns algebraic points in [Question 7.2 of Gao and Zhang, version 2](https://arxiv.org/pdf/2601.11805v2#page=22). [Paper](iv/betti-torsion/torsion.pdf) · [Source](iv/betti-torsion/torsion.tex) · [Checks](iv/betti-torsion/check.py)
 
