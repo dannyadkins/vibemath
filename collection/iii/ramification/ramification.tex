@@ -1,0 +1,1023 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathrsfs,mathtools,microtype,xcolor}
+\definecolor{pine}{HTML}{125749}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}\newcommand{\G}{\mathbb G}
+\newcommand{\A}{\mathcal A}\newcommand{\HH}{\mathcal H}
+\newcommand{\End}{\operatorname{End}}\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\GL}{\operatorname{GL}}\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Sp}{\operatorname{Sp}}\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\Lie}{\operatorname{Lie}}\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\disc}{\operatorname{disc}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ov}{\overline}\newcommand{\der}{\mathrm{der}}
+\newcommand{\qp}{\Q_p}\newcommand{\zp}{\Z_p}\newcommand{\fp}{\F_p}
+\newcommand{\fsp}{\mathfrak{sp}}\newcommand{\fsl}{\mathfrak{sl}}
+\newcommand{\mat}{\operatorname{Mat}}
+\newcommand{\hF}{h_{\rm F}}
+\newcommand{\exc}{\mathcal E}
+\newcommand{\ord}{\mathscr R}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\cD}{\mathcal D}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\raggedbottom
+\clubpenalty=7000 \widowpenalty=7000
+\begin{document}
+
+\newcommand{\s}{\mathfrak s}\newcommand{\OO}{\mathcal O}
+\newcommand{\ZZ}{\widehat\Z}\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\ad}{\mathrm{ad}}\newcommand{\Nm}{\operatorname N}
+\newcommand{\Dd}{\mathcal D}
+\newcommand{\cc}{\mathfrak c}
+\hypersetup{pdftitle={Ramification and integral Mumford--Tate groups},pdfauthor={OpenAI Codex}}
+\begin{center}
+{\LARGE\bfseries Ramification and integral Mumford--Tate groups\par}
+\vspace{5pt}
+{\large A normal factor at prescribed primes and a finiteness theorem\par}
+\vspace{6pt}
+{\small\color{pine}Hodge Classes, Periods, and Arithmetic \enspace / \enspace III \quad 13 December 2026}
+\end{center}
+
+\textbf{Abstract.}
+For a marked principally polarized abelian variety of bounded degree,
+consider the log root discriminant of its moduli point together with
+the radical of its toric reduction. If their sum is at least any
+fixed positive fraction of the stable Faltings height, inertia on
+the entire orbit detects a nontrivial normal factor at high height.
+The same factor, in one of finitely many integral positions, contributes
+a uniform open subgroup to the adelic commutator at any prescribed
+finite set of primes. This result uses no Diophantine conjecture.
+Assuming the empty-divisor case of bounded-degree Vojta, a separate
+argument gives a finite list of the full integral Mumford--Tate groups
+in bounded dimension and degree, including the center. It also bounds
+the trace discriminants of endomorphisms over the ground field.
+
+\section{Two questions about a moduli point}
+What can the primes at which a point ramifies reveal about its
+Galois representation? Even at good reduction, inertia can permute
+the conjugates of the point. Retaining all these conjugates turns
+such a permutation into a test on the varying part of the cohomology.
+The second question is integral. A rational group may admit many
+inequivalent embeddings on a lattice. Can bounded-degree moduli points
+realize infinitely many of them?
+
+Fix $g,d,\eta>0$, with
+$g,d$ integers, and a finite nonempty set $P$ of primes.
+Use principally polarized abelian varieties $A/F$ of
+dimension $g$ and absolute field degree at most $d$,
+with a fixed fine full level $m$ divisible by $15$ chosen
+geometrically. Write $x$ for the resulting point of Siegel
+moduli $U$ over $k_0=\Q(\zeta_m)$, $K=k_0(x)$,
+$V=H_1(A(\C),\Z)$ in a symplectic marking, $M=\MT(A)$,
+and $\HH$ for the adelic image over $F(A[m])$. Put
+\[
+ H=2+\max(0,\hF(A)),\qquad
+ B(x)=\frac{\log|\disc K|+\sum_{w\ {\rm toric}}\log\Nm w}
+                                      {[K:\Q]} ,
+\]
+counting the places of positive toric rank of the marked
+fiber over $K$ once each.
+Here $\hF$ is the stable logarithmic Faltings height. Choose $m$
+sufficiently divisible for the usual theta embedding, and $m>12g$.
+It stays fixed. The full level supplies semistability by the
+semistable reduction criterion of Grothendieck. Away from three, inertia acts trivially
+modulo three on the $3$-adic representation, so its quasi-unipotent
+elements have all eigenvalues equal to one. Indeed $1+3\mathcal O_{\ov\Q_3}$
+contains no other roots of unity. Use five at three. Here $\HH'$
+denotes the closed subgroup generated by commutators. A statement
+about a group on a lattice refers to its actual rational embedding
+up to integral change of marking, hence also to its schematic closure.
+
+\begin{theorem}\label{main}
+For $H\ge H_0$ and $B(x)\ge\eta H$ there is a nontrivial
+connected semisimple normal rational subgroup $S$ of $M$
+on the actual lattice, in a fixed finite list up to integral
+symplectic conjugation, such that
+\[
+     \prod_{p\in P}\big(S(\Q_p)\cap(1+p^a\End V_{\Z_p})\big)
+                                     \subset \HH' .
+\]
+The product is supported on $P$ inside the full closed
+commutator. The constants $H_0,a$ and the list depend only on
+$g,d,m,\eta,P$.
+\end{theorem}
+
+In particular $S=M^\der$ if the adjoint group of $M$ is
+$\Q$-simple. The assertion is for one \emph{prescribed} finite
+set. Neither a uniform depth as $P$ varies nor a bound for the
+full adelic index follows. The discriminant in $B(x)$ is that of
+the point field. A highly ramified arbitrary field of definition
+would give no such test.
+
+\paragraph{Hypothesis $(V_0)$.}
+For every smooth geometrically integral projective variety $X$ over
+a number field $k$, ample height $h$, degree bound $d$ and $\epsilon>0$,
+outside a proper closed subset,
+\[
+ h_{K_X}(z)\le\frac{\log|\disc L|}{[L:\Q]}+\epsilon h(z)+O(1),
+ \qquad z\in X(L),\quad [L:k]\le d .
+\]
+This is the empty-boundary case of \cite[Conjecture 2.3]{Vojta}
+and of \cite[Theorem A]{Open}, used here as a hypothesis.
+The residue-field formulation suffices by the different formula.
+
+\begin{theorem}\label{finite}
+Assume $(V_0)$. For principally polarized abelian varieties in
+bounded dimension and absolute field degree, the Mumford--Tate groups
+on integral homology form a finite list up to integral symplectic
+conjugation. There is no lower height or ramification restriction.
+\end{theorem}
+
+\paragraph{Plan.}
+Sections 2--3 give the local group test and a height bound for
+short cycles in finite covers. Sections 4--6 apply these to
+one transitive configuration of conjugates at a time. The
+normalizer calculation is needed to pass from a limiting analytic
+group to each actual arithmetic group. Section 7 uses $(V_0)$
+to force the discriminant condition, then reduces the derived
+dimension on a complementary Shimura domain. Section 8 treats
+arbitrary polarizations and descent of the trace form.
+For comparison, Cadoret and Tamagawa \cite{CT} study uniformity
+for representations over curves. The specialization argument
+below works on a closure in configuration space of arbitrary
+dimension but uses the quantitative condition on $B(x)$.
+
+\section{Detection in the normalizer}
+The following groups live on a fixed lattice of rank $r$.
+Put $N_S=N_{\GL_r}(S)$, where $S$ is connected semisimple.
+The compact open subgroups used for testing need not be
+the ones obtained in the conclusion.
+For a matrix subgroup $D$ write $D[p^k]$ for its reduction
+modulo $p^k$.
+
+\begin{lemma}[A finite test at any fixed prime]\label{detect}
+Fix $p,S$, and a compact open
+$D\subset S(\Q_p)\cap\GL_r(\Z_p)$. There are $k,t$ such
+that for every closed $J\subset N_S(\Q_p)\cap\GL_r(\Z_p)$,
+\[
+       J[p^k]\supset D[p^k]\quad\Longrightarrow\quad
+       J\supset S(\Q_p)\cap(1+p^t\mat_r(\Z_p)).
+\]
+The same test and conclusion transport by integral conjugacy.
+\end{lemma}
+\begin{proof}
+Let $U_2=1+p^2\mat_r(\Z_p)$,
+$B=J\cap U_2$, and $L=\langle\log B\rangle_{\Z_p}$.
+Even when $L$ has smaller rank than the ambient matrix lattice, one has
+\begin{equation}\label{chart}
+                  \exp(p^b L)\subset B
+\end{equation}
+with fixed $b=b(r,p)$. Indeed $L$ is stable by $\Ad B$.
+For $h\in B$ let $T=\Ad h-1$. On the ambient matrices
+$T$ is zero modulo $p$. Its characteristic polynomial on the
+ambient space is therefore $X^{r^2}$ modulo $p$. Since $T$ preserves
+$L$, Cayley--Hamilton gives
+$T^{r^2}L\subset pL$. In the logarithm series
+$T^j/j$ sends $L$ into $p^{\lfloor j/r^2\rfloor-v_p(j)}L$.
+As $\log(\Ad h)=\operatorname{ad}(\log h)$, this gives
+$[L,L]\subset p^{-c}L$ for a fixed $c$. Take $b\ge c+6$
+so $P=p^bL$ has $[P,P]\subset p^6P$.
+The Baker--Campbell--Hausdorff series on $P$ converges
+and reduces to addition modulo $pP$, as on every $p^iP$.
+In degree $j$ word coefficients of $\log(\exp X\exp Y)$
+lose at most $j-1$ powers of $p$, by the factorial and
+logarithm denominators. Passing to nested brackets loses
+at most another $v_p(j)$ by Dynkin's formula \cite{Reu},
+absorbed by the $6(j-1)$ gained. In particular, for $X\in P$ and $Y\in p^iP$,
+$\log(\exp X\exp Y)\equiv X+Y\bmod p^{i+1}P$,
+since every nonlinear term contains a copy of $Y$. The layers are groups
+with successive quotients given by addition. Choose a
+basis of $L$ among the logarithms by reduction modulo $pL$.
+Taking $p^{b+i}$-th powers of the corresponding elements
+gives generators of every layer. Closedness proves \eqref{chart}.
+
+Over $\Q_p$ there is an invariant direct sum
+\[
+          \Lie N_S=\s\oplus\cc,\qquad
+  \s=\Lie S,\qquad \cc=\Lie Z_{\GL_r}(S)
+\]
+by innerness of derivations of $\s$. The logs lie in this
+sum by differentiating $h^z$ at zero, using density of
+nonnegative integers in $\Z_p$. For $h\in B$ put
+$P_h(X)=\det(X-\Ad(h)|_\cc)$, integral by the invariant
+intersection lattice. Then
+\begin{equation}\label{kill}
+        P_h(\Ad h)\log z\ \in\ L\cap\s\qquad(z\in B).
+\end{equation}
+Indeed stability puts this vector in $L$ and Cayley--Hamilton
+kills its complementary projection.
+
+For $u,v$ ranging over $D\cap U_2$, the vectors
+\[
+                     (\Ad u-1)^{\dim\cc}\log v
+\]
+span $\s$. The logarithms span it, and the span of the
+displayed vectors is invariant under the open subgroup,
+hence under $S$ by Zariski density. On every absolute
+simple summand it is nonzero, since a torus element can
+act with a nontrivial root eigenvalue and the vanishing
+test for the operator is algebraic. Choose a finite basis
+among these vectors. For each pair choose $h,z$ congruent
+to $u,v$ modulo $p^k$ in $J$, with $k\ge2$. As $u$
+centralizes $\cc$, the vectors in \eqref{kill} approach
+the chosen basis uniformly as $k$ grows. Already at one
+fixed depth they span a lattice containing a fixed open
+sublattice of $\s$, by continuity of matrix inversion.
+Now \eqref{chart} proves the assertion. Without the
+normalizer condition there is no reason for the projection
+in \eqref{kill} to vanish exactly.
+\end{proof}
+
+\begin{lemma}[Support in the adelic commutator]\label{support}
+Fix $p$ and a compact open subgroup $D$ of $S(\Q_p)$ inside
+$\GL_r(\Z_p)$. If the $p$-projection of a closed subgroup
+$H\subset\GL_r(\ZZ)$ contains $D$, then $H'$ contains a
+fixed principal subgroup of $S$ at $p$ with identity in every
+other coordinate. The depth can be chosen uniformly if
+$D$ is replaced by any subgroup of bounded index.
+\end{lemma}
+\begin{proof}
+Shrink $D$ into a fixed logarithm chart. A subgroup of index at most
+$b$ contains all $b!$-th powers by the coset action, hence contains
+a fixed smaller open subgroup. Apply profinite Goursat to the
+$p$-projection and the joint complementary projection of $H$.
+The kernel in the former of the common quotient consists of
+elements occurring alone at $p$.
+At a fixed $p$ first shrink to a pro-$p$ principal subgroup.
+Its image in any finite common quotient satisfies
+$[x^l,y^l]=1$ for one $l=l(r)$. Indeed a Sylow $p$-subgroup
+of its preimage in the finite complementary group surjects
+onto it. Each projected $p$-group injects into the first
+reduction at $q\ne p$ and has an abelian subgroup of bounded
+index by Jordan's theorem \cite{Jor}. To see the applicability of
+the characteristic-zero version, a finite $p$-group representation
+in characteristic $q\ne p$ lifts through all Witt vector quotients. At each step the obstruction is a degree-two cocycle in the additive
+matrix module and is killed by averaging. The resulting faithful
+representation is defined over a characteristic-zero field that
+embeds into $\C$ after restricting to the finitely many entries.
+The finite complementary quotient above can always be taken from
+finitely many finite reductions by compactness and continuity.
+Take a common factorial for $l$
+and use the law coordinatewise. It passes to the profinite
+quotient. In a deep logarithm chart the $l$-th powers contain
+a fixed deeper subgroup. Its closed commutator is open in
+$S(\Q_p)$ by perfectness of the Lie algebra, as is another
+closed commutator. The first is supported by Goursat, the
+second is supported in the required commutator.
+\end{proof}
+
+\section{The cost of short inertia cycles}\label{density}
+The argument rests on a geometric height estimate. Its
+Hilbert polynomial argument is adapted from the
+pluricanonical comparison of \cite[Theorem 5]{Farber}.
+It is important that the estimate below uses an ordinary
+ample height and has no general type hypothesis.
+
+Let $Z$ be smooth geometrically integral of positive
+dimension $n$ over a fixed number field $k$. Use a smooth
+projective compactification $X$ with simple normal crossings
+complement, and a fixed ample line bundle $L$ on $X$.
+Work with individual geometric boundary components
+over a fixed splitting field when taking heights. Let
+$Y_j\to X$ be finite normalizations of geometrically connected
+finite \'etale covers of $Z$, with geometric sheet sets
+$\Omega_j$ of size $N_j$. Suppose $z_i\in Z(k)$ eventually
+avoids every fixed proper geometric closed subset. For
+each fixed $j$, assume the tail has $k$-rational lifts
+$y_{i,j}$ to the cover. Then these lifts eventually avoid
+every fixed proper closed subset upstairs, since its image
+has smaller dimension.
+
+For a boundary component $E$ let $\gamma_E$ be a small
+loop around it. At finite places use the fixed spread of
+$(X,X-Z)$, omitting a fixed finite set. When using geometric
+components one may count after fixed scalar extension,
+normalizing by the new degree. Away from primes ramified
+in that extension the total normalized count is unchanged
+if each place is counted once.
+
+\begin{lemma}\label{short}
+Fix $E$ and an integer $b\ge1$. Suppose the proportion of
+sheets in cycles of $\gamma_E$ of length dividing $b$
+tends to zero. Then the normalized sum of $\log\Nm v$ at
+places where $z_i$ meets just $E$ with contact exactly $b$
+is $o(1+h_L(z_i))$ as $i\to\infty$.
+\end{lemma}
+\begin{proof}
+Here $h_L(z_i)\to\infty$ by Northcott. Write
+$f:Y_j\to X$. In $f^*E$ take the union $C_j$ of components
+of indices dividing $b$ with their full pullback
+multiplicities. It is an open and closed part of $f^*E$,
+hence Cartier. Indeed locally in characteristic zero the
+normalization has disjoint charts that are quotients of
+polydisks by finite diagonal groups, by extracting common
+roots of the boundary parameters. In each such chart the
+preimage of a single coordinate hyperplane is irreducible
+as a set. Thus different components over $E$ do not meet,
+even above crossings. In particular
+$\OO(C_j)=f^*\OO(E)$ near its support. The generic rank
+$r_j$ of $f_*\OO_{C_j}$ on $E$ counts exactly the letters
+in the indicated cycles by a transverse disk, so $r_j=o(N_j)$.
+
+For any positive integer $u$, for $j$ sufficiently large
+and then $t$ sufficiently large, there is a nonzero section
+of $tf^*L$ vanishing on $tu C_j$. In fact the source
+dimension has leading term $N_j L^n t^n/n!$. The loss is
+bounded by
+\[
+  \sum_{a=0}^{tu-1}
+   h^0\big(E,f_*\OO_{C_j}\otimes\OO_E(tL-aE)\big)
+\]
+by the filtration by powers of the Cartier ideal.
+Take a fixed very ample $Q$ on $E$ with
+$Q-L|_E+sE|_E$ globally generated for all $0\le s\le u$.
+Write each $a$ as a sum of $t$ such integers, so the
+difference from $tQ$ is globally generated. Multiplying
+by a section avoiding the finitely many associated points
+bounds each summand by
+$r_j Q^{n-1}t^{n-1}/(n-1)!+o_j(t^{n-1})$ for fixed $u$.
+This works also for $n=1$. The order of limits proves
+the assertion.
+
+For fixed $u,j,t$ the lifts avoid the zero divisor
+eventually. Hence
+\[
+                      u h_{C_j}(y_{i,j})
+                   \le h_L(z_i)+O_{u,j,t}(1).
+\]
+Outside a finite set depending on this cover, a lift at a
+place in the lemma meets $C_j$. On the open of $E$ away
+from the other boundary components one has locally
+$f^*E=eE'$ near a point of a component of index $e$,
+with $E'$ Cartier, by the root description there. These
+equalities spread out for a fixed cover. A rational lift
+of an arc of order $b$ therefore has $e\mid b$. These
+places contribute at least their normalized weight to
+$h_{C_j}$ up to a bounded constant, by effectivity. Field
+extensions for defining components and sections cause only
+a fixed set of extra primes to be omitted, with local
+heights computed over all prolongations. The limsup of
+the desired ratio is at most $1/u$. Let $u$ grow.
+\end{proof}
+
+Crossings can be treated as follows. The
+normalized sum of log norms for contacts with total boundary
+multiplicity $>b_0$ is $O((1+h_L)/b_0)$ by the untruncated
+effective boundary height. For each fixed $b_0$, arrange by a fixed further toroidal modification that all
+remaining contacts with the boundary meet a single component
+with order $\le b_0$, away from finitely many places.
+For example, over a fixed splitting extension blow up all
+pairs of distinct intersecting components in rounds, using
+strict transforms of the pairs present at the start of each
+round. At a contact with multiple positive entries a blowup
+through the reduction subtracts the smaller of the two orders
+from the total reduced boundary order. Unless already at a
+single component, at least one such decrease occurs during a
+round. After $b_0$ rounds the assertion follows. The new
+ample height at the points is $O(1+h_L)$ with constant
+depending on the fixed modification, by the rational inverse
+on $Z$. This constant is used only for the little-oh terms
+with $b_0$ fixed.
+
+\section{A permutation must change the varying part}\label{label}
+Let $Z$ map to the space of unordered configurations of $r$
+distinct points of the fine Siegel variety $U$. Over $\C$,
+use the integral homology of the direct sum of the $r$
+abelian varieties, with its decomposition into labelled
+summands at a base point. Assume the incidence cover
+selecting one letter is geometrically connected. Topological
+monodromy $\Delta_0$ consists of block permutations with
+symplectic integral arrows. Each arrow respects the chosen
+markings modulo $m$. Write $T$ for the identity component
+of the rational Zariski closure of $\Delta_0$ and
+$\mathfrak t$ for its Lie algebra. Write $T_i$ for its
+projection to label $i$. Let $M_*$ be the very general
+Mumford--Tate group of the tuple in this marking.
+
+By Andr\'e \cite[\S5, Theorem 1]{Andre}, $T$ is semisimple normal in $M_*$,
+using a finite cover ordering the tuple and killing
+components of geometric monodromy. Every actual group
+in these flat coordinates is contained in $M_*$ by
+specialization of very general rational Hodge tensors.
+The projection of the tuple group to any one label is
+the Mumford--Tate group of that label by generation.
+Any connected rational normal subgroup of $T$ is normal
+in $M_*$ since the latter is connected.
+
+\begin{lemma}\label{move}
+Let $\gamma\in\Delta_0$. If it moves label $1$, or fixes
+that label and its arrow there is nonidentity, then
+\[
+             \pr_1\big((\Ad\gamma-1)\mathfrak t\big)\ne0 .
+\]
+\end{lemma}
+\begin{proof}
+Write $h(z)$ for the ordered Hodge morphism on the universal
+cover of $Z(\C)$. Its image lies in a single $T(\R)^\circ$
+orbit. To see this, pass to the finite cover just described.
+A faithful representation of $M_*/T$ occurs on restriction
+as a direct summand of mixed tensor constructions on the
+tuple by reductivity and tensor generation. The corresponding
+invariant projector is Hodge throughout and flat. Separate
+weights using the weight torus. These summands have trivial
+monodromy and are constant by the fixed part theorem
+\cite{Andre}. Hence the projected Hodge morphism is constant.
+In the adjoint domain the factors belonging to $T$ and
+the complementary factors form a product, with fixed
+central projection. On a connected component the assertion
+follows. This argument applies as well when some individual
+coordinates have smaller domains.
+
+Suppose the displayed projection is zero. Then
+$\pr_1(\gamma s\gamma^{-1})=\pr_1(s)$ for every $s\in T$
+by connectedness. For a fixed $h=h(z)$ let $C$ be the
+identity component of its stabilizer in $T(\R)^\circ$.
+The points $h$ and $\gamma h\gamma^{-1}=h(\gamma z)$
+belong to the same orbit. On the first projection both
+are fixed by $\pr_1 C$, by the group equality just proved.
+This compact stabilizer fixes a unique point in the
+projected orbit. Here are details. The real Lie algebra
+has Hodge types $(-1,1),(0,0),(1,-1)$. Thus the stabilizer
+Lie algebra is the fixed algebra of the Cartan involution
+$\Ad h(\sqrt{-1})$, and it projects onto the corresponding
+one for $T_1$. That orbit is the noncompact symmetric
+space for $T_1$ with compact factors acting trivially.
+The isotropy representation has no fixed tangent vector, since an invariant vector in the noncompact Cartan summand
+commutes with the compact summand, and then with the
+noncompact summand by invariance and nondegeneracy of
+the Killing form on the compact summand. It would be
+central. Indeed for $v,w$ in the noncompact summand with
+$v$ isotropy-fixed and $u$ in the compact summand,
+the Killing pairing of $[v,w]$ with $u$ equals that of
+$[u,v]$ with $w$, hence vanishes. The Cartan exponential is equivariantly bijective
+on this tangent space. This proves uniqueness, including
+the case of a point orbit.
+
+Consequently $\gamma$ identifies the Hodge structure at
+the incoming label with that of label $1$ by a polarized
+integral isomorphism preserving the full markings. The
+points of the configuration are distinct, so the incoming
+label is $1$. A polarized automorphism preserving the fine
+level is the identity. This proves the lemma.
+\end{proof}
+
+This reasoning is needed even when the two labels are
+isogenous, or when they have identical adjoint monodromy.
+Independence of geometric monodromy for the conjugates
+would be too strong an assumption.
+
+\section{The constant field and the chosen label}\label{choice}
+Prove Theorem~\ref{main} by contradiction. If it fails,
+enumerate the countable collection of rational subgroups
+on the standard lattice, and choose a sequence of points of
+heights tending to infinity avoiding the asserted conclusion
+for the first $i$ candidates up to integral symplectic
+conjugacy with depth $i$. It suffices to work over the marked
+point field. The restriction to $F(A[m])$ costs bounded index
+by the degree bound, so Lemma~\ref{support} applies after this
+restriction. Keep a prescribed complex embedding and hence
+a prescribed $x_i$ from each orbit.
+
+Among subsequences and finite extensions $k$ of $k_0$
+choose a minimum constant degree $r=[k(x_i):k]$. Put
+$K_i=k(x_i)$. For every fixed finite extension $k'/k$,
+\begin{equation}\label{disjoint}
+                   [k'(x_i):k']=r
+                    \qquad\text{eventually}.
+\end{equation}
+In particular allowing arbitrary fixed further extensions
+for models is harmless. The fixed extension $k/k_0$ need not have bounded degree in
+terms of the initial parameters. It is fixed on this subsequence.
+Descending an inclusion of images over $k(x_i)$ to the smaller
+original marked field costs no index. The normalized log discriminant
+cannot decrease on passing to $k(x_i)$ by the tower formula.
+Outside the primes ramified in the fixed extension, the
+normalized toric contribution is unchanged. Thus the sum
+over $K_i$ still exceeds $\eta H_i-O(1)$.
+
+Take the unordered orbit $z_i$ over $k$ as a $k$-point of
+the configuration space. Choose a subsequence with minimal
+closed Zariski closure, then restrict to a smooth dense open
+$Z$ of that closure. Its dimension is positive since $H_i$
+tends to infinity. Every proper geometric closed subset
+is eventually avoided, using its finitely many conjugates.
+The closure is geometrically integral by this choice and
+density of rational points. For any fixed compactification
+and ample height as in Section~\ref{density},
+\[
+                           h_L(z_i)\ll H_i .
+\]
+Indeed each conjugate has projective height $O(H_i)$ on
+a fixed compactification by the theta comparison
+\cite[Corollary 1.3]{Paz}. More explicitly, twice theta height
+and stable Faltings height differ by $O(\log H_i)$ for fixed
+level. The theta line is ample on the minimal compactification,
+and the rational inverse on the moduli open bounds the height on
+a fixed toroidal model. The symmetric quotient
+and passage to any fixed model over this open give the
+assertion by the elementary upper height bound for rational
+maps on their domains.
+
+On $Z$ use the direct sum system of Section~\ref{label}
+simultaneously at all $p\in P$, retaining the permutation
+of the letters. Let $\Gamma$ be the compact arithmetic
+image, $\Delta$ its geometric image, the closure of
+$\Delta_0$ by comparison. The quotient $\Gamma/\Delta$ is
+the Galois group of a possibly infinite constant extension
+$k_\infty/k$. It has only finitely many open subgroups
+of each bounded index. Indeed a closed subgroup of a finite
+product of the compact matrix groups in question has an
+open subgroup which is a product of finitely generated
+pro-$p$ groups, by intersecting with deep simultaneous
+kernels, coprimality and $p$-adic analyticity. Thus $\Gamma$
+and its quotient are topologically finitely generated.
+
+Write $J_i$ for the specialization image of $\Gal(\bar k/k)$
+at $z_i$, using a path to the common base point. Its image
+on the constant quotient is the whole quotient, and
+$J_i\cap\Delta$ is the image of $\Gal(\bar k/k_\infty)$.
+This intersection is transitive on the $r$ letters eventually.
+Indeed the action on the letters factors through an extension
+of degree at most $r!$. Its intersection with $k_\infty$ is
+among finitely many subfields. By \eqref{disjoint} the
+action stays transitive over all these fields eventually.
+This proves the assertion and also geometric connectedness
+of the incidence cover, as used in Lemma~\ref{move}.
+Hence choose \emph{topological} paths sending the
+prescribed $x_i$ to the first label. Conjugation by these
+transports leaves transitivity intact. On this label the
+stabilizer in $J_i$ induces precisely the arithmetic action
+over $K_i$ in the corresponding Betti marking.
+
+By passing to a subsequence let $J_i$ stabilize at every
+finite reduction, with closed limit $J\subset\Gamma$.
+Then $J$ surjects onto $\Gamma/\Delta$ by compactness, and
+$J\cap\Delta$ remains transitive, by taking convergent
+subsequences of representatives in $J_i\cap\Delta$.
+Let $J(j)$ be the preimage in $\Gamma$ of the reduction of
+$J$ at simultaneous depths $j$. The covers with sheet sets
+\[
+                 \Omega_j=\Gamma/J(j)=\Delta/(\Delta\cap J(j))
+\]
+are geometrically connected. For each fixed $j$, eventually
+$z_i$ lifts over $k$ to this cover, since $J_i$ fixes its
+identity coset. No field or height bound for equations of
+the covers is required.
+
+\begin{lemma}[Positive measure]\label{positive}
+Suppose $\gamma\in\Delta_0$ moves at least one label or
+has a nonidentity arrow at a fixed label. If its proportion
+of fixed sheets on $\Omega_j$ does not tend to zero, then
+there is a nontrivial connected rational normal subgroup
+$T'\subset T$, acting nontrivially on the first label,
+such that
+\[
+               \Lie(\pr_p J)\ \supset\ (\Lie T')_{\Q_p}
+                                     \quad(p\in P).
+\]
+\end{lemma}
+\begin{proof}
+Normalized Haar measure on $\Delta$ gives the fixed point
+ratio as the measure of $\{u:u^{-1}\gamma u\in J(j)\}$.
+These sets decrease, so the set with membership in $J$ has
+positive measure. By right translation by elements of
+$J\cap\Delta$ one may require in addition that the conjugate
+moves the first label or has a nonidentity arrow there.
+Indeed choose a label exhibiting this property on a positive
+measure subset, and use the transitivity just proved.
+
+To pass from measure to a rational group, first find an open set.
+On an open product of small analytic charts in $\Delta$,
+membership of the conjugate in $J$ is given locally by
+finitely many analytic equations at each of the primes.
+This follows by using the open product subgroups at both
+source and target and the closed subgroup theorem
+\cite{Lie}. A convergent power series on a sufficiently
+small ball with zero set of positive measure vanishes
+identically there, by the one-variable assertion and
+induction using Fubini. Cover by countably many such product
+charts inside the open condition on the first label. On
+a chart meeting the set in positive measure, the projection
+of that set to each prime has positive measure, and hence
+all equations vanish on the chart. This gives an open
+set of conjugators. It contains some $u_0\in\Delta_0$.
+Put $\alpha=u_0^{-1}\gamma u_0$, an actual rational
+monodromy matrix.
+
+The Lie algebra of the projection of $\Delta$ at $p$
+is $\mathfrak t_{\Q_p}$ by Zariski density and semisimplicity.
+Indeed it is an ideal, and zero projection on an absolute
+factor would make that compact projection finite after
+passing to the connected algebraic component, contradicting
+density. On a small identity product $W\subset\Delta$
+the elements $v^{-1}\alpha v$ belong to $J$. Differentiating
+the conjugation map there and translating its tangent space
+gives
+\[
+       \Ad(v_p^{-1})(\Ad\alpha-1)\mathfrak t_{\Q_p}
+                        \ \subset\ \Lie(\pr_p J)
+                                  \qquad(v\in W).
+\]
+The inverse of $\Ad\alpha$ in place of $\Ad\alpha$ gives
+the same image. The span is exactly the scalar extension
+of the rational ideal generated by
+$(\Ad\alpha-1)\mathfrak t$, since the small $p$-adic group
+is Zariski dense in $T_{\Q_p}$. This ideal defines a
+connected normal rational subgroup $T'$ of $T$.
+By Lemma~\ref{move} it acts nontrivially on the specified
+first label. The same rational $\alpha$ works for every
+prime in $P$.
+\end{proof}
+
+\section{Forcing the factor by the discriminant}
+Use a smooth compactification $X$ as in
+Section~\ref{density} carrying a morphism to the symmetric
+product of $r$ copies of a fixed projective toroidal
+compactification of $U$. Arrange also that the inverse
+image of the locus where at least one entry belongs to
+the toroidal boundary has support a union of boundary
+divisors. Take the graph, principalize the inverse image
+ideal and resolve in characteristic zero, keeping $Z$
+unchanged. This property persists after the modifications
+in Section~\ref{density}. All of these choices for a fixed
+contact cutoff spread out outside finitely many places.
+
+Let $\Sigma_i$ consist of places $v$ of $k$ ramified in
+$K_i$ or having a toric place of $K_i$ above them. Up to
+a fixed additive constant,
+\begin{equation}\label{sig}
+  \eta H_i \ \le\
+          \frac{2}{[k:\Q]}\sum_{v\in\Sigma_i}\log\Nm v+O(1).
+\end{equation}
+Indeed the relative different is tame outside a fixed
+finite set, since $r$ is bounded, and each of the two
+normalized counts above a place costs at most its
+normalized weight. The omitted local different costs are
+bounded in fixed degree. This argument is unaffected by
+a fixed extension splitting geometric boundary components,
+by \eqref{disjoint} and unramified base change away from
+its fixed bad primes. Compute the normalized
+right hand side on that extension.
+
+Off a fixed finite set every place in $\Sigma_i$ meets the
+boundary of $X$. This follows from the finite \'etale
+incidence cover over $Z$ and the extension into the
+symmetric product. At a toric place the unordered tuple
+reduces to one containing a boundary entry by properness
+and the semiabelian interpretation \cite{FC}. The
+description can be checked after ordering over a finite
+extension of the trait.
+
+Fix a contact cutoff $b_0$. Use the modification of
+Section~\ref{density}. Suppose such a place meets just
+$E$ with contact $b\le b_0$. Then
+\begin{equation}\label{action}
+                  \gamma_E^b\ne1
+          \quad\text{on the labelled integral system}.
+\end{equation}
+In the ramified case its permutation is nontrivial.
+Indeed a cycle of length $e$ in the incidence cover has
+the local model of an $e$-th root of the transverse
+parameter after strict \'etale localization, by tame
+base change and purity. This description holds outside
+a fixed finite set by spreading out on the single-component
+stratum. On a trait of contact $b$ all such covers split
+after unramified extension if every $e$ divides $b$.
+
+For the toric case the component $E$ maps into the locus
+of tuples meeting the toroidal boundary by the arrangement
+of its inverse image. At a general transverse complex disk
+order the tuple after a power map. An entry tends to the
+boundary. Its period map must have infinite monodromy. Indeed, finite monodromy after a further power means it lifts to the bounded
+Siegel domain on the punctured disk and extends over zero.
+The value is still interior by the maximum principle,
+using a supporting real linear functional in the bounded
+convex realization. This contradicts separatedness in the
+compactification. Thus no positive power can act trivially
+on the entire labelled system. This proves \eqref{action}
+without having to spread out the full infinite tower at
+any prime.
+
+Suppose no $\gamma\in\Delta_0$ as in Lemma~\ref{positive}
+has a positive limiting fixed point proportion. For each
+fixed $E,b$ meeting \eqref{action}, apply
+Lemma~\ref{short} to the covers of Section~\ref{choice},
+since letters on cycles of length dividing $b$ are exactly
+those fixed by $\gamma_E^b$. Their total normalized weight
+over all these finitely many $E,b$ is $o(H_i)$.
+The weight of contacts omitted before modification is
+$O(H_i/b_0)$ with the constant independent of $b_0$.
+First let $i$ tend to infinity and then $b_0$ grow,
+contradicting \eqref{sig}. This proves the hypothesis
+of Lemma~\ref{positive} for some $\gamma$.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{main}]
+Take the resulting $T'$ and let $S=\pr_1 T'$. It is
+nontrivial, connected, semisimple, rational and normal in
+the very general group of the first label. Every actual
+$M_i$ at that label therefore normalizes $S$. The image of
+the label stabilizer in $J$ on the first label contains
+an open subgroup of $S(\Q_p)$ at each $p\in P$ because the stabilizer is open and its projected Lie algebra
+contains $\Lie S_{\Q_p}$. Use the closed subgroup theorem,
+or exponential charts. Notice that this assertion is in
+the limit. It would not by itself prove that $S$ lies
+in the algebraic groups of the individual fibers.
+
+At every fixed finite depth the stabilizers in $J_i$ have
+eventually the same first-label reductions as the stabilizer
+in $J$, since permutations were retained. Their images
+are inside $M_i(\Q_p)$ by the full level and absolute
+Hodge cycles. Indeed each rational Hodge tensor is absolute by
+\cite[Theorem 2.11]{Del}. Its conjugates give a finite orbit in every
+Tate realization, compatible at all primes. At three a sufficiently
+divisible integral multiple lies in an integral tensor construction.
+Full level acts trivially modulo three there, also on Tate twists by
+the Weil pairing. On the saturated span of the orbit its action is
+therefore finite and trivial modulo three, hence trivial by the
+torsion-free principal kernel. Compatibility gives fixation at every
+prime. Applying this to the tensors defining $M_i$ gives the containment.
+
+For each $p\in P$, apply Lemma~\ref{detect} using a fixed compact
+open subgroup of $S(\Q_p)$ in the limiting first-label image.
+The required finite reductions therefore hold for all sufficiently
+late $i$, and so the actual images contain fixed principal subgroups
+at these primes. Their Zariski closures contain $S_{\Q_p}$, giving
+$S\subset M_i$ over $\Q$. The normalization proved above now shows
+that this is a normal subgroup of $M_i$.
+The inclusion for the local projection descends from $K_i$ to the
+original point field. Apply Lemma~\ref{support} at each of the
+finitely many primes, allowing for the bounded extension to
+$F_i(A_i[m])$. The supported groups commute at distinct primes.
+The paths used to mark the first label were integral symplectic.
+Thus one fixed candidate and depth work on a tail, contradicting
+the avoidance choice.
+\end{proof}
+
+\section{Integral positions, including the center}
+\begin{proof}[Proof of Theorem~\ref{finite}]
+On the chosen fine level write $H_y$ for $H$ and $K_y$ for the
+field of a marked point $y$. Under $(V_0)$, uniformly for bounded
+degree,
+\[
+                 H_y\ll 1+\frac{\log|\disc K_y|}{[K_y:\Q]} .
+\]
+If this failed, choose a sequence with ratio tending to infinity
+and, after passing to a subsequence, minimal geometric Zariski
+closure. It must be irreducible and positive dimensional, and the
+sequence eventually avoids every proper closed subset of it. Take
+a smooth projective model over a fixed further number field. This
+compositum increases the log root discriminant by $O(1)$, by
+unramified base change off a fixed set and bounded degree at those
+primes. By \cite[Theorem 1.6]{Bru} the model is of general type.
+On a dense open its canonical height dominates a positive multiple
+of an ample height up to a constant by Kodaira's lemma. That ample
+height controls $H_y$ by the height inequality for rational maps
+and the theta comparison. Applying $(V_0)$ with sufficiently small
+$\epsilon$ gives a contradiction.
+
+Use Theorem~\ref{main} at one fixed prime. The universal variety
+over $K_y$ supplies a field of the required bounded degree.
+Outside finitely many points by Northcott, $M=\MT(y)$ therefore
+contains a nontrivial connected normal semisimple rational subgroup
+$S_0$ from a fixed finite list up to integral symplectic conjugation.
+It remains to recover the rest of $M$ on that same lattice.
+
+\paragraph{Maps between domains.}
+Use connected Shimura varieties at fixed compatible neat levels.
+
+First, a subdatum in the Siegel datum gives a finite unramified
+map of connected varieties to $U$. One can deepen the ambient
+level to obtain a closed immersion, then compose with a finite
+\'etale change of level, taking further finite \'etale covers of
+the source as necessary \cite[Theorem 5.16 and following aside]{Milne}.
+Projection to the full adjoint datum is finite \'etale on
+connected components at compatible neat levels. The domains
+are identical and the image arithmetic subgroup has finite
+index in the target arithmetic subgroup. This follows also
+from finite covolume of the projection of an arithmetic
+subgroup of the derived group under the central isogeny.
+Projection to the several adjoint factors can therefore be
+taken jointly as a finite map to their product. All these maps
+are defined over number fields by canonical models.
+The same facts hold for any fixed embedding of a Hodge type
+datum into Siegel space, allowing a change of level.
+In particular an algebraic point of bounded degree lifts through
+any one of these finite maps with bounded degree, for every choice
+of the lift in its fiber.
+
+\paragraph{Induction.}
+Induct on the dimension of the derived group, allowing every
+fixed degree bound. Dimension zero is already covered, since it
+admits no nontrivial semisimple normal subgroup. The ambient arithmetic group $\Gamma$ of
+the chosen connected level has finite index in $\Sp_{2g}(\Z)$,
+so one may work up to $\Gamma$ and fix $S_0$ on the lattice.
+Write $h$ for a lift of the Hodge morphism of $y$ to the
+Siegel domain, $M=\MT(h)$ and
+$L_0=N_{\GSp_{2g}}(S_0)^\circ$. This group is reductive,
+since its Lie algebra is the sum of that of $S_0$ and its
+reductive centralizer, by innerness of derivations and
+complete reducibility of the symplectic representation.
+The morphism $h$ factors through $L_0$ since $M$ normalizes
+$S_0$ and is connected.
+
+There are finitely many $L_0(\R)^\circ$-orbits to consider.
+Over $\C$ conjugate the two commuting cocharacters into a fixed
+maximal torus. Their weights on the faithful module are bounded,
+so there are finitely many choices. In a complex orbit the
+real orbits are open in the real locus by the tangent map and
+there are finitely many semialgebraic connected components.
+For one such real orbit, form the rational group $G$ generated
+by all its Hodge morphisms. This group is normal in $L_0$.
+Indeed the rational elements of $L_0(\R)^\circ$ preserve the orbit
+and hence normalize its rational envelope. They are Zariski dense in $L_0$.
+Indeed rational regular semisimple Lie algebra elements span its
+Lie algebra by openness and lie in rational maximal tori. For each
+such torus the norm from the restriction of scalars over a finite
+splitting field is surjective on algebraic groups, since over a
+splitting field it is multiplication of the factors. The source is
+an open of affine space, so its rational points near the identity
+are Zariski dense. Their images lie in the real identity component.
+Thus the closure contains the tori and has full Lie algebra.
+Consequently $G$ contains $M$ and $S_0$, is reductive,
+and the orbit is exactly the orbit under $G(\R)^\circ$,
+since the complementary ideals centralize $G$. This gives a
+connected subdatum. The Hodge types and Cartan involution
+restrict and an inactive rational factor would contradict
+generation. Write
+$G^\ad=S_0^\ad\times C$.
+
+Choose a special point of the domain, once for this orbit, by
+\cite[Lemma 13.3]{Milne}. Fix its $S_0$-coordinates and vary the
+$C$-coordinates. This slice is itself a connected Shimura domain
+with adjoint group $C$. In fact take the rational group generated
+by the Hodge morphisms on the slice. Its projection to $S_0^\ad$
+is toric. In $C$ all the Hodge morphisms from the original orbit
+still occur, so its projection is the whole group by generation.
+The kernel has toric image in the other factor and central kernel
+in $G$. The unipotent radical thus vanishes, and its derived group
+maps onto $C$ by a central isogeny. The Hodge types and Cartan
+condition restrict from the original datum. The derived real
+identity component moves all the $C$-coordinates while fixing
+the others. This gives the asserted slice, also when $C=1$.
+
+Keep the $C$-coordinates of $h$ and replace its $S_0$-coordinates
+by the fixed values, obtaining $h_1$. The point represented by
+$h$ on the $G$-variety has bounded degree because of the finite
+map to its Siegel image. Project to the connected $C$-variety and
+lift through the finite map from the slice. The chosen lift $h_1$
+therefore has bounded degree in the slice and in $U$.
+Put $M_1=\MT(h_1)$. The images of $M,M_1$ in $C$ agree,
+by rational generation. On $S_0^\ad$ the latter has toric
+image and the former contains the entire factor. The kernel of
+$G\to G^\ad$ is central. Consequently
+\[
+    \dim M_1^\der=\dim M^\der-\dim S_0,\qquad
+    M=\langle S_0,M_1\rangle .
+\]
+For the equality of groups, conjugation by an element of
+$S_0(\R)^\circ$ carries one Hodge morphism to the other.
+Use generation over $\Q$ in both directions.
+
+It remains to ensure the induction preserves the position of
+$S_0$. The level matters here. By induction the images
+of $h_1$ in $U$ have groups in a finite list up to $\Gamma$.
+Each listed group has finitely many possible connected domains
+by the same cocharacter argument. Write $Y_i$ for the resulting
+connected subdata at compatible neat level and $Y_0$ for the
+fixed complementary slice at such a level. Each $h_1$ has
+an image in some $Y_i$ represented by a lift whose actual
+group is the corresponding listed group $M_i$.
+On the complex fiber product $Y_0\times_U Y_i$ there are only
+finitely many double cosets
+\[
+                 \Gamma_0\gamma\Gamma_i\subset\Gamma
+\]
+relating the two lifted domain points, where $\Gamma_j$ are
+the arithmetic groups of these connected domains. Indeed
+the deck transformation relating local lifts is unique by
+freeness at neat level and locally constant by the covering
+property. The double coset is independent of local lifts.
+The algebraic fiber product has finitely many analytic connected
+components. Now $\Gamma_i$ normalizes $M_i$, and $\Gamma_0$
+normalizes $S_0$. Thus $M_1$ in the chosen slice has only
+finitely many possibilities up to $\Gamma_0$, and the equality
+above gives the conclusion for $M$.
+\end{proof}
+
+\section{Removing the polarization and descending the trace form}
+\begin{corollary}\label{unpolarized}
+Assume $(V_0)$. For abelian varieties $A/K$ in bounded dimension
+and absolute field degree, without a prescribed polarization, the
+Mumford--Tate groups on integral homology form a finite list up to
+integral linear conjugacy. The integral geometric endomorphism
+rings, with their ordinary homology traces, form a finite list as
+well. The absolute discriminant of $\End_K A$ for the pairing
+\[
+             (x,y)\longmapsto\operatorname{Tr}(xy\mid H_1(A(\C),\Q))
+\]
+is bounded. These assertions include products and quotients within
+the dimension bound.
+\end{corollary}
+\begin{proof}
+Over $K$ take the principally polarized variety
+$Y=(A\times A^\vee)^4$ of Zarhin's trick \cite{Zar}.
+Put $V=H_1(Y(\C),\Z)$. For each of the finitely many possibilities
+in Theorem~\ref{finite} let $M\subset\GL(V_\Q)$ be the group
+and $D$ its rational linear envelope. After extension to $\C$
+the latter is the span of $M(\C)$, hence is an algebra. It is
+semisimple, since its faithful module is completely reducible
+by reductivity of $M$. Thus $R=D\cap\End(V)$ is an order.
+The integral projector to the first summand commutes with $M$
+and with $R$. The lattice of $A$ is an $R$-module and belongs
+to one of finitely many integral module classes by
+Jordan--Zassenhaus \cite{JZ}. The rational action of $R$ determines
+the representation of $M$, whose algebraic image is exactly
+$\MT(A)$ by generation from the Hodge morphism. An integral module
+isomorphism therefore conjugates the image groups. It also
+identifies their integral commutants with trace. These commutants
+are the geometric endomorphism rings by the equivalence for
+polarizable integral Hodge structures of weight one, in homology
+convention, and invariance of geometric homomorphisms under
+algebraically closed scalar extension.
+
+Write $L=\End_{\overline K} A$, with the asserted trace pairing.
+It is nondegenerate because the rational algebra is semisimple
+and the homology representation faithful. Over $\C$ the pairing
+on each simple block is the matrix trace pairing times a positive
+multiplicity. The group $J$ induced by Galois on $L$ preserves this
+form by comparison with any rational Tate module. Its order $n$ is
+bounded in bounded rank. Indeed a basis of $L$ is defined over a
+finite extension, and reduction modulo three is injective on
+finite subgroups.
+
+The averaging projector $e=n^{-1}\sum_{\sigma\in J}\sigma$ is
+self-adjoint. Put $L_0=L^J=\End_K A$ and $L_1=L\cap\ker e$.
+The two restricted pairings are nondegenerate, the lattices are
+orthogonal, and
+\[
+ nL\subset L_0\oplus L_1\subset L,\qquad
+ |\disc L_0|\,|\disc L_1|=[L:L_0\oplus L_1]^2|\disc L|.
+\]
+Thus $|\disc L_0|\le n^{2\rk L}|\disc L|$, as required.
+\end{proof}
+
+This supplies the trace-discriminant hypothesis (D) of the
+project paper on abelian surfaces. The latter has its own local
+and global arguments. The empty-divisor hypothesis here already
+implies weak Bombieri--Lang by applying the height bound on a
+smooth projective model of general type to rational points and
+using Kodaira's lemma. The present deduction of (D) through
+integral group positions does not use the Coleman argument.
+
+\paragraph{Scope and credit.}
+The uniform subgroup test, orbit argument and complementary slice
+combine the project manuscripts \emph{Detecting a normal factor
+on Siegel moduli}, \emph{Ramification in the orbit of a moduli
+point}, and \emph{Subexponential Shafarevich bounds}.
+Section 3 uses the earlier method of \cite{Farber}. The proofs of
+the necessary project results are included here.
+Theorem~\ref{finite} concerns integral positions of the group.
+It makes no assertion of a uniform adelic index. For comparison,
+the project paper \emph{From Bombieri--Lang to Coleman's conjecture}
+addresses endomorphism rings using a different hypothesis.
+
+Danny Adkins directs the project. OpenAI Codex developed the
+arguments and prepared this edition. The Lean modules
+\texttt{Orbit.lean} and \texttt{Margin.lean} check finite action
+and polynomial calculations, including the complement projection
+in \eqref{kill}. The analytic, Hodge and arithmetic steps are
+written proofs.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{Andre} Y. Andr\'e, \href{https://www.numdam.org/article/CM_1992__82_1_1_0.pdf}{Mumford--Tate groups of mixed Hodge structures and the theorem of the fixed part}, Compos. Math. 82 (1992).
+\bibitem{Bru} Y. Brunebarbe, \href{https://arxiv.org/abs/1606.03972v1}{A strong hyperbolicity property of locally symmetric varieties}, Theorem 1.6.
+\bibitem{Milne} J. S. Milne, \href{https://www.jmilne.org/math/xnotes/svi.pdf}{Introduction to Shimura varieties}, 2017 revision, \S\S3, 5, 9, 13.
+\bibitem{Open} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{Vojta's conjecture and strong Bombieri--Lang}, December 11, 2026, Theorem A with empty divisor. Used as a hypothesis.
+\bibitem{Paz} F. Pazuki, \href{https://arxiv.org/abs/0907.1458v2}{Theta height and Faltings height}, Bull. Soc. Math. France 140 (2012), 19--49.
+\bibitem{Vojta} P. Vojta, \href{https://academic.oup.com/imrn/article-abstract/1998/21/1103/655041}{A more general abc conjecture}, Int. Math. Res. Not. 1998, 1103--1116.
+\bibitem{Del} P.~Deligne, notes by J.~S.~Milne, \href{https://www.jmilne.org/math/Documents/Deligne82_1982.pdf}{Hodge cycles on abelian varieties}, LNM 900 (1982), Theorem 2.11.
+\bibitem{FC} G. Faltings and C.-L. Chai, \emph{Degeneration of Abelian
+Varieties}, Springer, 1990, Chapters II--V.
+\bibitem{CT} A. Cadoret and A. Tamagawa, \href{https://webusers.imj-prg.fr/~anna.cadoret/UOI2.pdf}{A uniform open image theorem for $\ell$-adic representations II}, Theorem 1.1.
+\bibitem{Lie} J.-P.~Serre, \emph{Lie Algebras and Lie Groups},
+Lecture Notes in Mathematics 1500, Springer.
+See also J.~D.~Dixon, M.~P.~F.~du Sautoy, A.~Mann and
+D.~Segal, \emph{Analytic Pro-$p$ Groups}, Cambridge.
+\bibitem{Jor} M. Larsen and R. Pink, \href{https://people.math.ethz.ch/~pinkri/ftp/LP5.pdf}{Finite subgroups of algebraic groups}, J. Amer. Math. Soc. 24 (2011), Theorem 0.1 and the following paragraph.
+\bibitem{Reu} C. Reutenauer, \emph{Free Lie algebras}, Oxford University Press, 1993, Chapter 3, Dynkin's formula.
+\bibitem{Farber} OpenAI Codex, vibemath project manuscript,
+\emph{Uniform open image at a fixed prime}, Theorem 5 and Sections 3--5.
+\bibitem{JZ} H. Bass, \href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/bass.pdf}{Algebraic K-theory}, Jordan--Zassenhaus theorem for orders. See also F. Charles, \href{https://www.imo.universite-paris-saclay.fr/~francois.charles/TLDR4.pdf}{Number theory, TLDR 4}.
+\bibitem{Zar} Y. Zarhin, \href{https://arxiv.org/abs/2010.07995}{Abelian varieties, quaternion trick and endomorphisms}.
+\end{thebibliography}
+\end{document}

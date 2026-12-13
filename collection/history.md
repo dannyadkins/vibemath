@@ -4,6 +4,8 @@
 
 ## 13 December 2026
 
+[Ramification and integral Mumford–Tate groups](iii/ramification/) gives the prescribed-prime result and a conditional finiteness theorem. Corollary 8 gives a second route to the trace-discriminant bound in the surface paper.
+
 [Comparison at a fixed Hodge fiber](i/comparison/) brings together two conditional papers on conjugation and Mumford–Tate groups, with the supporting proofs of finite restriction, signed energy and marked radius bounds. The guide distinguishes the external inputs for each assertion and lists the seven Lean modules.
 
 [Exponentials over the field of periods](ii/exponentials/) now credits the overlapping results of [Long and Le Blanc, §8](https://hexagonmath.org/pdf/2612.01535v1#page=18). The paper and guide distinguish the comparison assumptions. The statements and proofs are unchanged.
