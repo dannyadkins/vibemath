@@ -4,6 +4,8 @@
 
 ## 14 December 2026
 
+**Scope of [Mixed moduli, Theorem 1(3)](i/comparison/mixed.pdf#page=2).** The abstract and the last sentence of (3) now repeat the large-prime restriction for maximality on the simply connected cover. The proof in §8 used this restriction throughout. The conditional Zariski-closure equality in (1) remains an all-prime statement.
+
 **Correction to the [Uniform Hodge Zilber–Pink guide](i/uniform-hodge/).** The [initial summary](https://github.com/dannyadkins/vibemath/blob/7dca670a6ab5cd2c3a292711bb791eeb925948e1/collection/i/uniform-hodge/README.md#L17) omitted the strict transform of the special curve. The Hodge locus in the example has two components, as stated on [page 9](i/uniform-hodge/uniform.pdf#page=9). The paper and its density criterion are unchanged.
 
 [Uniform Hodge Zilber–Pink](i/uniform-hodge/) gives conditional degree bounds for both defects. A contracted divisor shows why equality of period defects needs a maximal-rank qualification in the density criterion. Theorem 20 gives a qualitative equivalence independently of the arithmetic comparison input. Theorem 22 uses an additional model-uniform hypothesis.
