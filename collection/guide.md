@@ -30,6 +30,10 @@ Algebraic cycles are formal sums of subvarieties. Their cohomology classes are e
 
 For a two-page introduction to cycles in families, start with [an example on elliptic curves](iv/betti-torsion/). A class can return to zero after repeated addition even though it varies locally. [The companion paper](i/betti/) asks which field is needed to describe the places where the associated local coordinates stay constant along a positive-dimensional set.
 
+## Prescribed or allowed?
+
+Reducing equations modulo a prime may introduce singularities. For a simple semistable abelian variety over a fixed field, prescribing the **exact** bad support gives a [constant bound](iii/exact-support/) in bounded dimension. If any subset of $s$ places is allowed, the [broader count](iii/shafarevich/) grows more slowly than $r^s$ for every fixed $r>1$. This second count includes products and counts geometric classes, with ground-field classes included in the semistable case. Both upper bounds assume bounded-degree Vojta with empty divisor.
+
 ## Recognizing the same class
 
 A class can be described by topology, by differential forms, or by arithmetic data at a prime. If the coefficients of the variety are replaced by their algebraic conjugates, do these descriptions still single out one rational class? Knowing the dimension of the space gives no way to tell which vector went where.

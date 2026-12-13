@@ -4,6 +4,8 @@
 
 ## 13 December 2026
 
+[Subexponential Shafarevich bounds](iii/shafarevich/) treats arbitrary subsets of a prescribed set of places. Its Lean theorem proves the deletion argument from the high-point counts and support bound.
+
 [Uniform multiplicity for a prescribed set of bad primes](iii/exact-support/) treats simplicity over the ground field and includes the squarefree modular consequence. Section 10 gives a reduction from the truncated inequality to its empty-divisor case for the qualitative results.
 
 [Ramification and integral Mumford–Tate groups](iii/ramification/) gives the prescribed-prime result and a conditional finiteness theorem. Corollary 8 gives a second route to the trace-discriminant bound in the surface paper.

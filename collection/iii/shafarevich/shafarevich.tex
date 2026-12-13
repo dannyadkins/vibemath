@@ -1,0 +1,718 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=0.96in,bottom=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\definecolor{deep}{HTML}{135460}
+\usepackage[colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep]{hyperref}
+\hypersetup{pdftitle={Subexponential Shafarevich bounds from Vojta with empty divisor}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2.5pt}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\kk}{\overline{\Q}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\V}{\mathrm{V}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Subexponential Shafarevich bounds\\[3pt]
+from Vojta with empty divisor\par}
+\vspace{6pt}
+{\large Abelian varieties, curves and Shimura varieties of abelian type\par}
+\vspace{5pt}
+{\small\color{deep} Conditional on bounded-degree Vojta with empty divisor \quad 13 December 2026}
+\end{center}
+\begin{abstract}
+Assume the bounded-degree Vojta inequality for canonical divisors,
+with no boundary term. Over a fixed number field the number of
+geometric classes of abelian varieties of bounded dimension with good
+reduction outside $s$ prescribed finite places is at most
+$\exp(o(s))$, uniformly in the places. The same bound holds for
+curves of fixed genus at least two, and for isomorphism classes
+over the ground field in the semistable case. This allows products,
+arbitrary endomorphisms and arbitrarily small height relative to the
+sum of the log norms of the primes. The proof for principally
+polarized varieties and curves uses induction on the generic
+Mumford--Tate group and the dimension of the subvariety. Passing
+to full level removes the boundary in the relative height estimate.
+The unpolarized assertion also uses the integral group theorem
+of \cite{Orbit} to bound the number of possible direct summands.
+\end{abstract}
+
+\section{Results}
+For a number field $L$ and a finite set $S$ of rational primes put
+\[
+ d_L=\frac{\log|\disc L|}{[L:\Q]},\qquad
+ W(S)=\sum_{p\in S}\log p,\qquad R(S)=1+W(S).
+\]
+An upper bound $\exp(o(s))$ means a bound $C_\eps\exp(\eps s)$
+for each $\eps>0$. The constant may depend on the fixed data.
+All heights are absolute logarithmic Weil heights.
+
+\paragraph{Hypothesis $(\V_0)$.}
+On each smooth projective geometrically integral variety $X$
+over a number field $k$, with ample height $h$, for each fixed
+degree bound $d$ and each $\epsilon>0$, outside a proper closed
+subset one has
+\begin{equation}\label{v}
+          h_{K_X}(x)\le d_L+\epsilon h(x)+O(1)
+          \qquad (x\in X(L),\ [L:k]\le d).
+\end{equation}
+The exceptional set and constant can depend on all fixed data.
+The formulation with $L=k(x)$ suffices by the different formula.
+This is the empty-divisor case of \cite[Conjecture 2.3]{Vojta}
+and of \cite[Theorem A]{Open}, taken as a hypothesis. No effectivity
+or uniformity in $X$ or $d$ is required.
+
+\begin{theorem}\label{main}
+Assume $(\V_0)$. Fix a number field $k$ and a positive integer $g$.
+For any set $\Sigma$ of $s$ finite places of $k$, the number of
+geometric isomorphism classes of objects defined over
+$k$ with good reduction outside $\Sigma$ is at most $\exp(o(s))$
+in each of the following cases.
+\begin{enumerate}
+\item principally polarized abelian varieties of dimension at most $g$,
+including the polarization in the isomorphism test,
+\item smooth projective geometrically connected curves of genus
+between two and $g$,
+\item abelian varieties of dimension at most $g$ without polarization.
+\end{enumerate}
+For objects semistable at all finite places the same bounds hold for
+$k$-isomorphism classes. In the curve assertion it suffices to impose
+the reduction conditions on the Jacobian.
+\end{theorem}
+
+For geometric classes the fields of definition may also vary. With
+$g,d$ fixed, let the model field vary over all fields $F$ of
+absolute degree at most $d$, unramified outside $S$, and require
+good reduction at all finite places not above $S$. The three
+bounds hold for the union of the geometric classes with such
+models, with $s=|S|$. The fixed-field version follows by adding
+the ramified primes of $k$ to the primes below $\Sigma$.
+
+\begin{theorem}\label{shim}
+Assume $(\V_0)$. On a fixed Shimura variety of abelian type
+at neat level, over a fixed number field of definition, fix a
+model away from finitely many primes. The number of geometric
+points integral outside the primes over $S$ and the fixed
+omissions, over some extension of the field of definition of absolute
+degree at most a fixed $d$ unramified outside $S$ and the fixed
+omissions, is at most $\exp(o(|S|))$. The count is for the union
+over all such extensions.
+\end{theorem}
+
+Theorem~\ref{shim} and the first two parts of Theorem~\ref{main}
+use the relative height estimate of \cite[Proposition 5]{Support}.
+They do not use finiteness of the actual Mumford--Tate groups.
+For the unpolarized assertion use \cite[Theorem 2 and
+Corollary 8]{Orbit}. Both project results are used in their
+stated scope. In particular the conditional integral finiteness
+theorem assumes precisely $(\V_0)$.
+
+\paragraph{Comparison.}
+Faltings \cite{Falt} gives finiteness for fixed ground field
+and bad set. For recent proposed effective bounds depending
+on the sizes of the primes see \cite[Theorems 1.1--1.2]{Goel}.
+The paper \cite{Support} gives a constant bound under an exact
+support or large-height condition and a simplicity hypothesis.
+Theorem~\ref{main} allows an arbitrary subset of the prescribed
+bad places. In particular, many curves of small height can occur
+simultaneously. Section~\ref{sharp} gives superpolynomial lower
+bounds for the geometric counts. Without semistability one cannot
+replace geometric classes by ground-field classes, already
+because of quadratic twists of elliptic curves.
+
+\paragraph{Proof outline.}
+First control the points whose height accounts for a positive
+fraction of the total log weight of the primes. A relative
+canonical height grows with the number of varying coordinates,
+whereas the cost of the common bad set stays fixed. To remove
+the height threshold, choose a prime with probability proportional
+to its logarithm. Every remaining point survives deletion of that
+prime with high probability. A recursive count makes this precise.
+The geometric part of the induction separates the adjoint factors
+of the generic Mumford--Tate group. Descent to the ground field
+requires an additional bound on forms.
+
+\section{The ramification set of a point}
+Fix a fine full level $m$ divisible by $15$ and greater than
+$12g$. Work in a connected Siegel variety $U$ of dimension
+parameter $g$, defined over $k_0=\Q(\zeta_m)$, with a fixed
+smooth projective toroidal compactification $Y$, boundary $E$
+and very ample line $L$. Fix models away from a finite set of
+rational primes $P$ containing those dividing $m$. Enlarge
+this fixed set as needed. Put $H(y)=1+h_L(y)$ with $h_L$ a nonnegative
+embedding height. For $y\in U(\kk)$ put $K_y=k_0(y)$.
+Let $T(y)$ consist of the rational primes outside $P$ which
+ramify in $K_y$ or have some place of $K_y$ at which $y$
+specializes to $E$. The degree $[K_y:\Q]$ will be bounded.
+This is the intrinsic test for the point. An integral model
+over a larger field unramified outside $S\cup P$ gives
+$T(y)\subseteq S$ by properness of the compactification.
+
+\begin{lemma}\label{ht}
+Assume $(\V_0)$. In bounded degree, uniformly on $U(\kk)$,
+\[
+       1+W(T(y))\ll H(y)\ll 1+d_{K_y}\ll 1+W(T(y)).
+\]
+For the first inequality the hypothesis is unnecessary.
+\end{lemma}
+\begin{proof}
+The discriminant is bounded on the log scale by $O(H(y))$.
+Indeed a bounded integral linear combination of projective
+ratios and a fixed generator of $k_0$ separates the conjugates,
+by avoiding a bounded number of hyperplanes. Clearing
+denominators in bounded degree gives an integral primitive
+element of height $O(H(y))$. Apply the power-basis discriminant
+bound. Every ramified prime contributes at least its log divided
+by the absolute degree. The effective boundary height similarly
+bounds the sum of the log residue norms of contacts divided by
+the degree, up to a bounded model error. This gives the first
+inequality.
+
+For the middle one, a contradicting sequence can be chosen
+eventually outside every proper closed subset of its irreducible
+Zariski closure, by minimizing that closure among subsequences.
+Its dimension is positive by Northcott. A smooth projective model
+of this closure is of general type by \cite[Theorem 1.6]{Bru}.
+On a dense open its canonical height dominates a positive multiple
+of an ample height up to a constant, by Kodaira's lemma.
+The ample height controls $H$ there by the rational map to $Y$.
+Take the compositum of the point fields with a fixed field
+defining these data. This raises $d_{K_y}$ by at most $O(1)$,
+since the relative extension is unramified off fixed primes
+and the absolute degree is bounded. Apply \eqref{v} with
+sufficiently small $\epsilon$ to obtain a contradiction.
+
+Finally any field $F$ of bounded degree unramified outside
+$S\cup P$ satisfies
+\begin{equation}\label{budget}
+                       d_F\le W(S)+O(1).
+\end{equation}
+At primes larger than the degree bound the different exponent
+is $e-1$ and the local degree formula gives the coefficient one.
+The finitely many small primes have bounded different in bounded
+degree. This proves the last inequality.
+\end{proof}
+
+\section{Removing the boundary by full level}\label{cover}
+The boundary estimate used below also appears in the proof of
+\cite[Corollary 11]{Support}. Here is the argument in the form
+needed for the count. The use of high ramification in level
+towers goes back,
+in particular, to \cite{AV}. Here only fixed finite covers in
+characteristic zero are needed.
+
+\begin{lemma}\label{level}
+Let $W$ be smooth, integral and projective over $\kk$ with maps $g_j:W\to Y$,
+$1\le j\le t$, generically in $U$. Suppose the reduced union
+$B$ of the inverse images of $E$ has simple normal crossings.
+For each integer $M>1$ there is a common higher full level such
+that the pullback of its product over $W-B$ has a smooth
+projective model $\pi:W'\to W$ on each connected component, with
+\begin{equation}\label{line}
+              K_{W'}\ \ge\ \pi^*(K_W+(1-1/M)B)
+\end{equation}
+for compatible canonical divisors.
+\end{lemma}
+\begin{proof}
+Along a disc through a boundary stratum with prescribed
+positive contact orders $a_1,\ldots,a_r$ in local coordinates,
+the monodromy in the direct sum of the integral homologies is
+the product of the commuting meridians to these powers, up to
+conjugation. Its conjugacy class depends just on the connected
+stratum and the vector of orders, with the components labelled.
+This follows by moving the small product of punctured discs
+along a path in the stratum. There are finitely many strata.
+
+Each such product has infinite order. Indeed choose an arc with
+these orders through a point of the stratum. At least one image
+tends to $E$. If the corresponding monodromy were finite, after
+a power base change the period map would lift to the bounded
+Siegel domain on a punctured disc. The lift extends across zero
+in the bounded realization and remains interior by the maximum
+principle applied to a supporting real linear functional of
+the convex domain. The extended map to $U$ contradicts
+separatedness of $Y$.
+
+There are only finitely many tests with $\sum a_i<M$. Choose a
+multiple of $m$ detecting each nonidentity matrix modulo that
+level. Compactify the pullback and resolve, keeping the smooth
+cover over $W-B$. For any divisor of $W'$ above $B$, take an arc
+transverse at a general point of the divisor. Its image has
+contact orders whose sum is the multiplicity of $\pi^*B$ there.
+The arc carries the higher markings off zero. Its monodromy is
+trivial modulo the chosen level, so the multiplicity is at
+least $M$. This includes exceptional divisors over crossings.
+
+Write $B'=(\pi^*B)_{\rm red}$, taken normal crossings.
+Pullback of logarithmic top forms gives
+$K_{W'}+B'\ge\pi^*(K_W+B)$, since a pulled-back log differential
+has at most log poles. As $\pi^*B\ge M B'$, this is \eqref{line}.
+\end{proof}
+
+\begin{corollary}\label{upper}
+Suppose $w_i\in W-B$ eventually avoid every fixed proper closed
+subset of $W$ and have ample height $O(R_i)$, where
+$R_i=R(S_i)\to\infty$. Suppose each is defined over a field of
+bounded degree unramified off $S_i$ and fixed primes, and
+every $g_j(w_i)$ is integral on $U$ off the same places.
+Under $(\V_0)$,
+\[
+                  \limsup_i h_{K_W+B}(w_i)/R_i\le1 .
+\]
+\end{corollary}
+\begin{proof}
+For fixed $M$ take one component of Lemma~\ref{level} and a
+fixed field of definition for all data. The points lift to this
+component after adjoining the full levels of the coordinates.
+Over the integral open the level maps are finite \'etale away
+from fixed primes. The lift fields have bounded degree for
+fixed $M$ and remain unramified outside $S_i$ and fixed primes.
+The lifts avoid all fixed proper closed subsets since their
+images have smaller dimension. An ample height upstairs is
+$O_M(R_i)$ on these lifts by the height bound for a generically
+finite map on a dense open. One may use monic equations after
+shrinking to a finite affine chart. By \eqref{v} and
+\eqref{budget}, letting $\epsilon$ decrease for this fixed
+cover gives upper limsup at most one for $h_{K_{W'}}/R_i$.
+By \eqref{line} the desired limsup is at most $1+C/M$,
+where $h_B(w_i)\le C R_i$ downstairs, independently of the cover.
+Let $M$ grow.
+\end{proof}
+
+\paragraph{Elliptic conductors.}
+For the separate elliptic argument of \cite{Ell} there is a simpler
+cover. On the smooth Fermat curve $u^n+v^n=w^n$ use
+$x=(u/w)^n$. Its only branch values are $0,1,\infty$, all
+with index $n$, and Riemann--Hurwitz gives the canonical class
+as the pullback of $(1-3/n)\oo(1)$ in the rational Picard group. Use the product
+of this map in any fixed number of coordinates. Lift a tuple
+of $k$-points by adjoining the $n$-th roots of all $x_i,1-x_i$.
+The extension has bounded degree for fixed $n$. Outside primes
+dividing $n$ it is tame and unramified except at contacts with
+the three marks. Its log root discriminant is at most the sum
+of the log residue norms in $k$ of the union of the contacts,
+divided by $[k:\Q]$, plus $O_{k,n,t}(1)$ by the relative different
+formula. Apply \eqref{v} with the pullback product height. The
+exceptional set has proper image by finiteness. Choosing $3/n$
+and then the tolerance sufficiently small gives every inequality
+$(\V_t)$ used in \cite{Ell}.
+
+\section{A uniform bound off a proper subset}
+Fix a degree bound $d$. For an irreducible closed $Z\subset U_{\kk}$
+put
+\[
+   Z[S]=\{y\in Z(\kk):[K_y:\Q]\le d,\ T(y)\subseteq S\}.
+\]
+In particular its points satisfy $H(y)\ll R(S)$ by
+Lemma~\ref{ht}. All geometric monodromy groups below are
+connected algebraic monodromy groups of the homology system
+on a smooth dense open.
+
+\begin{proposition}\label{large}
+Assume $(\V_0)$. If $Z$ has nontrivial geometric monodromy
+with $\Q$-simple adjoint, then for every $\eta>0$ there are
+a proper closed subset $Z'\subset Z$ and a constant $C$ such
+that for every $S$,
+\[
+        \#\{y\in Z[S]\setminus Z': H(y)\ge\eta R(S)\}\le C .
+\]
+\end{proposition}
+\begin{proof}
+Suppose this fails. Enumerate the proper closed subsets over
+$\kk$, and take collections of size tending to infinity outside
+the first $i$ subsets at stage $i$, using one $S_i$ per collection.
+Write $R_i=R(S_i)$. Then $R_i\to\infty$ by Lemma~\ref{ht} and
+Northcott. Apply the selection lemma of \cite[Lemma 6]{Support}.
+Here is the argument with the initial exclusions made explicit.
+
+Order the collections, then successively apply finite Ramsey to
+membership of increasing tuples in the closed subsets of all
+finite powers. Each finite initial list allows
+homogeneous subsets of arbitrarily large size. Stabilize the
+colors by taking subsequences and use a diagonal sequence.
+In each arity $a$ the smallest closed set with eventual
+membership exists by Noetherianity and is irreducible by
+homogeneity. Denote it by $Z_a$. Every increasing tuple
+eventually avoids each fixed proper closed subset of $Z_a$.
+In particular $Z_1=Z$ by the initial exclusions. Each
+increasing coordinate projection is dominant, since otherwise
+its image closure would be an avoided test.
+
+The dimension increments $\dim Z_{a+1}-\dim Z_a$ decrease weakly
+by the inclusion of $Z_{a+2}$ in the relative square of
+$Z_{a+1}$ over $Z_a$, using dimensions at the generic base.
+A zero increment would bound the number of choices for the last
+point over the first $a$ points on a dense open, contrary to
+the unused tail of the collections. Thus from some $b$ on the
+increment is a fixed positive integer. The variety $Z_{b+t}$
+is consequently a component of full generic dimension in the
+$t$-fold fibered power of $Z_{b+1}$ over $Z_b$.
+
+Use a fixed smooth projective model $X$ of $Z_b$. Take the closure
+of the last-coordinate correspondence $Z_{b+1}$ in $X\times Y$
+on the birational open. The connected monodromy pulled back
+from $U$ is that on $Z$, by dominance of the last projection.
+Indeed one can take a generically finite multisection and
+restrict to an \'etale open to obtain a finite-index image on
+fundamental groups. The relative dimension is positive.
+
+Apply \cite[Proposition 5]{Support} with empty
+base boundary. On the smooth model $W$ of the selected component
+specified there, with maps $f:W\to X$ and $g_j:W\to Y$ for the
+last $t$ coordinates and $B$ as in Lemma~\ref{level}, it gives
+on a dense open
+\begin{equation}\label{lower}
+       h_{K_W+B}(w)\ge h_{K_X}(f(w))+
+                  c\sum_{j=1}^t H(g_j(w))-O_t(1)
+\end{equation}
+with $c>0$ independent of $t$. This is a geometric estimate.
+Its hypotheses concern the monodromy on the correspondence,
+with no group test on any individual arithmetic point.
+
+For each fixed $t$ take increasing $(b+t)$-tuples and lift on
+the birational open. The points $w_i$ avoid all proper closed
+sets in the eventual sense above. The compositum of their
+coordinate fields with a fixed field of definition is of bounded
+degree and unramified away from $S_i$ and fixed primes.
+The coordinate heights are $O(R_i)$, so on $W$ the ample
+height is $O_t(R_i)$ by the rational inverse. The base uses
+only the first $b$ coordinates, so its canonical height is at
+least $-C_0R_i$ with $C_0$ independent of $t$.
+Corollary~\ref{upper} and \eqref{lower} give
+$1\ge ct\eta-C_0$ for every $t$, a contradiction.
+\end{proof}
+
+\section{From large height to all points}
+First isolate the counting argument. For a collection
+of points $y$ write $T(y)$ for finite subsets of the rational
+primes and $H(y)\ge1$ for a height, with $W(T(y))\le C H(y)$.
+Let $N(S)$ count the points with $T(y)\subseteq S$.
+Assume for each $\eta>0$ that the number among them with
+$H(y)\ge\eta R(S)$ is $\exp(o(|S|))$ uniformly in $S$.
+
+\begin{lemma}\label{thin}
+Under these assumptions $N(S)\le\exp(o(|S|))$.
+\end{lemma}
+\begin{proof}
+Fix $\eps>0$. Take $0<\lambda<1-e^{-\eps}$ and
+$\eta>0$ so small that $C\eta R(S)<\lambda W(S)$
+for nonempty $S$. At $S=\varnothing$ all points are
+in the large-height part if $\eta<1$. For nonempty $S$
+each remaining point misses a prime chosen from $S$ with
+probability at least $1-\lambda$ under the mass
+$\log p/W(S)$. Summing over misses gives
+\[
+        N(S)\le C_{\eta,\eps} e^{\eps |S|}
+            + \frac{1}{1-\lambda}
+                    \max_{p\in S} N(S\setminus\{p\}) .
+\]
+The inequality holds first on finite subcollections.
+Dividing by $e^{\eps|S|}$ gives a geometric recursion with
+ratio less than one. This proves the bound.
+\end{proof}
+
+\paragraph{Quantitative form.}
+With $r=e^\eps$, let the high count be at most $C r^{|S|}$.
+Write $c=1-\lambda>1/r$. The proof gives the bound
+$M r^{|S|}$ on the whole count for $M=crC/(cr-1)$.
+The accompanying Lean proof uses $c=(r+1)/(2r)$ and weights
+$\log_2 p\ge1$. Rescaling the weights changes only the constants
+in the support estimate and the threshold. In particular the
+hypothesis for every fixed positive threshold gives the one
+required after rescaling.
+
+\subsection{Integral lifts and factor domains}
+Use connected Shimura domains with fixed compatible neat
+levels and work over a fixed field of definition for each finite
+diagram. Two properties of these diagrams will be used.
+
+First, a subdatum in the Siegel datum gives a finite unramified
+map of connected varieties to $U$. One can deepen the ambient
+level to obtain a closed immersion, then compose with a finite
+\'etale change of level, taking further finite \'etale covers of
+the source as necessary \cite[Theorem 5.16 and following aside]{Milne}.
+Projection to the full adjoint datum is finite \'etale on
+connected components at compatible neat levels. The domains
+are identical and the image arithmetic subgroup has finite
+index in the target arithmetic subgroup. This follows also
+from finite covolume of the projection of an arithmetic
+subgroup of the derived group under the central isogeny.
+Projection to the several adjoint factors can therefore be
+taken jointly as a finite map to their product. All these maps
+are defined over number fields by canonical models.
+The same facts hold for any fixed embedding of a Hodge type
+datum into Siegel space, allowing a change of level.
+
+If a point integral away from $S$ and fixed primes lifts through
+one of the finite unramified maps, its lift is integral away
+from the same primes and fixed further ones, over an extension
+of bounded degree unramified there. Indeed spread out the
+finite unramified map and pull back to each good trait. The
+closure of a chosen generic field factor is finite torsion-free
+over the trait and still unramified, hence finite \'etale.
+Ordinary forward morphisms preserve integrality after fixed
+omissions. Field composita, changes of model and the finitely
+many extra primes in a fixed diagram therefore cause only
+bounded changes of the degree and of $|S|$.
+
+Second, let $G$ be the generic Mumford--Tate group of a
+connected subdatum in Siegel space, with
+$G^\ad=\prod_{i=1}^r G_i$ its nontrivial rational simple factors.
+One may take the adjoint coordinates separately in the Siegel
+space. Choose once a special point in the domain
+\cite[Lemma 13.3]{Milne}. Vary any subset of the coordinates
+and hold the others at the chosen values. This slice is itself
+a connected Hodge type domain, with adjoint group equal to
+the product of the varying factors. Indeed take the rational
+subgroup generated by the Hodge morphisms on the slice.
+The projection onto the fixed factors is toric. Under projection
+to the varying factors the set of Hodge morphisms is unchanged
+from the original domain, since that domain is a product on
+the adjoint coordinates. The rational group they generate is
+therefore the full product of the varying factors.
+The group is reductive, since its projection to the product
+of the varying factors is surjective and the kernel has
+toric image on the remaining factors and central kernel
+in $G$. The Shimura axioms restrict, with the Cartan
+involution inherited from Siegel space. Its domain is the
+stated slice, since conjugation by the derived real identity
+component moves all the varying coordinates. The same
+description for a single Hodge morphism and its group gives
+the usual smallest connected subdatum through that morphism.
+
+\subsection{Induction on the generic group}
+\begin{proof}[Proof of Theorem~\ref{shim}]
+It suffices by the finite maps above to treat $U$. Indeed
+one first gets the assertion for Hodge type by a finite map
+to Siegel space after a fixed \'etale change of level.
+For abelian type take a Hodge type datum giving the same
+adjoint datum, as in \cite[Definition 9.2]{Milne}. After changing levels
+the two varieties map by finite \'etale maps on connected
+components to the common adjoint variety. Each connected domain
+component needed downstairs is covered by a corresponding Hodge
+type component, taking the identity finite-adelic label on the
+target for each connected uniformization. Thus one can project,
+lift to Hodge type, count there, and use finiteness back in the
+original variety. Only fixed integral lift diagrams are used.
+
+For $U$ consider $Z[S]$ for all $d$ and all irreducible closed
+$Z\subset U_{\kk}$. Induct lexicographically on the dimension
+of the derived generic Mumford--Tate group of $Z$, and then
+on $\dim Z$. Upon restriction to an irreducible subvariety the
+generic group can only decrease up to transport, by persistence
+of the generic Hodge tensors. One may work on smooth
+resolutions with local flat markings. The smallest special
+subvariety through a very general point contains $Z$.
+Indeed the preimages of the countably many special images
+which do not contain $Z$ are avoided at such a point.
+Equivalently one can continue the generic Hodge tensors
+along the smooth locus. Use the resulting embedding
+of the generic subdatum into the fixed Siegel datum.
+
+Points are immediate. For $\dim Z>0$ the geometric monodromy
+is nontrivial. Otherwise a finite cover lifts the period map to
+a bounded domain and it is constant by restriction to punctured
+complete curves and removability. The group is normal in
+the derived generic group by Andr\'e \cite[\S5, Theorem 1]{Andre}. Thus a
+toric generic group is impossible. If the adjoint is rationally
+simple, the connected monodromy is the whole derived group.
+For each $\eta>0$, Proposition~\ref{large} bounds the high points
+outside a proper closed subset. On its finitely many components
+the induction hypothesis bounds all points subexponentially.
+Apply Lemmas~\ref{ht} and \ref{thin} to finish this case.
+The exceptional subset may depend on $\eta$.
+
+If $r\ge2$, lift $Z[S]$ to its generic subdatum and project to
+each adjoint coordinate. Lift that coordinate to the corresponding
+one-factor slice, then map the slice to $U$. By the integral
+lift argument these last points lie in the sets for fixed
+special images with enlarged degree bound and at most a fixed
+number of extra primes. The derived generic dimension of each
+such image is strictly smaller. The induction hypothesis gives
+a subexponential count for each. Each map from a slice to $U$
+is finite, so this bounds the number of possible adjoint
+coordinates too. The joint projection has uniformly bounded
+fibers by finiteness. The product of a fixed number of
+subexponential bounds is subexponential. This completes the
+induction and the proof.
+\end{proof}
+
+\section{Polarized varieties and curves}
+For a principally polarized variety of dimension at most $g$
+with model as in Theorem~\ref{main}, pass to the $m$-torsion
+field and choose a symplectic full marking. This extension has
+bounded degree and is unramified at good places away from $m$.
+The principal polarization and level extend over the good
+traits away from $m$, by the N\'eron property and finite
+\'etaleness. Thus the marked points are counted by
+Theorem~\ref{shim}. Forgetting the markings proves the first
+geometric count. The second follows by applying this argument
+to the principally polarized Jacobian and using Torelli.
+Good reduction of the curve implies good reduction of its
+Jacobian, and semistable reduction gives a semistable Jacobian.
+
+For descent in the semistable cases, fix
+the field $k$. Between any two semistable abelian varieties
+over $k$ of bounded dimension the geometric Hom lattice becomes
+constant over a \emph{single} finite Galois extension $k'/k$,
+independent even of $\Sigma$. Indeed Galois acts through a
+finite group. At each finite place use a Tate module at a
+different residue characteristic. Inertia acts unipotently
+on both modules and hence on their Hom space, so it acts
+trivially on the geometric Hom lattice. The splitting field
+is unramified at finite places and has bounded degree by
+reduction modulo three on the lattice of bounded rank.
+Hermite--Minkowski gives a common $k'$.
+
+For polarized objects the automorphism group is finite of
+uniformly bounded order, by the positive Rosati form and
+reduction modulo three in integral homology. All forms
+under consideration are split relative to a reference form
+over $k'$. Thus there are at most
+$|\Aut(A,\lambda)|^{[k':k]}$ forms in a geometric class
+by the usual cocycle description. For curves the same argument
+works since isomorphisms inject equivariantly into polarized
+isomorphisms of Jacobians. In particular they are already
+defined over $k'$. This proves the first two parts of
+Theorem~\ref{main} without any individual Mumford--Tate
+finiteness input.
+
+\section{The unpolarized count}
+The two remaining issues are how many direct summands one
+polarized variety can encode, and how many forms one geometric
+class can have. The integral finiteness result used for both
+is \cite[Theorem 2 and Corollary 8]{Orbit}. Its proof uses
+the discriminant estimate from the empty-divisor case and an
+induction on the derived group. It uses no Shafarevich count.
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+Pass from $A$ to a principally polarized
+$Y_A=(A\times A^\vee)^4$ by Zarhin's trick \cite{Zar}, then
+choose a fine marking as before in the enlarged fixed dimension.
+Good places persist. There are subexponentially many possible
+marked points. On each of the finitely many integral models
+in \cite[Theorem 2]{Orbit}, let $V$ be the integral homology,
+$M$ its group and $D\subset\End(V_{\Q})$ the rational linear
+envelope of the algebraic group. It is a semisimple algebra
+by complete reducibility of the faithful representation.
+Put $R=D\cap\End(V)$. The projector onto the first copy of
+$A$ is integral and commutes with $M$, so the summand lattice
+is an $R$-module. By Jordan--Zassenhaus \cite{JZ} it has only
+finitely many module classes. Within the fixed marked fiber
+an integral module isomorphism intertwines the Hodge morphism,
+hence gives an isomorphism of complex abelian varieties, and
+therefore a geometric isomorphism. This proves a uniform
+bound on repetitions.
+
+It also proves that the rings $R_A=\End_{\kk}(A)$ form a
+finite list up to isomorphism. Indeed on each such summand
+the integral commutant of $R$ equals the integral Hodge
+endomorphism ring. Commuting with the Hodge morphism is
+equivalent for a rational map to commuting with the rational
+group it generates. The equivalence between complex abelian
+varieties and polarizable integral Hodge structures of weight
+one, in its dual convention for homology, identifies the ring.
+
+For the semistable count over fixed $k$ use the common splitting
+field $k'$ above and put $J=\Gal(k'/k)$. The descent argument
+of \cite[Theorem 10]{Support} now applies to this list of rings.
+For completeness, the action of $J$ on $R_A$ has finitely many
+possibilities up to conjugation. Its target
+$\Aut_{\Z\text{-alg}}(R_A)$ is the integral stabilizer of
+multiplication and unit, so apply \cite[\S5(a)]{Borel} and
+finiteness of $J$. For each action, cocycles in $R_A^\times$
+up to coboundary are the isomorphism classes of right regular
+modules with semilinear maps $v\mapsto b_\sigma\sigma(v)$.
+They form a finite set by Jordan--Zassenhaus on the order
+$R_A^{\rm op}\rtimes J$. Its rational algebra is semisimple
+by averaging a module projection over $J$. Since all forms
+under consideration split over $k'$ relative to a reference
+form, this bounds the fibers uniformly and proves the theorem.
+\end{proof}
+
+\section{Lower bounds and scope}\label{sharp}
+For any $\gamma<2-\sqrt2$ with $\gamma>0$, there are arbitrarily
+large sets of $s$ rational primes supporting at least
+$\exp(s^\gamma)$ geometric classes of curves of any fixed
+genus $g\ge2$ with good reduction elsewhere. To see this,
+apply \cite[Theorem 1]{KS} with a slightly larger exponent to
+obtain distinct $S$-unit parameters $u$ with $1-u$ also an
+$S$-unit, taking ratios in the primitive triples. Enlarge $S$
+by the fixed primes of $2n$, where $n=g+1$, and take the
+smooth hyperelliptic models of
+\[
+                       y^2=(x^n-1)(x^n-u).
+\]
+The branch divisor is \'etale of degree $2n$ away from $S$
+and infinity is unbranched. The two usual charts give good
+reduction there. Each isomorphism class has boundedly many
+parameters. Indeed for a primitive $n$-th root $\zeta$ and
+$z^n=u$ take the cross ratio of $1,\zeta,z,\zeta z$.
+This is a nonconstant rational function of $z$. Each class
+has at most $(2n)^4$ possible cross ratios by uniqueness of
+the hyperelliptic pencil. The fixed losses are absorbed by
+the initial exponent choice. Torelli gives the same lower
+bound for principally polarized varieties. For elliptic curves
+use the Legendre family.
+
+The geometric and semistable counts leave out the cost of
+general ramified twists. For example the sextic twists of
+$y^2=x^3+1$ supported on $S$ already give $6^{|S|}$ distinct
+$\Q$-isomorphism classes of elliptic curves with good reduction
+outside $S\cup\{2,3\}$. The precise conductor and
+twist bounds in dimension one are treated in \cite{Ell}.
+The weighted deletion argument in that paper underlies
+Lemma~\ref{thin}.
+
+\paragraph{Provenance.}
+This manuscript belongs to the vibemath project directed by
+Danny Adkins. OpenAI Codex developed and checked the proofs
+and prepared the text in the course of reviewing \cite{Support}.
+The file \texttt{Counting.lean} proves the weighted deletion
+lemma, including the passage from all proportional height
+thresholds to all points. It takes the high counts and the
+support bound as inputs. The geometric arguments are written
+proofs. The inequality for canonical divisors is an external
+hypothesis.
+\begin{thebibliography}{99}\small\raggedright
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{AV} D. Abramovich and A. V\'arilly-Alvarado, with an appendix by
+K. Madapusi Pera, \href{https://arxiv.org/abs/1604.04571v1}{Level structures on abelian varieties and Vojta's conjecture}.
+\bibitem{Andre} Y. Andr\'e, \href{https://www.numdam.org/article/CM_1992__82_1_1_0.pdf}{Mumford--Tate groups of mixed Hodge structures and the theorem of the fixed part}, Compos. Math. 82 (1992), 1--24.
+\bibitem{JZ} H. Bass, \href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/bass.pdf}{Algebraic K-theory}, Benjamin, 1968, Jordan--Zassenhaus theorem for orders.
+\bibitem{Borel} A. Borel, \href{https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1962.1/ICM1962.1.ocr.pdf#page=64}{Arithmetic properties of linear algebraic groups}, Proc. ICM Stockholm (1962), 10--22.
+\bibitem{Bru} Y. Brunebarbe, \href{https://arxiv.org/abs/1606.03972v1}{A strong hyperbolicity property of locally symmetric varieties}, Theorem 1.6.
+\bibitem{Falt} G. Faltings, Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern, Invent. Math. 73 (1983), 349--366, corrigendum 75 (1984), 381.
+\bibitem{Goel} D. Goel, \href{https://hexagonmath.org/2612.01092v1}{Effective Shafarevich, isogeny, and unfixed-conductor Northcott bounds for abelian varieties}, Hexagon preprint, December 2026.
+\bibitem{KS} S. Konyagin and K. Soundararajan, \href{https://arxiv.org/abs/math/0604453v1}{Two $S$-unit equations with many solutions}, J. Number Theory 124 (2007), 193--199.
+\bibitem{Milne} J. S. Milne, \href{https://www.jmilne.org/math/xnotes/svi.pdf}{Introduction to Shimura varieties}, 2017 revision, \S\S3, 5, 9, 13.
+\bibitem{Open} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{Vojta's conjecture and strong Bombieri--Lang}, December 11, 2026, Theorem A with empty divisor. Used as a hypothesis.
+\bibitem{Vojta} P. Vojta, \href{https://academic.oup.com/imrn/article-abstract/1998/21/1103/655041}{A more general abc conjecture}, Int. Math. Res. Not. 1998, 1103--1116.
+\bibitem{Zar} Y. Zarhin, \href{https://arxiv.org/abs/2010.07995}{Abelian varieties, quaternion trick and endomorphisms}.
+\bibitem{Support} OpenAI Codex, \href{https://github.com/dannyadkins/vibemath/blob/99ef805df4a7193ccea7162d9a8f10529262569a/collection/iii/exact-support/support.pdf}{Uniform multiplicity for a prescribed set of bad primes}, Proposition 5, Lemma 6 and Theorem 10, 13 December 2026.
+\bibitem{Orbit} OpenAI Codex, \href{https://github.com/dannyadkins/vibemath/blob/d4b5f571ab87ad7ba633cca2d3c88cc11e380072/collection/iii/ramification/ramification.pdf}{Ramification and integral Mumford--Tate groups}, Theorem 2 and Corollary 8, 13 December 2026.
+\bibitem{Ell} OpenAI Codex, \href{https://github.com/dannyadkins/vibemath/tree/d33525c716aa6cc0004227fd8304c30a3d474080/collection/iii/elliptic-conductors/}{Sharp multiplicity bounds for elliptic conductors from truncated Vojta}, Proposition 3, 13 December 2026.
+\end{thebibliography}
+\end{document}
