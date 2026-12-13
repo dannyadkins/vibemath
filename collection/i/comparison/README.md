@@ -43,13 +43,22 @@ The two finite tests in §2 have different jobs. A lower bound on evaluation spa
 
 Each LaTeX file compiles separately with Tectonic. The [register](companions/external.tsv) identifies the versions used. The $p$-adic Schanuel reference records a method only.
 
-The seven Lean files have 27 axiom reports. [Fourier](kernel/Fourier.lean) proves the finite character calculation. [Marking](kernel/Marking.lean) deduces persistence given a displacement witness and a subgroup test. [PadicDigits](kernel/PadicDigits.lean) deduces rationality from short relations at every sufficiently large scale. [Baker](kernel/Baker.lean) and [Crossing](kernel/Crossing.lean) check the change of digits and numerical distance inequalities. [Mixed](kernel/Mixed.lean) checks restriction, a kernel, a Bézout identity and an inequality given the size bounds. [Slope](kernel/Slope.lean) starts with numerical relations from the geometry. The comparison theorems, analytic estimates and geometric inputs are written arguments.
+The eight Lean files have 31 axiom reports. [Fourier](kernel/Fourier.lean) proves the finite character calculation. [Marking](kernel/Marking.lean) deduces persistence given a displacement witness and a subgroup test. [PadicDigits](kernel/PadicDigits.lean) deduces rationality from short relations at every sufficiently large scale. [Baker](kernel/Baker.lean) and [Crossing](kernel/Crossing.lean) check the change of digits and numerical distance inequalities. [Mixed](kernel/Mixed.lean) checks restriction, a kernel, a Bézout identity and an inequality given the size bounds. [Slope](kernel/Slope.lean) starts with numerical relations from the geometry. The comparison theorems, analytic estimates and geometric inputs are written arguments.
+
+### One sample sequence for two embeddings
+
+[Selection](kernel/Selection.lean) checks the selection step in [Conjugate Hodge comparisons, §4](comparison.pdf#page=9) and [Mixed moduli, §5](mixed.pdf#page=14). At a given block length, one random sample specifies the places, thermal data and phases. Its $i$-th bit records **joint** success of all prescribed tests at replica count $2^i$. The theorem requires a fixed positive lower bound on the success probability for each index eventually along the block ultrafilter. The sets of block lengths may depend on the index. It also requires the probability of failure of each additional admissibility test to tend to zero.
+
+`SimultaneousSelection.block_selection` constructs a single sequence of samples. Each admissibility test holds eventually. For unboundedly many indices, the joint test at that index holds eventually. The proof uses compactness of probability measures on binary sequences and countably many finite intersections. It assumes no independence. Success can alternate between even and odd indices. An unbounded set suffices because local realization is available at every sufficiently large dyadic count.
+
+The Lean proof treats the ordinary probability argument. Measurability of the geometric tests, the uniform estimates, saturation to assemble the list of tests, transfer to the enlargement and the local realization theorems remain outside it.
 
 Use the [pinned Lean project](../../../notes/abelian-varieties/verification/) with dependencies built. From the repository root run the [replay](kernel/replay.sh) with Lean 4.36.0 and `leanchecker`.
 
 ```sh
 cd notes/abelian-varieties/verification
+lake build Mathlib.MeasureTheory.Measure.Prokhorov Mathlib.MeasureTheory.Measure.Portmanteau
 lake env bash ../../../collection/i/comparison/kernel/replay.sh
 ```
 
-**13 December 2026.** Danny Adkins directs the project. OpenAI Codex developed the arguments, prepared the papers and performed the proof checks, including a second reading. The citation lists identify precursor project manuscripts for attribution. The necessary arguments from them appear here. The checks cover the indicated deductions and do not certify the imported preprints or constitute independent human review.
+**14 December 2026.** Danny Adkins directs the project. OpenAI Codex developed the arguments, prepared the papers and performed the proof checks, including a second reading. The citation lists identify precursor project manuscripts for attribution. The necessary arguments from them appear here. The checks cover the indicated deductions and do not certify the imported preprints or constitute independent human review.

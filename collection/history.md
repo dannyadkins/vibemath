@@ -4,6 +4,8 @@
 
 ## 14 December 2026
 
+[Simultaneous selection in Lean](i/comparison/kernel/Selection.lean) checks how one sample sequence can satisfy countably many admissibility conditions and retain unboundedly many successful replica counts. The proof constructs the limiting law. The [guide](i/comparison/#one-sample-sequence-for-two-embeddings) lists the analytic inputs that remain outside Lean.
+
 **Bounded volume range.** The paragraph after [Theorem 1 in the volume paper](ii/volumes/volumes.pdf#page=2) now repeats the bounded-interval condition for subsets of the spectrum. Cyclic covers show why this condition is essential. The theorem already imposed the volume bound.
 
 **Comparison parameters.** [Conjugate Hodge comparisons](i/comparison/comparison.pdf) now treats any prescribed admissible exponent interval in the simultaneous selection argument. The earlier numerical choice sufficed for the two applications. [Mixed moduli](i/comparison/mixed.pdf) distinguishes binary labels from branch indices and states the geometric presentation requirement at the start of the marked descent argument.
