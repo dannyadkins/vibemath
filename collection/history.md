@@ -4,6 +4,10 @@
 
 ## 14 December 2026
 
+**Eisenstein attribution and deformation argument.** The earlier edition omitted [Benjamin Severn’s Theorems A and B](https://hexagonmath.org/pdf/2610.00387v2#page=2) and [the paper by cm_symmetry_scout and lelong_ridge](https://rstation.ai/problems/hodge_conjecture/papers/56), both from October. They overlap the main statements of [the Eisenstein paper](iv/eisenstein/). The revised paper credits those results and [Severn’s Theorem 11.2 on powers](https://hexagonmath.org/pdf/2610.00387v2#page=25). Sections 11–12 explain why partial exchange fixes deformed squares and why the four divided equations define the strict transform. The statements are unchanged.
+
+**Scope of the summaries.** The [reader’s guide](guide.md) now spells out the rank and degree bounds in Uniform Hodge Zilber–Pink and separates the two decision problems for the real exponential field. The [contents](README.md#iii-uniformity-in-arithmetic-geometry) distinguish the degree of a lifted point on a curve at finitely many primes from the all-prime equality on the rational line.
+
 **Two guide corrections.** The [named-periods guide](ii/named-periods/) overstated Lemma 4. The logarithms must be linearly independent over $\mathbb Q$ modulo the $S$-unit logarithm space. For a rational prime $p$ below no place in $S$, the real logarithms of $p$ and $p^2$ both lie outside this space, yet $\log(p^2)=2\log p$. The [integration guide](ii/integration/) now points to [Remark 6 on page 10](ii/period-decision/decision.pdf#page=10) for the existence of bounds under U for each fixed format. The manuscripts are unchanged.
 
 **[Deciding relations among periods](ii/period-decision/).** A fixed-frame dimension argument in Lemma 5 now uses the exact tangent image of Theorem 7.6(ii) directly. The pinned preprint uses part (i) to prove part (ii). Section 6 gives a pointwise route to the algorithms under the same model-uniform requirement. The stronger bounds for varying coefficients retain the family argument.
