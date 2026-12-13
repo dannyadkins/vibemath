@@ -4,6 +4,8 @@
 
 ## 13 December 2026
 
+[Torsion growth and Brauer groups of K3 surfaces](iii/brauer-growth/) gives two-sided growth estimates including forms, asymptotic equivalents after fixed enlargement for base changes, and a secondary term for a CM family. The Lean files prove the finite optimization lemma.
+
 [Simply connected varieties and algebraic correspondences](iv/simply-connected/) proves a retraction of rational Chow motives and gives same-dimension reductions for the rational Hodge and Lefschetz standard conjectures. The description of integral descent now makes the coefficient field explicit.
 
 [Exponentials over the field of periods](ii/exponentials/) gives a conditional transcendence theorem and relative differential-rank formula. The one-endpoint proof and its Lean deduction are distinguished from the general argument. Two section references in the adelic Pisot guide have been corrected.

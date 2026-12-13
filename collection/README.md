@@ -30,6 +30,8 @@ The first two papers explain how to choose points in advance. Prescribing simple
 
 ## III. Uniformity in Arithmetic Geometry
 
+**Torsion growth and Brauer groups of K3 surfaces.** Fix a projective K3 surface over a field finitely generated over the rationals. The maximum size of the Brauer group modulo constants in relative degree at most $D$ has order $D^{2/(n-1)}$ for totally real endomorphisms and $D^{2/n}(\log\log D)^{1/n}$ for CM. Here $n$ is the dimension of transcendental cohomology over its Hodge endomorphism field. The bounds allow all forms. [Paper](iii/brauer-growth/growth.pdf) · [Source](iii/brauer-growth/growth.tex) · [Proof guide and Lean scope](iii/brauer-growth/)
+
 **Specialization in degrees $d\ge2$.** The Pisot units also give points on curves that eventually preserve the full joint image at any **fixed finite set of primes**, simultaneously at all depths. [Corollary 2](iii/pisot/pisot.pdf#page=4) · [Source](iii/pisot/pisot.tex) · [Exact checks](iii/pisot/check.py)
 
 **Simultaneous adelic specialization.** With the second sequence, the conclusion for abelian schemes is equality of the joint image at **all primes at once** over the point field. The starting degree depends on the scheme. [Theorem 2](iii/adelic-pisot/adelic-pisot.pdf) · [Source](iii/adelic-pisot/adelic-pisot.tex) · [Construction](iii/adelic-pisot/units.py) · [Lean scope](iii/adelic-pisot/lean/)

@@ -1,0 +1,1181 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=27mm,right=27mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163951}
+\definecolor{deep}{HTML}{086967}
+\usepackage[colorlinks=true,linkcolor=deep,urlcolor=deep,citecolor=deep,
+  pdftitle={Torsion growth and Brauer groups of K3 surfaces},pdfauthor={OpenAI Codex},pdfdisplaydoctitle=true,bookmarksopen=true]{hyperref}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\color{deep}Hodge Classes, Periods, and Arithmetic \quad / \quad III}
+\fancyhead[R]{\footnotesize\color{ink}13 December 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.4pt}
+\setlength{\emergencystretch}{2em}\linespread{1.05}\raggedbottom
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\kk}{\overline{\Q}}
+\newcommand{\PE}{\mathcal P_{\mathrm{eff}}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\B}{\mathrm B}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\gp}{\mathfrak g}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\mathrm{id}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Zl}{\Z_\ell}
+\newcommand{\Ql}{\Q_\ell}
+\newcommand{\fl}{\mathbb F_\ell}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\scov}{\mathrm{sc}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\F}{\mathbb F}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Torsion growth and Brauer groups\\[3pt]of K3 surfaces}\\[5pt]
+{\small Developed with OpenAI Codex}
+\end{center}
+
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\NS}{\operatorname{NS}}
+\begin{abstract}
+On a fixed projective K3 surface over a finitely generated field
+of characteristic zero, how large can the Brauer group modulo
+constants become in relative degree at most $D$? Write $n$ for the
+rank of transcendental cohomology over its Hodge endomorphism field.
+The answer, up to constant factors, is $D^{2/(n-1)}$ for totally
+real endomorphisms and $D^{2/n}(\log\log D)^{1/n}$ for CM.
+Allowing all forms gives the same orders. After a fixed base
+extension the maxima for base changes alone admit asymptotic equivalents.
+
+The proof computes the maximal fixed torsion for a reductive
+adelic representation. Components of projection kernels can
+produce a much larger correction, determined here to every order in
+$1/\log\log D$ on the logarithmic scale. For the CM abelian
+varieties of Cadoret and Moonen in dimension $g\ge4$ the correction
+to $D^{2g/(g+1)}$ exceeds every power of $\log D$.
+\end{abstract}
+
+\subsection*{The question}
+Fix a projective K3 surface $X/F$ with $F\subset\C$ finitely
+generated over $\Q$. For each finite extension $L/F$ of degree
+at most $D$, take the order of $\Br(X_L)$ modulo the image
+of $\Br(L)$. The problem is to maximize this integer as $L$
+varies. Two other quantities arise naturally. One can count
+classes modulo the subgroup vanishing over $\bar F$, or simply
+count all Galois-fixed geometric Brauer classes. There is a
+descent obstruction between the last two counts. All three
+maxima have the same order of growth. For example, it is
+$D^{1/10}$ in geometric Picard rank one with endomorphism
+field $\Q$, and $D^2\log\log D$ in geometric Picard rank twenty.
+
+Orr and Skorobogatov \cite[Theorem C]{OS} bound the geometric
+count for every fixed $D$, even allowing forms. For complex
+multiplication see Valloni \cite{Valloni} and the explicit
+bounds for principal CM of Monnet \cite[Theorems 1.2 and 1.3]{Monnet}.
+Here the surface stays fixed and the question concerns matching
+upper and lower bounds as $D$ tends to infinity. The implied
+constants can depend on the surface and the base field.
+
+\subsection*{Idea of the proof}
+Two features of the proof are useful even for one surface.
+First, a subgroup of torsion with low field degree can point in
+arbitrary directions. Divide its order by a variable power of
+its field degree and maximize the resulting ratio. At a large prime this leaves a finite
+list of first-level subspaces. The maximizing replacement can be
+more expensive. Varying the power recovers the degree constraint
+up to a bounded error in the logarithm. Second, in a unitary representation the standard
+module and its dual cost the same to fix. Taking both is optimal,
+but retaining every prime would introduce negative terms.
+The logarithm comes from selecting the factors with positive trace.
+Finally the arithmetic count requires lifting fixed classes
+through the Kummer sequence. After a fixed base change this is
+a separate local optimization at just finitely many primes.
+
+Theorems~\ref{growth} and~\ref{refinement} give the general
+calculation. Theorems~\ref{k3} and~\ref{equiv} and
+Corollary~\ref{arithmetic} concern the K3 surface.
+Corollary~\ref{av} uses rational Mumford--Tate for the given
+abelian variety. The K3 and CM conclusions use established results
+of Zarhin, Cadoret--Moonen and classical CM theory.
+
+\section{Setup and result}
+Let $F$ be a field, $\Lambda$ a lattice of positive rank,
+$V=\Lambda\otimes\Q$ and $M\subset\GL(V)$ a connected
+reductive group over $\Q$, with $V^M=0$. Let
+\[
+        \mathbb T=\Lambda\otimes\Q/\Z,\qquad
+        B(D)=\sup_{[L:F]\le D}|\mathbb T^{\Gal(\bar F/L)}|,
+\]
+using finite separable extensions and a continuous action.
+Under the hypotheses below the supremum is finite and attained.
+Use integral models given by schematic closure or, at
+good primes, by spreading the data. The first hypothesis
+after a fixed finite separable extension is
+\begin{equation}\label{basic}
+ \Gamma=\prod_\ell\Gamma_\ell,\quad
+ \Gamma_\ell\subset\calM(\Zl),\quad
+ \sup_\ell[\calM(\Zl):\Gamma_\ell]<\infty ,
+\end{equation}
+where $\Gamma$ is the arithmetic image. A stronger hypothesis
+uses a fixed central isogeny $f:\widetilde M\to M$ from a
+connected group, and requires additionally
+\begin{equation}\label{cover}
+       \Gamma_\ell=f(\widetilde{\calM}(\Zl))
+                           \qquad\text{for all large }\ell .
+\end{equation}
+The estimates below up to constant factors, or up to bounded
+error on the logarithmic scale, are insensitive to this fixed
+extension. For asymptotic equivalents the choice of base matters.
+
+Let $V_i$ be the distinct \emph{isotypic summands} over
+$\kk$, with all multiplicities included, indexed by a
+set $\mathcal I$. For $I\subset\mathcal I$ put
+\[
+ V_I=\bigoplus_{i\in I}V_i,\quad n_I=\dim V_I,\quad
+ M_I=\im(M_{\kk}\to\GL(V_I)),\quad d_I=\dim M_I.
+\]
+Every nonempty $I$ has $d_I>0$. Put
+\begin{equation}\label{gamma}
+       \gamma=\max_{I\ne\varnothing} n_I/d_I,\qquad
+       \mathcal C=\{I\ne\varnothing:n_I=\gamma d_I\}.
+\end{equation}
+The members of $\mathcal C$ will be called critical.
+Under \eqref{cover} set
+\[
+ b_I=|\pi_0\ker(\widetilde M_{\kk}\to M_I)|,\qquad
+                     \kappa=\max_{I\in\mathcal C}
+                                      \frac{\log b_I}{d_I}.
+\]
+All logarithms are natural. Take a finite Galois extension
+splitting the group data, the summands and the component
+groups. Denote its Galois group by $\Omega$. If $\sigma I=I$,
+$\sigma$ acts on the rational character space
+$X^*(M_I)_\Q$ by the descent action. Set
+\begin{equation}\label{average}
+ t_\sigma=\max\left(\{0\}\cup
+   \{\tr(\sigma\mid X^*(M_I)_\Q):I\in\mathcal C,\ \sigma I=I\}\right),
+ \qquad \bar t=\frac1{|\Omega|}\sum_{\sigma\in\Omega}t_\sigma .
+\end{equation}
+This does not depend on enlarging the splitting field.
+
+\begin{theorem}\label{growth}
+With \eqref{basic} alone one has
+\[
+  D^\gamma\ll B(D)\le D^\gamma
+                 \exp\big(O(\log D/\log\log D)\big).
+\]
+Under \eqref{cover} there is the following dichotomy.
+If $\kappa>0$ then
+\begin{equation}\label{second}
+ \log B(D)=\gamma\log D+
+    (\gamma\kappa+o(1))\frac{\log D}{\log\log D}.
+\end{equation}
+If $\kappa=0$ then, up to constants independent of $D$,
+\begin{equation}\label{third}
+                B(D)\asymp D^\gamma(\log\log D)^{\gamma\bar t}.
+\end{equation}
+\end{theorem}
+
+For a fixed abelian variety over a number field, Le Fourn,
+Lombardo and Zywina \cite[Theorem 1.1]{LLZ} determine the
+optimal exponent in bounds of the form $O_\varepsilon(D^{\gamma+\varepsilon})$
+assuming rational Mumford--Tate. Their use of Lie stabilizers
+motivates the slope calculation here. The secondary term depends
+on the loss at the first reduction at each of many different
+primes. A constant factor at one prime can change the regime
+in Theorem~\ref{growth}. Proposition~\ref{knapsack} gives a
+bounded-error formula on the logarithmic scale even under
+\eqref{basic} alone.
+
+\section{Two optimizations}
+For a finite group $H$ acting on a finite abelian group
+$A$, write $H_U$ for the pointwise stabilizer of $U\le A$.
+For $s\ge0$ maximize
+\[
+               \log |U|-s\log[H:H_U] .
+\]
+\begin{lemma}\label{finite}
+There is a unique largest maximizer. It is invariant under
+$H$ and under all automorphisms of $A$ commuting with $H$.
+\end{lemma}
+\begin{proof}
+Use $H_{U+W}=H_U\cap H_W$ and
+$H_U H_W\subset H_{U\cap W}$. Counting elements in the
+product set gives
+\[
+          |H_U||H_W|\le |H_{U+W}||H_{U\cap W}|.
+\]
+Also $|U||W|=|U+W||U\cap W|$. Thus the sum of the two
+objectives cannot decrease on replacing $U,W$ by their
+sum and intersection. Two maximizers have a maximizing
+sum. Take the sum of all of them and use invariance of
+the objective under the indicated actions.
+\end{proof}
+
+For the analogous Lie inequality, given
+$W\subset V_{\kk}$ put
+\[
+       c(W)=\rk\big(\Lie M_{\kk}\to
+                     \operatorname{Hom}(W,V_{\kk})\big),
+                \quad X\mapsto X|_W .
+\]
+\begin{lemma}\label{lie}
+For every $W$, $\dim W\le\gamma c(W)$. The same inequality
+holds for the reduced Lie action over $\overline{\fl}$ at
+all sufficiently large primes. The maximum in \eqref{gamma}
+can already be taken on Galois-stable subsets.
+\end{lemma}
+\begin{proof}
+The kernel for a sum is the intersection of the kernels,
+and the kernel for an intersection contains their sum.
+Thus $c(U+W)+c(U\cap W)\le c(U)+c(W)$. Maximize
+$\dim W-\gamma c(W)$, which takes only finitely many
+values, and among maximizers take one of largest dimension.
+The sum argument makes it invariant under $M(\kk)$
+and the invertible commutant. Complete reducibility and
+the full linear group on each multiplicity space give a
+sum of whole isotypic blocks. On such a sum $c(V_I)=d_I$
+by smoothness in characteristic zero. Hence the maximum
+is zero. The largest maximizer is nonzero by definition
+of $\gamma$, and Galois-stable by uniqueness. For reduction,
+for each dimension the excluded lower ranks define a
+closed determinantal subset of the relative Grassmannian
+away from the bad primes. Its generic fiber is empty.
+Properness removes at most finitely many further primes.
+\end{proof}
+
+At large $\ell$, apply Lemma~\ref{finite} to the residual
+image $H$ on $A=\Lambda/\ell\Lambda$. For \emph{every}
+$s\ge0$ its largest maximizer is a sum of isotypic blocks
+indexed by a Frobenius-stable $I$, possibly empty. The following
+argument includes non-split groups. The
+$\fl$-span of $H$ equals the reduction of the matrix
+span of $M$. Indeed $|H|\gg\ell^{\dim M}$ by
+\eqref{basic}, smooth lifting and the finite reductive
+group order formula. A linear form not identically zero
+on the connected special fiber vanishes on at most
+$O(\ell^{\dim M-1})$ points there, by the degree bound
+for a proper linear section. This bound follows by slicing
+or the usual affine degree bound over finite fields.
+The dimension of the span over the residue field is
+the generic one by using fixed integral linear equations
+and a nonzero evaluation minor at algebraic points,
+reducing away from its finitely many bad primes.
+
+Over a fixed splitting field the span algebra and its
+commutant are products of full matrix algebras on simple
+and multiplicity spaces respectively. This follows from
+semisimplicity and the double centralizer theorem. A
+basis and its inverse matrices spread these identities,
+including the isotypic projectors, away from a fixed finite
+set. Thus the residual decomposition over $\overline{\fl}$
+has the same blocks and descent permutes them by Frobenius.
+The residual commutant over $\fl$ spans its scalar
+extension, being defined by linear equations. Its units
+span it as a vector space for $\ell>\dim V+1$, since one can subtract
+an invertible scalar from any given matrix so the difference
+is also invertible. The largest maximizer is stable under
+these two algebras, hence over $\overline{\fl}$ consists
+of full blocks as asserted. This finite argument avoids
+a uniform study of component groups for the stabilizers
+of arbitrary subspaces.
+
+\section{The loss at the first reduction}
+For $I$ fixed by arithmetic Frobenius $\sigma_\ell$, let
+$W_{\ell,I}$ denote the corresponding sum over $\fl$ and
+put
+\[
+     m_{\ell,I}=[H:H_{W_{\ell,I}}],\qquad m_{\ell,\varnothing}=1 .
+\]
+One may choose any prime over $\ell$ in the fixed splitting
+field, with all labels taken consistently. Then for every
+nonempty such $I$,
+\begin{equation}\label{level}
+         \log m_{\ell,I}=d_I\log\ell+O(1).
+\end{equation}
+Indeed $m_{\ell,I}$ is the image order on $W_{\ell,I}$.
+It is bounded above by the order of $M_I(\fl)$, using
+the descended model. The kernel in $\calM_{\fl}$ has
+dimension $\dim M-d_I$ and bounded degree, after spreading
+the finitely many maps over the splitting field. The point
+bound on it and the lower bound on $|H|$ give the reverse
+estimate up to constants. All geometric reductive images,
+kernels, connected components and character lattices here
+can be spread at once. For example take the splitting
+field large enough for split tori, root data, a representative
+of each component, and all the homomorphisms. Invert a
+finite list of primes for smoothness and surjectivity
+onto the indicated images, then descend each invariant
+block over the unramified base. The list of subsets is
+finite.
+
+Under \eqref{cover} write $K_I=\ker(\widetilde M\to M_I)$
+over the geometric splitting field. Then
+\begin{equation}\label{trace}
+ \log m_{\ell,I}=d_I\log\ell-\log|\pi_0(K_I)^{\sigma_\ell}|
+       -\ell^{-1}\tr(\sigma_\ell\mid X^*(M_I)_\Q)
+       +O(\ell^{-2}).
+\end{equation}
+Indeed the connected kernel contributes no cokernel on
+finite field points by Lang's theorem. The induced
+surjection from the connected quotient to $M_I$ has
+finite central kernel $\pi_0(K_I)$, since a connected
+group acts trivially on a finite normal subgroup. The
+index on points is $|H^1(\fl,\pi_0(K_I))|$ by Lang,
+which equals the number of Frobenius-fixed elements
+by taking the cokernel of Frobenius minus identity on a
+finite abelian group. Smooth lifting gives all points
+of the source in reduction. Finally a connected reductive
+group of dimension $d$ has order
+\[
+      \ell^d\big(1-\ell^{-1}\tr(\sigma_\ell\mid X^*_\Q)
+                              +O(\ell^{-2})\big)
+\]
+on the finite field. For the torus quotient use the
+determinant formula. For the semisimple group use a
+rational Borel pair and the Bruhat cells. The Borel
+torus contributes minus the trace on the rational root
+space, the negative of the number of fixed simple roots.
+The flag variety contributes that number with opposite
+sign from its Frobenius-stable codimension-one cells.
+The remaining cells have relative order $O(\ell^{-2})$.
+Here the cells are taken for a rational Borel, with the
+longest cell open. A stable cell is an affine space over
+the finite field by its unipotent root subgroup description.
+This also proves the coarse order estimate used above.
+
+
+\section{Arbitrary levels and a bounded-error formula}
+Let $U\subset\mathbb T[\ell^\infty]$ be finite. In a
+$\Zl$-basis $v_1,\ldots,v_n$ of the lattice write it
+as generated by $\ell^{-a_i}v_i$ modulo the lattice,
+$a_i\ge0$, by elementary divisors. Put
+\[
+   W_j=\Span_{\fl}\{\bar v_i:a_i\ge j\},\quad
+   r_j=\dim W_j,\quad
+   m(U)=[\Gamma_\ell:(\Gamma_\ell)_U].
+\]
+The cardinality is $\ell^{\sum_{j\ge1}r_j}$.
+At large primes the full first congruence kernel belongs
+to $\Gamma_\ell$, since it is pro-$\ell$ and the index
+is bounded. On reducing the stabilizer modulo $\ell$
+one obtains a subgroup of $H_{W_1}$. In the layer of
+elements $1+\ell^{j-1}X$ modulo $\ell^j$, $j\ge2$,
+the stabilizer condition implies $\bar X W_j=0$.
+By smoothness the full layer is the reduced Lie algebra.
+Multiplying layer indices and using Lemma~\ref{lie}
+gives, for $s\ge\gamma$,
+\begin{equation}\label{first}
+ \log |U|-s\log m(U)
+ \le r_1\log\ell-s\log[H:H_{W_1}]
+ \le \max_I(n_I\log\ell-s\log m_{\ell,I}) .
+\end{equation}
+The last maximum includes the empty set and is only over
+Frobenius-stable subsets. This is the application of
+Lemma~\ref{finite}. Every listed alternative can itself be
+realized at depth one. By \eqref{level}, after removing a
+fixed finite set the nonempty choices with positive gain
+at $s\ge\gamma$ are critical.
+
+\begin{lemma}\label{bad}
+At each fixed prime $|U|\ll_\ell m(U)^\gamma$, with a
+constant independent of the exponents and of the basis.
+\end{lemma}
+\begin{proof}
+Let $\mathfrak m$ be the full integral Lie lattice in the
+matrix representation. For a basis $v$ of the lattice and
+an integer $r$ between 1 and $n$, consider all rows of
+the linear map $X\mapsto(Xv_1,\ldots,Xv_r)$ on
+$\mathfrak m$. Their rank over $\Ql$ is at least $r/\gamma$
+by Lemma~\ref{lie}. The characteristic zero rank inequality
+persists over any algebraically closed extension by the
+empty determinantal loci. Order the $a_i$ decreasingly.
+Select independent rows greedily in order of $i$, retaining
+a basis of the span at each prefix. The result for the
+whole list is a square nonsingular matrix because the
+action is faithful. Its determinant has valuation bounded
+by a constant independent of $v$, with a possible change
+of selection. Indeed the same rows work with unchanged
+determinant valuation on a neighborhood of $v$ and retain
+the lower bounds on all prefix counts. Use a finite
+subcover of the compact basis space $\GL_n(\Zl)$.
+
+For a fixed sufficiently large $b$ the open subgroup
+$\exp(\ell^b\mathfrak m)$ lies in $\Gamma_\ell$ and
+logarithm identifies it with $\ell^b\mathfrak m$. This
+follows from the local exponential chart and openness.
+For $h$ in its intersection with the pointwise stabilizer,
+$(\log h)v_i\in\ell^{a_i}\Lambda_{\Zl}$ by the logarithm
+series applied after the factor $h-1$. Take $b\ge2$
+so subsequent factors pay the denominators, including at
+two. In these coordinates indices of open subgroups equal
+inverse relative additive volumes of their logarithms, since
+the two series preserve congruences at every level
+$\ge b$ in both directions, and the Lie lattice is
+saturated in integral matrices. Equivalently count the
+classes modulo a sufficiently large power. Hence imposing
+only the selected rows gives
+\[
+     \log_\ell m(U)\ge \sum_i a_i e_i-O_\ell(1)
+                    \ge \gamma^{-1}\sum_i a_i-O_\ell(1),
+\]
+where $e_i$ counts the selected rows at position $i$.
+The first inequality uses the determinant bound, charging
+also $b\dim M$. The second follows by summation by parts
+from $\sum_{i\le r} e_i\ge r/\gamma$. This proves the lemma.
+\end{proof}
+
+For $x\ge0$ define the finite optimization
+\begin{equation}\label{budget}
+ R(x)=\max\sum_\ell p_{\ell,I_\ell},
+ \quad c_{\ell,I}=\log m_{\ell,I},\quad
+ p_{\ell,I}=n_I\log\ell-\gamma c_{\ell,I},\quad
+             \sum_\ell c_{\ell,I_\ell}\le x .
+\end{equation}
+Use one Frobenius-stable critical subset or the empty
+set per prime outside a fixed finite exceptional set as
+above. Drop alternatives with nonpositive profit. By
+\eqref{level} the profits are bounded, the nonempty
+costs are at least $\tfrac12\log\ell$, and only finitely
+many alternatives are relevant at any given budget.
+
+\begin{proposition}\label{knapsack}
+Under \eqref{basic},
+\[
+                       \log B(D)=\gamma\log D+R(\log D)+O(1).
+\]
+\end{proposition}
+\begin{proof}
+First work over the field giving \eqref{basic}. For
+any finite subgroup of invariants over an extension of
+degree at most $D$, the product of the local stabilizer
+indices is at most $D$, by independence. Conversely the
+field fixing a finite subgroup pointwise has degree
+exactly this product. Put $x=\log D$. For the upper
+bound it suffices to consider $\ell\le\exp(2x)$ outside
+the exceptional set, for large $x$. Indeed any nonzero
+$W_1$ costs at least a constant times $\ell$ in index,
+since its pointwise stabilizer in the special fiber
+has codimension at least one by Lemma~\ref{lie} and
+bounded degree. Use the same finite field point bound
+as for \eqref{level}.
+
+Allow a convex combination of the cost-profit pairs
+including $(0,0)$ at each of the remaining primes. The
+resulting maximum $R^*(x)$ differs from $R(x)$ by a
+bounded amount. Indeed at a vertex of the feasible
+polytope at most one prime uses more than one option, since
+a product face of dimension at least two cannot be
+cut down to a vertex by one budget inequality. Replacing
+that prime by the empty option loses bounded profit.
+The dual of this finite linear program is
+\[
+       R^*(x)=\inf_{\lambda\ge0}
+       \left(\lambda x+\sum_\ell\max_I
+                    (p_{\ell,I}-\lambda c_{\ell,I})\right).
+\]
+Apply \eqref{first} with $s=\gamma+\lambda$ and Lemma
+\ref{bad} at the exceptional primes. Summing gives
+$\log|U_{\rm total}|\le\gamma x+R^*(x)+O(1)$.
+The bound for arbitrary finite subgroups proves finiteness
+of the invariant group and the uniform upper bound.
+
+For the converse reserve a single fixed good prime $p$
+which splits completely in the data field. Deleting it
+costs bounded profit. Realize the other choices at depth
+one. At $p$ take a critical summand $V_I$ and the group
+of all points of order dividing $p^a$ on its integral
+direct summand. Its log size is $a n_I\log p$ and log
+cost at most $a d_I\log p+O(1)$ by projecting to
+$M_I(\Z/p^a)$ and using smoothness. Use the largest
+$a$ affordable by this upper estimate, or no points if
+the remaining budget is bounded. This realizes at least
+$\gamma$ times the remaining log budget minus a constant
+in log size. Independence, or just the upper bound by
+the product of costs, proves the lower bound.
+
+Passing to a fixed extension of degree $e$ changes the
+argument $D$ in the two bounds by at most a factor $e$,
+by compositum and the tower formula. The change in $R$
+under a bounded change of $x$ is bounded by removing options
+one at a time until fitting the smaller budget, using the
+positive minimum cost and bounded profit. This completes
+the proof for the initial field.
+\end{proof}
+
+\section{Asymptotics}
+\begin{proof}[Proof of Theorem~\ref{growth}]
+At most $O(x/\log x)$ nonempty options are affordable,
+by summing $\tfrac12\log\ell$ over distinct primes and
+comparing with the logarithm of a factorial. This proves
+the first assertion by Proposition~\ref{knapsack}.
+
+Under \eqref{cover} the profit of a critical alternative is
+\[
+ p_{\ell,I}=\gamma\log|\pi_0(K_I)^{\sigma_\ell}|
+            +\frac{\gamma}{\ell}
+                    \tr(\sigma_\ell\mid X^*(M_I)_\Q)
+            +O(\ell^{-2}) .
+\]
+Suppose $\kappa>0$. Contributions of primes below
+$x/(\log x)^2$ are $o(x/\log x)$ by the trivial count.
+For the remaining primes each unit of $d_I$ costs at
+least $\log x-2\log\log x-O(1)$, so the sum of the
+selected $d_I$ is at most $(1+o(1))x/\log x$. The sum
+of inverse primes selected is $O(\log x)$ even by
+comparison with the harmonic series up to the number
+of selections. Thus $R(x)\le(\gamma\kappa+o(1))x/\log x$.
+Choose one critical $I$ attaining $\kappa$. On the
+completely split primes the component count is exactly
+$b_I$. The $j$-th such prime has logarithm
+$(1+o(1))\log j$ by Chebotarev. Taking the first as
+many such primes as affordable gives
+$(1+o(1))x/(d_I\log x)$ choices, proving the matching
+lower bound.
+
+If $\kappa=0$ all critical kernels are connected.
+The best profit at each prime, including the empty
+option, is $\gamma t_{\sigma_\ell}/\ell+O(\ell^{-2})$.
+Primes exceeding $x$ contribute $O(1)$ by the count
+bound. Conversely all the best choices up to $c x$
+are affordable for a sufficiently small fixed $c>0$
+by $\sum_{\ell\le y}\log\ell=O(y)$. The difference in
+the two cutoffs costs $O(1)$. Mertens' theorem for
+Chebotarev sets gives
+\[
+      R(x)=\gamma\sum_{\ell\le x}t_{\sigma_\ell}/\ell+O(1)
+          =\gamma\bar t\log\log x+O(1).
+\]
+Here one may use partial summation in the effective
+prime ideal theorem for the fixed Galois extension,
+with any fixed exceptional zero contributing a bounded
+term to the reciprocal sum. This proves \eqref{third}.
+\end{proof}
+
+There is a simplification of the maximum defining
+$\kappa$. It suffices to consider Galois-stable critical
+subsets. For critical subsets $I,J$, both $I\cup J$ and $I\cap J$
+are critical with the empty set allowed, and
+$d_{I\cup J}+d_{I\cap J}=d_I+d_J$ by Lemma~\ref{lie}
+and equality for the two initial sets. Use the
+stabilizer inequality of Lemma~\ref{finite} on $V_I,V_J$
+at completely split primes, with $s=\gamma$. Passing to
+the limit gives
+\[
+       \log b_I+\log b_J
+            \le \log b_{I\cup J}+\log b_{I\cap J},
+             \qquad b_\varnothing=1.
+\]
+Thus the zero maximizers of $\log b_I-\kappa d_I$
+among critical sets and the empty set are closed under
+union. Taking all conjugates of a maximizing choice
+proves the assertion. In particular when $V$ is
+irreducible over $\Q$,
+\begin{equation}\label{simple}
+         \gamma=\dim V/\dim M,\qquad
+         \kappa=\log|\ker f|/\dim M .
+\end{equation}
+
+
+\section{A sharper asymptotic}
+
+For $\sigma\in\Omega$ and $\sigma I=I$ write
+$b_I(\sigma)=|\pi_0(K_I)^\sigma|$. When $\kappa>0$, put
+\[
+ a(\sigma)=\max\big(\{0\}\cup
+ \{d_I:I\in\mathcal C,\ \sigma I=I,\ \log b_I(\sigma)=\kappa d_I\}\big),
+ \qquad A=\frac{1}{|\Omega|}\sum_\sigma a(\sigma).
+\]
+In particular $A>0$ by the identity class. Write $\operatorname{Li}(y)
+=\int_2^y dt/\log t$.
+
+\begin{theorem}\label{refinement}
+Assume \eqref{basic} and \eqref{cover}. Let $x=\log D$.
+If $\kappa>0$, take the large solution $y$ of
+$x=A(y-\kappa\operatorname{Li}(y))$. For every fixed $N>0$,
+\[
+ \log B(D)=\gamma x+\gamma\kappa A\operatorname{Li}(y)
+                   +O_N(x/(\log x)^N).
+\]
+In particular the correction begins with
+\[
+ \gamma\kappa\left(\frac{x}{\log x}
+      +(1+\kappa+\log A)\frac{x}{(\log x)^2}\right)
+      +O(x/(\log x)^3).
+\]
+If $\kappa=0$ and the image is already a product as in
+\eqref{basic} over the base in use, then for a constant $C>0$
+\[
+ B(D)\sim C D^\gamma(\log\log D)^{\gamma\bar t}.
+\]
+\end{theorem}
+\begin{proof}
+For the first assertion use the fixed-extension prime number theorem
+for Frobenius classes \cite{LO}, with the exceptional zero, if
+present, fixed. For $a_\ell=a(\sigma_\ell)$ and every $J>0$ it gives
+\[
+ \sum_{\ell\le u}a_\ell=A\operatorname{Li}(u)+O_J(u/\log^J u),
+ \qquad
+ \sum_{\ell\le u}a_\ell\log\ell=Au+O_J(u/\log^J u).
+\]
+These sums omit finitely many primes. The function
+defining $y$ is eventually increasing with derivative tending to
+$A$ and $y\sim x/A$. Taking at every prime through $u$ a choice
+realizing $a_\ell$ (empty if zero) costs
+$A(u-\kappa\operatorname{Li}(u))+O_J(u/\log^J u)$
+and earns $\gamma\kappa A\operatorname{Li}(u)+O_J(u/\log^J u)$,
+by \eqref{trace}. With $u=y-y/(\log y)^{N+1}$ and $J>N+2$
+this proves the lower estimate.
+
+For the upper estimate charge $\lambda=\gamma\kappa/(\log y-\kappa)$
+per unit of cost. If $r=(\log b_I(\sigma_\ell))/d_I$, the reduced profit
+$p_{\ell,I}-\lambda c_{\ell,I}$ equals
+\[
+ d_I\big((\gamma+\lambda)r-\lambda\log\ell\big)+O(1/\ell).
+\]
+For $r<\kappa$ the main term can be positive only through
+$y^{1-\eta}$ for some fixed $\eta>0$ by finiteness of the list.
+These positive parts total $O(y^{1-\eta})$. For $r=\kappa$
+the largest positive part is $\lambda a_\ell(\log(y/\ell))_+$,
+with zero allowed. Errors $O(1/\ell)$ over any feasible selection
+sum to $O(\log x)$ by the bound on its cardinality. Thus
+\[
+ R(x)\le\lambda x+
+ \lambda A\big(\log y\operatorname{Li}(y)-y\big)
+             +O_N(x/\log^N x).
+\]
+Substitute $x$, and use Proposition~\ref{knapsack}. Expansion of
+$\operatorname{Li}$ at $y=(x/A)(1+\kappa/\log x+O(1/\log^2 x))$
+gives the displayed coefficients.
+
+For the second assertion define
+$g_\ell=\sup_U(\log|U|-\gamma\log m(U))$ over finite local
+subgroups. Lemma~\ref{bad} gives finiteness. At good primes
+\eqref{first} gives the exact maximum at depth one, so
+$g_\ell=\gamma t_{\sigma_\ell}/\ell+O(\ell^{-2})$.
+Partial summation in the same prime theorem gives the finite limit
+\[
+ \log C=\lim_{u\to\infty}
+ \left(\sum_{\ell\le u}g_\ell-\gamma\bar t\log\log u\right).
+\]
+The primes above $x$ contribute at most $O(1/\log x)$ since each
+used prime there costs at least $\tfrac12\log x$.
+This proves the upper estimate.
+
+Approximate the finitely many exceptional suprema to any prescribed
+total accuracy. Fix two distinct large completely split good primes
+$p,q$. At each other good prime through $c x$, take a first-level
+maximizer, with fixed $c>0$ small enough that the remaining budget
+tends to infinity. Replacing $x$ by $cx$ changes the normalized
+sum by $o(1)$. At $p,q$ take full torsion on one fixed critical
+summand at positive depths. The loss against their suprema is
+$O(1/p+1/q)$ uniformly in depth. Indeed the log cost at $p$ at
+depth $h$ is $\log m_{p,I}+(h-1)d_I\log p$, by smooth lifting
+of the projection on congruence kernels. This also follows from
+the surjective Lie map on each successive layer. The same holds
+at $q$. The remaining budget can be filled from below to $o(1)$
+because $d_I\log p$ and $d_I\log q$ have irrational ratio. For
+any tolerance, finitely many nonnegative multiples of the first
+step form a net modulo the second, and sufficiently large budgets
+allow the required nonnegative second multiple. Let the two fixed
+primes tend to infinity and the exceptional error tend to zero.
+\end{proof}
+
+\section{Abelian varieties and a CM family}
+For an abelian variety $A$ over a finitely generated subfield of $\C$ use the
+homology lattice, so that $B(D)$ is the maximum of
+$|A(L)_{\rm tors}|$ over $[L:F]\le D$. Write
+$M=\MT(H_1(A))$ and let
+\[
+       C_H=\pi_1^{\alg}(M)/
+             \Span_\Z\{[\sigma\mu]:\sigma\in
+                                \operatorname{Aut}(\C/\Q)\},
+\]
+where the algebraic fundamental group is the cocharacter
+lattice modulo coroots and $\mu$ the Hodge cocharacter.
+This is a finite group, since the conjugate cocharacters
+generate the torus quotient up to isogeny.
+
+\begin{corollary}\label{av}
+Assume the ordinary rational Mumford--Tate conjecture
+for $A$. Then \eqref{basic} and \eqref{cover} hold with
+the connected central cover corresponding to the subgroup
+generated by the conjugate Hodge cocharacters. In particular
+for a geometrically simple $A$ of dimension $g$,
+\[
+          \gamma=2g/\dim M,\qquad
+          \kappa=\log |C_H|/\dim M.
+\]
+\end{corollary}
+\begin{proof}
+Use the Shimura tower of
+Cadoret--Moonen. In their notation let $(M,X)$ be the datum of
+the Hodge structure, $S$ the chosen geometric component at neat
+level over its field of definition, and $\phi$ the representation
+of $\pi_1(S)$ on the tower. By the proof of
+\cite[Theorem 5.3]{CM}, after finite extension the adelic
+image of $A$ is open in $\im\phi$. Here one may pass through
+a principally polarized isogenous variety. A rational
+identification of the homologies preserves the adelic assertion
+and is integral outside finitely many primes.
+
+Take the maximal cover of Shimura data
+$(\widetilde M,\widetilde X)\to(M,X)$ of
+\cite[\S\S2.2--2.3, 2.7--2.8]{CM}. It has precisely the subgroup
+of $\pi_1^{\alg}(M)$ in the statement and the order of its kernel
+is $|C_H|$, by taking the index on maximal tori. The chosen Hodge
+map lifts. Both data have their given group as generic
+Mumford--Tate group by \cite[Remark 2.8(i)]{CM}, so the tower
+construction in \cite[Section 3.1]{CM} applies to both. Use compatible base points and a neat compact open
+upstairs mapping into the chosen level. The corresponding map of
+components $\widetilde S\to S$ induces an open image on arithmetic
+fundamental groups. Indeed after the finite change of fields of
+definition it is dominant and generically finite, since a central
+isogeny is a local isomorphism on the symmetric domains. Restrict
+to a nonempty open over which an open of the source is finite
+\'etale and use surjectivity from the open into the fundamental
+group of the smooth target.
+
+By functoriality \cite[Remark 3.2(i)]{CM},
+$f(\im\widetilde\phi)$ therefore has finite index in $\im\phi$.
+By maximality and \cite[Corollary 3.7(iii)]{CM},
+$\im\widetilde\phi$ is compact open in $\widetilde M(\mathbb A_f)$.
+Its intersection with the inverse image of the arithmetic image
+is again compact open, since that image is open in $\im\phi$.
+Take a product of compact opens inside this intersection, equal to
+the full integral groups almost everywhere. Its image under $f$
+has finite index in the arithmetic image, by the two
+finite-index statements above. Pass to the corresponding finite
+extension. The factors are open locally since $f$ is an isogeny
+in characteristic zero. At good primes the integral indices
+are at most $|\ker f|$ by smooth lifting and Lang's theorem,
+as in \eqref{trace}. This proves both image assertions.
+In the
+geometrically simple case the Hodge representation is
+irreducible over $\Q$ by the correspondence between
+abelian subvarieties up to isogeny and rational Hodge
+substructures of homology. Apply \eqref{simple}.
+\end{proof}
+
+\begin{corollary}[CM example, classical inputs]\label{cmexample}
+For each $g\ge4$ there is a geometrically simple CM
+abelian variety of dimension $g$ over a number field
+for which
+\[
+ \log B(D)=\frac{2g}{g+1}\log D+
+      \left(\frac{2g\log(g-2)}{(g+1)^2}+o(1)\right)
+                   \frac{\log D}{\log\log D}.
+\]
+In particular $B(D)/D^{2g/(g+1)}$ exceeds every fixed
+power of $\log D$ for all sufficiently large $D$.
+\end{corollary}
+\begin{proof}
+Use exactly the CM family of Cadoret--Moonen
+\cite[Example 5.6]{CM}. Take the compositum of a totally
+real field of degree $g$ and an imaginary quadratic
+field. Choose one real embedding paired with the first
+imaginary embedding and the other $g-1$ paired with the
+second. This is their primitive CM type, giving a simple
+abelian variety over $\kk$, hence over a number field.
+The rational comparison for CM abelian varieties is
+classical. Recall the lattice computation. Write the
+coordinates of the norm-similitude torus as the first
+exponent in each pair and the common pair sum, with
+basis $e_1,\ldots,e_g,z$. The conjugates are
+\[
+             e_i+z,\qquad \sum_{j\ne i}e_j+z .
+\]
+Quotienting by the first list sets $e_i=-z$, and the
+second list then imposes exactly $(g-2)z=0$. Thus the
+group has dimension $g+1$ and $C_H$ has order $g-2$.
+Apply Corollary~\ref{av} and Theorem~\ref{growth}.
+The tower argument applies also to a torus, whose Shimura
+components are points. Thus it already accounts for the finite
+global character in a description by the reflex norm.
+\end{proof}
+
+The next coefficient is explicit too. Write $m=g-2$, let
+$k$ be the imaginary quadratic field and set $d=g+1$. Then
+\[
+ A=\frac{d}{\varphi(m)}
+ \begin{cases}
+ 2 & k\subset\Q(\mu_m),\\
+ 1 & k\not\subset\Q(\mu_m).
+ \end{cases}
+\]
+Indeed the full representation is the only critical choice.
+Among $r$ pairs touched, choosing one member each gives
+$r$ independent characters. If one pair is complete the rank
+is $r+1$, with at most $2r$ characters. Thus equality in the
+slope requires all $g$ pairs in full. The cocharacter quotient
+is cyclic of order $m$, with permutation of the real embeddings
+fixing $z$ and conjugation on $k$ sending it to
+$z+\sum e_i=-z$ in the quotient. The geometric kernel is this
+quotient tensored with $\mu_m$ over $\Z/m$ (apply the cocharacter
+map to $m$-torsion, or use Smith normal form). Full gain therefore
+occurs when the cyclotomic character modulo $m$ equals the sign
+of the action on $k$. In the disjoint case this has frequency
+$1/\varphi(m)$, including $m=2$. In the contained case both
+$1$ and $-1$ work, since $k$ is imaginary, and these are the only
+possibilities. The formula follows from Theorem~\ref{refinement}.
+
+
+The leading correction in the lower bound follows by taking division fields
+at products of completely split primes. The upper bound
+has to exclude larger corrections from points on smaller
+subgroups. This is where the finite optimizer and the
+union argument for $\kappa$ enter. The example and the
+index $g-2$ are due to Cadoret and Moonen. The assertion
+under study here is the exact secondary growth.
+
+\section{Brauer groups and forms}
+Let $F\subset\C$ be finitely generated over $\Q$, and
+$X/F$ smooth projective geometrically integral. Define
+\[
+ B_X(D)=\sup_{\substack{[L:F]\le D,\ Y/L\\
+                          Y_{\bar F}\simeq X_{\bar F}}}
+       |\Br(Y_{\bar F})^{\Gal(\bar F/L)}| .
+\]
+Use the geometric cohomological Brauer group. The quotient
+Hodge structure
+\[
+       V=H^2(X(\C),\Q(1))/(\NS(X_{\bar F})\otimes\Q)
+\]
+has no nonzero Hodge vectors by the Lefschetz $(1,1)$
+theorem and polarizability. Use the lattice in this quotient
+induced by integral cohomology and $M=\MT(V)$.
+
+\begin{proposition}\label{brauer}
+Assume \eqref{basic} for the indicated quotient. If $V=0$,
+$B_X(D)$ is bounded. Otherwise Theorem~\ref{growth} and
+Proposition~\ref{knapsack} hold for $B_X$ with this $V$,
+including their stronger conclusions when \eqref{cover}
+holds. For this proposition the arithmetic image hypotheses
+are explicit assumptions on the quotient.
+\end{proposition}
+\begin{proof}
+The following reduction to forms adapts
+Orr--Skorobogatov \cite[Theorem C]{OS} to keep the
+dependence on degree explicit. The Kummer sequence,
+Betti comparison and the integral coefficient sequence
+give a natural exact sequence of Galois modules
+\[
+ 0\longrightarrow\Lambda\otimes\Q/\Z
+   \longrightarrow\Br(X_{\bar F})
+   \longrightarrow H^3(X(\C),\Z(1))_{\rm tors}
+   \longrightarrow0 ,
+\]
+with the last action understood through comparison. Indeed
+$\operatorname{Pic}^0$ is divisible and $\NS$ has
+primitive image after removing torsion, by Lefschetz
+$(1,1)$. Taking the direct limit in the Kummer sequences
+gives the displayed quotient, with finite last term.
+Thus fixed cardinalities for $X$ are between those for
+the divisible term and those cardinalities times a fixed
+constant. The same holds on twisting.
+
+Under an identification over $\bar F$, every automorphism
+acts on the lattice $\Lambda$ by a Hodge endomorphism.
+Consequently after the fixed extension giving containment
+in $M$, all these matrices commute with the arithmetic
+action. In more detail the Galois action on automorphisms
+is compatible by comparison with conjugation on their
+cohomological actions. One may use inverse pullback for
+a left action. On the quotient lattice the matrices lie
+in the commutant since the Mumford--Tate group fixes
+Hodge endomorphisms. The twisting cocycle therefore
+becomes a homomorphism on its image in $\GL(\Lambda)$
+after that extension. Its image is finite, since the
+isomorphism of forms is defined over a finite extension.
+Its order is bounded solely in terms of rank by reduction
+modulo three, whose principal kernel is torsion-free
+by the logarithm. Thus after a further extension of
+uniformly bounded degree the twist on the divisible
+term is trivial. For $V=0$ the finite last term suffices.
+Otherwise $B(D)\le B_X(D)\ll B(CD)$ for a fixed $C$.
+The bounded change of log budget after
+Proposition~\ref{knapsack} proves the assertion.
+
+\end{proof}
+
+\begin{theorem}[K3 surfaces, classical inputs]\label{k3}
+Let $X$ be a projective K3 surface over a finitely generated
+field $F\subset\C$. Write $E=\End_{\rm Hdg}(V)$ and
+$n=\dim_E V$. Then
+\[
+       B_X(D)\asymp
+      \begin{cases}
+         D^{2/(n-1)}& E\ \text{totally real},\\[2pt]
+         D^{2/n}(\log\log D)^{1/n}& E\ \text{CM}.
+      \end{cases}
+\]
+The same estimates hold with the maximum taken just over
+base extensions of $X$.
+\end{theorem}
+\begin{proof}
+By Cadoret--Moonen \cite[Theorem B]{CM} the twisted second
+cohomology has open adelic image after a fixed finite
+extension. The algebraic part is trivial for the connected
+group, so projection identifies its Mumford--Tate group
+with that on $V$. Integral lattices agree outside a finite
+set in the rational splitting, and projections of open
+subgroups have open image there and at the remaining
+primes. Thus at large primes the image is full, and
+one obtains \eqref{basic} and \eqref{cover} with the
+identity cover, after a fixed extension if needed.
+Indeed a compact open subgroup of the integral product
+contains a product of open subgroups equal to the whole
+factor almost everywhere. One can pass to its inverse
+image under the Galois representation.
+
+One step needs clarification in the proof of \cite[Proposition 6.2,
+p.~14, v1]{CM}. The odd special orthogonal group there is
+not simply connected in the dimensions in question. In dimension $2r+1$ its diagonal
+cocharacter lattice is $\Z^r$ and the coroots $e_i\pm e_j,2e_i$
+generate the even-sum lattice, also for $r=1$. The active K3
+cocharacter is $e_1$ up to sign and permutation and generates
+the quotient of order two. Its conjugates supply this generator
+on every factor. This gives exactly the Hodge-maximality needed
+there, just as in even dimension.
+
+Use Zarhin's classification \cite{Zar}, as recalled in
+\cite[Section 6]{CM}. The transcendental structure is
+simple. For $E$ totally real, $n\ge3$ and the group is
+a restriction of scalars of a special orthogonal group
+over $E$. Over $\kk$ there is one standard representation
+for each embedding of $E$, on a separate factor.
+It is faithful and irreducible including for $n=4$.
+Each contributes $n$ to the dimension and $n(n-1)/2$
+to the group dimension. Every nonempty subset is critical.
+All projection kernels are connected and the character
+spaces of all images vanish. Thus $\kappa=\bar t=0$,
+giving the first formula.
+
+For $E$ CM with real subfield $E_0$, the group is the
+restriction of scalars from $E_0$ of a unitary group.
+Over $\kk$ each embedding of $E_0$ contributes a factor
+$\GL_n$ acting on a standard representation and its dual.
+They are distinct also for $n=1$. A subset meeting this
+pair contributes $n^2$ to group dimension and contributes
+$n$ or $2n$ to representation dimension. Thus $\gamma=2/n$
+and critical subsets are exactly nonempty unions of whole
+pairs. Again the kernels are connected. The determinant
+characters of the chosen factors are permuted up to sign,
+with sign change when an embedding of $E_0$ is fixed and
+the two embeddings of $E$ above it are interchanged.
+The maximum trace in \eqref{average} counts just the
+fixed pairs fixed pointwise, since one can select exactly
+those factors or take the empty option. This number is
+half the number of fixed embeddings of $E$. By transitivity
+and the orbit counting lemma its average is $1/2$.
+Equation \eqref{third} now gives the asserted logarithmic
+power. The lower bounds in both cases already use only
+extensions of the original surface.
+\end{proof}
+
+\section{Arithmetic Brauer groups}
+Put $\Br_1(Y)=\ker(\Br(Y)\to\Br(Y_{\bar F}))$ and
+$\Br_0(Y)=\im(\Br(L)\to\Br(Y))$. The
+preceding statement extends to transcendental Brauer
+classes over the varying fields.
+
+\begin{corollary}\label{arithmetic}
+The estimates of Proposition~\ref{brauer} up to bounded error on the logarithmic scale also apply to
+the largest order of the quotient $\Br(Y)/\Br_1(Y)$.
+For K3 surfaces Theorem~\ref{k3} holds in addition for
+the largest order of $\Br(Y)/\Br_0(Y)$. Both statements
+allow either base extension alone or all forms.
+\end{corollary}
+\begin{proof}
+The upper bound for $\Br/\Br_1$ is immediate. For the
+lower bound use base extensions of $X$ only. The key point is
+that the cokernel bound of Colliot-Th\'el\`ene and
+Skorobogatov \cite[proof of Theorem 2.1]{CTS} can be
+kept uniform in the extensions. The case of dimension
+at most one is immediate for the geometric group.
+After a fixed finite extension give $X$ a rational point.
+Choose finitely many morphisms from smooth projective
+geometrically connected curves $C_i$ to $X$ such that
+the map
+\[
+        r:\operatorname{Pic}(\bar X)\longrightarrow
+                    \prod_i\operatorname{Pic}(\bar C_i)
+\]
+is split injective up to an integer multiplier.
+Here bars indicate base change to $\bar F$.
+
+Choose curves whose degree pairings separate the free
+part of $\NS$ rationally, by numerical equivalence for
+divisors modulo torsion, using normalizations. Include
+a smooth complete intersection curve on which restriction
+of $\operatorname{Pic}^0$ has finite kernel by weak
+Lefschetz. All are defined over a fixed finite extension.
+Give each curve a point, fix line bundles lifting a
+basis of free N\'eron--Severi classes on $X$, and define
+the finitely many needed data over a further fixed field.
+On $\operatorname{Pic}^0$ the restriction to the product
+of Jacobians has a left inverse up to an integer by
+Poincar\'e reducibility. The degree matrix on the free
+part also has a rational left inverse. These two splittings
+provide a Galois-equivariant homomorphism $s$ in the
+reverse direction with $sr=m\,\id$ for a fixed $m>0$.
+Explicitly, first recover a common integer multiple of
+the free coordinates by degrees and subtract the restrictions
+of their chosen lifts from that multiple of the input.
+Multiplication by the torsion exponent of $\NS$ now
+leaves, on the image of $r$, the restriction of a
+$\operatorname{Pic}^0$ class. Apply the Jacobian left
+inverse and add back the recovered lifts with the same
+multipliers. Degree-zero projection on the curves uses
+the chosen points. All these maps work over every further
+extension.
+
+With a rational point, the Hochschild--Serre obstruction
+for a fixed geometric Brauer class lies in
+$H^2(L,\operatorname{Pic}(\bar X))$ and its kernel is
+the image of $\Br(X_L)$, by the section and
+\cite[Proposition 1.3]{CTS}. It vanishes after applying
+$r$ since geometric Brauer groups of the curves vanish.
+Consequently the cokernel is killed by $m$. Its order
+is bounded independently of the extension because a finite
+subgroup of the geometric Brauer group has bounded
+generator rank by the Kummer description, and so do its
+quotients. Taking a compositum with the fixed field of
+the argument costs bounded degree, which leaves the lower estimates
+unchanged by this factor by
+Proposition~\ref{knapsack}. In particular all lower
+estimates can use extensions over that fixed field.
+
+For a K3 form the remaining algebraic quotient injects
+into $H^1(L,\NS(\bar Y))$ by Hochschild--Serre, since
+the geometric Picard group equals the torsion-free
+N\'eron--Severi lattice. The action has finite image of
+bounded order by reduction modulo three. Cohomology
+in degree one reduces to that finite image by continuity,
+is killed by the group order, and has bounded generator
+rank since the cocycles lie in a product of boundedly
+many copies of the lattice. This proves the final upper
+bound.
+\end{proof}
+
+\begin{theorem}\label{equiv}
+For a projective K3 surface there is a fixed finite extension of
+the base over which the three maxima for base extensions alone
+are each asymptotic to a positive constant times the function
+in Theorem~\ref{k3}. The two arithmetic constants coincide.
+\end{theorem}
+\begin{proof}
+First arrange a rational point and trivial action on $\NS$.
+Apply the product construction in Theorem~\ref{k3} on the full
+twisted second cohomology. Because the rational group projects
+isomorphically onto its action on $V$, the action on either
+lattice determines the other. All subsequent degrees are relative
+to this new base. Theorem~\ref{refinement} gives the geometric
+equivalent since $H^3(X(\C),\Z)=0$.
+
+Let $L$ be a further extension. The two arithmetic quotients
+agree since $H^1(L,\NS)=0$. Evaluation at the point splits off
+the constants, so every class of order dividing $m$ in the
+quotient lifts to a class killed by $m$ on $X_L$ itself.
+Its geometric restriction therefore comes from an invariant
+in $H^2(\bar X,\mu_m)$. Conversely every such invariant descends
+by Hochschild--Serre. Indeed $H^1(\bar X,\mu_m)=0$ by Kummer,
+and the section prevents differentials into the bottom row.
+Consequently the arithmetic image at level $m$ is exactly the
+projection of these invariant lifts.
+
+At a prime $\ell$ and an open subgroup $J\subset\Gamma_\ell$
+let $T_\ell(J)$ be the union over $m=\ell^a$ of the images
+in the geometric Brauer group of the $J$-fixed lifts. These
+images are nested by coefficient inclusion. Define
+\[
+ g'_\ell=\sup_J\big(\log|T_\ell(J)|-
+             \gamma\log[\Gamma_\ell:J]\big).
+\]
+Then $0\le g'_\ell\le g_\ell$ by taking the pointwise
+stabilizer of the image. Outside primes dividing the discriminant
+of $\NS$ the orthogonal splitting of integral $H^2(1)$ over
+$\Z_\ell$ is equivariant. It lifts every invariant from
+$\Lambda/\ell^a\Lambda$ at that level, so $g'_\ell=g_\ell$
+there. For any $L$ the product of the indices of its projected
+images is at most $[L:F]$, writing $F$ for the new base.
+Conversely finitely many chosen open local subgroups, with
+all others full, are realized at exactly this product degree.
+The proof of Theorem~\ref{refinement} now applies with
+$g'_\ell$ in the finitely many exceptional places, approximating
+those suprema by fixed open subgroups. This proves the assertion.
+\end{proof}
+
+If the Picard rank is twenty, the CM estimate is
+$D^2\log\log D$. At $E=\Q$ and geometric Picard rank one
+the exponent is $1/10$. All constants here may depend on the
+given geometric surface and the field. The argument for forms
+compares budgets up to constant factors and makes no assertion
+about a limiting constant for the maximum over twists.
+
+\small
+\paragraph{Provenance.}
+Danny Adkins directs the project. OpenAI Codex developed the arguments and prepared this manuscript, including the maximal-cover argument and the asymptotic refinements.
+The Lean files \texttt{Optimizer} and \texttt{Envelope} verify
+finite stabilizer counting and Lemma~\ref{finite}, including
+uniqueness of the largest maximizer and both invariances. All steps concerning algebraic
+groups, arithmetic images, prime sums and Brauer classes are
+paper arguments.
+\begin{thebibliography}{20}
+\bibitem{LLZ} S.~Le Fourn, D.~Lombardo and D.~Zywina,
+\href{https://arxiv.org/abs/2208.02345}{Torsion bounds for a fixed abelian variety and varying number field}.
+\bibitem{CM} A.~Cadoret and B.~Moonen,
+\href{https://arxiv.org/abs/1508.06426v1}{Integral and adelic aspects of the Mumford--Tate conjecture}, Theorems A and B, Example 5.6.
+\bibitem{OS} M.~Orr and A.~Skorobogatov,
+\href{https://arxiv.org/abs/1704.01647}{Finiteness theorems for K3 surfaces and abelian varieties of CM type}.
+\bibitem{CTS} J.-L.~Colliot-Th\'el\`ene and A.~Skorobogatov,
+\href{https://www.imo.universite-paris-saclay.fr/~jean-louis.colliot-thelene/Brauer_trans_CTSk300611.pdf}{On the transcendental Brauer group}, Sections 1--2.
+\bibitem{Zar} Yu.~Zarhin, Hodge groups of K3 surfaces,
+J.\ reine angew.\ Math.\ 341 (1983), 193--220.
+\bibitem{Valloni} D.~Valloni,
+\href{https://arxiv.org/abs/1804.08763}{Complex multiplication and Brauer groups of K3 surfaces}.
+\bibitem{Monnet} S.~Monnet,
+\href{https://arxiv.org/abs/2502.08723}{Explicit bounds on the transcendental Brauer group of K3 surfaces with principal complex multiplication}.
+\bibitem{LO} J.~C.~Lagarias and A.~M.~Odlyzko,
+Effective versions of the Chebotarev density theorem,
+in \emph{Algebraic Number Fields}, Academic Press, 1977,
+409--464, Theorem 1.3.
+\end{thebibliography}
+\end{document}
