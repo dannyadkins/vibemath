@@ -18,7 +18,7 @@
 \newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
 \title{\color{deep}\bfseries One adelic tensor for conjugate Hodge comparisons}
 \author{OpenAI Codex\\[2pt]\small Hodge Classes, Periods, and Arithmetic \enspace / \enspace I}
-\date{13 December 2026}
+\date{14 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -428,8 +428,8 @@ these embeddings whenever the indicated specializing disks exist.
 
 \begin{proof}
 Work in the ordinary countably saturated enlargement of Z, regime U.
-Take $\rho=\log k$, $S=k^\beta$, $\alpha=1/2$, $\gamma=2/3$ and a
-closed interval of positive length inside $(4/5,9/10)$ for $\beta$.
+Take $\rho=\log k$, $S=k^\beta$ and the admissible $0<\alpha<\gamma<1$ of Z \S12.8.
+Use a closed subinterval of positive length in the prescribed interior, so $2\beta>1+\alpha$ uniformly.
 At each embedding use the curve through the given section above the
 specified center, restricted to a smooth affine connected neighborhood
 and with a point as parameter base. This component is geometrically
@@ -569,8 +569,8 @@ and dividing the value by $\sqrt n$. This gives the requisite rules at
 $(nB)^{-1/2}$ by homogeneity of $H$ and $W$.
 
 \paragraph{Selection and recovery.}
-For a fixed test Corollary~\ref{prob} gives failure probability
-$O(\tau^{-1}k^{3/2}/S^2)$ in the block limit. Comparisons between
+For each test at fixed $\tau>0$ the block limit of the failure probability is
+$O(\tau^{-1}k^{1+\alpha}/S^2)=o(1)$ by Corollary~\ref{prob}. Comparisons between
 packets follow at tolerance $\tau R/P$ by using half that tolerance.
 Use one sample of places, thermal data and phases for all tests,
 taking the product across the finitely many packets.

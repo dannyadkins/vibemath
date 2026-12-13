@@ -4,6 +4,8 @@
 
 ## 14 December 2026
 
+**Comparison parameters.** [Conjugate Hodge comparisons](i/comparison/comparison.pdf) now treats any prescribed admissible exponent interval in the simultaneous selection argument. The earlier numerical choice sufficed for the two applications. [Mixed moduli](i/comparison/mixed.pdf) distinguishes binary labels from branch indices and states the geometric presentation requirement at the start of the marked descent argument.
+
 [The radius estimate, Theorem 4](i/comparison/companions/radius.pdf#page=6), now spells out the descent at exceptional places. The annulus cover supplied by Ito can use different coordinates. A further root in the covering coordinate trivializes the inertia model and the marking descends on every component of the fiber square.
 
 **Scope of [Mixed moduli, Theorem 1(3)](i/comparison/mixed.pdf#page=2).** The abstract and the last sentence of (3) now repeat the large-prime restriction for maximality on the simply connected cover. The proof in §8 used this restriction throughout. The conditional Zariski-closure equality in (1) remains an all-prime statement.
