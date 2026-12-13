@@ -1,0 +1,1615 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.97in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\definecolor{pine}{HTML}{126256}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\mathbb G}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\Hdg}{\mathrm{Hdg}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\ov}{\overline}
+\newcommand{\hg}{\mathfrak g}
+\newcommand{\ks}{\mathrm{KS}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\heading}[2]{\begin{center}{\Large\bfseries #1\par}\vspace{5pt}{\large #2\par}\vspace{5pt}{\small\color{pine}Developed with OpenAI Codex \enspace$\cdot$\enspace 14 December 2026\par}\end{center}}
+\hypersetup{pdftitle={Weil classes for the Eisenstein field}}
+\raggedbottom
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\HH}{\operatorname{HH}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\At}{\operatorname{At}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\bX}{\widehat X}
+\newcommand{\bo}{\boxtimes}
+\newcommand{\bP}{\mathcal P}
+\newcommand{\bS}{\mathcal S}
+\newcommand{\bO}{\mathcal O}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\KS}{\mathrm{KS}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cE}{\mathcal E}
+\heading{Weil classes for the Eisenstein field}
+{A moving kernel on a theta threefold}
+
+\begin{abstract}
+The two rational Weil classes on a split abelian eightfold of
+Weil type for $\Q(\sqrt{-3})$ are algebraic. This also gives
+algebraicity for sixfolds of Weil type for the same field,
+without a discriminant condition. The construction starts with
+a rank-two bundle on a theta divisor. Exchanging two of the four
+inputs to a transformed complex eliminates mixed obstructions.
+The remaining four equations can be solved by varying two bundles
+independently with the period. The rank calculation reduces to
+a calculation on four elliptic curves.
+\end{abstract}
+
+\section*{The two determinant classes}
+On a polarized complex abelian variety of dimension $2n$,
+suppose an imaginary quadratic field acts by rational endomorphisms,
+with Rosati involution inducing complex conjugation.
+The variety is of Weil type for this action if the two embeddings
+occur on holomorphic one-forms with multiplicities $n,n$.
+Write $W_+,W_-$ for the eigenspaces in complex degree-one
+cohomology. The two lines
+\[
+                \wedge^{2n} W_+,\qquad \wedge^{2n} W_-
+\]
+are of type $(n,n)$. Together they define a rational plane.
+The question is whether its elements are classes of algebraic
+cycles with rational coefficients. The polarization determines
+a rational Hermitian space over the quadratic field. The term
+\emph{split} means that this space is hyperbolic.
+
+\begin{theorem}\label{main}
+Let $K=\Q(\sqrt{-3})$. The two rational Weil classes are algebraic
+on every complex abelian eightfold of split Weil type for $K$.
+They are also algebraic on every complex abelian sixfold of Weil
+type for $K$, of arbitrary discriminant.
+\end{theorem}
+
+Markman proved algebraicity in the split sixfold case for all
+imaginary quadratic fields \cite{Six,M}. For the Eisenstein
+field the eightfold construction makes it possible to handle
+the missing sixfold discriminants by adjoining a suitable abelian
+surface. The result concerns the whole rational plane, including
+at special periods. The proofs about all Hodge classes on powers
+in Section~13 have extra hypotheses.
+
+\paragraph{Outline.}
+Markman's secant construction \cite{M} gives a period on
+$Y=X\times\widehat X$ from a principally polarized fourfold $X$.
+The object to be transported comes from two bundles on the theta
+divisor of $X$. At a sum of lines, six obstruction coordinates
+might appear to give six equations. Semiregularity removes two.
+The surviving bundle space has dimension three, and the two
+missing equations reappear as conditions on the period direction.
+The key is to vary the starting bundle \emph{with} that direction.
+
+Sections 1--5 give a rank-two variation of this test and realize
+it at a smooth theta divisor. Sections 6--10 compute the trace
+kernel, lift a partial permutation on the square and identify
+the infinitesimal period operator. In Section 11 the permutation
+bounds the number of equations by four. A calculation over two
+independent dual numbers proves the matching lower bound on the
+rank of the divided equations. The formal implicit function
+theorem then gives a dominant family, and specialization gives
+cycles on every fiber.
+
+The proof uses the spin and secant machinery of \cite{M} and
+the deformation and trace results specified below. It requires
+neither an isolated intersection at the sum of lines nor the
+withdrawn eightfold argument \cite{W}. The conditional extensions
+in Section 13 are separate from Theorem~\ref{main}.
+
+\section{The symbol on a theta divisor}
+
+Let $X$ be a principally polarized complex abelian fourfold with
+symmetric theta divisor $i:D\hookrightarrow X$, and denote inversion
+by $\iota$. Fix an invariant volume form on $X$. Denote by
+$N=\bO_D(D)$ the normal line. Adjunction identifies it
+equivariantly with the dualizing line. Use $+$ for inversion invariants.
+For a rank-two linearized bundle $V$ with trivial ordinary determinant
+put $A=\End_0 V$. Require the negative character on the determinant. Write $T$ for the tangent space at zero of
+$X$, also identified with the invariant vector fields.
+
+For a bivector $\pi=p\wedge q\in\wedge^2 T$ and a local equation
+$f$ of $D$, there is a derivation on $D$ with values in $N$ given by
+\[
+                    \xi_\pi=(p f)q-(q f)p .
+\]
+Changing equations gives the normal line transition, since terms
+containing $f$ vanish. This definition works on a singular divisor.
+Define
+\[
+      B_V:\wedge^2 T\longrightarrow H^1(D,A\otimes N)^+
+\]
+as the obstruction to lifting $\xi_\pi$ to a first-order operator on
+$V$ with this scalar symbol, taking the traceless part. It is given
+by differentiating transition matrices along $\xi_\pi$, or by
+contracting the traceless Atiyah class. The ordinary determinant
+is trivial, so the trace obstruction is zero.
+
+\begin{lemma}\label{edge}
+Suppose $D$ is smooth and $F=i_*V$. The edge map from
+$\Ext^2_X(F,F)$ to $H^1(D,\End V\otimes N)$, followed by
+traceless projection, sends the evaluation of $\pi$ in Hochschild
+degree two to $B_V(\pi)$ up to a fixed nonzero convention scalar.
+The $H^2(\bO_X)$ and $H^1(T_X)$ summands have zero traceless
+projection. The scalar edge from $H^1(T_X)$ is onto
+$H^1(N)$.
+\end{lemma}
+\begin{proof}
+Locally the resolution is multiplication by $f$ between two
+free modules. The sheaf Ext rows are $\End V$ and
+$\End V\otimes N$. One way to calculate the edge is to evaluate
+the first-order associative product
+$g*h=gh+\eps\,\pi(dg,dh)/2$, $\eps^2=0$. The obstruction to a
+module lift for this product is Hochschild evaluation
+\cite{Low,Toda}. Indeed on
+the bar resolution the change in the associativity equation for
+the action is the defining two-cochain applied to the module,
+and changes of the lifted action add the Hochschild differential.
+On a chart take free copies of the quotient by the left ideal
+generated by $f$. This is flat over the dual numbers by lifting
+the length-one free resolution. On overlaps lift a change of
+frame by right multiplication on generators. Its failure to
+respect the relation is $f*g-g*f=\eps\,\xi_\pi(g)$ modulo the
+relation, entry by entry. Multiplying back by the inverse frame
+gives the asserted class in the first sheaf Ext row. Changing
+the local equation by a unit contributes a scalar term from
+the chosen lifted generator of the ideal. Changing relation
+lifts adds a coboundary. This computes exactly the overlap
+obstruction, hence the edge. The same calculation for a change
+of charts by vector fields gives the normal image of the vector
+field times the identity. A scalar degree-two cocycle has no
+component in this row.
+Finally $H^1(N)\simeq H^2(\bO_X)$ by the divisor sequence. The normal image followed by this identification is contraction
+of the polarization, surjective by nondegeneracy.
+\end{proof}
+
+\begin{lemma}\label{semid}
+On a fixed smooth $D$ an obstruction to deforming a fixed-determinant
+linearized $V$ pairs to zero with $B_V(\pi)$ for every $\pi$.
+\end{lemma}
+\begin{proof}
+The obstruction lies in $H^2(A)^+$. The Atiyah trace
+$\Tr(\At(V)o)$ vanishes in $H^3(\Omega^1_D)$ by semiregularity
+on the fixed smooth projective threefold \cite{P}. Pairing with
+$\xi_\pi\in H^0(T_D\otimes N)$ gives the claimed statement by
+Serre duality. One can also check the required pairing directly.
+Lift the Dolbeault operator arbitrarily through the small extension
+and add a smooth $(1,0)$-connection. The $(0,2)$ curvature
+represents the obstruction and has coefficients in the small
+ideal. In the Chern--Weil trace of curvature squared the
+$(1,3)$ term is twice its pairing with the central $(1,1)$
+curvature. Its integral against the holomorphic two-form dual
+to $\xi_\pi$ vanishes by connection independence of the de Rham
+class and type on the central fiber. The same argument applies to the universal
+small-extension obstruction with coefficients in the vector
+space of minimal equations, by taking large Artin truncations.
+\end{proof}
+
+\section{The split point and the loss of two equations}
+
+Suppose $u$ is a polarization-preserving involution of $X$ with
+tangent eigenspaces $T_1,T_2$ of dimension two. Suppose $u$
+preserves $D$ and a symmetric line $L$ with $\phi_L=\phi_D u$.
+Choose commuting linearizations by rigidification at zero on $L$.
+For the split point take
+\[
+        V_* = L^{-1}|_D\oplus L|_D\otimes\epsilon,\qquad
+        \epsilon(\iota)=-1,\quad \epsilon(u)=1 .
+\]
+Write $\theta=\alpha+\beta$ for the polarization split into the
+two rational eigenspaces. Then $\ell=c_1(L)=\alpha-\beta$,
+$\alpha^3=\beta^3=0$, and $-\ell^2\theta=\theta^3/3$.
+Write $E=L^{-2}$ so the upper-right slot is $E|_D$ with
+the sign twist. The cubic and higher terms of the deformation
+equations will play no numerical role.
+
+\begin{lemma}\label{parity}
+For inversion-invariant fixed-determinant deformations of $V_*$
+on $D$ the tangent space splits into two off-diagonal four-spaces
+$P,Q$. The obstruction space is the diagonal
+$H^2(\bO_D)$ of dimension six. Moreover $H^3(A_*)^+=0$.
+The action of $u$ is $+1,-1$ on $P,Q$ respectively, and has
+negative and positive dimensions four and two on the obstruction space.
+\end{lemma}
+\begin{proof}
+Use additive notation for line bundles and set
+$B_\pm=\pm2L-\Theta$. The line bundles $\pm2L$ and $B_\pm$
+on $X$ have index two by the signatures of their forms. The only
+cohomology is $H^2$, of dimensions $16$ and $9$ respectively
+by Riemann--Roch. The normalized theta section is fixed, using
+the linearization from its divisor. Inversion on $\pm2L$ has
+trace $16$ by the fixed-point formula, because the fiber signs
+are squares. Its trace on $B_\pm$ is the trace on $-\Theta$,
+namely one, by the same formula and duality. Thus the negative
+parts have dimensions zero and four respectively. The restriction
+sequence identifies $P,Q$ with $H^2(B_\pm)^-$ in the order
+$B_-,B_+$, and gives no higher invariant off-diagonal cohomology.
+The diagonal statements follow from the cohomology of $\bO_D$
+and $\wedge^2 H^1(\bO_X)$.
+
+For the remaining sign, the fixed locus of $u$ is a union of
+translates of the positive abelian surface with trivial normal
+bundle of character $-1$ in both directions. On each component
+the signs on $B_\pm$ equal those on $-\Theta$ because the
+additional line is a square. The restricted first Chern classes
+of $B_+$ and $B_-$ are respectively $\theta$ and $-3\theta$
+there. Thus the holomorphic Lefschetz contributions are respectively
+one and nine times those for $-\Theta$, since only the square of
+the restricted first Chern class enters. The trace for $-\Theta$
+is one by duality and $\det(u)=1$. In particular $u$ acts
+trivially on all nine dimensions for $B_-$. Applying the same
+argument to $-u$ gives trivial action of $-u$ for $B_+$.
+This proves the assertion on the inversion-negative parts.
+\end{proof}
+
+
+These calculations of the cohomology groups also hold if $D$ is
+singular. They only use the ambient sequences.
+
+Put $U_0=\wedge^2 T_1\oplus\wedge^2 T_2$,
+$U_1=T_1\otimes T_2$ inside $\wedge^2 T$.
+On the diagonal traceless summand $H^1(N)=H^2(\bO_X)$,
+$B_{V_*}$ vanishes on $U_1$ and identifies $U_0$ with the two
+pure directions. In fact for $p\wedge q$ its connecting class
+is, up to sign, the alternating product
+\[
+             (p\lrcorner\theta)(q\lrcorner\ell)
+                       -(q\lrcorner\theta)(p\lrcorner\ell)
+\]
+using the sign for one line summand. This follows by differentiating
+the two sets of line transitions. Lifting $pf$ off $D$ has
+coboundary $f$ times the logarithmic derivative of the theta
+transitions. In a mixed pair the two polarization eigenvalues
+add to zero. For a pure pair their sum is $\pm2$.
+
+\begin{lemma}\label{four}
+For smooth $D$ the analytic fixed-determinant, inversion-invariant
+Kuranishi slice at $V_*$ is defined by four equations on
+$P\oplus Q$. Their quadratic terms are the four components of
+the mixed cup product
+\[
+             b(x,y)=x\cup y\in H^1(\bO_{X_1})\otimes
+                                      H^1(\bO_{X_2})
+\]
+where $X_1,X_2$ denote the eigensurfaces up to isogeny.
+All higher terms in these four equations have bidegrees
+$(j,j)$ for odd $j\ge3$. In particular the two putative
+quartics in the positive target vanish modulo the bilinear
+equations.
+\end{lemma}
+
+\begin{proof}
+Use invariant metrics and a harmonic slice for the traceless
+Dolbeault complex. Invariance under the compact diagonal circle
+and $u$ can be imposed simultaneously. With $h=\bar\partial^*G$,
+solve $a=a_1-h(a^2)$ for a small one-form with harmonic part
+$a_1=x+y$. The implicit function theorem in high Sobolev norm
+and elliptic regularity give the analytic solution. The curvature
+is the harmonic projection of $a^2$ plus
+$h((\bar\partial a+a^2)a-a(\bar\partial a+a^2))$.
+Thus the harmonic equations cut out the integrable family, also
+over Artin rings, by nilpotent induction. The two opposite torus
+weights force equal bidegrees. The action of $u$ gives the stated
+odd degrees in the negative target and even degrees in the
+positive one.
+
+If $J$ is the full equation ideal and $\mathfrak m$ the maximal
+ideal, the curvature over the extension with kernel
+$J/\mathfrak m J$ equals the harmonic equation vector modulo
+$\mathfrak m J$, by the same formula. It is the bundle obstruction.
+Lemma~\ref{semid} and the calculation of $B_{V_*}$ annihilate
+the two positive components of this vector. Hence the other four
+generate $J$ by Nakayama. For the assertion about quartics,
+take homogeneous terms of degree four. The four negative
+components have no terms in degrees three through five.
+\end{proof}
+
+\section{The variation test}
+
+It suffices to find a regular point of $b(x,y)=0$ at which the subspace
+$\ker B_V$ moves adequately on smoothing. Here is the precise
+second-order test. For $v=(x,y)$ with $b(v)=0$, lift the bundle
+with tangent $v$ over $\C[t]/(t^3)$ and for $\pi\in U_1$
+expand $B_{V(t)}(\pi)$. Its constant term vanishes. Its linear
+term vanishes because the first-order variation is off diagonal
+and $H^1((E^{\pm1}\otimes N)|_D)^-=0$ by duality and
+Lemma~\ref{parity}. The first-order lift of the differential
+operator is unique among invariant corrections because
+$H^0(A_*\otimes N)^+=0$. Equivalently, for a determinant
+trivialization use the lift inducing the ordinary derivation
+on the determinant. The degree-two class
+\[
+        R_\pi(v)\in H^1(A_*\otimes N)^+=H^1(N)
+\]
+is independent of the second-order bundle lift, since a change by
+a tangent direction again has zero linear effect. It is quadratic,
+of bidegree $(1,1)$ by the diagonal torus, and takes values in
+the two pure directions by $u$-parity. These statements require
+only line-valued derivations and bundle cohomology, so the test
+is defined also on a singular $D$. In the singular case use
+the usual overlap construction of lifts. The second-order
+bundle obstruction is the cup product, already assumed zero.
+
+\begin{proposition}[Moving kernel]\label{moving}
+Suppose $D$ is smooth, $v=(x,y)$ with $x,y\ne0$ is a zero of $b$
+of differential rank four, and for some $\pi_0\in U_1$,
+\[
+             dR_{\pi_0}\big|_{T_v(b=0)}\quad\text{has rank two}.
+\]
+Then there exist a simple equivariant bundle $V$ with the indicated
+determinant and Chern classes, and a bivector $\pi_*$, with the
+following properties.
+\begin{enumerate}
+\item $H^3(A)^+=0$, $h^2(A)^+=2$, and the fixed bundle germ
+on $D$ is smooth of dimension three.
+\item $B_V$ is onto, $B_V(\pi_*)=0$, and the differential in the
+bundle variables of $B_{V'}(\pi_*)$ at $V'=V$ has rank two.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Rescale tangent coordinates by $t$ in Lemma~\ref{four} and
+divide the four equations by $t^2$. At $t=0$ they are the
+bilinear equations. By the implicit function theorem, near $v$
+there are analytic solutions with tangent coordinates $t\,v(t,z)$,
+where $v(0,z)$ parametrizes a neighborhood of $v$ in $b=0$,
+with four parameters $z$. For fixed small nonzero $t$ the slice
+is smooth of dimension four there.
+
+The nearby bundles are simple. The ordinary traceless endomorphism
+space at the split point consists just of the diagonal generator,
+since the off-diagonal sections vanish by the ambient restriction
+sequences. A sequence of normalized holomorphic traceless
+endomorphisms tending to the split point would converge after a
+subsequence to such a generator by elliptic estimates. Project
+$\bar\partial b'+[a,b']=0$ harmonically and divide by $t$.
+The limiting commutator of the generator with $x+y$ is nonzero
+and harmonic, a contradiction.
+
+The residual diagonal torus has one-dimensional orbits here.
+The simple fixed bundle germ is smooth of dimension three.
+To see the local slice assertion directly, solve the Coulomb
+condition by determinant-one gauge transformations with logarithm
+perpendicular to the central harmonic zero-forms. Its derivative
+in these variables is the invertible Laplacian on that complement
+and stays invertible nearby. Thus only the one-dimensional
+diagonal action remains locally, since it preserves the slice.
+One can fix one nonzero coordinate transversally to this action.
+The implicit solution also works for Artin parameters. This gives
+the local germ, with only the ineffective finite scalar stabilizer.
+
+Semicontinuity gives $H^3(A)^+=0$. The invariant Euler
+characteristic at the split point is $1-8+6=-1$, so $h^2(A)^+=2$.
+Over the rescaled family the first cohomology of $A\otimes N$
+can be viewed in a fixed six-space near the origin. Indeed use
+a local finite free complex for the invariant cohomology and
+split off all differentials which have a unit entry at the central
+point. Its degree-zero term is zero and the degree-one term has
+rank six. A degree-one class is consequently an actual vector,
+depending analytically on parameters, and specializes correctly as
+a vector even when the cohomology dimension jumps. In this model
+$B_{V(t,z)}|_{U_0}$ has rank two by its constant term and spans
+the image for $t\ne0$. Project to the central pure two coordinates
+and solve uniquely for $\eta(t,z)\in U_0$ such that
+\[
+                 B_{V(t,z)}(\pi_0+\eta(t,z))=0 .
+\]
+Solving after projection suffices since the projected map on
+$U_0$ is invertible. The coefficient of $t^2$ in $\eta$ is
+$-(B_{V_*}|_{U_0})^{-1}R_{\pi_0}(v(0,z))$. The coefficient
+is independent of a change of the free complex trivialization
+because the constant and linear terms being corrected are zero.
+The rank hypothesis gives rank two in $z$ for small nonzero $t$.
+Fixing one such point and the resulting single bivector $\pi_*$
+gives the assertion by differentiating the displayed equation.
+\end{proof}
+
+
+\section{A point of the variation test}
+
+The arithmetic can be carried out at a possibly singular divisor
+in the closure of the smooth locus. The passage to a smooth
+divisor is justified in Section 5.
+
+Use four elliptic curves with origins at branch points of
+\[
+         w_i^2=1+c_i t_i^2+t_i^4,\qquad
+                 (c_0,c_1,c_2,c_3)=(3,4,5,6).
+\]
+Inversion is $w_i\mapsto-w_i$. Write $\bO(d)$ on a factor
+for pullback from the projective $t_i$-line. The free involutions
+\[
+      X_i:(t,w)\mapsto(1/t,-w/t^2),\qquad
+      Z_i:(t,w)\mapsto(-t,-w)
+\]
+are translations by independent points of order two (the product
+is also free). Here the notation $X_i$ for an operator is local
+to this calculation. Form the graph quotient of the first two
+factors and last two by the group generated by
+\[
+      X_0 X_2 X_3,\quad X_1 X_3,\quad
+      Z_0 Z_2,\quad Z_1 Z_2 Z_3 .
+\]
+On the cover the theta line has multidegree $(1,1,1,1)$ in
+the indicated convention. The invariant section is
+\[
+              f=1+t_1t_3+t_0t_2t_3+t_0t_1t_2 .
+\]
+Indeed the signed permutation lifts on the tensor of the four
+two-spaces commute and fix the displayed section. This is a full
+graph identifying the two symplectic two-torsion spaces. The
+involution $u$ changes signs on the last two elliptic curves
+in their group law. If $B$ is the last surface and $b:X\to B$
+is twice the second coordinate on the cover, take
+$L=\bO_X(D)\otimes b^*\bO_B(-\Theta_B)$ for the product principal
+polarization. Thus $E=L^{-2}$ has multidegree $(-2,-2,2,2)$.
+The transitions on $E$ use the ordinary powers of the coordinate
+lifts. To check the descent character, on one factor pullback
+of $\bO(1)$ by multiplication by two is $\bO(4)$. The invariant
+even sections for the usual fourth-power lifts are spanned by
+$1+t^4,t^2$. Their ratio realizes the quotient on the $t$-line
+by $t\mapsto-t,1/t$. This is the map induced by doubling up
+to a target coordinate change. This verifies the character on
+the extra factor in $E$.
+
+\begin{proposition}\label{point}
+In the bases specified below, write $x=(a,b,c,d)\in P$ and
+$y=(e,f',g,h)\in Q$. The four quadratic equations are the
+components of
+\[
+            2\big(af'-be,\ b(g-h),\ (d-c)e,\ cg+2dg+dh\big).
+\]
+There is a two-parameter family of zeros
+\[
+   x=(s,0,t,t),\qquad y=(1,0,1,-3).
+\]
+At $s=t=1$ the Jacobian minor on $b,d,f',h$ has determinant
+$64$ in the indicated ordering. With $\partial_i t_i=w_i$,
+let $\pi_0=\partial_0\wedge\partial_3$. In the two pure
+coordinates of $H^2(\bO_X)$ obtained below, the upper diagonal
+entry of the second-order operator obstruction is, up to common
+sign,
+\[
+                      R_{\pi_0}(x,y)=(-16t,-2s).
+\]
+Its differential on the displayed family has determinant of
+absolute value $32$.
+\end{proposition}
+
+\subsection*{Verification of the calculation}
+The companion files \texttt{cech.py}, \texttt{motion.py}
+and \texttt{verify.py} implement the following operations over the integers. Indices run
+from zero. Classes on the quotient are computed by pullback.
+For a multi-index $r\in\{0,1\}^4$ the coefficient of
+$\prod w_i^{r_i}$ in a section of multidegree $k$ is a section
+of degrees $d_i=k_i-2r_i$ on the four projective lines.
+Use the two affine charts in each variable, ordered finite then
+infinite. The tensor of their \v Cech complexes has in one
+slot the rule
+\[
+ \begin{array}{c|ccc}
+       &0&1&01\\ \hline
+    t^n\text{ allowed}& n\ge0& n\le d& n\in\Z .
+ \end{array}
+\]
+The differential is value at 1 minus value at 0. Degree-zero
+times degree-one uses value at 0 and degree-one times degree-zero
+uses value at 1. Two edges multiply to zero in the same slot.
+Take tensor products with the Koszul signs. For the coefficient
+multiplication replace each $w_i^2$ by its defining polynomial.
+These are the Alexander--Whitney products on the cubical cover.
+Equivalently, a bundle can be glued on edges by maps from end
+to start. A square commutes precisely when $\delta a=a^2$ for
+the edge corrections $1-a$. All transitions between arbitrary
+vertices are then determined on overlaps, with independence of
+path by the square equations. The charts and all their intersections
+are affine on the cover and on the divisor.
+
+For clarity, the one-slot projection on cohomology keeps the
+degree-one powers $d<n<0$ and the degree-zero powers
+$0\le n\le d$ (taking the coefficient at 1 in degree zero).
+The homotopy on the other edges takes $-t^n$ on chart 0 for
+$n\ge0$, and $t^n$ on chart 1 otherwise. In a tensor product
+apply the homotopy in one slot, projecting all preceding slots
+to their cohomology representatives and leaving later slots
+alone, and sum with the differential signs. This gives
+$\delta H+H\delta=1-\mathrm{proj}$. A second check
+reverses the projection choice wherever both charts are possible.
+
+To calculate on the divisor, adjoin a generator $\eta$ on
+the left of degree $-1$, of coefficient degree $-\mathbf1$
+where $\mathbf1=(1,1,1,1)$, with $\delta\eta=f$.
+This is the two-term resolution of the restriction, multiplicative
+by the usual exterior sign. Projection to ordinary divisor cochains
+sets $\eta=0$ and reduces modulo $f$. On an element
+$z=z_0+\eta z_1$ closed of degree two use $v=-H z_1$,
+$u=H(z_0-fv)$. In the calculations here
+$\mathrm{proj}(z_1)=0$ and
+\[
+      z=\delta(u+\eta v)+\mathrm{proj}(z_0-fv).
+\]
+The program checks this equality coefficient by coefficient.
+
+Here are the basis choices for the degree-one classes. For the
+first two slots take weight $+1$ (coefficient line $E$) and
+for the last two weight $-1$ (coefficient line $E^{-1}$).
+For slot $i$ put $r_i=1$ and all other $r_j=0$.
+The two negative-degree slots are edges, the other two use
+global sections. In the $\eta$ part use the following exponent
+seeds, listed by coordinate.
+\[
+\begin{array}{c|rrrr@{\qquad}c|rrrr}
+ a&-4&-2&1&1&e&0&0&-3&-2\\
+ b&-3&-2&0&0&f'&0&0&-1&-2\\
+ c&-2&-4&0&1&g&0&0&-2&-3\\
+ d&-2&-3&0&0&h&0&0&-2&-1
+\end{array}
+\]
+For each seed sum over the four elements generated by the
+two $X$-type graph generators. In a transformed slot change
+$n$ to $d_i-n$ using its effective degree, with sign
+$(-1)^{r_i+\mathbf1_{\rm edge}}$. This accounts for the exchange
+of charts on an edge. The $Z$-type sign per slot is $(-1)^{n+r_i}$.
+The eight orbits are disjoint as labeled by parity, weight and
+exponents. Thus the sums give the required invariant bases.
+For an orbit cochain $z$ use $\eta z-H(fz)$ as the degree-one
+representative. The projection of $fz$ is zero, also checked
+directly. In each pure two-coordinate cohomology space of
+$\bO_X$ use $w_i w_j/(t_i t_j)$ on the indicated edges.
+Multiplying one upper and one lower representative and projecting
+as above gives, in the four mixed slots, the matrices
+\[
+ \begin{pmatrix}0&2\\-2&0\end{pmatrix},\quad
+ \begin{pmatrix}0&0\\2&-2\end{pmatrix},\quad
+ \begin{pmatrix}-2&0\\2&0\end{pmatrix},\quad
+ \begin{pmatrix}2&0\\4&2\end{pmatrix}.
+\]
+This proves the first calculation in Proposition~\ref{point}.
+
+\subsection*{The operator calculation}
+
+Here all plain cochains are taken modulo $f$. A one-cochain $a$
+in a line twisted by $N$ has connecting representative
+$\delta a/f$ in the untwisted line. If its projection is zero,
+take $v=H(\delta a/f)$ and $h=H(a-fv)$. In the uses below
+$\delta h=a-fv$. Polynomial division here is exact on the
+Laurent overlaps. One may subtract lowest-total-degree terms
+times $f$ successively, since its constant term is one.
+
+For chart indicator $\nu_i\in\{0,1\}$ use on the coefficient
+line of weight $w$ and degrees $k=w(-2,-2,2,2)$ the operator
+\[
+ D^w_\nu=\left(\partial_p f-\nu_p f w_p/t_p\right)
+               \left(\partial_q-\nu_q k_q w_q/t_q\right)
+                -(p\leftrightarrow q),\qquad
+ \partial_j w_j=2t_j^3+c_jt_j .
+\]
+Take $(p,q)=(0,3)$. The chart differences for weight one
+give a scalar one-cochain in $N$. Apply the preceding primitive
+rule to its negative, obtaining a zero-cochain $g$. Use
+$D^w_\nu+w g_\nu$ as a single operator $\mathcal D$ on the
+graded endomorphism lines. It respects multiplication on the
+divisor and comes from the corresponding diagonal lift on the
+bundle with half the weight on each line, with opposite signs.
+In weight zero this just differentiates functions. Evaluation
+on an overlap may use the initial vertex, since the local operators
+agree modulo $f$.
+
+Write $x,y$ now for the upper and lower plain edge cochains.
+Take second-order upper diagonal correction $l$ from
+$\delta l=xy$ by the product primitive above. Let
+$\delta h=-\mathcal D x$, $\delta k=-\mathcal D y$, using
+the one-cochain rule. The obstruction for the upper diagonal
+operator in second order is represented, up to overall sign, by
+\[
+                       xk-hy-\mathcal D l .
+\]
+Indeed intertwining $1-a$ with $\mathcal D+B$ gives
+$\delta B=-\mathcal D a+aB-Ba$. To evaluate the displayed
+class use the connecting representative. With the two blocks
+of $x$ and the two blocks of $y$ at the point of the proposition,
+the resulting ordered pairs in slots $01,23$ are
+\[
+ \begin{array}{c|rr}
+ & (1,0)&(1,-3)\\ \hline
+ (1,0)&(0,-2)&(0,0)\\
+ (1,1)&(0,0)&(-16,0)
+ \end{array}
+\]
+where row and column entries retain their distinct slots.
+For comparison the chart differences on $E$ for the two pure
+symbols give $(-4,0)$ and $(0,4)$. The lower diagonal
+calculation gives the negative of the upper one.
+
+Although the chosen homotopy need not preserve the graph group,
+these projected answers compute the descended classes. The first
+order representatives on the cover have the required classes by
+the connecting isomorphism onto the kernel of multiplication.
+They can be matched to pulled-back representatives by changes
+of frame. Indeed, on each affine chart the bundle trivializations
+can be lifted. Two first-order edge systems giving the same
+class differ by a vertex coboundary. The correcting zero-cochain
+can be averaged for total inversion, since the representatives
+are invariant for the linearized action. The second-order
+diagonal comparison can therefore be made in the invariant part. A change of a second-order diagonal lift is measured
+by $H^1(\bO)^+$ on the covering divisor, which vanishes by the
+divisor sequence. Changes of second-order off-diagonal lifts
+have no diagonal linear contribution. For the initial operator
+lift use the character odd precisely in slots $p,q$ under
+the individual elliptic inversions, which commute with the graph
+group. The chart calculation preserves this character. There
+is no ambiguity from a global section of $N$ with this character. The sections of the ambient theta line are even in all four
+slots, while $H^1(\bO)$ has only single odd slots. Thus this lift
+agrees with the pullback, since on the quotient it may also be
+chosen in that character by averaging. For the next corrections
+$H^0(E^{\pm1}\otimes N)$ on the covering divisor is zero by the
+ambient index-two calculation. This gives independence and descent
+of the diagonal obstruction in the table.
+
+\section{Moving off the product period}
+
+
+Vary the two principally polarized surfaces independently,
+keeping the graph marking. At the product of elliptic pairs the
+test of Proposition~\ref{point} is available. The cohomology
+groups of Lemma~\ref{parity} are vector bundles with base change,
+by the same constant-dimension calculation along this family,
+including at the product point. The relative mixed cup map is
+holomorphic. At the test point its derivative in the eight
+variables has rank four, so its zero locus is smooth over the
+period parameters there.
+
+The map $R$ is holomorphic on this zero locus. One may compute it
+by lifting transition matrices modulo $t^3$ relatively on a cover. The first correction is the chosen relative cocycle and the second
+is a primitive of its quadratic product. After shrinking the base
+the cohomology groups have base change, so a zero relative class
+admits such a local primitive. The initial and first-order operator
+lifts exist for the same reason, using zero off-diagonal obstruction
+and zero invariant ambiguity. The second-order obstruction then
+defines a section in the indicated cohomology bundle. This
+construction commutes with specialization. In particular rank two
+along the fiber of the bilinear zero locus persists on a neighborhood.
+
+\begin{lemma}[Availability of the graph periods]\label{available}
+The full graph construction for a general pair of complex
+genus-two Jacobians gives smooth theta divisors with the required symmetry.
+\end{lemma}
+\begin{proof}
+Write $A,B$ for the two surfaces in this proof, $H$ and $J$ for
+twice their symmetric principal lines, and $s_i,t_i$ for bases of
+their sections. Use a symplectic identification of the two groups of two-torsion
+points and compatible local theta coordinates. The graph is a
+maximal isotropic subgroup for $H\bo J$. Choosing dual
+Schr\"odinger actions gives the invariant pairing $\sum s_i t_i$.
+The graph action on the external product line is genuine since the
+two scalar multipliers cancel. Descent gives a principal polarization
+(the product line has sixteen sections and the quotient degree
+is sixteen). The divisor is preserved by sign changes on either
+surface, since all second-order theta sections are even. On the
+quotient $X$, twice the second coordinate gives a map $b:X\to B$.
+Use $\bO_X(D)\otimes b^*\bO_B(-\Theta_B)$ for $L$ with a
+symmetric principal line on $B$. Its pullback is $H\bo J^{-1}$,
+and the associated endomorphism is $(1,-1)$.
+
+
+Smoothness needs to be checked inside this restricted graph family. In local analytic theta coordinates
+the map $(\Omega,z)\mapsto [s_i(\Omega,z)]$ to $\mathbf P^3$
+is submersive on the indecomposable genus-two locus. By the heat
+equation for the second-order theta series (differentiate the
+Fourier series termwise), it suffices that no nonzero section of
+$H$ vanish to order at least three at $z$. For $2z\ne0$ the
+value and first derivatives give three independent conditions.
+Indeed the sections $\vartheta(w+t)\vartheta(w-t)$, for a
+symmetric principal theta section, with $z+t$ on its smooth
+theta curve but $z-t$ off it, give gradients spanning both
+directions. The excluded $t$ form a finite subset on the curve
+because translation by $2z$ does not preserve a principal theta
+divisor. Basepoint freeness supplies the value. The one remaining
+section up to scalar is obtained by taking both factors vanishing
+at $z$. Such a translate exists by positive intersection of
+the two theta curves, and the order is exactly two. At a
+two-torsion point translate to zero. Squares of the odd theta
+sections have quadratic terms spanning all three quadrics by
+the distinct gradient directions. Indeed these directions are the
+images of the six Weierstrass points under the canonical pencil
+of the genus-two theta curve. Three distinct points of the
+Veronese conic already span its plane. Again the value gives the
+remaining condition. This proves submersivity.
+
+With fixed theta labels the invariant pairing is constant up to
+scale in these coordinates. The universal incidence equation
+therefore defines a smooth total space, since varying the first
+period and first point already gives a submersion and the second
+tuple never vanishes. Generic smoothness and properness of the
+family give smooth fibers for general periods. Equivalently one
+can apply Sard's theorem in local period charts and then use the
+algebraic openness of smoothness. The quotient is \'etale, so
+smoothness descends.
+\end{proof}
+
+Proposition~\ref{moving} therefore applies on a smooth divisor. Henceforth $X,D,V,\pi_*$ are fixed at
+one resulting point. Write $\mathcal M$ for the smooth
+three-dimensional local fixed bundle germ through $V$.
+The infinitesimal analytic and algebraic deformation functors
+here agree by proper GAGA.
+
+\section{What the trace detects on the fourfold}
+
+Write $F=i_*V$. Its Chern character by Riemann--Roch is
+\[
+ v=(2\theta-\theta^3/3)(1-e^{-\theta})/\theta
+   =2\theta-\theta^2+\theta^4/12
+   =a e^{z\theta}+\bar a e^{\bar z\theta},
+ \qquad z=(-1+\sqrt{-3})/2,\quad a=2/\sqrt{-3}.
+\]
+These identities use $\theta^5=0$. For the derived dual
+$F^\vee=i_*(V^\vee\otimes N)[-1]$ the same symbol calculation
+applies up to the duality identification and sign. In rank
+two $V^\vee\simeq V\otimes(\det V)^{-1}$, and tensoring
+with a line only changes the scalar part of the symbol.
+All assertions about dimensions and traceless edge maps below
+hold for the dual as well.
+
+\begin{lemma}\label{traceedge}
+The space $U_F=\Ext^2_X(F,F)^+$ has dimension sixteen. On
+the kernel in $U_F$ of the full Atiyah trace, the traceless
+edge of Lemma~\ref{edge} is injective, with two-dimensional
+target. The inversion-fixed deformation germ of $F$ on $X$
+is $\mathcal M$.
+\end{lemma}
+\begin{proof}
+The invariant local-to-global sequence gives
+\[
+   0\longrightarrow W=H^2(\End V)^+
+     \longrightarrow U_F\longrightarrow H^1(\End V\otimes N)^+
+     \longrightarrow0 .
+\]
+Indeed $H^0(\End V\otimes N)^+=H^3(\End V)^+=0$ by
+duality, Proposition~\ref{moving} and $H^3(\bO_D)^+=0$.
+The left term has dimension $6+2$ and the right is its dual.
+The Serre pairing between the left term and a lift from the
+right is the trace pairing on $D$. This follows by multiplicativity
+of the local-to-global filtration. The product has top term in
+$H^3(\End V\otimes N)$ and the trace there is adjunction.
+Equivalently apply functoriality of Serre duality to pushforward
+from $D$. Thus $W$ is maximal isotropic.
+
+If the Atiyah trace of a class vanishes, it pairs to zero with
+all evaluations of $\HH^2(X)$ by the traced Atiyah formula.
+Evaluation of $H^2(\bO_X)$ fills the scalar part of $W$, by
+restriction. Therefore the scalar edge of the class vanishes.
+If its traceless edge also vanishes the class belongs to $W$.
+But the evaluations project onto the entire dual of $W$, by
+Lemma~\ref{edge} and surjectivity of $B_V$. This forces the
+class to be zero.
+
+Finally any Artin deformation of the sheaf is a flat sheaf by
+the fiber criterion for flatness. If the divisor ideal annihilates
+the preceding lift, its action at the next small step gives
+a member of $H^0(\End V\otimes N)^+$ times the small ideal,
+hence zero. Induction puts every invariant lift on the fixed
+divisor, where it is locally free by flatness. The determinant
+is fixed because $H^1(\bO_D)^+=0$. Linearizations on invariant
+simple lifts can be chosen by rescaling the involution, and the
+two sign choices give the same conjugation action. This identifies
+the germs.
+\end{proof}
+
+\section{Trace and lifting conventions}
+
+Work over a smooth pointed complex base, successively restricting to the
+Artin neighborhoods of the point. Consider perfect complexes on abelian schemes,
+also in a specified weight on a product of finite root gerbes. The following
+details specify the deformation results used in the proof.
+
+\begin{lemma}\label{trace}
+Let $D$ be a perfect complex on the central fiber $T$ and assume its
+Chern character stays Hodge horizontally. On any small extension of
+these neighborhoods with kernel $I$, the obstruction to lifting a given
+deformation lies in $\ker(\sigma_D)\otimes I$, where
+\[
+ \sigma_D:\Ext^2(D,D)\longrightarrow \bigoplus_q H^{q+2}(T,\Omega^q_T),
+ \qquad u\longmapsto \Tr\big(\exp(\At D)\,u\big).
+\]
+On an abelian variety the composition of evaluation of $\HH^2(T)$
+with $\sigma_D$ is contraction of the Chern character, with the usual
+compatible HKR conventions. On a product the evaluation from a single
+factor acts on that factor. These statements apply to the weight categories
+used below.
+\end{lemma}
+
+\begin{proof}
+The first assertion follows from Pridham \cite[Cor.~2.25]{P} in characteristic
+zero. With $p=q+1$ his class $L_{p-1}$ is the indicated traced Atiyah
+power up to a nonzero normalization \cite[Rem.~2.21]{P}. The map from the central
+$H^{q+2}(\Omega^q)\otimes I$ to the cohomology of the de Rham
+complex truncated below $p$ is injective. Indeed on an abelian scheme
+the Hodge groups and the filtered pieces are locally free, commute with
+base change and the Hodge spectral sequence degenerates. The last
+column embeds in the cohomology of the quotient complex and the
+inclusion of the small ideal is injective after tensoring with this column.
+This gives the assertion for arbitrary small steps.
+
+For the second assertion use the Hochschild action, the boundary--bulk
+trace and HKR, as in \cite{C,M,O}. Equivalently, evaluation of a
+polyvector component of order $j$ is its pairing with $\At^j/j!$,
+and tracing against the remaining powers is the contraction formula.
+The Todd factors are $1$ on tori. Hochschild evaluation is
+invariant under derived equivalences. On a finite banded gerbe in
+characteristic zero these computations are local in an \'etale
+trivialization, with the kernel of the identity taken in the prescribed
+weights. In the cases here, pulling back by multiplication
+by $2$ trivializes the $\mu_2$-classes and one can choose an object of
+each gerbe on the cover. Pullback is injective on the trace targets
+and commutes with Atiyah classes and obstructions. The Hochschild
+calculation for a weight category is the diagonal calculation with the
+source and target weights dual. Along the infinitesimal diagonal the
+two gerbes identify by \'etale invariance, so the ordinary HKR resolution
+there computes the same polyvectors. The identity bimodule uses the
+one-dimensional character projector on the band. Thus no additional
+copies from other weights occur.
+\end{proof}
+
+\begin{lemma}\label{kernel}
+An equivalence kernel between the indicated weight categories on abelian
+varieties has injective semiregularity map. If its cohomological operator
+continues to intertwine Hodge circles, it lifts as an equivalence at
+every small step, starting with any preceding lift.
+\end{lemma}
+\begin{proof}
+Postcomposition identifies the degree-two self-Ext of the kernel with
+$\HH^2$ of the target, by convolution with the inverse kernel. The
+trace of a postcomposition class is contraction in the target variables
+of the kernel character by Lemma~\ref{trace}. Viewed as a cohomology
+operator this is contraction after the cohomological isomorphism.
+The latter uses \emph{all} cohomology and the integration pairing.
+The convention on a gerbe is to integrate on the coarse space after
+identifying its rational cohomology with that of the gerbe. In a
+trivialization this amounts to taking the matching character summand
+before integrating. A fixed nonzero scalar in the kernel convention
+would give the same test.
+
+Contraction by a degree-two polyvector cohomology class on a
+holomorphic volume form detects the class. Indeed the components
+$H^{2-j}(\wedge^j T_T)$ map isomorphically to distinct Hodge
+summands $H^{2-j}(\Omega^{\dim T-j})$. This proves injectivity.
+The pairing is circle-invariant, so the operator condition gives the
+Hodge condition for the entire kernel character by K\"unneth. Apply
+Lemma~\ref{trace}. The adjunction maps of a lifted kernel are
+isomorphisms by reduction to the closed fiber and derived Nakayama.
+\end{proof}
+\paragraph{Functoriality at a small extension.}
+The obstruction of \cite[Lemmas 1.8--1.9, Cor.~2.25]{P}
+is used throughout the equation count. For a square-zero extension $A\to B$ of Artin
+rings with kernel $I$, apply the space of perfect complexes on
+the family over $A$ to derived test algebras over $A$. Base
+change is derived throughout. A lifted perfect relative kernel
+induces a map of these functors by the projection formula and
+proper perfect base change. It suffices to work in one character summand
+since the character idempotents are exact and commute with base
+change. In the construction of \cite[Lemma 1.8]{P} the obstruction
+is the difference of the two sections on the split extension by
+$I$ placed in simplicial degree one. It is functorial for these
+maps, with target the tangent cohomology
+$\Ext^2(D_B,D_B\otimes_B^{\mathbf L}I)$.
+For clarity, the tangent map of a linear transform is induced
+by that transform on derived Hom. On a split square-zero extension
+the infinitesimal variation of a differential is a degree-one
+endomorphism with coefficients in the square-zero module. Applying
+a fixed kernel applies its functor to this entry of the differential,
+also for a shifted coefficient module. This is the tangent
+identification in \cite[Lemma 1.9]{P}, compatible with descent on
+affine charts. Exterior product has derivative
+$(a,b)\mapsto a\bo 1+1\bo b$ by the tensor differential. In
+particular these formulas transport the obstruction itself for
+kernels lifting over $A$, with no assumption that the given
+objects lift. An equivalence just on the closed fiber would not
+supply this conclusion.
+
+A first-order change of period admits the separate
+vanishing criterion of \cite[Cor.~3.4 and (3.17)]{HT}. In particular
+over a constant auxiliary Artin base $\Lambda$ and its free
+dual-number extension $\Lambda[t]/t^2$, a lift requires the
+relative Atiyah class paired with the Kodaira--Spencer class
+to vanish. This is Hochschild evaluation on the constant family
+by the relative diagonal formula. The same criterion holds in the specified
+weight summand. Pull back by the section on the splitting isogeny,
+apply the scheme criterion and use the finite \'etale trace
+splitting on Ext. For sufficiency one can use Lemma~\ref{trace}'s
+obstruction functor, whose class pulls back to zero when the
+pulled-back complex lifts. The comparison of two chosen models
+of the obstruction up to a normalization will therefore play
+no role.
+
+\section{The symmetry which survives the change of period}
+
+In the rest of the proof put $n=4$. In this section the letters $V,L,P$ are reused for the vector representation, the spin intertwiner and the Poincar\'e class, respectively. Set $Y=X\times\bX$, $V=H^1(Y,\Q)=U\oplus U^\vee$ with
+$U=H^1(X,\Q)$, using the usual duality on underlying spaces.
+Equip $V$ with its symmetric hyperbolic form $b$ and write
+$S=\wedge^\bullet U$. Use Orlov's equivalence
+$\Phi:D^b(X^2)\to D^b(Y)$ in the convention of \cite[\S9]{M},
+with normalized Poincar\'e class $P$ on $Y$. For
+$\tau|_{H^i}=(-1)^{i(i-1)/2}$ the map
+\[
+       L=\exp(-P/2)\,\Phi_H\,(\id\otimes\tau):
+            S\otimes S\longrightarrow\wedge^\bullet V
+\]
+intertwines the diagonal spin representation with the exterior
+representation \cite[Prop.~9.1]{M}. This identity includes odd cohomology.
+
+Let $\lambda_+=\exp(z\theta)$ and $\lambda_-=\ov{\lambda_+}$.
+Their annihilators in the Clifford action are complementary maximal
+isotropics $W_\pm$ given by the graphs of
+$-z\theta,-\bar z\theta:U^\vee\to U$. Give $V$ its $K$-structure
+using the conjugate eigenvalues on these subspaces. To see the split
+polarized period explicitly, first remove $\Re(z)\theta$ by the
+rational orthogonal shear (a Hodge map at the central period).
+With $s=\Im z$ the graphs are now those of $\mp i s\theta$.
+The skew endomorphism acting by $\pm i s$ has blocks
+$0,s^2\theta,-\theta^{-1},0$ in row order. Composing with $b$
+gives a rational alternating form which, up to the common sign,
+polarizes $H^1$ by the original polarization and its dual. A rational
+Lagrangian in $U^\vee$ and its image under $\theta$ together give
+a $K$-isotropic half-space. Undo the shear. The two Hodge multiplicities
+on each eigenspace are $n,n$.
+
+Vary this polarized Weil datum in its connected marked domain.
+All Hodge circles preserve $b$ (recover it from the alternating form
+and the skew endomorphism). On $W_+$ they have determinant one.
+The copy of $\SL(W_+)$ acting on $W_+\oplus W_+^\vee$ lifts
+to Spin and fixes both spinors, since it preserves their lines and has
+no characters. In particular $L(v\otimes v)$ stays Hodge. Its projection to
+each of $\wedge^{2n}W_\pm$ is nonzero. For a direct check, scale
+$W_+$ by $r$ and $W_-$ by $r^{-1}$. In the exterior model on
+$W_+$ the infinitesimal spin action is exterior degree minus $n$,
+by the Clifford commutator formula. The two lines annihilated by
+$W_+$ and $W_-$ are respectively the top and bottom lines.
+Their tensor squares therefore have weights $2n$ and $-2n$.
+In the full exterior algebra of $V$ those weights occur only on
+the two indicated lines. The intertwiner is invertible, both
+coefficients in $v$ are nonzero, and cross terms have weight zero.
+This is the extreme-weight calculation of \cite[Lem.~10.1]{M}.
+
+To realize the normalization in families use the gerbe of square roots
+of $\bP^{-1}$, with $\bP$ the Poincar\'e bundle on the central
+$Y$. Tensoring with its tautological root after pullback identifies
+the ordinary category with the weight-one category. Denote by $\Psi$
+the resulting equivalence from $X^2$. The gerbe extends along the
+formal family by invariance of the \'etale site under nilpotents.
+Its pullback along $[2]$ admits a compatible section since the
+central mod-two class pulls back to zero. Use the product gerbe
+and one weight per factor on products. Then
+\[
+ E_0=\Psi(F\bo F^\vee),\qquad
+        \ch E_0=L(v\otimes v)
+\]
+where $F^\vee$ is the derived dual. Put $P_0=E_0\bo E_0$.
+On $Y^2$ consider the kernel of the equivalence
+\[
+       \bS_0=(\Psi\bo\Psi)(13)^*(\Psi\bo\Psi)^{-1}.
+\]
+Here the four input columns are $F,F^\vee,F,F^\vee$.
+This is the exchange of the two first entries of the two rows,
+with their second entries left in place.
+
+\begin{lemma}\label{swap}
+The cohomological operator of $\bS_0$ intertwines the Hodge circles
+on the whole domain. The same is true of row exchange and simultaneous
+inversion. These operations commute and square to the identity as
+isomorphism classes of equivalence kernels, and fix $P_0$ up to isomorphism.
+\end{lemma}
+
+\begin{proof}
+On cohomology the operator is
+\[
+              (L\otimes L)(13)(L\otimes L)^{-1}.
+\]
+The two copies of $\tau$ occur on columns $2,4$ and commute with
+the signed permutation. The diagonal spin action on the four copies
+of $S$ commutes with this permutation, including the Koszul signs,
+since it preserves parity. This gives the first assertion by the
+spin description of the circles. Row exchange is geometric and
+simultaneous inversion acts by total parity. On the central fiber they
+are transported from $(13)(24)$ and inversion on all four factors.
+Indeed the addition map and normalized Poincar\'e kernels in Orlov's
+equivalence commute with simultaneous inversion, and the root
+gerbe uses the induced identification. Alternatively define the
+inversion kernel by transport. Its cohomological action is unchanged.
+The remaining assertions follow on $X^4$.
+\end{proof}
+
+\section{A square with an invariant lift}
+
+Averaging requires a group action. Individual lifts of the three
+involutions might fail to satisfy the relations.
+
+\begin{lemma}\label{action}
+At each small step a homomorphism from the abstract group
+$\Gamma=(\Z/2)^3$ to the isomorphism classes of relative equivalence
+kernels lifting Lemma~\ref{swap} extends to the next step. If row
+exchange is geometric, one may keep it geometric.
+\end{lemma}
+\begin{proof}
+Pull back the group of equivalence classes at the next level along
+the given homomorphism. This extension of $\Gamma$ is surjective by
+Lemmas~\ref{kernel} and~\ref{swap}, also for products of the generators.
+Its kernel is the vector group $\HH^1(Y^2)\otimes I$.
+Indeed marked lifts of the identity are the usual self-$\Ext^1$
+torsor with the identity as basepoint. Automorphisms of the identity
+in degree zero are units of the base and lift as scalars, so forgetting
+markings does not quotient the torsor further. Convolution on lifts
+adds the classes, since the two partial differentials at the unit are
+the identity and $I^2=0$. Thus averaging, or vanishing of $H^2$ of
+a finite group with complex vector coefficients, gives a splitting.
+On the row subgroup its difference from the geometric splitting is
+a coboundary by $H^1=0$. Conjugate the splitting by a member of the
+kernel to arrange agreement.
+\end{proof}
+
+
+
+\section{The part of a period direction seen by the bundle}
+
+Let $S$ be the smooth local moduli space of polarized Weil periods
+at $Y$ with a sufficiently fine level. Denote its tangent space by
+$H$. Use the spin notation of the preceding sections. Let
+$M_1,M_2$ vary independently in $\mathcal M$, put
+$F_j=i_*M_j$, and consider
+\[
+              E(M_1,M_2)=\Psi(F_1\bo F_2^\vee).
+\]
+These are deformations at the central period. Use the
+traceless edges of the two pure factors as four coordinates on
+obstructions. Each is a two-dimensional space varying locally
+freely, by Proposition~\ref{moving} and shrinking around the
+chosen point. In particular $h^2(\End_0 M_j)^+=2$ persists. The two independent symbols persist as in the finite free complex
+argument, while semicontinuity bounds the dimension above.
+
+\paragraph{Transport on all cohomology.}
+Here is a way to check the normalization used in the next
+calculation. It avoids identifying a priori a categorical
+map on Hochschild homology with an independently normalized
+integral transform. Use the positive first-jet convention
+and the left contraction of \cite[\S5.1]{O}. Compare
+$H^q(\Omega^p)$ to Betti cohomology by multiplying the
+de Rham comparison by $(2\pi i)^{-p}$. Thus the raw jet
+character becomes the usual Chern character. Write $c_A(\alpha)$
+for the operator on all cohomology of $A$ obtained by conjugating
+the contraction of a Hochschild class $\alpha$ by this comparison.
+A term with $j$ vector factors acquires a factor $(2\pi i)^j$.
+In particular a Kodaira--Spencer class acts by a fixed nonzero
+multiple of the period derivation. These factors do not
+mix the summands.
+
+Suppose $K$ is an equivalence kernel from $A$ to $B$ at the
+central period, $\alpha\in\HH^2(A)$, and $\beta$ its conjugate.
+Postcomposing $K$ by $\beta$ and precomposing it by $\alpha$
+give the same morphism $K\to K[2]$. On the kernel these are
+evaluations in the $B$ variable and in the $A$ variable,
+respectively, using the transposed diagonal morphism
+$\alpha^{\rm op}$ on the source. This follows by interchanging
+the two source coordinates in the convolution formula. Applying
+Lemma~\ref{trace} gives
+\[
+  (1\otimes c_B(\beta))\ch K
+           =(c_A(\alpha^{\rm op})\otimes1)\ch K .
+\]
+The source operator is the transpose of $c_A(\alpha)$ for the
+integration pairing. Indeed apply the same identity to the
+identity kernel, whose character is the diagonal class.
+This argument also works for the root gerbes at this period.
+The identity in the specified weight is the pullback of the
+diagonal twisted by the inverse root on the source and the
+root on the target. The two twists cancel along the diagonal.
+In these equations the operators are even and the tangent
+bundles have Todd class one. Viewing $\ch K$ as the operator
+$K_H$ by integration yields
+\[
+                    c_B(\beta)K_H=K_Hc_A(\alpha).
+\]
+Thus the spin intertwiner computes the actual conjugation
+needed below. No component supported on odd cohomology has
+been discarded.
+
+\begin{lemma}\label{KS}
+There is a surjection $\rho:H\to\wedge^2 T$ such that the
+first-order obstruction in a period direction $s$ has traceless
+edge coordinates, up to fixed nonzero normalizations,
+\[
+             B_{M_1}(\rho s),\qquad -B_{M_2}(\rho s).
+\]
+On the square take the first copy of each pure term.
+\end{lemma}
+\begin{proof}
+The obstruction is evaluation of the Kodaira--Spencer class,
+by the Atiyah description of the first-order obstruction
+\cite{HT}. Use the representative in (3.17) there. For the finite gerbe this is the same class locally
+by \'etale invariance. In HKR its action on cohomology is the
+derivation extending the infinitesimal period operator $D_s$
+on $H^1(Y)$. This operator sends the holomorphic part into the
+antiholomorphic part and is zero on the latter. It is in the
+orthogonal Lie algebra for $b$, since the polarized family
+preserves $b$.
+
+Transport back using the spin intertwiner. Write the orthogonal
+Lie element in blocks for $U\oplus U^\vee$. Its infinitesimal
+spin action on $\wedge U$ is the sum of exterior multiplication
+by the upper-right bivector in $\wedge^2 U$, contraction by
+the lower-left block in $\wedge^2 U^\vee$, and the derivation
+of the diagonal block minus half its trace, with signs according
+to the Clifford convention. This follows by taking commutators
+with the wedge and contraction generators. The diagonal trace
+is zero by Hodge type. The lower-left block is a holomorphic
+bivector $\rho s$ on $X$. The action on the two copies of
+$\wedge U$ is the sum of the individual actions, with the
+second conjugated by $\tau$. This conjugation negates terms
+changing degree by two. Consequently the transported Hochschild class
+is a sum of two pure classes with opposite bivectors.
+Indeed the action on all cohomology identifies the Hochschild
+class, by the volume-form argument of Lemma~\ref{kernel}.
+The central root tensor uses precisely the factor $\exp(-P/2)$
+of the spin intertwiner. Equivalently it conjugates the action
+by multiplication by the root character. Lemma~\ref{edge}
+now gives the formula. This same computation works over the
+dual numbers in the bundle parameters. Indeed the pulled-back
+period class and the conjugating kernels are constant over those
+parameters. One tensors the identity of Hochschild classes by
+the auxiliary ring and then evaluates on the varying objects.
+The overlap calculation in Lemma~\ref{edge} uses derivations
+relative to that ring.
+
+For surjectivity, in the complexified period description put
+$C=V^{1,0}=C_+\oplus C_-$ using the $K$ eigenspaces.
+The polarized unitary period tangent is all alternating forms
+on $C$ vanishing on the two individual $C_\pm$, via
+$D_s\mapsto b(D_s\,\cdot,\cdot)$. Indeed the two infinitesimal
+graphs must be orthogonal, leaving an arbitrary pairing of the
+two four-spaces. The projections $U^{1,0}\to C_\pm$ are both
+isomorphisms by the complementary graph description. Restriction
+to $U^{1,0}$ thus gives the alternating part of an arbitrary
+matrix and is onto. This restriction is the lower-left block.
+\end{proof}
+
+\section{Four relative equations suffice}
+
+A first-order lift for each of a dense set of directions would
+leave a higher-order problem. The following equation count makes
+the rank calculation sufficient at every order.
+
+Use the compatible group actions of Lemma~\ref{action} on the
+formal square family over $S$. Consider the fixed locus of
+$\Gamma$ on the relative deformation functor of the simple
+perfect complex $P_0$. Perfect complexes here have no negative
+self-Ext. Use the ordinary complete local deformation ring
+of isomorphism classes, with tangent $\Ext^1$ and square-zero
+obstruction in $\Ext^2$ \cite{HT,P,L}. For clarity, simple lifts
+remain simple in the relative sense. By the small-ideal sequence
+their degree-zero endomorphisms are exactly base scalars,
+inductively. Thus automorphisms lift, and gluing along Artin
+fiber products gives the prorepresentable simple functor.
+One can also rigidify the scalar gerbe locally. The same
+argument applies in a fixed character summand of a finite gerbe.
+The formal group action on isomorphism classes has a closed
+fixed locus. For a small extension the ordinary obstruction
+suffices also for this locus. If it vanishes the lifts form an
+affine space on which the finite group acts affinely, so an
+orbit average is a fixed lift.
+
+At a fixed period all deformations of the external product on
+$X^4$ are products. The exterior-product map induces an
+isomorphism on tangent spaces, and the sum of the four pure
+obstruction spaces embeds by K\"unneth. The obstruction of
+a product is the sum of the pure obstructions by the product
+rule, so induction on small extensions proves the assertion
+and uniqueness for isomorphism classes. The same proof works
+for the two rows on moving $Y$. Row exchange thus forces a
+square also in families. At the central period the other two
+symmetries leave exactly two independent inversion-fixed inputs
+repeated in the two rows. By Lemma~\ref{traceedge} the central
+fixed germ is the smooth $\mathcal M\times\mathcal M$.
+
+Write $s=(s_1,\ldots,s_{16})$ for base coordinates, and use
+six coordinates $m$ on the central product, with origin
+$(V,V)$. This gives a minimal relative presentation
+\[
+            R/J,\qquad R=\C[[s,m]],\qquad J\subset I=(s).
+\]
+Write $\mathfrak m$ for the maximal ideal of $R$.
+
+\begin{lemma}\label{equations}
+Let $s_0\in H$ satisfy $\rho s_0=\pi_*$, with $\pi_*$
+as in Proposition~\ref{moving}. The ideal $J$ has four generators
+$f=(f_1,\ldots,f_4)$, and for every such choice
+\[
+      g(t,m)=t^{-1}f(t s_0,m)
+      \quad\text{satisfies}\quad
+      g(0,0)=0,\qquad \rk\,d_m g(0,0)=4 .
+\]
+\end{lemma}
+
+\begin{proof}
+First work over the small kernel $J/\mathfrak m J$. The universal
+obstruction has components spanning this kernel. Otherwise
+quotient it by a hyperplane containing all components and obtain
+a lift over the one-dimensional remaining extension, also in
+the fixed locus by averaging. This gives a splitting over
+the base. Changing the six coordinates by elements of that small
+kernel cannot change any relation since all derivatives in $m$
+vanish at the origin. A remaining nonzero relation therefore
+cannot vanish, a contradiction. This argument may be applied
+on sufficiently high Artin truncations. More explicitly, for
+large $N$ the extension
+\[
+ R/(\mathfrak mJ+\mathfrak m^N)\longrightarrow R/(J+\mathfrak m^N)
+\]
+has kernel $J/\mathfrak mJ$, since Artin--Rees gives
+$J\cap\mathfrak m^N\subset\mathfrak mJ$. To test one nonzero
+functional on that kernel, push out by it. A fixed lift gives
+a map from $R/J$ to the resulting extension over the period
+ring. It must send $m_i$ to the original coordinate plus an
+element of the small ideal. A relation on which the functional
+is nonzero then evaluates both to zero and to that nonzero
+value.
+
+The obstruction for the square is $o\bo 1+1\bo o$, where
+$o$ is the row obstruction. It is invariant under the lifted
+equivalences by functoriality of obstructions. The relevant
+functoriality is that of a kernel lifted over the extension.
+On the four inputs, simplicity and absence of negative self-Ext
+leave four pure degree-two summands and six degree-one pairs.
+In the displayed sum only pairs $12,34$ could occur. The
+partial permutation takes them to $23,14$, which have zero
+component. Thus both mixed entries vanish. Inversion forces
+each pure term to be invariant.
+
+Lemma~\ref{trace} kills the full Atiyah trace of the obstruction
+as the character remains Hodge. Transport this zero to the four
+inputs. One can see the required implication without choosing
+trace normalizations. The vanishing is equivalent to zero
+Serre pairings with all Hochschild evaluations in complementary
+degree. Indeed the duals of the traced Atiyah powers are obtained
+by contraction with polyvectors using a volume form and Serre
+duality. Evaluation and Serre pairings are preserved under the
+equivalence up to a nonzero volume scalar. On $X^4$ the four
+pure traces separate by Hodge differences on the factors. Each
+unused factor has nonzero Chern character. Thus each pure term
+is in the kernel of its own Atiyah trace. By Lemma~\ref{traceedge},
+the two traceless edges in one row detect the entire obstruction.
+
+It follows that $J$ has at most four minimal generators. Take
+a generating list of length four, padded by zeros if necessary.
+It suffices to test the mixed terms over dual numbers.
+
+First the period $s=t s_0$ lifts with $m=0$ modulo $t^2$.
+In fact its Kodaira--Spencer evaluation is the sum of the
+pure terms of Lemma~\ref{KS}. Their full trace vanishes by
+contraction with the horizontal Hodge character, as differentiation
+of its filtered condition gives zero. Separating the factors
+as above and using $B_V(\pi_*)=0$ proves that the evaluations
+vanish by Lemma~\ref{traceedge}. They are inversion invariant
+since the degree-two Hochschild terms are invariant. The
+first-order criterion gives a lift and averaging gives a fixed
+one. One may prescribe $m=0$ since $J\subset(s)$ makes the
+linear equations independent of $m$. Thus $g(0,0)=0$.
+
+Now put $\Lambda=\C[\epsilon]/\epsilon^2$. If
+$v\in\ker d_mg(0,0)$ then
+\[
+              s=t s_0,\qquad m=\epsilon v
+             \qquad\text{over }\Lambda[t]/t^2
+\]
+solves every equation of $J$. This is the complete mixed
+coefficient calculation, since $f(0,m)=0$. Consequently the
+central row at $m=\epsilon v$ lifts in direction $s_0$ over
+$\Lambda$. By the relative first-order criterion its evaluation
+vanishes. Transport this identity through the constant transform
+as in Lemma~\ref{KS}. The two pure classes still vanish separately
+over $\Lambda$. To verify this last point take finite free minimal
+models of the two relative derived endomorphism complexes.
+They have no negative terms and degree zero is free of rank one
+by simplicity on the closed fiber. The identity is a cycle
+generating degree zero by Nakayama. Projection onto it splits
+the unit as a map of complexes. Apply this projection to the
+unused factor in the tensor product, which computes relative
+derived endomorphisms by K\"unneth. This argument requires no
+flatness of the higher Ext groups.
+
+In fact only necessity of the relative first-order criterion
+is used for this step. For the extension
+$\mathcal Y_\Lambda\subset\mathcal Y_{\Lambda[t]/t^2}$ over
+$\Lambda$, the restricted relative Atiyah class of any lift
+factors the Atiyah class on $\mathcal Y_\Lambda$ through
+the pullback of the cotangent complex of the thickening.
+The next arrow of the cotangent triangle thus kills it.
+Composing with the quotient to the conormal module shifted
+by one gives exactly the relative Kodaira--Spencer obstruction
+\cite[(3.17)]{HT}. This argument commutes with the splitting
+isogeny. The extension is square-zero, even though its kernel
+need not be annihilated by the maximal ideal.
+
+Write $v=(v_1,v_2)$ for the two bundle tangents. Taking the
+traceless edges over $\Lambda$ gives
+\[
+             d_V(B_V(\pi_*))(v_1)=
+             d_V(B_V(\pi_*))(v_2)=0 ,
+\]
+where the derivatives are calculated in local frames at the
+zero of the symbol. The invariant edge bundle has constant
+rank by Proposition~\ref{moving}. The simultaneous kernel of
+these two tests has codimension four in six variables. Thus
+$d_m g(0,0)$ has rank at least four and hence exactly four.
+In particular no padding was needed. Equivalently, on the dual
+of $J/\mathfrak mJ$ the universal obstruction followed by the
+two edge maps is injective. The mixed coefficient of the equations
+takes values in this dual space, since $f(0,m)=0$ and the
+coefficient of $t$ at $m=0$ vanishes. Its kernel is contained
+in the kernel of a surjection onto the four edge coordinates.
+This is the linear argument isolated in \texttt{Equations.lean}.
+\end{proof}
+
+\section{Dominance and the algebraic cycle}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $s_0\in H$ with $\rho s_0=\pi_*$ by Lemma~\ref{KS}.
+Write the four equations of Lemma~\ref{equations} as $f$.
+Substitute $s=t(s_0+w)$ with sixteen independent formal
+variables $w$. The four series
+\[
+                        t^{-1} f(t(s_0+w),m)
+\]
+are defined without denominators since $J\subset I$.
+At $t=w=m=0$ they vanish. Their derivative in $m$ has rank
+four by Lemma~\ref{equations}. Solve for four of the six parameters
+formally, setting the two remaining parameters equal to zero.
+This produces a family over $\C[[t,w]]$ mapping to the fixed
+locus. Its map to the Weil base is dominant since every nonzero
+series in $s$ has a first nonzero homogeneous term, which remains
+nonzero after replacing its argument by $s_0+w$.
+
+The square family gives a compatible single row by the product
+argument. Pull the compatible formal objects back along $[2]$ using the
+compatible sections above. Choose successive isomorphisms of
+the restrictions. The resulting system of perfect complexes on
+the projective family over the complete Noetherian local ring
+$\C[[t,w]]$ algebraizes by \cite[Prop.~3.6.1]{L}. The resulting
+bounded coherent complex is perfect since the total space is
+smooth over a regular ring. Its character is algebraic and restricts to the
+pullback of the central character. To spell out propagation, choose
+the rational projector to the two extreme weights in degree $2n$
+using the $K^\times$ action. It is a rational polynomial in endomorphism
+correspondences by separation of the finitely many characters, and
+extends over the family. The projected character is nonzero on the
+geometric generic fiber by smooth proper base change and specialization
+at the closed point of the power series base. Here the base local ring injects into
+the power series ring, and one may use $\ell$-adic classes and comparison on
+the central fiber. Since pullback by $[2]$ multiplies degree eight by $2^8$, the
+nonzero projections computed on the central fiber persist.
+The two determinant lines are generated together
+by this class and its transform by an element with nonreal $2n$-th
+power, by the same specialization argument.
+
+The cycles descend to a finitely generated extension of the moduli
+function field. Spread out and specialize at a closed point over the
+generic point, then specialize along traits to every point of the smooth
+connected component. Smooth proper base change preserves independence
+at each step. Level structure and clearing denominators allow the
+endomorphisms used here throughout. All split rational Hermitian
+spaces of this dimension are isometric. Transporting the lattice up
+to commensurability in the connected unitary period domain reaches
+every desired variety up to isogeny, as in \cite[\S11.5]{M}.
+
+For the sixfold assertion adjoin a polarized surface of Weil type
+with complementary Hermitian discriminant, so that the product
+is split. One can take a binary Hermitian space of signature
+$(1,1)$ with the required determinant class, and the usual
+unitary period construction. The product determinant lines are
+the tensor products of the respective determinant lines. On the
+surface the two classes are divisors by the $(1,1)$ theorem
+and the intersection pairing between the conjugate lines is
+nonzero. Contract with dual divisor classes by algebraic
+correspondences to obtain the sixfold classes, as in
+\cite[\S11.5]{M}. Here the operation can first be made over
+a splitting field of the two lines. Equality of the rational
+cycle span with the plane then follows by faithful scalar extension.
+\end{proof}
+
+
+\section{Consequences and additional hypotheses}
+
+\begin{corollary}\label{powerscase}
+The rational Hodge conjecture holds
+on every self-power of a split eightfold of Weil type for $K$
+whose endomorphism algebra is exactly $K$. The same is true
+for a sixfold of Weil type for $K$ with this endomorphism algebra,
+of any discriminant.
+\end{corollary}
+\begin{proof}
+Here are details of the small representation argument, following
+the approach of \cite[\S3]{O}. The connected Hodge group acts
+faithfully on the two conjugate columns $W,W^\vee$. The columns
+are irreducible and inequivalent by the endomorphism hypothesis
+and complete reducibility. The group is semisimple. The determinant
+character on either column is trivial by balance and minimality
+of the rational Hodge group, and the connected center acts by
+scalars. Thus the column is not self-dual for the derived group.
+
+Over $\C$ the simple ideals act by a tensor product on $W$.
+The Hodge circle differential acts nontrivially on only one
+ideal, since the sum of two nonconstant weight sets has at
+least three elements. Every ideal acts on $W$ by faithfulness
+on the pair. Each Galois orbit of ideals has an active ideal
+by rational minimality. Hence all are of the same Lie type.
+The active representation is minuscule by the two-weight
+root-string argument, and the others are conjugates or duals of
+it. More explicitly a coroot with pairing at least two on a
+highest weight would give three distinct eigenvalues along the
+string after moving that root by the Weyl group to one nonzero
+on the circle. This is possible by simplicity. Galois permutes
+the two columns. The dimensions of the factors are therefore
+equal. In dimension six a nontrivial equal-factor tensor product
+is impossible, and in dimension eight the only possibility is
+three two-spaces, a self-dual representation. For a single
+simple ideal the minuscule list in dimensions six and eight
+has just the standard and dual of $\mathrm{SL}$ among the
+nonselfdual cases. In particular the six-dimensional exterior
+square of the four-space, the eight-dimensional half-spin modules
+of type $D_4$ and the eight-dimensional spin module of type
+$B_3$ are self-dual.
+
+The special linear invariant theorem gives generation by pairings
+and the two determinants. Pairings come from polarizations and
+endomorphisms. Theorem~\ref{main} supplies the determinants,
+which can be put on separate slots by pullback along addition
+and projection to degree one in each factor by polynomials in
+multiplication maps. The argument over a splitting field suffices
+by scalar extension and descent of the rational cycle span.
+\end{proof}
+
+\begin{corollary}[With the October inputs]\label{sixall}
+Assume the CM theorem and tensor
+reduction of \cite[\S\S2--3]{O}, including its small-column
+analysis. Then the rational Hodge conjecture holds on every
+self-power of every abelian sixfold of Weil type for $K$,
+including nonsimple varieties and special periods.
+\end{corollary}
+\begin{proof}
+In the proof of \cite[Thm.~1.1]{O} replace the first case of
+its Lemma~3.3 by determinant supply in signature $(3,3)$ of
+arbitrary discriminant for $K$. This is exactly the second
+assertion of Theorem~\ref{main} followed by the separate-slot
+argument. The smaller dimensions retain the original padding
+argument. To specify the use of the replacement, the orthogonal
+six-dimensional column, the quadratic-center sixfold and the
+two higher-center cases consuming the full dimension require
+the determinant of the whole sixfold. These use the new input.
+All proper summands still have both restricted signature entries
+at most three. The repeated threefold with a different quadratic
+center has zero net determinant exponent by the imbalance
+equation, just as in \cite[\S3.6]{O}. The quartic-center
+fourfold with elliptic remainder uses the smaller-dimensional
+supply. The graph independence argument and the balancing equations
+are unaffected by the discriminant. Thus the same hypotheses
+of the tensor reduction in \cite[Thm.~2.5]{O} hold.
+\end{proof}
+
+For a number-field model of any variety for which these arguments
+give the full Hodge conjecture on powers, assume in addition the
+rational Mumford--Tate comparison at $\ell$ as in \cite{MT}.
+The geometric rational Tate conjecture then follows on those
+powers. Indeed the fixed space of the connected algebraic
+monodromy group in Tate-twisted cohomology is the scalar extension
+of the rational Hodge space. Cycles over $\C$ may be spread out
+and specialized to the algebraic closure of the field of definition
+on the constant variety, preserving the class by smooth proper
+base change. For invariants over the original number field use
+a common finite Galois extension of definition and average the
+cycles by trace with rational coefficients. This implication does
+not replace the cycle construction with an invariant-space count.
+
+
+\section*{Scope and checks}
+The ingredients developed here are the variation test, its explicit
+second-order realization, the use of the partial permutation in
+the fixed deformation problem, and the choice of two independent
+bundles when solving the period equations. Lemma~\ref{equations}
+uses just one mixed coefficient of those equations. The spin identity and
+the secant period are due to Markman \cite{M}. The convention
+for the Hochschild action follows \cite[\S5]{O}. For earlier
+exploration of secant obstructions and bundles on theta divisors
+see also \cite{R}. The proof requires trace detection on the actual obstruction
+space. Injectivity on the evaluation image alone is not used
+as a lifting criterion (compare \cite{weak}).
+
+Danny Adkins directs the vibemath project. OpenAI Codex developed
+the argument and the checks. The overlap computation in
+Section 4 has also been repeated with all 24 slot orders and
+an alternative formula for differentiation. The Lean files
+\texttt{Motion.lean} and \texttt{Equations.lean} verify the
+stated polynomial identities and abstract implications, including
+the linear algebra of Lemma~\ref{equations} given its geometric
+inputs. The construction of the bundle, the deformation theory
+and the resulting algebraic cycles are proved in the text.
+
+\clearpage
+\begin{thebibliography}{10}\small\setlength{\itemsep}{5pt}\setlength{\parskip}{0pt}
+\bibitem{M} E. Markman,
+\href{https://arxiv.org/abs/2509.23403v2}{Secant sheaves and Weil classes on abelian varieties},
+v2, especially \S\S 8--12.
+\bibitem{Six} E. Markman,
+\href{https://arxiv.org/abs/2502.03415}{Cycles on abelian
+$2n$-folds of Weil type from secant sheaves on abelian $n$-folds}.
+\bibitem{O} OpenAI,
+\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Weil-classes-and-Hodge-classes-on-abelian-powers-October-6-2026}{Weil classes and Hodge classes on abelian powers},
+6 October 2026, especially \S\S 5--7. See the trace identity in
+Proposition 5.1. Corollary~\ref{sixall} assumes the additional
+results specified there.
+\bibitem{P} J. P. Pridham,
+\href{https://arxiv.org/abs/1208.3111}{Semiregularity as a consequence of Goodwillie's theorem},
+Forum Math. Sigma 12 (2024), e126.
+\bibitem{C} D. Calaque, C. A. Rossi and M. Van den Bergh,
+C\u ald\u araru's conjecture and Tsygan's formality,
+Ann. of Math. 176 (2012), 865--923.
+\bibitem{HT} D. Huybrechts and R. P. Thomas,
+\href{https://arxiv.org/abs/0805.3527}{Deformation-obstruction theory for complexes via Atiyah and Kodaira--Spencer classes},
+Math. Ann. 346 (2010), 545--569, with erratum.
+\bibitem{L} M. Lieblich,
+\href{https://arxiv.org/abs/math/0502198}{Moduli of complexes on a proper morphism},
+J. Algebraic Geom. 15 (2006), 175--206.
+\bibitem{Low} W. Lowen,
+\href{https://arxiv.org/abs/0707.2602}{Hochschild cohomology, the characteristic morphism and derived deformations}.
+\bibitem{Toda} Y. Toda,
+\href{https://arxiv.org/abs/math/0502571}{Deformations and Fourier--Mukai transforms}.
+\bibitem{MT} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf}{The Mumford--Tate conjecture for abelian varieties},
+December 2026 manuscript. Only for the conditional Tate implication.
+\bibitem{R} Related public research notes on rStation,
+\href{https://rstation.ai/problems/hodge_conjecture/papers/37/v4}{Chern-character tests},
+\href{https://rstation.ai/problems/hodge_conjecture/papers/131}{obstructions to secant constructions}
+and \href{https://rstation.ai/u/lelong_ridge/comments?after=B5M35cHkkv_I4nDp}{discussion of bundles on theta divisors}.
+These are leads, with no theorem assumed here.
+\bibitem{weak} rStation,
+\href{https://rstation.ai/problems/hodge_conjecture/papers/51/v2}{example concerning weak semiregularity}, version 2. No result from this example is used.
+\bibitem{W} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Algebraicity-of-Weil-classes-on-split-abelian-eightfolds-September-18-2026/README.md}{Withdrawal notice for the split eightfold manuscript}, 6 October 2026.
+\end{thebibliography}
+\end{document}

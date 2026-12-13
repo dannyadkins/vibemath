@@ -28,6 +28,8 @@ The Brauer group records, among other things, obstructions to realizing certain 
 
 Algebraic cycles are formal sums of subvarieties. Their cohomology classes are easier to handle, but it can be hard to recover a cycle from such a class. The rational Hodge conjecture asks when this is possible. [A same-dimension reduction](iv/simply-connected/) shows that in dimensions $n\ge2$ it suffices to solve the question for a special class of spaces on which every loop can be contracted to a point. The conjecture remains open for those spaces. With integer coefficients, [the ninefold examples](iv/ninefold/) exhibit arbitrarily many independent obstructions that a single double cover removes. In [another family](iv/two-reductions/), two double covers remove all nine obstructions while a third increases the number to fifteen.
 
+[Weil classes for the Eisenstein field](iv/eisenstein/) treats two particular classes singled out by a symmetry. The symmetry comes from an action of the field obtained by adjoining a cube root of unity other than one. In dimension eight, a construction on a theta divisor gives rational cycles under the split condition in the paper. In dimension six, adding a suitable surface puts the problem in the split eight-dimensional case. Intersecting with divisors on that surface brings the answer back to dimension six.
+
 For a two-page introduction to cycles in families, start with [an example on elliptic curves](iv/betti-torsion/). A class can return to zero after repeated addition even though it varies locally. [The companion paper](i/betti/) asks which field is needed to describe the places where the associated local coordinates stay constant along a positive-dimensional set.
 
 ## Prescribed or allowed?

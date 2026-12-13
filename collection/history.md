@@ -2,6 +2,10 @@
 
 [Hodge Classes, Periods, and Arithmetic](README.md)
 
+## 14 December 2026
+
+[Weil classes for the Eisenstein field](iv/eisenstein/) gives the construction on split eightfolds and the consequence for sixfolds of arbitrary discriminant. Sections 10 and 11 detail the normalization on all cohomology and the test over two dual numbers. Lean checks the linear argument for the number of equations given its geometric inputs. The additional assumptions for powers and Tate classes appear in Section 13.
+
 ## 13 December 2026
 
 [Two reductions and the integral cycle map](iv/two-reductions/) computes exact defects on a tower of covers, combines two constructions of the parity obstruction and treats independently labeled factors. The earlier lower bound uses different equations.

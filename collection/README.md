@@ -6,6 +6,7 @@ An integral can be approximated to a million places without settling whether it 
 
 | Start here | What to look for |
 |---|---|
+| [Weil classes for the Eisenstein field](iv/eisenstein/jet.pdf) · 21 pages | On a split eightfold or any sixfold of Weil type for $\mathbb Q(\sqrt{-3})$, the determinant classes come from rational algebraic cycles. [Proof guide](iv/eisenstein/) |
 | [The first exceptional Hodge class](i/exceptional/index.pdf) · 12 pages | On one simple abelian variety, divisors generate all rational Hodge classes on every power below $2^{7127}$ and fail for the first time on that power. [Growth theorem](i/exceptional/) |
 | [Torsion outside the first Betti stratum](iv/betti-torsion/torsion.pdf) · 2 pages | A cycle can take values of every sufficiently large finite order even though its local Betti fibers are discrete. [Example](iv/betti-torsion/) |
 | [Pisot units with full adelic image](iii/adelic-pisot/adelic-pisot.pdf) · 9 pages | One sequence preserves the entire Galois action on torsion, eventually for each fixed abelian scheme over an open rational line over the rationals. [Construction](iii/adelic-pisot/) |
@@ -67,6 +68,8 @@ The contents below include earlier papers under their original hypotheses. A lin
 **Adelic uniformity for abelian surfaces.** Under the uniform trace-discriminant bound (D), the image over the endomorphism field has bounded index in the integral Mumford–Tate group in bounded field degree. This concerns varying surfaces. [Paper](../notes/abelian-varieties/surfaces/surfaces.pdf) · [Source](../notes/abelian-varieties/surfaces/surfaces.tex) · [Hypotheses and evidence](../notes/abelian-varieties/)
 
 ## IV. Algebraic Cycles
+
+**Weil classes for the Eisenstein field.** The rational Weil plane is algebraic on every complex split eightfold of Weil type for $K=\mathbb Q(\sqrt{-3})$ and every sixfold of Weil type for $K$, of any discriminant. If the rational endomorphism algebra is exactly $K$, all rational Hodge classes on all self-powers are algebraic. [Paper](iv/eisenstein/jet.pdf) · [Source](iv/eisenstein/jet.tex) · [Further hypotheses and checks](iv/eisenstein/)
 
 **Simply connected varieties and algebraic correspondences.** Except for the Picard and dual Picard pieces, the rational Chow motive of a smooth connected projective complex variety of dimension $n\ge 2$ splits off that of a simply connected variety of the same dimension with ample canonical bundle. This reduces the rational Hodge conjecture in each dimension to these targets. [Paper](iv/simply-connected/simply.pdf) · [Source](iv/simply-connected/simply.tex) · [Proof guide](iv/simply-connected/)
 
