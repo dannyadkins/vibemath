@@ -4,6 +4,8 @@
 
 ## 13 December 2026
 
+[Exponentials over the field of periods](ii/exponentials/) now credits the overlapping results of [Long and Le Blanc, §8](https://hexagonmath.org/pdf/2612.01535v1#page=18). The paper and guide distinguish the comparison assumptions. The statements and proofs are unchanged.
+
 [Short relations among vanishing cycles of nodal hypersurfaces](i/nodes/) treats the minimum support, equality for the total number of nodes and the unique family of largest dimension in one paper. The last sections include a qualitative lifting proof and an étale argument for general singular loci.
 
 [Sharp multiplicity bounds for elliptic conductors](iii/elliptic-conductors/) uses a rational-point case of truncated Vojta. The paper includes a seven-factor reduction for squarefree conductors, sharpness examples and a formal proof of the finite weighted count from the stated height inputs.
