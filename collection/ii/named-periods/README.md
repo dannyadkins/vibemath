@@ -11,7 +11,7 @@ A sentence can use a constant such as $\pi$ without giving it a decimal expansio
 ## A route through the proof
 
 1. [Pages 1–4](definitions.pdf) turn a sentence into a test on an algebraic set in a rational box. A small box alone could miss a dependence such as $b^2=a$. The search enumerates true polynomial constraints with logarithms of positive algebraic numbers. The implicit function theorem and o-minimality show why some box and constraints suffice.
-2. [Pages 5–6](definitions.pdf#page=5) treat the infinite set of logarithms in (X). A missing translation in a joint Kummer group would produce a product whose power is an $S$-unit, by descent and ramification. Under (O) this leaves all the other logarithms algebraically independent over the required field.
+2. [Pages 5–6](definitions.pdf#page=5) treat the infinite set of logarithms in (X). A missing translation in a joint Kummer group would produce a product whose power is an $S$-unit, by descent and ramification. Under (O), [Lemma 4](definitions.tex#L426-L441) applies to any finite tuple of logarithms of algebraic numbers that is linearly independent over $\mathbb Q$ modulo the $S$-unit logarithm space $L_U$. Such a tuple is algebraically independent over $D(L_U)$. The proof [chooses a basis modulo the real part of this space](definitions.tex#L651-L656).
 3. [Pages 6–9](definitions.pdf#page=6) compute a number field containing the field cut out by the action modulo four. Bounds on its degree and discriminant suffice. A finite set of logarithms then works for **every subtuple** of the input. The last step selects the correct components for the specified real roots.
 
 ## External inputs

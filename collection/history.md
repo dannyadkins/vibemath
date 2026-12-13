@@ -4,6 +4,8 @@
 
 ## 14 December 2026
 
+**Two guide corrections.** The [named-periods guide](ii/named-periods/) overstated Lemma 4. The logarithms must be linearly independent over $\mathbb Q$ modulo the $S$-unit logarithm space. For a rational prime $p$ below no place in $S$, the real logarithms of $p$ and $p^2$ both lie outside this space, yet $\log(p^2)=2\log p$. The [integration guide](ii/integration/) now points to [Remark 6 on page 10](ii/period-decision/decision.pdf#page=10) for the existence of bounds under U for each fixed format. The manuscripts are unchanged.
+
 **[Deciding relations among periods](ii/period-decision/).** A fixed-frame dimension argument in Lemma 5 now uses the exact tangent image of Theorem 7.6(ii) directly. The pinned preprint uses part (i) to prove part (ii). Section 6 gives a pointwise route to the algorithms under the same model-uniform requirement. The stronger bounds for varying coefficients retain the family argument.
 
 **Three proof details.** The [Eisenstein construction](iv/eisenstein/) now explains how derived existence gives a bounded perfect complex. The [exponential paper](ii/exponentials/) specifies the Tate twist for paths and the projection to effective coordinates before polynomial continuation. [Mixed moduli, §3](i/comparison/mixed.pdf) identifies the translated lower word as the uniform variable in the carry calculation. The theorem statements are unchanged.
