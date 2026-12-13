@@ -30,6 +30,8 @@ For an elliptic curve, the points killed by multiplication by an integer form a 
 
 [The full adelic result](iii/adelic-pisot/) changes the sequence. It arranges controlled collisions among conjugates at a growing prime. This supplies a bound at varying levels. For each fixed abelian scheme over an open rational line over the rationals, all sufficiently late terms preserve the entire joint action. The starting degree can depend on the scheme.
 
+[Specialization on arithmetic curves](iii/specialization/) asks a different question. Fix one family over a curve and allow every algebraic point of bounded degree. How much symmetry can disappear? At any prescribed finite set of primes, only finitely many points need be set aside for the bounds in Theorem 1. For all primes together Theorem 4 allows an exceptional set that can be infinite, but grows more slowly than every positive power of the height. Both estimates compare the specialization with the actual image of the family.
+
 ## Changing the field or the variety
 
 The Brauer group records, among other things, obstructions to realizing certain geometric constructions over the field of definition. If the field is enlarged, how many more classes can appear? [The K3 paper](iii/brauer-growth/) fixes the surface and varies the degree bound $D$. In geometric Picard rank twenty, the maximum size modulo constants grows like $D^2\log\log D$ up to constant factors. In rank one with rational Hodge endomorphisms, the order is $D^{1/10}$. The distinction comes from the endomorphisms of the transcendental cohomology.

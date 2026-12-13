@@ -51,6 +51,8 @@ The contents below include earlier papers under their original hypotheses. A lin
 
 ## III. Uniformity in Arithmetic Geometry
 
+**Specialization on arithmetic curves.** For any fixed abelian scheme over a smooth geometrically connected curve over a number field $k$, one sparse exceptional set for each degree bound $d$ suffices at all primes. Over all point fields and extensions of total degree at most $d$ over $k$, the index in the family image is at most $d^{3+o(1)}$ and the geometric commutator index is at most $d^{2+o(1)}$. [Paper](iii/specialization/all.pdf) · [Source](iii/specialization/all.tex) · [Sharp elliptic bounds and Lean checks](iii/specialization/)
+
 **Sparse exceptions to uniform Galois orders.** For each $\epsilon>0$, after removing $O_{g,\epsilon}(X^\epsilon)$ geometric classes up to stable Faltings height $\log X$, integral Tate maps and Frey–Mazur admit uniform bounds over number fields of bounded degree. The range includes all geometrically simple varieties through dimension seven and in every prime dimension. A separate estimate counts pairs before any deletion. [Paper](iii/sparse-orders/scarcity.pdf) · [Source](iii/sparse-orders/scarcity.tex) · [Quantifiers and checks](iii/sparse-orders/)
 
 **Detecting small Galois images by Frobenius.** With full symplectic similitude Mumford–Tate group, one sparse deletion for fixed dimension, field-degree and counting bounds gives a common adelic commutator level for bounded lists of surviving pairwise geometrically nonisogenous factors. A separate theorem finds a Frobenius with maximal Weyl group at polylogarithmic norm on fine moduli, with a sparse exceptional set. [Paper](iii/frobenius/sieve.pdf) · [Source](iii/frobenius/sieve.tex) · [Quantifiers and checks](iii/frobenius/)

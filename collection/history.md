@@ -4,6 +4,8 @@
 
 ## 14 December 2026
 
+[Specialization on arithmetic curves](iii/specialization/) treats arbitrary fixed families, including those with constant factors. The paper gives the isogeny graph and simultaneous Frobenius arguments in full. A Lean proof checks the compact lifting step at the inverse image of the simply connected residual group.
+
 [Defining periods in the real exponential field](ii/named-periods/) gives a conditional decision theorem for named periods and a separate definability algorithm under a joint orbit hypothesis. Section 4 bounds a field giving connected image using the discriminant. The [volume paper](ii/volumes/) now links to the SLMath copy of Thurston’s notes.
 
 [Hyperbolic volume multiplicities and the dilogarithm](ii/volumes/) gives conditional answers to both volume questions of Gromov. The appendix proves the required finite list from the stated setting U comparison inputs. The regulator theorem uses a separate group comparison.
