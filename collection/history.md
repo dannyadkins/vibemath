@@ -4,6 +4,8 @@
 
 ## 13 December 2026
 
+[Paths to conjugate points](ii/conjugate-paths/) pairs a specialization theorem with a quintic example. The exact arithmetic tests include a resultant calculation. Lean proves a square-class test from the prescribed valuation pattern.
+
 [The shuffle paper](ii/shuffle/) now proves the full formal ideal in Corollary 5. The added argument uses a common relative boundary and subdivision of the product simplex. The numerical results still require the joint orbit hypothesis.
 
 [Subexponential Shafarevich bounds](iii/shafarevich/) treats arbitrary subsets of a prescribed set of places. Its Lean theorem proves the deletion argument from the high-point counts and support bound.

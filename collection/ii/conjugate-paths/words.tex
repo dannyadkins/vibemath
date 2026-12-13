@@ -1,0 +1,575 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.04in,right=1.04in,top=0.97in,bottom=0.99in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\definecolor{deep}{HTML}{135460}
+\usepackage[colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep]{hyperref}
+\hypersetup{pdftitle={A quintic and the algebraic independence of iterated integrals}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2.5pt}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\kk}{\overline{\Q}}
+\newcommand{\PE}{\mathcal P_{\mathrm{eff}}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\B}{\mathrm B}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\gp}{\mathfrak g}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\mathrm{id}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Zl}{\Z_\ell}
+\newcommand{\Ql}{\Q_\ell}
+\newcommand{\fl}{\mathbb F_\ell}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\scov}{\mathrm{sc}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\F}{\mathbb F}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A quintic and the algebraic independence\\[3pt] of iterated integrals\\[3pt]}
+\vspace{4pt}
+{\small\color{deep}Hodge Classes, Periods, and Arithmetic \enspace / \enspace II \quad 13 December 2026}
+\end{center}
+
+\newcommand{\T}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Isom}{\operatorname{Isom}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\fru}{\mathfrak u}
+\newcommand{\GrW}{\operatorname{gr}^{W}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\cyc}{\chi_{\mathrm{cyc}}}
+\newcommand{\mQ}{\mathbb Q}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Det}{\operatorname{det}}
+
+\newcommand{\GalF}{\Gamma}
+\newcommand{\Prd}{\mathbb B}
+\newcommand{\Nm}{G_{\rm N}}
+\newcommand{\Alt}{A_d}
+\newcommand{\sS}{\mathfrak S}
+\newcommand{\Pkt}{\mathcal K}
+\newcommand{\gm}{\mathrm{geom}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\Sp}{\operatorname{Sp}}
+
+\begin{abstract}
+Under the period orbit bound of December 2026, the five roots of a
+quintic give explicit arguments at which all classical polylogarithms
+of orders at least two are jointly algebraically independent, even
+over logarithms of algebraic numbers and multiple polylogarithms at
+solvable algebraic data. Orders at least three remain independent
+after adjoining all periods of all $1$-motives. The same hypothesis
+gives a description of the ideal of relations on the paths and
+an infinite sequence of strict inclusions of period fields.
+The finite Galois calculation
+and the complete ideal for formal words require no orbit bound.
+\end{abstract}
+
+\section{An explicit family}
+
+Write $k=\kk\subset\C$. Let $u_1,\ldots,u_5$ be the five roots of
+\[
+                 u^5-2u-47=0,\qquad z_i=\frac{u_i}{2(u_i-1)}.
+\]
+All $|u_i|>2$ since $2^5+2\cdot 2<47$, so all $|z_i|<1$.
+There is one real root, larger than two, giving a real argument
+in $(1/2,1)$. Consider the absolutely convergent numbers
+\[
+                     \Li_n(z_i)=\sum_{m\ge1}\frac{z_i^m}{m^n}.
+\]
+Let $K_d$ and $\Prd_d$ be as in \emph{Specializing geometric
+period torsors at algebraic points} (SP, \cite{SP}), with
+$F=\Q$ unless specified. Thus $K_d$ excludes the alternating group
+$A_d$ as a section in each finite Galois group, and $\Prd_d$ is
+generated over $k$ by period matrices whose dyadic action is finite
+over $K_d$, allowing finite field extensions in defining the systems.
+All systems here are compatibly presented as in \cite[\S\S5.3, 8.1]{M}.
+Let $B_s$ be the field generated over $k$ by periods of systems
+whose connected algebraic dyadic group has unipotent radical of
+nilpotence class at most $s$ (class zero means trivial). Write
+\textup{(O)} for the orbit bound \cite[Theorem 7.3]{M} on the
+finite joint systems involved. All assertions about numerical
+independence below assume \textup{(O)}.
+
+\begin{theorem}\label{quintic}
+Assume \textup{(O)}. For every integer $s\ge1$ the numbers
+\[
+                \Li_n(z_i)\qquad(1\le i\le5,\quad n>s)
+\]
+are algebraically independent over $\Prd_5 B_s$. The same holds
+if all iterated integrals of length at most $s$ on the five paths
+below are adjoined to this coefficient field.
+\end{theorem}
+
+In particular one may take the following coefficients simultaneously.
+\begin{itemize}
+\item For every $s$, take all multiple polylogarithms with algebraic
+data in $K_5$, in particular over arbitrary solvable extensions and
+including all multiple zeta values. Also take all periods of elliptic
+curves over $K_5$.
+\item For $s=1$, include all logarithms of all nonzero algebraic
+numbers. For $s=2$ include all periods of $1$-motives over $k$.
+For general $s$ include all multiple polylogarithms of weight at
+most $s$ at arbitrary algebraic data.
+\end{itemize}
+Indeed over a finite subfield of $K_5$ the dyadic image of a
+filtered Tate system is pro-$2$ after choosing an adapted integral
+lattice, since reduction is unitriangular. For elliptic curves use
+$|\GL_2(\F_2)|=6$. For ordinary multiple
+polylogarithms the length filtration has Tate grades, one grade
+for each length starting at zero. For tangents, recall the
+argument from the shuffle paper~\cite{Shuffle} in order to keep track of
+the exact nilpotence class and field of definition.
+
+Here and below, algebraic data for multiple polylogarithms include
+algebraic tangents and arbitrary analytic continuations. Here is
+a finite-length version of the inertia argument
+\cite[\S4]{D}, also used for two letters in \cite[\S3.1]{O}. On a line with finitely many rational punctures over
+the field of the data use the logarithmic basis with one puncture
+at infinity. Use $\dd t/(t-a)$ for the letter at $a$. For a path from an ordinary point to a tangent at a finite puncture
+$a$, let $S$ be the regularized word series. A positive loop around
+$a$ transported back along that path has series
+\[
+                   S\exp(2\pi i X_a)S^{-1}.
+\]
+Indeed on a circle of radius $r$ all other letters are $O(r)$, and
+the radial logarithm commutes with $X_a$. At each fixed length the
+error is $O(r(1+|\log r|)^M)$ for some $M$, by integrating the
+regular terms against powers of the radial logarithm. Change
+coordinates over the data field if the endpoint is infinity.
+
+The logarithm of the loop series through length $s+1$ therefore
+determines $\log S$ through length $s$ once its first degree is
+known. At step $j$ the unknown homogeneous Lie term $v_j$ occurs
+in degree $j+1$ as $2\pi i[v_j,X_a]$. For $j>1$ this map is
+injective. In the free associative algebra a homogeneous polynomial
+commuting with $X_a$ is a multiple of $X_a^j$, by comparing prefixes
+and cancelling $X_a$ inductively. No such nonzero polynomial is
+a Lie element for $j>1$. The first degree consists of logarithms
+of algebraic numbers, including the tangent scale. For two tangents
+compose through an ordinary point.
+
+Only distinct ordinary endpoints are needed even for the loops.
+Choose an auxiliary path $\delta$ to a second ordinary point over
+the same field. For a loop $\lambda$, use
+\[
+ S(\lambda)-1=(S(\lambda\delta)-S(\delta))S(\delta)^{-1}.
+\]
+Through degree $s+1$ the first factor uses path differences
+annihilating the unit, and the second needs only degrees through
+$s$. On cohomology the first factor uses the quotient by the unit
+in the length $s+1$ path system. The unit is the bottom length term
+of the normalized complex, equivalently the constant relative
+class from the nerve of the faces. Its Betti, de Rham and dyadic
+lines correspond. The two systems thus each have at most $s+1$
+Tate grades. This proves the asserted field inclusions using only
+ordinary path periods and $2\pi i$ and its inverse.
+
+A system with $s+1$ successive semisimple dyadic pieces has
+unipotent radical of class at most $s$. For $1$-motives apply
+Faltings semisimplicity to the abelian piece between the lattice
+and torus pieces. Cohomological presentations are recalled in
+\cite[Section 2]{AN} and \cite[Appendix C]{HW}. None of the
+statements require the algebraicity of a Hodge correspondence.
+
+\section{All words on an affine curve}
+
+Let $Y$ be a smooth geometrically connected affine curve over $F$,
+with distinct $o,b\in Y(F)$. Take algebraic regular differentials
+$\omega_1,\ldots,\omega_r$ over $F$ representing a basis of
+$H^1_{\dR}(Y/F)$. This is possible by affineness. For a piecewise
+smooth path $\gamma$ from $o$ to $x$, write $I_w(\gamma)$ for
+the integral of the letters of $w$ in increasing time order.
+Use $I_\varnothing=1$. Choose a total order on letters. A Lyndon
+word is nonempty and strictly smaller in lexicographic order than
+each proper nonempty suffix.
+
+Use SP with $C=Y-\{o\}$ and $\Pi$ the maximal pro-$2$ quotient
+of $\pi_1^\et(Y_k,b)$, viewed as a quotient for $C$. Require that
+the image of $\Gamma_F$ on $H_1(Y(\C),\F_2)$, via comparison,
+have no $A_d$ section. This implies the action hypothesis of SP
+by the Burnside basis theorem. Let $x_1,\ldots,x_d$ be a fiber
+as in that theorem, with any paths $\gamma_i$ from $o$. It suffices
+that the translations over $LK_d$ equal $\Pkt_d(\Pi)$ and the
+sheets form a single orbit over $F$.
+Put $I_{i,w}=I_w(\gamma_i)$.
+
+\begin{theorem}\label{words}
+Under \textup{(O)} the full set of relations over $\Prd_d$ among
+the $I_{i,w}$ is generated by $I_{i,\varnothing}-1$ and shuffle identities
+on each sheet and the $r$ trace equations
+\begin{equation}\label{sum}
+                  \sum_{i=1}^d I_{i,j}=c_j\in\Prd_d
+                        \qquad (1\le j\le r).
+\end{equation}
+Thus all Lyndon coordinates are independent except for one
+length-one coordinate per letter eliminated on the last sheet.
+At lengths through $N\ge1$ the transcendence degree is
+\[
+        d\sum_{n=1}^N\frac{1}{n}\sum_{e\mid n}\mu(e) r^{n/e}-r .
+\]
+For every $s\ge1$, all Lyndon coordinates of lengths $>s$ are
+algebraically independent over $\Prd_d B_s$ and all coordinates
+through length $s$. The first assertion holds jointly, with
+separate trace equations, along the sequence in SP.
+\end{theorem}
+
+\begin{proof}
+Here are details of the passage between translations and numbers.
+Use the relative cohomology in degree $N$ of $Y^N$ with faces
+$y_1=o$, $y_j=y_{j+1}$, $y_N=x$. By Beilinson's construction
+\cite[Propositions 3.4, 3.10 and Sections 3.11--3.12]{D}
+the dual Betti space is the rational path module modulo the
+$(N+1)$st augmentation power. As $x$ varies, monodromy is endpoint
+concatenation. Ordered simplices give path vectors. Integrating
+the exterior products of the forms gives word coordinates.
+More explicitly, in the normalized bar model the differential
+on a word of these forms vanishes since their differentials and
+pairwise wedges vanish. Its length-graded class is the tensor
+of the corresponding basis vectors. The reduced cohomology of
+$Y$ occurs only in degree one, so normalization and K\"unneth
+give precisely the tensor powers in total degree zero. These
+classes thus form a de Rham basis through length $N$. The
+normalization is algebraic, using face and degeneracy maps.
+Equivalently a top-length product vanishes on each face for
+dimension reasons, and lower words come from shorter truncations.
+The comparison with integration is the simplex formula of
+\cite[Section 3.11]{D}.
+
+The diagram of intersections used here is the chain of endpoint
+and diagonal equalities. Every proper subcollection is independent,
+the full intersection is empty, and a block with no fixed endpoint
+gives a free factor of $Y$. Thus the closed-cover calculation of
+\cite[Proposition 3.2]{O} works unchanged with $H^1(Y)$ in place
+of the punctured-line representation. The relative system is
+compatibly presented. Here is a direct reduction that also works for nonprincipal
+diagonal divisors. For the smooth ambient $X$ and normal crossing faces
+$D_j$ with sections $s_j$ of $\cO(D_j)$ form the simultaneous
+suspension $u_jv_j=s_j$ in $\cO\oplus\cO(D_j)$. It is smooth by
+independence of local equations. The product of the commuting
+projectors $1-e_j^*$, with $e_j$ replacing $(u_j,v_j)$ by
+$(1,s_j)$, kills the cohomology over the union of faces by
+closed-cover descent and contraction of the corresponding pair
+of axes. On the open where all $u_j\ne0$ one obtains the original
+pair times a torus. Restriction on the relative group is an
+isomorphism by the following local argument. Near a boundary
+point take coordinates $s_j$ for the vanishing components and
+trivialize the other factors. Both relative complexes are locally
+acyclic over this neighborhood, by simultaneous scaling of the
+two axis coordinates on the total space, and scaling the base
+coordinates with $u_j$ fixed on the open. Away from the boundary
+the spaces agree. This proves the comparison on the direct images
+by a Betti check, hence in all three realizations for the induced
+maps. The projector selects the top torus factor, giving the
+desired summand up to shift and twist. This is the line bundle
+version of \cite[Lemma 3.3]{O}.
+
+The system at $b$ qualifies for $K_d$, since its graded pieces by
+length are tensor powers of $H^1(Y)$, with maps given by the
+intersection diagram. Its geometric action factors through $\Pi$ because
+the integral dyadic image of a unipotent group in this filtration
+is pro-$2$, and endpoint monodromy factors topologically through
+$Y$. For clarity, vary $x$ across $o$ in the alternating
+face complex, retaining both endpoint labels even at coincidence
+and omitting the intersection of all $N+1$ labels. Every retained
+intersection is a product over the parameter, because no connected
+block is constrained at both ends. K\"unneth and the finite complex
+give base change and lisse cohomology in both Betti and dyadic
+realizations. At coincidence the omitted differential supplies the
+unit vector on the dual by \cite[Proposition 3.4]{D}. Thus the
+monodromy really does factor through $Y$.
+
+The affine curve has free fundamental group of rank $r$ by its
+surface topology. The Zariski closure of endpoint translations
+through length $N$ is the free unipotent group $U_N$ of class
+at most $N$ on $r$ generators. To verify this, send free generators
+to $1+X_j$ in the truncated free associative algebra, with words
+longer than $N$ set to zero. This identifies truncated group
+algebras by the inverse $X_j\mapsto g_j-1$. The logarithms of
+$1+X_j$ freely generate the truncated free Lie algebra by triangular
+substitution. Their exponentials generate a Zariski dense subgroup
+since integral powers are dense on the corresponding one-parameter
+groups. Translation is faithful by evaluation at the identity.
+In integral coordinates on paths the same description applies
+over $\C$ because the linear term is the nonsingular matrix of
+the periods of $\omega_j$ on the free generators. Chen's
+concatenation law is multiplication of the series
+$\sum I_w X_w$, group-like by shuffle. The substitution sending
+a generator to the logarithm of the corresponding loop series
+has invertible linear term and thus is an automorphism through
+every length. Consequently the orbit on a chosen path is simply
+transitive on all group-like series through that length.
+
+By SP the available translations fixing any finite list of
+coefficients from $\Prd_d$ contain the connected group
+\[
+            D_N=\ker(U_N^d\longrightarrow U_N^{\ab}).
+\]
+For the dyadic inclusion this only uses the path action.
+In the Betti coordinates the indicated translation group is
+rational, generated algebraically by pairs of topological loops.
+Use \textup{(O)} on the joint list to pass to numerical relations,
+recording algebraic coefficients by rescaled de Rham bases on
+copies of the unit. Applying the orbit to the Betti path
+vectors is legitimate for the dual comparison as well, by
+contragredience and inversion on frame space. The changes of free
+generators are common to the sheets when paths are expressed as
+loops at $o$ followed by $\gamma_i$. Transport from $b$ to $o$
+is common on abelianization. Thus in word coordinates this orbit
+fills the fiber of the sum of first levels.
+
+To check the coefficients in \eqref{sum}, take the Baer sum of
+the relative homology extensions of $\Q$ by $H_1(Y)$ for the
+paths. Pull back by the diagonal on the top and push out by
+addition on the bottom. Over a finite extension of $LK_d$ the
+action on $H_1(Y)$ is trivial and the translation on the sum
+is zero by the trace calculation of SP. This system qualifies
+for $K_d$. With the Betti lift given by the tuple of paths and
+de Rham covectors given by the common forms in relative de Rham
+cohomology, its entries include the sums in \eqref{sum}. This
+also proves membership for every choice of paths.
+
+By the shuffle polynomial theorem \cite{Sh}, the Lyndon coordinates
+are independent polynomial coordinates on group-like series.
+For a finite cutoff impose the shuffle equations of total length
+at most the cutoff. The triangular Lyndon factorization expresses
+every other word of that range in these coordinates, and any
+assignment extends by assigning the higher Lyndon coordinates
+arbitrarily. Elimination in the linear equations \eqref{sum}
+now proves the ideal assertion, and Witt's count gives the formula.
+The simultaneous version uses the product in SP.
+
+Finally add a finite list from $B_s$ and work inside the connected
+joint dyadic group. Its kernel on the finite $\Prd_d$-coefficients
+projects, on the path systems, onto a group containing $D_N$.
+Take the unipotent radical of the identity component of this
+kernel. Taking the inverse image of a translation group first
+could lose normality in the joint group. It is characteristic in a
+connected normal subgroup, hence maps into the unipotent radical
+on every added system by normality and surjectivity. Its projection
+to the paths contains $D_N$ provided the latter is normal in the
+projected kernel. This holds after including among the fixed
+coefficients the path system at $b$ and the geometric graded
+pieces. Indeed in the common transported markings the remaining
+action is by translations on each sheet, and $D_N$ is normal in
+$U_N^d$. More explicitly the arithmetic action on a path module
+transported to $b$ is the action at $b$ followed by the endpoint
+cocycle. These are closed algebraic conditions on the joint
+matrices. Thus the connected kernel projects into $U_N^d$,
+and its unipotent radical surjects onto that projection since
+a reductive group has no unipotent quotient.
+
+The $(s+1)$st lower central term of this radical fixes all added
+coefficients. It acts trivially on path words through length $s$
+and its projection contains $\gamma_{s+1}(U_N)^d$. Indeed
+$[D_N,D_N]$ contains the individual derived groups by the
+one-common-index commutator, and further brackets use surjectivity
+in each coordinate. The kernel of truncation at length $s$ in a
+free group of this kind is precisely $\gamma_{s+1}$ for $s<N$.
+Consequently \textup{(O)} leaves all higher Lyndon coordinates
+free. Every proposed relation uses only a finite cutoff, completing
+the proof.
+\end{proof}
+
+\paragraph{An unconditional formal consequence.}
+Take the ring generated by all formal Nori periods of SP's
+constant category $\mathcal B$. The same Lyndon entries, with
+the last sheet's first level omitted, are algebraically independent
+over this ring. For lengths $>s$ one can further adjoin formal
+entries of Nori systems satisfying the class bound of $B_s$ and
+the shorter path words through $s$. Each formal word is taken on
+its own length pair. Indeed the preceding translation subgroups
+act in the Nori group over the specified coefficients by descent
+of finite diagrams as in SP. The argument of the formal-period
+corollary in \emph{A shuffle theorem for elliptic and higher genus
+integrals} applies to any smooth affine curve. In degree one
+projection off the last sheet is onto. In every degree $n\ge2$
+there are separate $\gamma_n$ translations. Their leading changes
+are the free Lie tensors paired with the $n$-fold tensor power
+of the one-letter comparison, by the absolute product-cycle map.
+This fills the Lyndon entries successively at any comparison,
+proving formal independence.
+
+In fact the unit, shuffle and trace equations generate the
+full formal ideal over this ring. The formal shuffle identity
+on the common enlarged boundary is proved in the same
+corollary. For the trace use the Baer sum above in Nori
+motives. Each class $(\omega_j,0)$ on a relative pair restricts
+to the same class on $Y$. Hence the sum of the covectors kills
+the kernel of addition on the lower grades and descends to the
+Baer sum. The tuple of paths lifts the diagonal unit, with
+the same orientation on each sheet. Pairing these gives the
+formal trace at every comparison. This is a coefficient because
+the Baer sum belongs to $\mathcal B$. Eliminate the last
+sheet's length-one entries by these monic linear equations
+in the shuffle polynomial algebra. The remaining algebra is
+free by the independence just proved. The proof applies to
+each finite part of the sequence in SP with separate traces.
+It gives no numerical evaluation theorem on its own.
+
+\section{Certifying the quintic}
+
+The quintic permits a direct proof in place of a Hilbert choice.
+Use $Y=\mathbf P^1-\{0,1,\infty\}$ with coordinate $z$ and forms
+$\dd z/(1-z),\dd z/z$ in that order, $b=1/2$. The coordinate
+$u=z/(z-1/2)$ carries the three punctures to $0,2,1$ and $b$
+to infinity. Take as ordinary starting point $o=1/4$. In this
+section $\Pi$ is the geometric free pro-$2$ group on two generators
+for $Y$. Its Frattini quotient is detected by the two square roots
+of $z$ and $1-z$, normalized at $b$ by dividing by the corresponding
+value there. Its arithmetic automorphisms have pro-$2$ image since
+these two characters are rational and the mod-two action is trivial.
+
+\begin{lemma}\label{five}
+The quintic sheets realize $\Pkt_5(\Pi)$ over $LK_5$.
+\end{lemma}
+\begin{proof}
+The quintic is irreducible modulo $7$ since there is no root or monic
+quadratic factor. Modulo $19$ the factorization is
+\[
+    (u-2)(u-3)(u-4)(u^2+9u+17),
+\]
+with the quadratic irreducible. These small checks are recorded
+in the accompanying verification files. The group contains a
+$5$-cycle and a transposition, hence is $\sS_5$ by conjugating
+the edge around the prime cycle. The discriminant, computed as the resultant with the derivative, is
+$3125\cdot47^4-8192$, prime to $47$ and $19$.
+
+Over the splitting field $L$ all ten classes $2z_i,2(1-z_i)$
+are independent modulo squares. At any prime above $47$ exactly
+one $u_i$ reduces to zero, with valuation one by the product of
+the roots and absence of ramification. No root reduces to $1$ or
+$2$. At a prime above $19$ exactly one $u_i$ reduces to $2$, with
+valuation one for $u_i-2$ by the value $-19$ at $2$, and none
+reduces to $0$ or $1$. Use conjugate primes and the formulas
+$2z_i=u_i/(u_i-1)$ and $2(1-z_i)=(u_i-2)/(u_i-1)$.
+Kummer theory now gives the full group
+$(\F_2^2)^5\rtimes\sS_5$ on these path data. As in SP the pure
+$A_5$ and its commutators with translations force the whole
+sum-zero subspace over $LK_5$. The trace gives the reverse
+inclusion, also at all higher levels.
+
+For this pro-$2$ group it suffices to test the first level.
+Put $D=\Pkt_5(\Pi)$. Its closed commutator subgroup equals
+$[\Pi,\Pi]^5$ by pairs with a common index. Thus
+$D^{\ab}$ is the kernel of the sum on $(\Pi^{\ab})^5$, a split
+kernel. Reduction modulo two gives exactly the sum-zero subspace
+tested above. The Frattini property proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{quintic}]
+Apply Theorem~\ref{words} and Lemma~\ref{five}. For the chosen
+letter order the word with one first letter followed by $n-1$
+second letters is Lyndon. With initial tangent $+1$ at zero its
+integral is $\Li_n(z)$ by the series or the differential recurrence.
+Pass from the ordinary initial point to this tangent by prefixing
+the path to $1/4$. Its coefficients are in $\Prd_5$ because the
+convergent words from zero to $1/4$ are ordinary multiple
+polylogarithms there with the indicated tangential interpretation
+\cite[Sections 3--5]{D}. The finite
+inertia calculation in Section 1 uses only the same field
+of data and ordinary paths. The tangent changes a regularized logarithm by the logarithm
+of its scale. All graded pieces are Tate. Left multiplication
+by this fixed group-like series is triangular with diagonal
+one, and preserves the filtration by length on the coordinate
+rings. It preserves independence of the higher coordinates over
+the lower. Choose the continuations in the punctured unit disk
+giving the power series. This proves the assertion.
+\end{proof}
+
+\begin{remark}
+For the same ordinary paths the only first-level constraints are
+given by the products $\prod z_i=47/(32\cdot48)$ and
+$\prod(1-z_i)=19/(32\cdot48)$, with the starting-point factors,
+sign convention on $\dd z/(1-z)$ and multiples of $2\pi i$
+understood. After including the corresponding coefficients all
+five dilogarithms still remain independent. At roots where the
+two puncture characters become dependent the proof would fail
+already at the finite square-class test.
+\end{remark}
+
+\section{A strict hierarchy}
+
+\begin{corollary}\label{tower}
+Under \textup{(O)}, for every $d\ge5$,
+$\Prd_{d+1}$ has infinite transcendence degree over $\Prd_d$.
+Even after adjoining $B_s$ to the smaller field, for any fixed
+$s$, there are infinitely many algebraically independent elements
+of $\Prd_{d+1}$ over the enlarged field.
+\end{corollary}
+\begin{proof}
+The inclusion follows from $A_d\subset A_{d+1}$.
+On the above rational curve choose the pencil of SP with pole
+$db$ and the four missing points (including $o$). On a line
+the interpolation condition needed there holds already for
+$d\ge5$. Each sheet is defined over a degree $d$ field, hence
+inside $K_{d+1}$. Its path periods are in $\Prd_{d+1}$ by the
+Tate filtration. Apply Theorem~\ref{words} even to one such fiber,
+using arbitrarily long Lyndon words.
+\end{proof}
+
+The implication uses the orbit inclusion for mixed systems.
+The explicit arithmetic exclusions on the coefficient field are
+essential. In particular this argument does not assert independence
+over the periods of all mixed Tate motives over $k$.
+\paragraph{Provenance and verification.}
+This paper revises the December 2026 collection
+\emph{Periods of curves at algebraic points}. Danny Adkins directs the project. OpenAI Codex contributed
+to the arguments, drafting and review. The Lean file \texttt{Quintic.lean}
+checks polynomial and residue calculations and proves square-class independence given the valuation pattern. The discriminant computation is reproduced in \texttt{check.py}. The valuation pattern, Kummer theory and passage to periods are written arguments.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{M} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{\emph{Monodromy and algebraic relations among periods}}, December 2026.
+\bibitem{O} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf}{\emph{Algebraic independence of odd zeta values}}, December 2026.
+\bibitem{D} P.~Deligne and A.~Goncharov, \href{https://arxiv.org/abs/math/0302267}{\emph{Groupes fondamentaux motiviques de Tate mixte}}, Ann. Sci. ENS 38 (2005).
+\bibitem{Sh} G.~Melan\c con and C.~Reutenauer, \href{https://reutenauer.math.uqam.ca/wp-content/uploads/2024/04/LyndonWordsFreeAlgebras-Shuffles1989.pdf}{\emph{Lyndon words, free algebras and shuffles}}, Canad. J. Math. 41 (1989).
+\bibitem{AN} Y.~Andr\'e, \href{https://arxiv.org/abs/1807.09121}{\emph{A note on 1-motives}}, Theorem 1.2.1.
+\bibitem{HW} A.~Huber and G.~W\"ustholz, \href{https://home.mathematik.uni-freiburg.de/arithgeom/preprints/huber-einsmotive.pdf}{\emph{Transcendence and linear relations of 1-periods}}, Appendix C.
+\bibitem{SP} OpenAI Codex, \emph{Specializing geometric period torsors at algebraic points}, companion paper, Theorems 1 and 5, 13 December 2026.
+\bibitem{Shuffle} OpenAI Codex, \href{https://github.com/dannyadkins/vibemath/blob/a9042d57b4a51cf685da0a9a1790d445b6b1c86a/collection/ii/shuffle/shuffle.pdf}{A shuffle theorem for elliptic and higher genus integrals}, Corollary 5, 13 December 2026.
+\end{thebibliography}
+\end{document}

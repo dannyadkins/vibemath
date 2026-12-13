@@ -27,6 +27,10 @@ The contents below include earlier papers under their original hypotheses. A lin
 
 ## II. Periods and Transcendence
 
+**Five arguments for the polylogarithm.** For $u^5-2u-47=0$, put $z=u/(2(u-1))$. Under [the joint period orbit hypothesis](ii/conjugate-paths/), the classical polylogarithms of all orders at least two at these five arguments are jointly algebraically independent, even over logarithms of algebraic numbers and multiple polylogarithms at solvable algebraic data. [Paper](ii/conjugate-paths/words.pdf) · [Source](ii/conjugate-paths/words.tex) · [Exact tests and Lean](ii/conjugate-paths/)
+
+**Specializing geometric period torsors.** Under the pencil and action hypotheses the joint path translations on all conjugates form exactly the kernel of the sum in the abelianization. The relative Nori group follows without an orbit hypothesis. The numerical locus needs the orbit hypothesis. [Paper](ii/conjugate-paths/specialization.pdf) · [Source](ii/conjugate-paths/specialization.tex) · [Scope and checks](ii/conjugate-paths/)
+
 **Bit complexity of integration.** In each fixed format, absolutely convergent rational integrals on semialgebraic domains can be approximated in time polynomial in the input bit length and precision. **Exact** tests in polynomial time require the separate separation and description bounds of §4. [Paper](ii/integration/precision.pdf) · [Source](ii/integration/precision.tex) · [Examples and Lean scope](ii/integration/)
 
 **Deciding equality and algebraic relations of Kontsevich–Zagier periods.** Assuming OpenAI’s comparison theorem 7.6 in setting R with the hypotheses in §2, a terminating procedure computes all algebraic relations among any finite list of periods given by absolutely convergent integrals. This includes equality in [Problem 1 of Kontsevich and Zagier](https://www.ihes.fr/~maxim/TEXTS/Periods.pdf). [Paper](ii/period-decision/decision.pdf) · [Source](ii/period-decision/decision.tex) · [Proof guide](ii/period-decision/)

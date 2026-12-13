@@ -1,0 +1,620 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.04in,right=1.04in,top=0.97in,bottom=0.99in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\definecolor{deep}{HTML}{135460}
+\usepackage[colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep]{hyperref}
+\hypersetup{pdftitle={Specializing geometric period torsors at algebraic points}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2.5pt}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\kk}{\overline{\Q}}
+\newcommand{\PE}{\mathcal P_{\mathrm{eff}}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\B}{\mathrm B}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\gp}{\mathfrak g}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\mathrm{id}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Zl}{\Z_\ell}
+\newcommand{\Ql}{\Q_\ell}
+\newcommand{\fl}{\mathbb F_\ell}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\scov}{\mathrm{sc}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\F}{\mathbb F}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Specializing geometric period torsors\\[3pt] at algebraic points\\[3pt]}
+\vspace{4pt}
+{\small\color{deep}Hodge Classes, Periods, and Arithmetic \enspace / \enspace II \quad 13 December 2026}
+\end{center}
+
+\newcommand{\T}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Isom}{\operatorname{Isom}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\fru}{\mathfrak u}
+\newcommand{\GrW}{\operatorname{gr}^{W}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\cyc}{\chi_{\mathrm{cyc}}}
+\newcommand{\mQ}{\mathbb Q}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Det}{\operatorname{det}}
+
+\newcommand{\GalF}{\Gamma}
+\newcommand{\Prd}{\mathbb B}
+\newcommand{\Nm}{G_{\rm N}}
+\newcommand{\Alt}{A_d}
+\newcommand{\sS}{\mathfrak S}
+\newcommand{\Pkt}{\mathcal K}
+\newcommand{\gm}{\mathrm{geom}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\Sp}{\operatorname{Sp}}
+
+\begin{abstract}
+A single Hilbert specialization can preserve the entire geometric
+monodromy of infinitely many systems, even after fixing an infinite
+field of constants. This holds for the full tower above a finite
+geometric level at two. The joint group is determined on all $d$
+conjugates in a suitable pencil. The first $d-1$ copies are independent,
+and only an abelian constraint remains on the last copy.
+This gives the relative Nori group unconditionally. Under the
+period orbit bound of December 2026 this gives the full ideal of
+period relations over the specified field of constants. No
+Mumford--Tate comparison is needed for this implication.
+\end{abstract}
+
+\section{A specialization theorem}
+
+Fix a number field $F\subset k=\kk\subset\C$. Write $\Gamma_L=\Gal(k/L)$.
+A section of a finite group means a quotient of a subgroup. For $d\ge5$
+let $K_d/F$ be the compositum in $k$ of the finite Galois extensions
+whose group has no section isomorphic to $\Alt$, the alternating group.
+This condition is stable under subgroups, quotients and extensions.
+Indeed for a subgroup surjecting onto a simple group, intersection
+with a normal kernel maps either onto that group or to the identity.
+Thus every finite quotient of $\Gal(K_d/F)$ has the same exclusion.
+These fields contain the solvable extensions and all extensions of
+degree less than $d$, by the order bound $(d-1)!<d!/2$.
+
+Let $C/F$ be a smooth geometrically connected curve with $b\in C(F)$.
+Put $\pi=\pi_1^\et(C_k,b)$. Take a $\Gamma_F$-stable quotient
+$\Pi$ of $\pi$ with an open normal pro-$2$ subgroup. Examples include the full geometric pro-$2$ quotient and the quotient
+obtained by replacing the kernel of any fixed invariant finite level
+by its maximal pro-$2$ quotient. The action is based at $b$. Assume
+\begin{equation}\label{action}
+                       \Gamma_{K_d}\text{ acts trivially on }\Pi .
+\end{equation}
+For fixed $\Pi$ this holds for all sufficiently large $d$.
+For a profinite group $P$ use continuous abelianization and put
+\[
+ \Pkt_d(P)=\ker\big(P^d\longrightarrow P^{\ab}\big),
+ \qquad (p_i)\longmapsto\prod_i\bar p_i .
+\]
+For $p\in P$ write $e_{ij}(p)$ for the tuple with $p$ at $i$,
+$p^{-1}$ at $j$ and identities elsewhere, for $i\ne j$.
+
+\begin{theorem}[Conjugate paths]\label{path}
+Let $f:\bar C\to\mathbf P^1$ have pole divisor $db$ on the smooth
+completion. Suppose all finite ramification is simple, with distinct
+branch values, and the points of $\bar C-C$ have distinct finite images
+away from all branch values. Suppose \eqref{action} holds.
+There is a Hilbert set of $a\in F$ with the following properties.
+\begin{enumerate}
+\item The fiber $(x_1,\ldots,x_d)$ has splitting group $\sS_d$ over $F$.
+Let $L$ be its splitting field. Choose geometric paths from $b$ to the
+$x_i$. The action of $\Gamma_{LK_d}$ on these paths modulo $\Pi$
+is by translations with joint image exactly $\Pkt_d(\Pi)$.
+\item For any further prescribed finite extension $E/F$ the same
+conclusion holds on a Hilbert set with $\Gamma_{ELK_d}$ in place
+of $\Gamma_{LK_d}$. There is a sequence of such fibers for which
+the joint image on any first $m$ fibers over $K_d$ and all their
+splitting fields is the product of the $m$ displayed kernels.
+\end{enumerate}
+\end{theorem}
+
+Here and below a Hilbert set can be taken to contain the complement
+of a thin subset of the affine line in $F$. The choice of paths
+only changes coordinates by individual conjugations. If the
+sequence is infinite, the assertion over the compositum of
+\emph{all} its splitting fields follows by compactness from
+the finite assertion. Prescribe the tuple on the first $m$
+fibers and identity translations on each additional finite
+initial segment, then intersect the nested closed sets of lifts. Such pencils
+exist for every sufficiently large $d$. For instance for
+$d\ge2g(\bar C)+3$ evaluation on any subscheme of length at most four
+off $b$ is onto by Riemann--Roch. A triple contact imposes two
+conditions at a varying point, and criticality at two distinct
+points with equal values imposes three. The same count with one
+point prescribed excludes a critical value at the image of a
+missing point. Excluding a smaller pole, criticality at a missing
+point and equalities among their images removes further proper
+subsets. Use the infinitude of $F$.
+
+\paragraph{Relation with specialization by a finite level.}
+The Frattini argument in Hilbert specialization is classical, as
+in Serre's method for $\ell$-adic images. Here the finite quotient
+must control all the conjugates after removing a large class of
+constant extensions. The group calculation is necessary because
+surjectivity on a single sheet, or on each sheet separately, does
+not imply this. The passage to periods uses only the orbit direction
+of \cite[Theorem 7.3]{M}. The geometric period theorem in \cite{BT}
+concerns functions and the geometric generic point. Here the output
+concerns numbers at points of bounded degree.
+
+\section{Monodromy of the pencil}
+
+First take a finite invariant quotient $P$ of $\Pi$. Over the line
+minus the branch values, infinity and the images of missing points,
+follow the $d$ sheets and their $P$-torsors of paths from $b$.
+Equivalently, use the connected geometric $P$-cover associated to the
+quotient, with the lift over $b$ specified by the identity. It
+descends using the splitting at $b$. Geometric monodromy is in
+$P^d\rtimes\sS_d$ after choosing paths. With the convention of right
+torsors, translations act on the left. Arithmetic monodromy adds
+the simultaneous automorphism of $P$ induced by $\Gamma_F$.
+
+\begin{lemma}\label{tree}
+In suitable coordinates geometric monodromy contains
+$\Pkt_d(P)\rtimes\sS_d$.
+\end{lemma}
+\begin{proof}
+Work over $\C$ using the comparison for finite covers.
+The affine puncture loops generate. Around a simple branch value
+the action is a transposition with labels $p,p^{-1}$ on its two
+sheets and trivial labels elsewhere. Indeed after squaring, the
+lifted small loop contracts in $C$. A missing point gives a single
+label on one sheet with trivial permutation. The graph on sheets
+of the transpositions is connected by transitivity. Change path
+coordinates along a spanning tree so that its labels are all
+trivial. Thus the pure symmetric group is present.
+
+Multiplying by pure transpositions gives $e_{ij}(p)$ for the other
+edge labels, in every position by permutation. Isolated labels also
+give these pairs, by taking a translate of their inverses. Together
+the labels generate $P$, since the total $P$-cover is connected and
+removing finitely many points leaves it connected.
+The subgroup of pairs so obtained projects onto $P$ at each
+coordinate even when restricted to a fixed pair of positions.
+Commuting elements on pairs $(i,j)$ and $(i,k)$ for distinct
+$i,j,k$ gives every commutator at position $i$ alone. Modulo
+$[P,P]^d$ the pairs generate the kernel of the sum. This proves
+the assertion, including for noncommutative $P$.
+\end{proof}
+
+\begin{lemma}\label{finite}
+For each such finite $P$, on a Hilbert set the image of
+$\Gamma_{ELK_d}$ on the path tuple contains $\Pkt_d(P)$.
+\end{lemma}
+\begin{proof}
+Record simultaneously the permutation, translations, action on
+$P$, and the action on the normal closure of $E$. This is a finite
+quotient of the arithmetic fundamental group of the open line.
+By Hilbert irreducibility \cite[Chapter 3]{HIT} specialize with
+its full image, using a connected Galois cover, and discard the
+excluded values. In particular the permutation image is $\sS_d$.
+The geometric subgroup of Lemma~\ref{tree} has trivial coordinates
+on the two constant actions. In this description the pure $\Alt$
+maps trivially modulo the specialized image of $\Gamma_{K_d}$,
+by simplicity and exclusion of $\Alt$. It therefore lifts inside
+$\Gamma_{K_d}$, fixing $E$.
+
+For distinct $i,j,k,l$, take $\sigma=(j\,k\,l)$ fixing $i$
+(the fifth letter is dispensable). In the wreath product,
+\[
+             e_{ij}(p)\,\sigma e_{ij}(p)^{-1}\sigma^{-1}
+                         = e_{jk}(p^{-1}).
+\]
+The left side lies in the image of $\Gamma_{K_d}$ by normality
+and has trivial permutation and constant actions. These pairs
+generate the required kernel by Lemma~\ref{tree}'s commutator
+argument. The changes of coordinates used there preserve the
+translation kernel.
+\end{proof}
+
+\section{The trace and the inverse limit}
+
+\begin{lemma}\label{trace}
+For any unbranched fiber in the stated open over $F$, the image over
+$LK_d$ lies in $\Pkt_d(\Pi)$. For the geometric action over the
+open line, the sum of translation labels in $\Pi^{\ab}$ vanishes
+on the subgroup fixing the sheets provided every missing-point
+inertia acts trivially in $\Pi^{\ab}$.
+\end{lemma}
+\begin{proof}
+Sum the path cocycles in $\Pi^{\ab}$ over the sheets. This is a
+continuous crossed homomorphism on $\Gamma_F$ for the given
+action, since permutations preserve the sum. It is an ordinary
+homomorphism on $\Gamma_{K_d}$. Its kernel there is normal in
+$\Gamma_F$ by the cocycle law. The extension it cuts out over
+$K_d$ has abelian group. Consequently the resulting Galois extension
+over $F$ still has the section exclusion in every finite quotient,
+so is contained in $K_d$. The sum vanishes. For the geometric
+assertion use the generators in Lemma~\ref{tree}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{path}]
+The group $\Pi$ is topologically finitely generated by comparison
+with the topological fundamental group. Choose an open characteristic
+pro-$2$ subgroup $U$ by intersecting subgroups of bounded index.
+The kernel on $U/\Phi(U)$ in $\Aut U$ is pro-$2$ by the finite
+Burnside basis theorem applied to characteristic quotients
+\cite[Chapters 1 and 5]{F}. Here $\Phi$ denotes the closed Frattini
+subgroup. Automorphisms trivial on $U$ and $\Pi/U$ form a pro-$2$
+group as well. For each coset representative $z$ record
+$z^{-1}\alpha(z)\in U$. These coordinates give an injection into
+a finite product of $U$ since $\alpha$ fixes $U$ pointwise.
+Thus the action of $\Gamma_F$ on $\Pi$ factors through a virtually
+pro-$2$ group and \eqref{action} holds for all large $d$.
+
+Write $D=\Pkt_d(\Pi)$. It is topologically finitely generated by
+pairs on any finite set of topological generators of $\Pi$, by
+the proof of Lemma~\ref{tree} on all finite quotients. It is
+virtually pro-$2$ as a closed subgroup of $\Pi^d$. Choose an open
+normal pro-$2$ subgroup $V$ of $D$. It is finitely generated, so
+$\Phi(V)$ is open. Any closed subgroup of $D$ surjecting onto
+$D/\Phi(V)$ contains $V$ by the Frattini property applied to its
+intersection with $V$, hence equals $D$. Choose a characteristic
+finite quotient $P$ of $\Pi$ so fine that
+\[
+             D\cap\ker(\Pi^d\to P^d)\ \subset\ \Phi(V).
+\]
+This uses the subspace topology and finite generation. The image
+of $D$ in $P^d$ is $\Pkt_d(P)$ by pairs. Lemmas~\ref{finite}
+and \ref{trace} now prove both inclusions at once. Testing the
+Frattini quotient of $\Pi$ alone could miss a relation in $D$.
+
+For the sequence keep this same $P$. At each stage include in $E$
+the finite normal extension recording all previous splitting fields,
+path actions modulo $P$ and their constant actions. After specialization
+the pure $\Alt$ on the new letters is available over $K_d$ acting
+trivially on these previous data, as are all new kernel translations
+modulo $P$. Each old translation tuple realized over $K_d$ fixing
+the previous sheets lifts with an even new permutation, since the
+sign extension is in $K_d$. Cancel it using the pure $\Alt$.
+The remaining new translation belongs to $\Pkt_d(P)$ by the trace
+argument and can also be cancelled. This gives the product modulo
+$P$ by induction. Apply the preceding Frattini argument to $V^m$,
+whose Frattini subgroup is $\Phi(V)^m$. This proves the claim.
+\end{proof}
+
+\section{The exact period locus}
+
+A constant system here is a finite system over a number field in
+$k$, compatibly presented as in \cite[\S\S5.3, 8.1]{M}. The adjective
+refers to the base of variation, and imposes no restriction on
+weights. Call it \emph{admissible for $K_d$} if its dyadic image on
+the intersection of its field group with $\Gamma_{K_d}$ is finite.
+This condition is unchanged by finite extensions of its field of
+definition. Write $\Prd_d$ for the subfield of $\C$ generated over
+$k$ by the period matrices of all these systems. No algebraic closure
+of this field is implicit. For the Nori statement take the full
+subcategory $\mathcal B$ of rational Nori motives over $k$ defined
+by the same finiteness condition on a number field model. Use
+rational motives with invertible Tate object throughout.
+
+For example any system of rank $r$ over a field of degree $<d$ over
+$F$ qualifies if $|\GL_r(\F_2)|<d!/2$. Indeed choose a stable
+lattice. The kernel of reduction is pro-$2$, and passing to a
+normal closure over $F$ uses subgroups of products and extensions
+by a group of order at most $(d-1)!$. More generally the same proof
+works over a finite subextension of $K_d$ with a residual group
+having no $\Alt$ section. In particular there is no restriction on
+rank or ramification for successive extensions of Tate systems over
+such fields. The union as $d$ grows includes every fixed system,
+and for each fixed $d$ all Tate lines and their inverses qualify.
+
+Let $\mathbb V$ be a finite sum of cohomology systems of algebraic
+pairs on $C$ over $F$, with Tate twists, locally trivial with
+base change in all degrees in the Betti setting and with the
+corresponding lisse dyadic systems. Assume their fiber realizations
+are compatibly presented, including the comparisons, and carry the
+usual admissible variations with polarizable weight gradeds.
+Require that the geometric dyadic action factor through $\Pi$ and
+that $\mathbb V_b$ qualify for $K_d$. The same notation denotes
+the corresponding Nori motives on fibers. These hypotheses allow
+any number of systems at once, by working with each finite sum.
+In particular a fixed finite family fits for all sufficiently large
+$d$ by using the finite geometric level given by reduction modulo two.
+
+Use topological paths to identify markings. Let $J$ be the geometric
+algebraic monodromy of $\mathbb V$ on $C$, including components,
+and let $R$ be the Zariski closure of the action of $\Pkt_d(\Pi)$
+in the product of the $d$ copies. The latter definition initially
+uses $\Q_2$. Its rational form is given below. For $h<d$ put
+$R_h=J^h$ and set $R_d=R$. For each $h$ select any $h$ of the
+sheets. Write $P_i$ for de Rham-to-Betti comparison in the markings,
+using $k$-bases on the de Rham side. Let $W_h$ be the tuple of the
+chosen fiber motives.
+
+\begin{theorem}[Relative period conjecture at the specializations]\label{period}
+At every specialization of Theorem~\ref{path} the following hold.
+\begin{enumerate}
+\item $R_h$ is defined over $\Q$. The image on $W_h$ of the kernel of
+$\Nm(\langle W_h,\mathcal B\rangle)\to\Nm(\mathcal B)$ is exactly
+$R_h^\circ$, in the compatible markings. Here $\Nm$ denotes the
+Betti Tannaka group.
+\item Assume the period orbit bound \textup{(O)} of
+\cite[Theorem 7.3]{M} on finite joint lists. The algebraic locus
+of $(P_i)$ over $\Prd_d$, extended to $\C$ in the frame variety,
+is exactly
+\begin{equation}\label{orbit}
+                         (R_h^\circ)_\C\cdot (P_i).
+\end{equation}
+In particular the transcendence degree over $\Prd_d$ equals
+$\dim R_h$. Evaluation of formal periods of the joined category
+after specialization of its constant part $\mathcal B$ to $\Prd_d$ is injective.
+\end{enumerate}
+If $J$ is connected and has no nontrivial abelian quotient, all
+$d$ copies contribute independently. For general connected $J$,
+$R$ is the kernel of the product to $J^{\ab}$.
+\end{theorem}
+
+The remark below specifies the formal period algebra in the last assertion. The result does not require injectivity for
+constants themselves.
+
+\begin{proof}
+In $J^d$ take the closed algebraic subgroup generated by the
+images $e_{ij}(J)$. Density and the pair calculation show this
+is precisely $R$ after scalar extension. Indeed geometric dyadic
+monodromy is the profinite closure of topological monodromy, so
+the algebraic closures agree after scalar extension. Commutators
+with one common index give the derived group in each slot, and
+the pairs give the full abelian kernel on the quotient. For
+connected $J$ these generating sets are connected. Projection to
+any proper subtuple is surjective.
+
+For the \emph{lower inclusion}, use the action of
+$\Gamma_{LK_d}$ on the specialized tuple. After restriction to an
+open subgroup it is trivial on the fiber at $b$ and on any finite
+list of constants. By transport its action on the tuple is then
+given by the path translations of Theorem~\ref{path}, restricted
+to a subgroup of finite index. Hence its algebraic closure contains
+$R_h^\circ$ over $\Q_2$, with identity actions on the constants.
+Every finite list of Nori arrows among these objects and their
+tensor constructions descends after finite extension and is respected
+by this remaining Galois action. Equivalently one can test finite
+diagrams in Nori's category, as in the filtered diagram
+argument in the proof of \cite[Proposition 4.14]{BT}. Indeed the
+diagram of pairs over $k$ is the filtered union of the diagrams
+over number fields. A finite collection of objects and arrows,
+including equalities, is witnessed in a finite subdiagram
+by Nori reconstruction. Inverting Tate only adds finitely many
+twists for each such test. Thus $R_h^\circ$ acts motivically
+and trivially on all constants. The argument uses closed subgroup
+conditions on every finite list, so also applies to the inverse limit.
+Here and below \textup{(O)} includes rational descent of the
+connected dyadic group and persistence of rational polynomial
+relations on the left orbit of the de Rham-to-Betti matrix.
+Under \textup{(O)} the same inclusion holds for the numerical locus. Clear
+denominators in a relation over $\Prd_d$ using a finite list of
+constants. Apply (O) to the joint comparison and then restrict the
+orbit to the indicated subgroup. Descent of the identity component
+in (O) and the rational description of $R_h$ justify this operation
+over $\C$. Algebraic coefficients of a relation can be recorded
+as entries by adjoining copies of the unit with rescaled de Rham
+bases. These are fixed by the orbit.
+
+For the \emph{upper inclusion} there is an issue with punctures.
+A small loop around the image of a missing point can act on just
+one sheet. The geometric group over the parameter line can therefore
+be too large. Normality inside a joint motivic group avoids this problem.
+
+For the original family, the $J$-invariants on each sum of nonnegative
+tensor powers are Nori subobjects at $b$ and $x_i$, and transport
+between them is a Nori isomorphism. To see this, work on an affine
+open of $C_k$ retaining the two points and a representative of
+the chosen path up to homotopy. Removing finitely many more points
+does not change monodromy image. For one degree of a relative
+cohomology system restrict the absolute cohomology of the total pair
+to the two fibers. The image is the graph of transport on flat
+sections. Indeed Leray for relative cochains is concentrated in
+columns zero and one, so the edge map to global sections is onto.
+The simultaneous evaluations are injective on sections at either
+point. For positive tensor powers take fiber product pairs with
+boundary the union of inverse images and project to the appropriate
+K\"unneth components. These projections are Nori maps because the
+external product isomorphism can be checked after exact faithful
+Betti realization. They are projections of local systems as well.
+Use sums and Tate twists. Images and the two inverse identifications
+with the graph are thus in Nori motives over $k$.
+
+The following detection argument is useful. An algebraic subgroup
+$B$ of $\GL(V)$ over $\Q$ with Zariski dense integral points for
+some lattice is the pointwise stabilizer of its invariant vectors
+in sums of nonnegative tensor powers. Right translation on
+polynomials of sufficiently large bounded degree in matrix entries
+detects $B$ as the stabilizer of the subspace vanishing on it.
+Clear powers of the determinant in a finite set of equations and
+evaluate translates at the identity. The determinant line of this
+subspace has the same stabilizer, and the polynomial construction
+embeds in such tensor sums by symmetrization and alternation. On the
+rational line the integral subgroup acts by signs since it preserves
+a lattice in both directions. Square the line to get a fixed vector.
+Its stabilizer still preserves the original line.
+
+Apply this with $J$, which has the integral topological monodromy.
+The graph assertion shows that $\Nm(\mathbb V_b)$ normalizes $J$
+since it preserves every invariant space. In the joint group of
+the fibers and $b$, any element $(g_i,g_b)$ satisfies
+\[
+                 g_i g_b^{-1}\in J
+\]
+in the chosen markings, by agreement on each invariant space.
+Thus $R_h^\circ$ is normalized by this joint group. Indeed
+$R_h$ is normal in $J^h$ by the product description and stable
+under the simultaneous normalizer. It follows that the
+$R_h^\circ$-invariants in each tensor construction on $W_h$ are
+Nori subobjects. They belong to $\mathcal B$ since on an open subgroup
+of $\Gamma_{LK_d}$ the action on the tuple factors through
+$R_h^\circ$ by Lemma~\ref{trace} and finiteness at $b$. For this
+assertion one may further restrict to define the subobject.
+The group $R_h^\circ$ has dense integral points, by using the
+subgroup generated by pairs of integral monodromies and taking
+its intersection with the identity component. The detection
+argument now proves the motivic upper inclusion.
+
+For the numerical upper inclusion use the matrices of these
+invariant subobjects. They have entries in $\Prd_d$. Indeed they
+are Nori subobjects of a compatibly presented tensor construction,
+so the three required subspaces and comparison maps are obtained
+by realization over a sufficiently large number field. For a
+direct verification of the locus, let $P'$ be any tuple of frames
+satisfying the equations over $\Prd_d$ of the actual frames $P$.
+On each detecting invariant space, equality of the comparison
+matrices in algebraic de Rham and rational Betti bases is such a
+system of equations. Hence $P'P^{-1}$ fixes every detecting
+vector and is in $R_h^\circ$. This proves \eqref{orbit}.
+\end{proof}
+
+\begin{remark}[Meaning of the formal assertion]
+Every object of $\mathcal B$ has periods in $\Prd_d$. Here are
+the presentation details. By \cite[Corollary 1.8]{HMS}, using
+resolution with simple normal crossings, it suffices up to twists
+and subquotients to present $H^*(Z,D)$ with $Z$ smooth
+quasi-projective and $D$ a union of transverse smooth divisors.
+All data and comparison subspaces descend after finite extension.
+The individual factors of the presentation need not themselves
+belong to $\mathcal B$. Finiteness is tested on the resulting object.
+
+For completeness, if $D$ has $r$ components with equations $s_j$
+in line bundles $L_j$, form the smooth simultaneous suspension
+$u_jv_j=s_j$ in the sum of $\mathcal O\oplus L_j$ over $Z$.
+Smoothness follows from independence of the vanishing equations.
+Let $e_j$ reset the $j$th pair to $(1,s_j)$. The commuting
+projector $\prod(1-e_j^*)$ kills cohomology over $D$, by contracting
+the two axes in a vanishing factor on each intersection and using
+closed-cover descent. Thus its absolute and relative images coincide.
+Relative to the full inverse image of $D$, restriction to $\prod u_j\ne0$
+is an isomorphism. Locally over a boundary polydisc use the vanishing
+$s_j$ as coordinates. Scaling both coordinates of the corresponding
+pairs, hence scaling $s_j$ quadratically, contracts the local pair
+into the boundary. On the open chart keep $u_j$ fixed and scale
+$v_j$ and $s_j$ linearly. The other factors are products with tori.
+Thus both relative direct images have zero boundary stalks, and
+away from the boundary the map is an isomorphism. This Betti
+verification suffices for these algebraic maps in all realizations.
+On the open chart the projector picks the top torus factor, giving
+$H^*(Z,D)$ up to shift by $r$ and Tate twist. This proves compatibility
+in the sense of \cite[\S8.1]{M}.
+
+Take the category generated by the tuple and all of $\mathcal B$.
+Its formal period algebra is the coordinate ring of the tensor
+comparison torsor \cite[Proposition 4.11]{A}. Tensor over the formal
+period algebra of the constant subcategory with $\Prd_d$ by actual
+evaluation. The resulting torsor is a torsor for $R_h^\circ$ by
+the two inclusions just proved. Its embedding by the tuple of
+frames is closed since the tuple and the constants generate.
+After extension to $\C$ this is the orbit in \eqref{orbit}. The
+locus equality is precisely injectivity of evaluation on the
+base-changed ring. This procedure allows all relations already
+true among constants. It asserts no presentation of their ideal.
+\end{remark}
+
+\section{Scope and two extensions}
+
+\begin{corollary}\label{powers}
+For the sequence of Theorem~\ref{path} the relative groups and
+loci of Theorem~\ref{period} are products across different fibers,
+also when distinct eligible systems are used. With positive
+dimensional geometric monodromy these specializations give infinite
+transcendence degree over $\Prd_d$ under \textup{(O)}.
+\end{corollary}
+\begin{proof}
+Apply the simultaneous lower bound and the individual upper
+bounds to each finite list. Different systems can first be summed
+and then projected.
+\end{proof}
+
+\begin{corollary}[Higher dimensional bases]\label{higher}
+Let $S/F$ be smooth geometrically connected quasi-projective of
+positive dimension with $b\in S(F)$. Fix an invariant virtually
+pro-$2$ quotient of $\pi_1^\et(S_k,b)$. The conclusions for systems
+on $S$ with that geometric level hold for tuples on a smooth curve
+section through $b$, for sufficiently large $d$. Such curves can
+be chosen to meet any prescribed nonempty open.
+\end{corollary}
+\begin{proof}
+It suffices to surject onto a finite quotient detecting generation
+of the given quotient, by the Frattini argument. Take the associated
+geometrically connected finite \'etale cover. Successive general
+sufficiently ample sections through $b$ give a smooth curve with
+connected inverse image. For completeness, away from $b$ the
+linear series embeds the base for large degree and the induced
+system on the cover has image of dimension at least two at each
+cut. Bertini irreducibility for the pullback linear series gives
+geometric irreducibility there. Smoothness at the prescribed
+points follows from independent first jets and \'etaleness, so
+no component was lost. The open conditions admit choices over
+$F$. Apply the curve theorem. For a prescribed open use sections
+not contained in its complement and avoid the finitely many
+remaining bad parameter values.
+\end{proof}
+
+There is no uniform bound on $d$ here as the geometric residual
+level varies. In particular one cannot take the union of the
+coefficient fields over $d$ while keeping a given specialization.
+Nor does the argument compare cycles and Hodge classes on the
+constant motives.
+\paragraph{Provenance and verification.}
+This paper revises the December 2026 collection
+\emph{Periods of curves at algebraic points}. Danny Adkins directs the project. OpenAI Codex contributed
+to the arguments, drafting and review. The Lean file \texttt{Pairs.lean}
+checks the rotation, localized commutator and abstract generation
+from pairs with upper containment supplied. The specialization,
+inverse limit and motivic arguments are written proofs.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{A} A.~Huber, \href{https://arxiv.org/abs/1811.06268}{\emph{Galois theory of periods}}.
+\bibitem{BT} B.~Bakker and J.~Tsimerman, \href{https://doi.org/10.1017/fms.2025.10036}{\emph{Functional transcendence of periods and the geometric Andr\'e--Grothendieck period conjecture}}, Forum Math. Sigma 13 (2025), e97.
+\bibitem{F} J.~D.~Dixon, M.~du Sautoy, A.~Mann and D.~Segal, \href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/ddsms.pdf}{\emph{Analytic pro-$p$ groups}}, second edition, Chapters 1 and 5.
+\bibitem{HMS} A.~Huber and S.~M\"uller-Stach, \href{https://arxiv.org/abs/1105.0865}{\emph{On the relation between Nori motives and Kontsevich periods}}, Corollary 1.8.
+\bibitem{HIT} J.-P.~Serre, \href{https://www.math.mcgill.ca/~darmon/pub/Articles/Serre/c.pdf}{\emph{Topics in Galois Theory}}, Chapter 3.
+\bibitem{M} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{\emph{Monodromy and algebraic relations among periods}}, December 2026.
+\end{thebibliography}
+\end{document}
