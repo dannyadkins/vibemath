@@ -8,6 +8,7 @@ Can a single algebraic point preserve a family’s full Galois image? How large 
 
 | Selected papers | Main result |
 |---|---|
+| [The first exceptional Hodge class](collection/i/exceptional/) | Sharp asymptotic growth of the first power on which divisors fail to generate the rational Hodge ring, maximized over finite indices in bounded dimension for simple abelian varieties. |
 | [Pisot units with full adelic image](collection/iii/adelic-pisot/adelic-pisot.pdf) | A sequence of algebraic units of degrees $d\ge2$ and height tending to zero eventually preserves the full joint image at every prime for each fixed abelian scheme on an open rational line over the rationals. |
 | [Brauer groups of K3 surfaces](collection/iii/brauer-growth/growth.pdf) | Matching growth bounds for a fixed projective K3 surface over a field finitely generated over the rationals, including all forms. |
 | [Simply connected varieties and algebraic correspondences](collection/iv/simply-connected/simply.pdf) | A reduction of the rational Hodge conjecture in each dimension $n\ge2$ to simply connected varieties with ample canonical bundle. |

@@ -34,6 +34,10 @@ For a two-page introduction to cycles in families, start with [an example on ell
 
 Reducing equations modulo a prime may introduce singularities. For a simple semistable abelian variety over a fixed field, prescribing the **exact** bad support gives a [constant bound](iii/exact-support/) in bounded dimension. If any subset of $s$ places is allowed, the [broader count](iii/shafarevich/) grows more slowly than $r^s$ for every fixed $r>1$. This second count includes products and counts geometric classes, with ground-field classes included in the semistable case. Both upper bounds assume bounded-degree Vojta with empty divisor.
 
+## How long can divisors suffice?
+
+A divisor has codimension one. Products of divisor classes give rational Hodge classes in higher codimension. On a simple abelian variety, this recipe can work on the variety and its square, cube and many more powers before it first fails. [One example](i/exceptional/) works on every power below $2^{7127}$. The paper also determines how the logarithm of this delay grows with the dimension budget. Failing to be a sum of products of divisors leaves open whether a more general algebraic cycle represents the class.
+
 ## Recognizing the same class
 
 A class can be described by topology, by differential forms, or by arithmetic data at a prime. If the coefficients of the variety are replaced by their algebraic conjugates, do these descriptions still single out one rational class? Knowing the dimension of the space gives no way to tell which vector went where.

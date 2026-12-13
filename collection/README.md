@@ -6,6 +6,7 @@ An integral can be approximated to a million places without settling whether it 
 
 | Start here | What to look for |
 |---|---|
+| [The first exceptional Hodge class](i/exceptional/index.pdf) · 12 pages | On one simple abelian variety, divisors generate all rational Hodge classes on every power below $2^{7127}$ and fail for the first time on that power. [Growth theorem](i/exceptional/) |
 | [Torsion outside the first Betti stratum](iv/betti-torsion/torsion.pdf) · 2 pages | A cycle can take values of every sufficiently large finite order even though its local Betti fibers are discrete. [Example](iv/betti-torsion/) |
 | [Pisot units with full adelic image](iii/adelic-pisot/adelic-pisot.pdf) · 9 pages | One sequence preserves the entire Galois action on torsion, eventually for each fixed abelian scheme over an open rational line over the rationals. [Construction](iii/adelic-pisot/) |
 | [Simply connected varieties and algebraic correspondences](iv/simply-connected/simply.pdf) · 11 pages | In dimension $n\ge2$ the construction recovers the rational Chow motive except for the Picard and dual Picard pieces. [Proof guide](iv/simply-connected/) |
@@ -14,6 +15,8 @@ An integral can be approximated to a million places without settling whether it 
 The contents below include earlier papers under their original hypotheses. A link to a Lean or computational check specifies which steps it covers. [How to read the evidence](guide.md#checking-a-result)
 
 ## I. The Arithmetic of Hodge Classes
+
+**The first exceptional Hodge class.** Among simple complex abelian varieties of dimension at most $g$, the logarithm of the largest finite first power on which divisors fail to generate the rational Hodge ring is asymptotic to $\tfrac12\sqrt g\log g$. The same holds for the largest finite first exceptional codimension across all powers. [Paper](i/exceptional/index.pdf) · [Source](i/exceptional/index.tex) · [Examples and proof checks](i/exceptional/)
 
 **Conjugating a Hodge class.** Under the [adelic and geometric comparison inputs](i/comparison/) of §1, the transported dyadic class on a conjugate smooth projective variety over $\overline{\mathbb Q}$ comes from a rational Hodge class with the conjugated de Rham coordinates. Section 7 treats complex points under additional hypotheses. [Paper](i/comparison/comparison.pdf) · [Source](i/comparison/comparison.tex) · [Proof map](i/comparison/companions/guide.pdf)
 
