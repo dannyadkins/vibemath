@@ -1,0 +1,881 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=27mm,right=27mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163951}
+\definecolor{deep}{HTML}{086967}
+\usepackage[colorlinks=true,linkcolor=deep,urlcolor=deep,citecolor=deep,
+  pdftitle={Bit complexity of integration and exact tests for periods},pdfauthor={OpenAI Codex},pdfdisplaydoctitle=true,bookmarksopen=true]{hyperref}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\color{deep}Hodge Classes, Periods, and Arithmetic \quad / \quad II}
+\fancyhead[R]{\footnotesize\color{ink}13 December 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.4pt}
+\setlength{\emergencystretch}{2em}\linespread{1.05}\raggedbottom
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\kk}{\overline{\Q}}
+\newcommand{\PE}{\mathcal P_{\mathrm{eff}}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\B}{\mathrm B}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\gp}{\mathfrak g}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\mathrm{id}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Zl}{\Z_\ell}
+\newcommand{\Ql}{\Q_\ell}
+\newcommand{\fl}{\mathbb F_\ell}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\scov}{\mathrm{sc}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\F}{\mathbb F}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Bit complexity of integration\\[2pt]and exact tests for periods}\\[5pt]
+{\small Developed with OpenAI Codex}
+\end{center}
+
+\begin{abstract}
+For each fixed format, a deterministic algorithm approximates
+absolutely convergent integrals of rational functions over
+semialgebraic sets in time polynomial in the coefficient bit
+length and the number of bits of absolute accuracy. Algebraic
+coefficients may have unbounded degree in dense encoding.
+This result uses classical inputs. Slicing, analytic continuation
+of section volumes, and rational interpolation allow the
+exceptional values to approach one another as the coefficients
+vary.
+
+A separate conditional result assumes the fixed-format
+separation and description bounds of \cite[Theorem 1]{Dec}.
+Under these hypotheses equality and sign are decidable in
+polynomial bit time. A Gr\"obner basis of all relations over
+the algebraic numbers can also be computed in polynomial time.
+The proof uses lattice reduction and separates conjugate
+components on a finite generic fiber.
+\end{abstract}
+
+Consider the integral
+\[
+        \int_0^1 \frac{dt}{1+2^{2a}(t-1/3)^2}.
+\]
+The poles are at distance $2^{-a}$ from the real interval.
+A mesh of this width on the entire interval would cost
+exponentially many evaluations in the coefficient bit length.
+Instead, refine near the real parts of the poles and interpolate
+on the remaining intervals. For a volume in several variables
+the section volumes play the role of the integrand. Their complex
+singularities are less explicit, but in fixed format a finite
+algebraic partition gives enough information to apply the same
+idea recursively.
+
+\section{The approximation statement}
+A format fixes the number of variables and the number,
+degrees and Boolean arrangement of polynomial tests, as
+well as the degree bounds of the numerator and denominator.
+Coefficients are rational in binary, or real algebraic of
+arbitrary degrees specified by dense squarefree integer
+polynomials and rational isolating intervals. The number of
+coefficient slots is fixed.
+The degrees of the defining polynomials for the coefficients
+are charged to the input length. For a finite tuple,
+fix its length too. Let $L\ge2$ be the total bit length.
+The requested precision $p\ge1$ is counted in unary.
+
+\begin{theorem}\label{poly}
+For each fixed format there is a deterministic bit
+algorithm which on every absolutely convergent input
+computes an approximation of absolute error at most
+$2^{-p}$ in time polynomial in $L+p$.
+This includes unbounded semialgebraic domains. The
+exponent and machine may depend on the format.
+\end{theorem}
+
+This is an existence statement for a machine for each
+format. The program may contain finite algebraic charts and
+integer bounds depending only on that format. No efficient
+dependence on the format is claimed. In
+particular increasing dimension or polynomial degrees
+is not part of this complexity estimate. For computation
+of a fixed basic compact volume in almost linear time
+in the precision see Lairez, Mezzarobba and Safey El Din
+\cite[Theorem 1]{LMS}. The estimate here treats precision
+and the bits of varying coefficients together. It makes
+no near-linear claim.
+
+\paragraph{Bit conventions.}
+The bit bounds for real algebraic geometry in a fixed number
+of variables are polynomial \cite[Chapters 10--11]{BPR}. Here it is important to
+distinguish geometry from encoding. All partitions, algebraic
+maps and real tests introduced for a fixed format are fixed
+before the coefficients are specialized. When calculating,
+give each algebraic coefficient its own real variable,
+defining polynomial and isolating inequalities. This adds
+only a fixed number of variables. Projection and lifting in
+cylindrical algebraic decomposition take polynomial bit time
+in the degrees and coefficient lengths for this fixed number
+of variables. In particular a fixed list of polynomials of
+bounded degree in a new variable admits isolation, ordering
+and approximation of its real and complex roots to $m$ bits
+in time polynomial in $L+m$. For complex roots use real
+and imaginary coordinates.
+
+The common degree of the input field is at most the product
+of the degrees of the defining polynomials, polynomial in
+$L$ by dense encoding and the fixed slot count. Logarithmic
+heights are polynomial in $L$ by the coefficient bound on
+Mahler measure. Thus every fixed rational expression in
+these numbers and fixed algebraic constants, where defined,
+has polynomial degree and logarithmic height. In particular
+its nonzero absolute value is between $2^{-Q(L)}$ and
+$2^{Q(L)}$ for a fixed polynomial $Q$ by the product
+formula. One can retain the original coefficient slots
+and substitute only rational interpolation nodes. When
+passing to a new fixed formula by elimination, first
+eliminate with the coefficient slots as free variables.
+Only then specialize. This keeps the format independent
+of the encoding degrees.
+
+\section{A real volume on complex disks}\label{analytic}
+Let $S_a\subset[0,1]^m$ be a semialgebraic family of
+fixed format and $V(a)=\operatorname{vol}(S_a)$. Treat
+all coefficient slots as real parameters. The application
+includes a parameter $t$ used as a
+coordinate of a section.
+
+\begin{lemma}\label{families}
+There is a finite list of smooth locally closed algebraic
+bases and a finite semialgebraic partition of the real
+parameter space such that on each piece $V$ is the
+value of a branch of a regular singular period function
+on the corresponding base. More precisely one can
+use an algebraic de Rham section evaluated on a flat
+Betti section in a marked chart, times a fixed constant.
+Each base may be taken affine by adjoining inverses
+of fixed regular functions. On a finite cover by
+semialgebraic sectors with fixed markings, for any fixed
+algebraic section used and each basis cycle,
+\begin{equation}\label{growth}
+                  |\text{period at }b|\le C(2+\|b\|)^C ,
+\end{equation}
+where $b$ denotes coordinates of the closed affine
+embedding of the base. The number of possible transition
+matrices on overlaps is finite.
+\end{lemma}
+\begin{proof}
+The following reduction is independent of the comparison
+hypotheses in the exact part. Over the rational function field of each irreducible
+parameter stratum resolve the union of sign divisors and infinity
+in projective space, by embedded resolution in characteristic
+zero \cite{Res}. Include the divisor of the pulled-back
+volume form. Remove identically zero tests after splitting
+off the corresponding parameter loci. Spread over a smooth
+dense open, retaining a proper smooth family with ordered
+relative strict normal crossings divisors, the multiplicities
+and unit factors, and the isomorphism on the complement of the
+divisors. Repeat on the complement of this open by Noetherian
+induction. All resolutions here can be chosen over the
+function fields themselves, so there is no need to lift a
+moving vertical line to a covering of parameter space.
+
+\paragraph{The real chain.}
+Off the divisors use just the full-dimensional sign regions
+selected by the formula. Orient by pullback from affine space,
+and take their closure in each fiber. This compact chain misses
+all poles of the form. In real normal crossing coordinates the
+signs are fixed on small orthants. Meeting a pole in the
+closure would include an adjacent open orthant on which one
+coordinate has exponent at most $-1$. Holding the others
+in smaller intervals away from zero gives infinite volume.
+Strict normal crossings over the ground field ensure real
+coordinates at real crossings, since distinct geometric
+components of the same smooth divisor are disjoint.
+This argument also applies without a cube restriction whenever
+the volume is finite. Removing polar divisors leaves a smooth
+open family $X$ with a regular top form $\omega$ and chains
+with boundary in the remaining divisor $\bigcup_{i=1}^b D_i$.
+
+\paragraph{A closed cycle.}
+For each component take its defining section $s_i$ and impose
+$u_iv_i=s_i$ in $\mathcal O\oplus\mathcal O(D_i)$ over $X$.
+The resulting family is smooth by transversality. On it use
+the pullback of $\omega$ wedged with the ordered product of
+$\dd u_i/u_i$. This form is regular. In a local trivialization
+at $u_i=0$ use $\dd(u_iv_i)\wedge\dd u_i/u_i=\dd v_i\wedge\dd u_i$,
+simultaneously for vanishing factors. Choose continuous
+semialgebraic Hermitian metrics using a finite trivializing
+cover and a semialgebraic partition of unity. Over the selected
+open chain take the oriented circles $|u_i|^2=\|s_i\|$,
+with $v_i=s_i/u_i$, and close up. Both coordinates tend to zero
+where a circle collapses. The added set with $j>0$ factors
+collapsed has real dimension at most $m+b-2j$. Thus the top
+chain in a compatible triangulation has no boundary there.
+On the open part it has none by orientation. Integration
+first over the circles gives $(2\pi i)^b$ times the volume,
+since terms differentiating radii disappear against the
+base top form. One can use smooth pieces of the semialgebraic
+chain or a $C^1$ triangulation \cite{OS}. This construction
+is also used in \cite[Proposition 3]{Dec}.
+
+\paragraph{Markings.}
+Shrink on each stratum to take a relative smooth projective
+compactification of the new family with normal crossings
+boundary, repeating on the complement. The real sets just
+used, including fiberwise closures, are semialgebraic over
+the real algebraic numbers. Hardt triviality \cite{Hardt} on
+the compactified pairs, respecting the chain supports and
+smooth orientation pieces, gives finitely many choices of
+homology class in these trivializations. On a connected
+cell orientation signs are constant by continuity of the
+transport of local orientations. Changing to any fixed
+local flat marking gives constant transition on each
+connected intersection. Indeed a trivialization of pairs
+also trivializes their singular homology local systems,
+as follows by homotopy along paths. Refine by the finitely
+many connected pieces of overlap. The real volume now has
+the required period expression.
+
+The smooth family with relative good compactification
+satisfies the local freeness, base change and comparison
+conclusions of \cite[II, Theorem 6.13 and Proposition 6.14]{Del}.
+Apply \cite[II, Theorem 7.9]{Del} to the trivial connection
+to obtain regularity of the Gauss--Manin connection. Choose a smooth projective compactification
+of each smooth affine base with normal crossings
+boundary. Finitely many relatively compact coordinate
+boxes and angular sectors give simply connected
+markings. They can be taken semialgebraic by using
+inverse branches of \'etale coordinates, with boxes
+slightly enlarged before cutting into sectors. Changes
+of flat marking are constant on each connected overlap
+piece, of which there are finitely many. Refine the
+initial real partition for these markings. Regular
+singularity gives moderate growth of the period
+pairings, that is, bounds by a fixed power of the
+inverse absolute values of boundary coordinates on
+the smaller sectors, allowing a constant. One can
+also integrate the logarithmic connection in a
+logarithmic lattice along radial segments and arcs of
+bounded angle. The path length in logarithmic coordinates
+is bounded by a constant times one plus the sum of
+the absolute logarithms, so Gronwall's inequality gives
+such a power. The algebraic section has only finite
+pole order in that lattice after using the algebraic
+regular singular extension.
+
+To convert this estimate to \eqref{growth}, on each
+smaller closed box the reciprocal boundary parameters
+over $\|b\|\le R$ are bounded. Indeed the intersection
+of this ball with the closed affine base is compact
+inside the base. The supremum of the relevant reciprocal
+functions on the box is semialgebraic in $R$ since all
+the coordinate changes and the compactification are
+algebraic or semialgebraic. It has at most polynomial
+growth by the one-variable semialgebraic growth
+theorem. Increase $C$ over the fixed finite list.
+\end{proof}
+
+The disks must be large relative to the subinterval being
+integrated. The distance to a nonreal singularity can
+be much smaller than the distance to the closest real
+singularity. The subdivision must account for both.
+
+\begin{lemma}\label{disks}
+Fix a semialgebraic family in the unit cube with one
+extra real variable $t\in[0,1]$ and remaining parameters
+$a$ of bit length $L$. For $p\ge1$ one can choose,
+in polynomial time for this format, disjoint-interior
+rational subintervals covering $[0,1]$ up to length
+at most $2^{-p-3}$, with the following properties.
+\begin{enumerate}
+\item There are $O(L+p+1)$ subintervals with polynomial
+bit lengths.
+\item On each subinterval of length $h$ the section
+volume as a function of $t$ is the restriction of a
+holomorphic function on the disk of radius $32h$ about
+the midpoint, with supremum at most
+$2^{Q(L+p)}$ for a fixed polynomial $Q$.
+\end{enumerate}
+Endpoint values on the discarded set are immaterial.
+\end{lemma}
+\begin{proof}
+Use the real partition and algebraic strata of
+Lemma~\ref{families}. Take the finite list of polynomials
+in $(a,t)$ specifying these pieces, including the
+equations and exclusions for affine charts and the
+denominators of the maps into their closed affine
+embeddings. Use principal affine patches of the
+locally closed algebraic strata. The maps on these
+patches require only the coordinates and their
+rational functions, since no algebraic covering of the
+base is required to express the geometric period in
+Lemma~\ref{families}. Markings on sectors specify the
+branch. Quantifier elimination makes the real tests
+polynomial sign conditions over real algebraic constants.
+If needed include both real and imaginary polynomial
+parts of the algebraic chart tests as well as the
+original polynomials. At fixed $a$ discard polynomials
+identically zero in $t$ from the root list, retaining
+their zero sign in the selection rules. On each remaining
+real open interval of constant tests, the complex
+$t$-line goes into the selected algebraic stratum
+away from the excluded roots, since equations holding on
+an interval are identities in $t$, and inequations
+fail only at listed roots.
+
+Mark on the real axis the real parts of every complex
+root and also 0 and 1. There are boundedly many such numbers
+because the degree in $t$ is fixed. Their degrees over
+$\Q$ need only be polynomial in $L$. Write $J$ for a
+format bound on their count. Subdivide dyadically.
+Keep an interval of length $h$ if the distance from
+its center to every mark is at least $64h$. Otherwise
+bisect unless at depth
+$p+4+\lceil\log_2(132J)\rceil$, where the interval
+is discarded. At each depth at most $132J$ intervals
+can fail, proving the length and count bounds.
+Comparisons are exact algebraic tests. Every retained
+disk stays at distance at least $32h$ from all
+excluded roots in the complex plane.
+
+On such a disk the point $b(a,t)$ in the selected
+affine chart has norm at most $2^{Q_1(L+p)}$ for
+a fixed polynomial $Q_1$. Indeed the specialized
+polynomials have fixed degree and polynomial coefficient
+bit heights, with absolute values of nonzero leading
+coefficients at least $2^{-\operatorname{poly}(L)}$ by
+the degree and height estimates of Section~1. On a bounded disk evaluate
+denominators by their factorizations, using the root
+distance just obtained. This works even when the
+degree drops or several roots coalesce.
+
+The flat cycle at the real center continues throughout
+the disk since it is simply connected and lies over
+the smooth base. It gives the real section volume on
+the retained interval by the constant real marking.
+To bound this branch at a complex point continue
+along the straight segment from the center. The
+lift to the chosen base is a semialgebraic path
+of bounded format, with the endpoint and center as
+parameters. The number of changes between the sector
+markings can be bounded independently of the parameters.
+Indeed the inverse images of the finitely many sectors
+are one-dimensional semialgebraic sets of uniformly
+bounded complexity. Their endpoints and the open
+cover give a chain of overlaps of bounded length. Thus the coefficients
+of the continued cycle in a final marking are bounded
+by products of bounded length from a finite list of
+matrices. Applying \eqref{growth} proves the claimed
+bound. This step avoids any assumption of uniform
+control of the coefficients of a scalar differential
+equation after specialization.
+\end{proof}
+
+
+\section{Integration by rational interpolation}
+\begin{proof}[Proof of Theorem~\ref{poly} for bounded volumes]
+First consider a semialgebraic subset of the unit cube
+in fixed dimension $n$. Use induction on $n$. At
+dimension zero use the sign tests. For positive
+dimension take the first coordinate as $t$. By Fubini
+the volume is the integral of the section volumes,
+which are in $[0,1]$. By Lemma~\ref{disks} the
+discarded part contributes at most $2^{-p-3}$.
+No complex analytic values will be sampled.
+
+On an interval of length $h$ let $P_m$ be the degree
+at most $m$ interpolant at $m+1$ equally spaced
+rational nodes including the endpoints, $m\ge1$.
+If the function is bounded by $B$ on the indicated
+disk, the Cauchy interpolation remainder integrated
+on the circle of radius $16h$ gives
+\[
+        \|V-P_m\|_{\rm interval}
+              \le 2B\,15^{-m-1}.
+\]
+Indeed the nodal product has modulus at most $h^{m+1}$
+at the evaluation point and at least $(15h)^{m+1}$
+on that circle. The Cauchy denominator costs at most
+$16/15$ including the contour length normalization.
+For the Lagrange polynomials the sum of the supremum
+norms is at most
+\[
+       \sum_{j=0}^m\frac{m^m}{j!(m-j)!}
+             =\frac{(2m)^m}{m!}\le (2e)^m < 6^m .
+\]
+Hence the sum of the absolute integration weights
+is at most $h6^m$. The weights are rational and can be
+formed by polynomial arithmetic and integration of
+monomials with bit cost polynomial in $m$ and the
+endpoint bit length. For instance use the common
+denominator of the endpoints times $m$ for all nodes
+before multiplying the linear factors. The additional
+factorials and integration denominators have polynomial
+bit length.
+
+Take $m=p+\lceil Q(L+p)\rceil+6$, using a positive
+integer polynomial majorant for $Q$. Evaluate the
+section volumes at the indicated nodes by recursion
+to accuracy $2^{-(p+3m+6)}$. The interpolation and
+evaluation errors integrated over all the retained
+intervals are each at most $2^{-p-3}$ because the
+interval lengths sum to at most one. Add the rational
+results exactly and round to the requested accuracy
+with the remaining margin. Substitution of a rational
+node into the fixed sign formulas produces an instance
+of bounded format with bit length polynomial in $L+p$.
+One may retain the original coefficient slots and add one
+rational slot for each coordinate already fixed. The resulting
+format is determined before the nodes are chosen.
+There are only polynomially many such calls and the
+precision requested in each is polynomial in $L+p$.
+A fixed number $n$ of recursion levels proves polynomial
+bit complexity. Scaling a rational box of polynomial
+bit height to the cube requires only polynomially many
+extra precision bits by the volume factor.
+\end{proof}
+
+\begin{proof}[Completion for improper integrals]
+Replace a rational integral by the difference of two
+finite semialgebraic volumes in one more dimension.
+Use the fixed resolutions in the proof of
+Lemma~\ref{families}, through the step with a
+compact real chain and a regular top form, on the
+corresponding strata. This is a finite geometric
+construction for a fixed format. The next step avoids covering
+the chain by a potentially large number of small boxes.
+
+On each such smooth real family choose finitely many
+algebraic charts with \'etale coordinates $y_1,\ldots,y_m$
+on the fibers, covering the complement of the polar
+divisors. One obtains such charts by the Jacobian
+criterion. They need not be globally injective in
+these coordinates. On each the form is
+$w_j\,\dd y_1\wedge\cdots\wedge\dd y_m$ with $w_j$
+regular after using that chart's denominators. On
+the lifted selected open set assign a point to the
+first available chart minimizing
+\[
+              1+\max(\|y\|_\infty,|w_j|).
+\]
+This is a fixed semialgebraic partition. For a fixed
+parameter the selected bound is finite uniformly in
+the point by compactness of the closure and continuity
+in at least one available chart near each point of
+that closure. The closure misses all poles by absolute
+convergence, as in the orthant argument of Section~2.
+An integer power of two bounding the displayed quantity
+with polynomial bit length can be computed by fixed-format
+real elimination on the parameter and the bound variable,
+then a univariate root bound. All lists, degrees and
+numbers of variables are bounded in terms of the
+format. One can also search by successive doubling
+using the same upper bound on the number of steps.
+
+For each chart the real fibers over $(a,y)$ in this
+partition are finite, of uniformly bounded cardinality
+by semialgebraic finiteness or bounded-degree
+quasi-finiteness. Order their points lexicographically
+in a fixed affine chart, refining if required. For
+each possible index $j'$ take the semialgebraic set
+of $(y,t)$ where that indexed point exists and
+$0<t<|w_j|$ at it. This has fixed description after
+quantifier elimination. Change of variables on the
+local coordinate sheets shows that the sum of these
+volumes equals the original volume. Equivalently use
+the area formula with multiplicities. All sets lie
+in boxes with polynomial bit heights, and the
+bounded-volume algorithm applies. This gives
+Theorem~\ref{poly} including arbitrary signs and
+noncompact input domains.
+\end{proof}
+
+\section{Exact tests and rational loci, conditionally}
+In the remaining two sections assume the following two
+bounds for the fixed formats used, including projections
+to subtuples. For a tuple $z$, let $H\ge2$ bound the common
+field degree and joint logarithmic affine height of the
+algebraic input parameters. There is a constant $C$ for
+each format with these properties.
+\begin{itemize}
+\item For a polynomial $P$ with algebraic coefficients, enlarge
+$H$ to include its degree, the joint height of parameters
+and coefficients, and the degree of a common field. Then
+$P(z)=0$ or $|P(z)|\ge 2^{-H^C}$.
+\item With the original $H$, the locus of $z$ over $\kk$
+has a set-theoretic description by at most $H^C$ polynomials
+of degree at most $H^C$, with joint logarithmic affine
+height and common field degree at most $H^C$.
+\end{itemize}
+These are the fixed-format conclusions of
+\cite[Theorem 1]{Dec}. They follow conditionally from the
+ordinary-enlargement version of OpenAI's finite-precision
+comparison, Theorem 7.6 in setting U, with the auxiliary
+inputs specified in \cite[Sections 2 and 6]{Dec}.
+The constants may be fixed in the machine. No proof search
+for a bound uniform in formats is needed. A zero oracle
+for each fixed polynomial would not supply this bit estimate.
+
+\begin{theorem}\label{exact}
+Assume the two bounds above. For fixed integral format with
+the coefficient encoding of Section~1, equality and real sign are
+decidable in deterministic time polynomial in the input
+bit length. For a fixed length tuple one can also compute
+in polynomial time both rational equations cutting out
+its locus over $\Q$ set-theoretically and a Gr\"obner basis
+of its full relation ideal over $k=\overline\Q$, and determine
+its transcendence degree. The algebraic coefficients can be
+returned in one number field given by a defining polynomial,
+an isolating box and rational coordinates in the power basis. The same sign
+test applies to dense polynomial expressions in this
+tuple with integer coefficients in time polynomial
+in the bit length and degree of the test and the
+input bit length.
+\end{theorem}
+
+\begin{proof}[Proof of the sign, rational and dimension assertions]
+By the box argument just given, absolute values of
+the tuple entries are at most $2^{\operatorname{poly}(L)}$.
+The common number field of input parameters has
+degree polynomial in $L$ by the fixed number of slots
+and the dense encoding. Logarithmic heights
+are polynomial in $L$. For an integer test of degree
+$d$ and maximum coefficient bit length $h$, the
+separation threshold is therefore at least
+$2^{-Q_0(L+d+h)}$ for a fixed integer polynomial $Q_0$.
+The bit lengths needed to evaluate the test to
+a quarter of that threshold are polynomial as well.
+Indeed there are polynomially many monomials and
+their first derivatives on the box enlarged by one
+are bounded by $2^{\operatorname{poly}(L+d+h)}$.
+Apply Theorem~\ref{poly} with this increased precision
+and rational arithmetic. This proves the decision
+assertions.
+
+Let the tuple have length $r$. The first step needs only
+the existence of integer equations of polynomial
+degree and coefficient bit length defining the
+rational locus. The description bound over $k=\kk$
+in \cite{Dec} gives equations $f_1,\ldots,f_s$ over
+a common number field $E$ with all the complexity
+bounds there polynomial in $L$. Over $k$ the rational
+locus is the union of the conjugate loci. To see this
+with size control, use the polynomial
+\[
+          \prod_{\sigma:E\hookrightarrow k}
+                       \left(\sum_{i=1}^s y_i\,\sigma f_i(X)\right).
+\]
+The coefficients in the auxiliary variables $y$ are
+rational polynomials in $X$ cutting out exactly this
+union by the integral domain property. They vanish
+at the tuple, and any rational equation of the tuple
+vanishes on every conjugate of its $k$-locus. Degrees
+are polynomial, as are the logarithmic coefficient
+heights by the product bound at each place with
+an archimedean cost at most the sum of the logs of
+the term counts of the factors. In particular taking
+all conjugates does not require a factorial bound
+from a normal closure. Each resulting polynomial in
+$X$ has polynomially many coefficients since $r$
+is fixed, so clearing their denominators costs
+polynomially many bits. The product
+in the $y_i$ is used only to prove existence.
+
+Fix polynomial bounds $d,h$ on these degrees and
+coefficient bit lengths, increasing them to positive
+integers. Enumerate all $N=\binom{d+r}{r}$ monomials
+in $X$ of degree at most $d$ and denote their values
+by $z_j$. For an integer $b$ chosen below, obtain
+integers $u_j,v_j$ approximating
+$2^b\Re z_j,2^b\Im z_j$ to within one by
+Theorem~\ref{poly}. Use the rank $N$ integer lattice
+with basis
+\[
+              (e_j,u_j,v_j)\ \in\Z^{N+2}.
+\]
+Every desired relation vector of sup norm at most
+$2^h$ gives a lattice vector of Euclidean length at
+most $R=3N2^h$, by the rounding errors.
+Run LLL with Lov\'asz parameter $3/4$. In its output
+keep the prefix up to the last Gram--Schmidt vector
+of length at most $R$, or the empty prefix if none.
+All lattice vectors of length at most $R$ lie in
+the span over $\Z$ of this prefix, by considering
+the last nonzero coefficient in the reduced basis
+and orthogonal projection. Conversely each retained
+basis vector has length at most $S=2^{N+1}R$.
+Indeed the squared orthogonal lengths can drop by
+at most a factor two per step, and size reduction
+bounds each previous Gram--Schmidt coefficient by
+$1/2$ in absolute value. These bounds imply the
+stated estimate by summing a geometric series.
+
+The first $N$ coordinates of each retained vector
+give a test polynomial with bit length per coefficient
+at most $h'=2+\lceil\log_2 S\rceil$ and absolute value
+on the input at most $2(N+1)S\,2^{-b}$, by the two
+last coordinates and rounding. Choose $b$ so that
+\[
+                 2(N+1)S\,2^{-b}<2^{-Q_0(L+d+h')}.
+\]
+This is possible with polynomial $b$, since $h'$ is
+independent of $b$. Separation makes every retained
+polynomial an exact relation. Their rational span
+contains the defining equations, so they give the
+desired set-theoretic output. The bit sizes of the
+lattice entries are polynomial by the box bound.
+LLL has polynomial bit complexity \cite{LLL}.
+For transcendence degree apply the construction to
+all subtuples, of which there are a bounded number.
+A subtuple is independent if and only if its rational
+locus is full affine space, detected by the absence
+of nonzero output polynomials. This avoids any
+complexity assumption about decomposing high-degree
+algebraic sets.
+\end{proof}
+
+\section{Recovering the geometric prime ideal}
+
+It remains to prove the geometric ideal assertion of Theorem~\ref{exact}. A rational locus may split
+into many conjugate components, and its input equations may
+have multiplicities. The following procedure chooses a component
+without computing a splitting field. All bounds in this
+section are polynomial in the input bit length for fixed format.
+
+\paragraph{Linear algebra in fixed dimension.}
+For a polynomial-size system in a fixed
+number of variables with polynomial degree and coefficient bit
+bounds, two field results suffice. Dub\'e's bound \cite{Dube}
+bounds the degree of a Gr\"obner basis for a fixed term order
+by a polynomial in the maximum degree in fixed dimension.
+Hermann's membership theorem in the form of \cite[p.~407]{Asc}
+bounds degrees of multipliers in a membership identity by
+a polynomial in the maximum degree of the generators and
+the target, again in fixed dimension. For a degree cutoff
+$B$ one can therefore obtain the entire part of an ideal in
+degree at most $B$ by one linear system. Use multiples through
+the membership bound and impose vanishing above $B$.
+At the Gr\"obner cutoff, row reduction in order of decreasing
+monomials yields a Gr\"obner basis. Indeed every leading
+monomial of the bounded part occurs as a pivot, including
+the leading monomials of some Gr\"obner basis. This works
+also for elimination orders.
+
+The necessary linear algebra is over $\Q$, over rational function fields
+in a fixed number of variables, and over a number field of
+polynomial degree and defining bit size. In each case polynomial
+matrix sizes, degrees and bit sizes give polynomial output
+bounds and bit cost. For rational functions clear common
+denominators and compute minors by interpolation on integer
+grids, using the determinant degree bound. Coefficient bits
+are polynomial by the determinant expansion. Ranks and bases
+can be computed by extending a nonsingular minor one row and
+column at a time and using Cramer's rule. In a number field
+one can expand in the power basis and use rational linear
+systems, or compute determinants in the quotient by the monic
+defining polynomial. Products of polynomially many elements
+of bounded bit size have polynomial bit size, by clearing
+denominators first and reducing powers up to the total product
+degree. Only a bounded number of successive linear algebra
+stages below use outputs of previous stages. Polynomial powers
+of matrices can be taken over a common denominator, with degree
+and bit bounds from expansion of products. None of these
+steps requires a polynomial bound on the number of all minors.
+
+\paragraph{A separating coordinate.}
+Write the tuple, in reordered coordinates, as $(x,y)$, where
+$x$ is a maximal algebraically independent subtuple, found by
+the dimension test. Let $X,Y$ be corresponding indeterminates.
+If $y$ is empty return the zero ideal. Let $J$ be generated
+by the rational equations already obtained. Work with
+\[
+      A=\Q(X)[Y]/J\Q(X)[Y].
+\]
+The radical of $J$ over $\Q$ is the prime ideal of the tuple.
+Hence the reduction of $A$ is the field $\Q(x,y)$ over
+$\Q(x)$, using $X\mapsto x$. It is finite over $\Q(X)$, so
+$A$ is finite dimensional, though possibly nonreduced.
+Compute a monomial basis and multiplication matrices.
+Indeed a Gr\"obner degree bound $B$ bounds the exponent of
+a pure leading power in each variable by $B$ in this
+zero-dimensional case. Standard monomials thus have degrees
+at most $B\cdot\#Y$. The preceding bounded membership calculation
+through one more degree gives all multiplication matrices in
+this basis. Put $n=\dim A$.
+
+Choose an integer linear form $w$ in $Y$ separating the points
+over an algebraic closure of $\Q(X)$. Here is a simultaneous
+test and construction. Write $\operatorname{tr}(a)$ for
+the trace of multiplication by $a$ on $A$. Over the algebraic
+closure this is a sum over distinct points, weighted by their
+positive local lengths. For any candidate $w$ the rank of
+\[
+         \big(\operatorname{tr}(w^{i+j})\big)_{0\le i,j<n}
+\]
+equals the number of distinct values of $w$, by grouping equal
+values and using the Vandermonde matrix. Its initial square
+minor of that size is nonzero. Try
+$w=Y_1+cY_2+\cdots+c^{\#Y-1}Y_{\#Y}$ on
+$1+(\#Y-1)\binom n2$ successive nonnegative integers.
+Each pair of distinct points rules out at most $\#Y-1$
+choices. Take a maximum rank $s$ and the corresponding $w$.
+
+Use the nonsingular $s$ by $s$ trace matrix to express
+$w^s$ and every $Y_j$ in terms of $1,w,\ldots,w^{s-1}$
+modulo the radical, by pairing with those powers.
+The weights in the trace pairing are nonzero in characteristic
+zero. This gives a monic squarefree equation $P(X,w)=0$
+of degree $s$ in $w$ over $\Q(X)$ and
+$Y_j=R_j(X,w)$ there, with $R_j\in\Q(X)[T]$ evaluated at
+$T=w$. In fact $P$ is the minimal polynomial in the reduced
+field by separation. Clear denominators of $P$ to obtain
+$p(X,T)\in\Z[X,T]$ of polynomial total degree $D$ and
+polynomial bit size. Extra factors in $X$ will be harmless.
+
+\paragraph{Absolute factors by local branches.}
+For completeness here is an elementary polynomial-time
+procedure for the required factors. Pick an integer tuple $a$
+where the leading coefficient and the discriminant of $p$
+in $T$ are nonzero. A grid with side larger than the degree
+of their product suffices, with polynomially many points.
+Factor $p(a,T)$ over $\Q$ by \cite{LLL} and isolate its
+complex roots. For each such root $\alpha$, compute the
+branch $T=\alpha+v(h)$ of $p(a+h,T)=0$ at $h=0$ through
+order $B_0=2D^2$. This is formal implicit solution over
+$\Q(\alpha)$, since the derivative is nonzero.
+
+The coefficients of these jets have polynomial bit size.
+For an explicit bound, put
+$F(h,V)=V-p(a+h,\alpha+V)/p_T(a,\alpha)$.
+Its constant and pure linear $V$ terms vanish. In the
+expansion by substitution of $v=F(h,v)$ each term of
+$h$-degree $j$ is a product indexed by a rooted ordered tree.
+A vertex with $b$ children uses a monomial of $V$-degree
+$b$. Leaves and unary vertices cost at least one unit of
+$h$-degree. The number of branching vertices is at most the
+number of leaves minus one. Hence each product has at most
+$2j$ factors, and the logarithm of the number of labeled trees
+is polynomial in $j$ and the input size. A common denominator
+for the coefficients of $F$ raised to $2j$, together with
+power-basis reduction, gives the asserted bit bound.
+Compute recursively by total degree with truncated polynomial
+arithmetic. The tree expansion is needed only for the estimate.
+It bounds intermediate products as well.
+
+By linear algebra find a nonzero polynomial $q(X,T)$ of
+smallest total degree at most $D$ whose substitution on
+this branch vanishes through order $B_0$. It is the absolutely
+irreducible factor through $(a,\alpha)$ up to scalar.
+Indeed there is a unique such factor $q_0$ over $k$ by
+simplicity, and it vanishes identically on the branch.
+If $q_0$ does not divide a candidate $q$ over $k$, their
+$T$-resultant is a nonzero polynomial in $X$ of degree at most
+$2D^2$, because $q_0$ has positive $T$-degree and is primitive.
+The resultant lies in the ideal of the two polynomials,
+so substitution gives order greater than $2D^2$ at $a$,
+an impossibility. Linear systems over $\Q(\alpha)$ have
+the same rank after extending scalars, so a normalized $q_0$
+is recovered in that field. All factors of positive $T$-degree
+occur since the leading coefficient did not vanish at $a$.
+For an empty $X$ the same procedure just returns the linear
+factors of a univariate polynomial.
+
+\paragraph{Selecting and closing the component.}
+Test each candidate at $(x,w(y))$ by the separation bound.
+All coefficients for one test belong to a single field
+$\Q(\alpha)$ of polynomial degree. Their joint logarithmic
+height is polynomial by the power-basis bit bounds and
+the height of $\alpha$. Combining this one field with
+the input coefficient field keeps polynomial degree.
+The size and precision estimates in the sign proof apply
+also to these algebraic coefficients by root approximation.
+Exactly one normalized factor vanishes, up to repetitions,
+since the discriminant is nonzero at the independent tuple
+$x$. Denote this factor by $q$.
+
+Let $b(X)$ be a common nonzero multiple of the leading
+coefficient of $q$ and all denominators in the formulas
+$R_j$. In variables $X,Y,T,U$ use the equations
+\[
+     q(X,T)=0,\qquad b(X)U=1,\qquad
+     b(X)Y_j=b(X)R_j(X,T).
+\]
+Eliminate $T,U$. Over $k$ the localized hypersurface ring
+is a domain since $q$ is absolutely irreducible. Evaluation
+at $x,w(y)$ embeds its fraction field into $\C$ by
+independence of $x$ and irreducibility over $k(X)$. Thus the
+contraction is exactly the desired prime ideal. The elimination
+calculation over $\Q(\alpha)$ gives a Gr\"obner basis after
+extension to $k$ and has polynomial bit cost by the first
+paragraph. This completes Theorem~\ref{exact}.
+
+The approximation theorem uses neither separation nor a
+conjecture about periods. In the exact theorem the dependence
+on a fixed format is essential to the argument at every
+elimination and interpolation step.
+
+\small
+\paragraph{Provenance.}
+Danny Adkins directs the project. OpenAI Codex developed the proof and wrote the manuscript.
+An accompanying rational-arithmetic test checks the subdivision
+and quadrature on three examples with nonreal poles near the
+interval. A second test extracts the four simple branches of
+$((T^2-X)^2-8)^2$ after reduction, at $X=3$.
+Neither test implements the general algorithm.
+\texttt{Separation.lean} concerns threshold, residual and length
+inequalities only.
+\begin{thebibliography}{10}
+\bibitem{Dec} Vibemath, \href{https://github.com/dannyadkins/vibemath/blob/06515f2577949fdfa3c1dcaa269725b5bd479fac/collection/ii/period-decision/decision.pdf}{Deciding equality and algebraic relations of Kontsevich--Zagier periods},
+Theorem 1, Proposition 3 and Section 6.
+\bibitem{LMS} P.~Lairez, M.~Mezzarobba and M.~Safey El Din,
+\href{https://arxiv.org/abs/1904.11705}{Computing the volume of compact semi-algebraic sets}.
+\bibitem{Res} J.~Koll\'ar, \emph{Lectures on resolution of singularities}, Annals of Mathematics Studies 166, Princeton, 2007.
+\bibitem{Hardt} R.~M.~Hardt,
+\href{https://doi.org/10.2307/2374240}{Semi-algebraic local-triviality in semi-algebraic mappings}, Amer. J. Math. 102 (1980).
+\bibitem{OS} T.~Ohmoto and M.~Shiota,
+\href{https://arxiv.org/abs/1505.03970}{$C^1$-triangulations of semialgebraic sets}.
+\bibitem{BPR} S.~Basu, R.~Pollack and M.-F.~Roy,
+\emph{Algorithms in real algebraic geometry}, 2nd ed., Springer, 2006.
+\bibitem{Del} P.~Deligne,
+\emph{\'Equations diff\'erentielles \`a points singuliers r\'eguliers},
+Lecture Notes in Math.\ 163, Springer, 1970, Chapter II, Sections 6--7.
+\bibitem{Dube} T.~Dub\'e, \href{https://doi.org/10.1137/0219053}{The structure of polynomial ideals and Gr\"obner bases}, SIAM J. Comput. 19 (1990), 750--773.
+\bibitem{Asc} M.~Aschenbrenner, \href{https://www.math.ucla.edu/~matthias/pdf/ideal2.pdf}{Ideal membership in polynomial rings over the integers}, J. Amer. Math. Soc. 17 (2004), 407--441.
+\bibitem{LLL} A.~K.~Lenstra, H.~W.~Lenstra Jr.\ and L.~Lov\'asz,
+Factoring polynomials with rational coefficients, Math.\ Ann.\ 261 (1982), 515--534.
+\end{thebibliography}
+\end{document}

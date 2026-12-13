@@ -4,6 +4,8 @@
 
 ## 13 December 2026
 
+[Bit complexity of integration and exact tests for periods](ii/integration/) separates the fixed-format approximation algorithm from the conditional exact tests. The opening summaries of the Chow retraction now specify dimension $n\ge2$, as in the paper.
+
 Added a [reader’s guide](guide.md) and links to the effective supplement and the surface theorem under (D). The two Pisot papers now cite Dèbes and Zannier’s universal Hilbert sequence over the rationals. The statements and proofs are unchanged.
 
 [Deciding equality and algebraic relations of Kontsevich–Zagier periods](ii/period-decision/) states its model-uniform comparison input in §2. A second use of submersion at a larger scale identifies the full numerical locus. This paper treats arbitrary integral presentations and is separate from the earlier 1-period algorithm.

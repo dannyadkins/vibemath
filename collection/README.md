@@ -8,7 +8,7 @@ An integral can be approximated to a million places without settling whether it 
 |---|---|
 | [Torsion outside the first Betti stratum](iv/betti-torsion/torsion.pdf) · 2 pages | A cycle can take values of every sufficiently large finite order even though its local Betti fibers are discrete. [Example](iv/betti-torsion/) |
 | [Pisot units with full adelic image](iii/adelic-pisot/adelic-pisot.pdf) · 9 pages | One sequence preserves the entire Galois action on torsion, eventually for each fixed abelian scheme over an open rational line over the rationals. [Construction](iii/adelic-pisot/) |
-| [Simply connected varieties and algebraic correspondences](iv/simply-connected/simply.pdf) · 11 pages | All but two pieces of a rational Chow motive can be recovered in the same dimension after imposing simple connectivity. [Proof guide](iv/simply-connected/) |
+| [Simply connected varieties and algebraic correspondences](iv/simply-connected/simply.pdf) · 11 pages | In dimension $n\ge2$ the construction recovers the rational Chow motive except for the Picard and dual Picard pieces. [Proof guide](iv/simply-connected/) |
 | [Deciding equality and algebraic relations of periods](ii/period-decision/decision.pdf) · 10 pages | Assuming [model-uniform comparison](ii/period-decision/), a way to tell when two integrals agree exactly and to find all their polynomial relations. |
 
 The contents below include earlier papers under their original hypotheses. A link to a Lean or computational check specifies which steps it covers. [How to read the evidence](guide.md#checking-a-result)
@@ -20,6 +20,8 @@ The contents below include earlier papers under their original hypotheses. A lin
 **Hodge–Tate weights from congruences.** How much of a characteristic-zero restriction can be seen on finite torsion? Theorem 9 of the surface paper studies polynomial identities on the Galois image at a fixed prime and their consequences for the Hodge–Tate cocharacter. [Paper, p. 15](../notes/abelian-varieties/surfaces/surfaces.pdf#page=15) · [Source](../notes/abelian-varieties/surfaces/surfaces.tex) · [Checks](../notes/abelian-varieties/CHECKS.md)
 
 ## II. Periods and Transcendence
+
+**Bit complexity of integration.** In each fixed format, absolutely convergent rational integrals on semialgebraic domains can be approximated in time polynomial in the input bit length and precision. **Exact** tests in polynomial time require the separate separation and description bounds of §4. [Paper](ii/integration/precision.pdf) · [Source](ii/integration/precision.tex) · [Examples and Lean scope](ii/integration/)
 
 **Deciding equality and algebraic relations of Kontsevich–Zagier periods.** Assuming OpenAI’s comparison theorem 7.6 in setting R with the hypotheses in §2, a terminating procedure computes all algebraic relations among any finite list of periods given by absolutely convergent integrals. This includes equality in [Problem 1 of Kontsevich and Zagier](https://www.ihes.fr/~maxim/TEXTS/Periods.pdf). [Paper](ii/period-decision/decision.pdf) · [Source](ii/period-decision/decision.tex) · [Proof guide](ii/period-decision/)
 
