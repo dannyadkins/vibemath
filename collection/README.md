@@ -33,6 +33,8 @@ The contents below include earlier papers under their original hypotheses. A lin
 
 ## III. Uniformity in Arithmetic Geometry
 
+**Sharp multiplicity bounds for elliptic conductors.** Assuming the stated rational-point cases of truncated Vojta, squarefree conductors have bounded multiplicity over each fixed number field $k$. For a prescribed conductor with $a$ additive primes the bound is $O_k(5^a)$, or $O_k(2^a)$ away from $j=0,1728$. The matching lower constructions are unconditional. [Paper](iii/elliptic-conductors/conductors.pdf) · [Source](iii/elliptic-conductors/conductors.tex) · [Proof guide and Lean scope](iii/elliptic-conductors/)
+
 **Torsion growth and Brauer groups of K3 surfaces.** Fix a projective K3 surface over a field finitely generated over the rationals. The maximum size of the Brauer group modulo constants in relative degree at most $D$ has order $D^{2/(n-1)}$ for totally real endomorphisms and $D^{2/n}(\log\log D)^{1/n}$ for CM. Here $n$ is the dimension of transcendental cohomology over its Hodge endomorphism field. The bounds allow all forms. [Paper](iii/brauer-growth/growth.pdf) · [Source](iii/brauer-growth/growth.tex) · [Proof guide and Lean scope](iii/brauer-growth/)
 
 **Specialization in degrees $d\ge2$.** The Pisot units also give points on curves that eventually preserve the full joint image at any **fixed finite set of primes**, simultaneously at all depths. [Corollary 2](iii/pisot/pisot.pdf#page=4) · [Source](iii/pisot/pisot.tex) · [Exact checks](iii/pisot/check.py)

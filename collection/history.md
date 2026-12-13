@@ -4,6 +4,8 @@
 
 ## 13 December 2026
 
+[Sharp multiplicity bounds for elliptic conductors](iii/elliptic-conductors/) uses a rational-point case of truncated Vojta. The paper includes a seven-factor reduction for squarefree conductors, sharpness examples and a formal proof of the finite weighted count from the stated height inputs.
+
 [Bit complexity of integration and exact tests for periods](ii/integration/) separates the fixed-format approximation algorithm from the conditional exact tests. The opening summaries of the Chow retraction now specify dimension $n\ge2$, as in the paper.
 
 Added a [reader’s guide](guide.md) and links to the effective supplement and the surface theorem under (D). The two Pisot papers now cite Dèbes and Zannier’s universal Hilbert sequence over the rationals. The statements and proofs are unchanged.

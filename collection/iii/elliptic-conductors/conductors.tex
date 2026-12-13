@@ -1,0 +1,528 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=0.97in,bottom=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\definecolor{deep}{HTML}{135460}
+\usepackage[colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep]{hyperref}
+\hypersetup{pdfauthor={OpenAI Codex},pdftitle={Sharp multiplicity bounds for elliptic conductors from truncated Vojta}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2.5pt}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\N}{\mathrm N}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\J}{\mathcal J}
+\newcommand{\V}{\mathrm{V}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\raggedbottom
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Sharp multiplicity bounds for elliptic conductors\\[3pt]from truncated Vojta\par}
+\vspace{5pt}
+{\large Twists at additive primes and a bound for unit equations\par}
+\vspace{5pt}
+{\small\color{deep} Conditional on a rational-point inequality \quad 13 December 2026}
+\end{center}
+\begin{abstract}
+Fix a number field $k$. Under truncated Vojta for $k$-points
+of a power of the three-marked line, the number of elliptic curves
+over $k$ with a given conductor is $O_k(5^a)$, where $a$ counts the
+primes of additive reduction. Excluding $j=0,1728$ gives $O_k(2^a)$.
+Both bases are optimal, even with the latter bound restricted to
+non-CM curves. The number with good reduction outside $s$ prescribed
+places is $O_k(6^s)$, also sharp. A single power of dimension 37
+suffices for these bounds. Allowing all powers gives
+$\exp(o_k(s))$ bounds for the number of distinct $j$-invariants and
+for the number of solutions of the two-variable $S$-unit equation
+with arbitrary nonzero coefficients. The proof counts how many
+places each point misses, with weights proportional to their log norms.
+\end{abstract}
+
+\section{Conductors and sets of bad primes}
+A squarefree conductor prescribes the primes of multiplicative
+reduction and permits no other bad primes. Does the number of
+elliptic curves with that conductor stay bounded even as the list
+of primes grows? Under the inequality below it does. Repeated
+prime factors change the answer. At a prime of additive reduction
+several twists can have the same conductor. The point of the
+weighted estimate in Section~2 is to count these choices together
+with the possible $j$-invariants.
+All curves are counted up to $k$-isomorphism. For an integral
+ideal $\mathfrak n\ne 0$ put
+\[
+ a=a(\mathfrak n)=\#\{\mathfrak p:\mathfrak p^2\mid\mathfrak n\},
+ \qquad \E(\mathfrak n)=\{E/k:\mathfrak f_E=\mathfrak n\}.
+\]
+The conductor exponent is zero for good reduction, one for
+multiplicative reduction and at least two for additive reduction.
+At residue characteristic at least five it is exactly two in the
+last case \cite{Sil,Tate}. A star on a set of curves excludes
+the two invariants $0,1728$.
+
+\begin{theorem}\label{main}
+Assume \textup{($\V_{37}$)} below over $k$. Uniformly in
+$\mathfrak n$,
+\[
+       \#\E(\mathfrak n)\ll_k 5^a,\qquad
+       \#\E^*(\mathfrak n)\ll_k 2^a .
+\]
+If only the \emph{exact} bad set of cardinality $s$ is prescribed,
+the bounds are $O_k(5^s)$ and $O_k(2^s)$, respectively.
+The number of elliptic curves with good reduction outside a
+prescribed set of $s$ finite places is $O_k(6^s)$.
+Each base here is best possible for every fixed $k$.
+The lower bounds are unconditional.
+\end{theorem}
+
+In particular squarefree conductors have uniformly bounded
+multiplicity. More generally the bound is independent of both
+the number and the sizes of the primes of multiplicative reduction.
+For arbitrary $\mathfrak n$ it implies $O_{k,\eps}((\N\mathfrak n)^\eps)$
+for every $\eps>0$, by absorbing a factor five at each prime of
+sufficiently large norm. The power $37$ in the hypothesis is a
+sufficient choice. For squarefree conductors alone seven suffice.
+
+\paragraph{The precise input.}
+Write $h$ for the absolute logarithmic height and
+$U=\PP^1-\{0,1,\infty\}$. For a set of finite places define
+\[
+ w_v=\frac{\log\N v}{[k:\Q]},\qquad W(S)=\sum_{v\in S}w_v .
+\]
+For $x\in U(k)$ let $D(x)$ be the places where $x$ reduces to
+one of the three omitted points, in the usual projective model.
+
+\emph{Hypothesis $(\V_t)$.}
+For every rational $\epsilon>0$ there is a proper closed subset
+$Z\subset U^t$ and a constant $C$, depending only on $k,t,\epsilon$,
+such that for $(x_1,\ldots,x_t)\in U(k)^t\setminus Z$,
+\begin{equation}\label{v}
+       (1-\epsilon)\sum_{i=1}^t h(x_i)
+       \le W\left(\bigcup_{i=1}^t D(x_i)\right)+C .
+\end{equation}
+This is the rational-point case of truncated Vojta
+\cite[Conjecture 2.3]{Vojta} on $(\PP^1)^t$. The log canonical
+bundle for the reduced union of the coordinate boundaries is
+$\oo(1,\ldots,1)$, and the ground-field discriminant is fixed.
+At a crossing the count on the right charges the place once.
+Theorem A of \cite{Open} contains this assertion. Take the
+excluded places to be the archimedean ones and the ample
+height to be the sum of the standard heights. The present
+paper treats this input as a hypothesis. No effectivity is
+needed for Theorem~\ref{main}.
+
+\paragraph{Context.}
+Brumer and Silverman \cite{BS} study counts in terms of the
+product of allowed primes, and Helfgott and Venkatesh
+\cite[Theorem 4.5]{HV} give a power bound in the conductor over
+$\Q$. Best and Matschke \cite[\S1.1]{BM} display the exact twist
+multipliers for sets of initial primes. These multipliers explain
+the different bases in Theorem~\ref{main}. The arithmetic issue
+is how many distinct $j$-invariants can contribute at once, and how
+many of the quadratic twists of each are still available.
+
+An earlier argument in this project used Legendre parameters
+over extensions of bounded degree. Working instead with
+$x=j/1728$ keeps all coordinates in $k$. The indices three and
+two over $0$ and $1$ leave a positive fraction of its height.
+The count weighted by the places of failure of these
+divisibilities gives the bound over all the invariants.
+
+\section{Counting the places a point misses}
+At $v\in D(x)$ take the unique positive contact order among
+\[
+   \operatorname{ord}_v(x),\qquad
+   \operatorname{ord}_v(1-x),\qquad -\operatorname{ord}_v(x).
+\]
+Here the first two apply at $0$ and $1$, and the third at infinity.
+Choose $m_0,m_1,m_\infty\in\{2,3,\ldots,\infty\}$ with
+\[
+          \delta=1-\frac1{m_0}-\frac1{m_1}-\frac1{m_\infty}>0.
+\]
+Let $T(x)$ consist of the places of $D(x)$ whose contact order
+is not divisible by the corresponding $m$. At index infinity
+every positive order is included. The product formula gives
+\begin{align}
+ W(T(x)) &\le W(D(x))\le 3h(x)+\log2,\label{total}\\
+ W(D(x)\setminus T(x)) &\le (1-\delta)h(x)+\log2 .\label{fraction}
+\end{align}
+Indeed the full positive orders at the three marks contribute at most
+$h(x),h(1-x),h(x)$, respectively, with $h(1-x)\le h(x)+\log2$.
+In the second estimate divide each by its index.
+
+\begin{lemma}\label{grid}
+Assume \textup{($\V_t$)} with $t\delta>b>0$.
+For every finite set $S$ there are $O_{k,t,\delta,b}(1)$ points
+$x\in U(k)$ with $T(x)\subseteq S$ and $h(x)\ge W(S)/b$.
+\end{lemma}
+\begin{proof}
+Choose rational $\epsilon>0$ with $t(\delta-\epsilon)>b$. For a tuple
+of such points off $Z$, use \eqref{fraction} on the contacts
+outside $S$ and pay once for those in $S$. With
+$h_*=\min_i h(x_i)$,
+\[
+        t(\delta-\epsilon)h_*
+        \le W(S)+C+t\log 2\le b h_*+C+t\log 2 .
+\]
+Thus $h_*$ is bounded. Remove all individual points up to this
+height, a fixed finite set by Northcott. The whole Cartesian
+$t$-th power of the remaining set lies in $Z$. A nonzero
+polynomial vanishing on $Z$ cannot vanish on a grid with more
+points per side than its largest individual degree. This follows
+by interpolation successively in each variable.
+\end{proof}
+
+\begin{proposition}\label{weighted}
+Let $B,A$ be disjoint finite sets of places and $r>1$.
+If
+\[
+                  t\delta>\frac{3r}{r-1},
+\]
+then \textup{($\V_t$)} implies
+\begin{equation}\label{mass}
+    \sum_{B\subseteq T(x)\subseteq B\cup A}
+             r^{-|A\setminus T(x)|}\ll_{k,t,\delta,r}1 .
+\end{equation}
+Here $x$ runs through $U(k)$. In particular the unweighted count
+is $O_{k,t,\delta,r}(r^{|A|})$, independently of $B$.
+\end{proposition}
+\begin{proof}
+Write $S=B\cup A$ and choose
+$3r/(r-1)<b<t\delta$. By Lemma~\ref{grid} the points with
+$h(x)\ge W(S)/b$ contribute a bounded amount. Choose
+$3/b<\lambda<1-1/r$. If $W(S)$ is sufficiently large, each
+remaining point satisfies $W(T(x))<\lambda W(S)$ by
+\eqref{total}. For smaller $W(S)$ the remaining points all
+have bounded height and may also be removed at bounded cost.
+
+Take any finite family of the remaining points. If $A$ is
+empty, none is possible, since $B\subseteq T(x)$. Otherwise,
+choose $v\in A$ with probability $w_v/W(A)$. For every point,
+\[
+       \Pr(v\notin T(x))=
+       \frac{W(S)-W(T(x))}{W(A)}\ge 1-\lambda .
+\]
+On the event of missing $v$ the point is allowed for
+$(B,A\setminus\{v\})$ and its former summand is $1/r$ times
+the new summand. Hence a uniform upper bound $M_{s-1}$ in
+\eqref{mass} at $|A|=s-1$ gives a bound at $s$ of
+\[
+                      C_0+\frac{M_{s-1}}{r(1-\lambda)}
+\]
+for a fixed $C_0$. The coefficient is strictly less than one.
+A constant
+$M\ge C_0/(1-1/(r(1-\lambda)))$ therefore works at every stage,
+first on finite subfamilies and hence on the entire sum.
+\end{proof}
+
+\section{Local choices of twist}
+For the rest of the elliptic argument take the indices
+$(3,2,\infty)$, so $\delta=1/6$. Write $P$ for the places over
+$2,3$, and $T_0(x)=T(x)\setminus P$. Removing $P$ from the
+test in \eqref{mass} changes its bound by at most a constant
+depending on $k$, by allowing every subset of $P$ in $T(x)$.
+
+\begin{lemma}\label{local}
+Let $x=j(E)/1728\in U(k)$ and $v\notin P$.
+There exists a quadratic twist of $E$ over $k_v$ with good
+reduction if and only if $v\notin T_0(x)$. When one exists,
+exactly one valuation parity of the twisting parameter
+gives good reduction. Multiplicative reduction implies
+$v\in T_0(x)$ and fixes one valuation parity as well.
+\end{lemma}
+\begin{proof}
+A minimal equation with good reduction has unit discriminant
+$\Delta$. Since
+\[
+ x=c_4^3/(1728\Delta),\qquad x-1=c_6^2/(1728\Delta),
+\]
+it has the required divisibilities and no pole. Conversely
+suppose $v\notin T_0(x)$. Put
+$u=\operatorname{ord}_v(x)/3$, $w=\operatorname{ord}_v(x-1)/2$.
+They are nonnegative integers with $\min(u,w)=0$. The curve
+\[
+                y^2=X^3-3x(x-1)X-2x(x-1)^2
+\]
+has $j=1728x$ and discriminant $1728x^2(x-1)^3$.
+Twist by a uniformizer to the power $e\in\{0,1\}$ for which
+$u+w+e$ is even. Divide the coefficients of $X$ and $1$
+by the fourth and sixth powers of the uniformizer raised
+to $(u+w+e)/2$. The resulting valuations are $u,w$
+and the discriminant is a unit.
+
+All curves with this $j$ differ by quadratic twist.
+A unit twist is unramified here and preserves the reduction
+class among good, multiplicative and additive. A ramified
+quadratic twist of a semistable curve has inertia acting
+by a nontrivial quadratic character times unipotents on
+an auxiliary Tate module. It is additive. Multiplicative
+reduction has a pole of $j$, which proves the remaining assertions.
+\end{proof}
+
+The global cost of prescribing valuations modulo $m$ is bounded
+for fixed $k,m$. In fact the map
+\[
+   k^\times/k^{\times m}\longrightarrow
+           \bigoplus_{v\ {\rm finite}}\Z/m\Z,\qquad
+   d\longmapsto(\operatorname{ord}_v d\bmod m)_v
+\]
+has finite kernel and cokernel. The kernel is an extension of
+$\Cl(k)[m]$ by $\oo_k^\times/\oo_k^{\times m}$, and the cokernel
+is $\Cl(k)/m\Cl(k)$ by taking ideal classes. In particular, a
+bounded factor suffices to leave the places in $P$ unrestricted.
+
+\begin{proof}[Proof of the upper bounds in Theorem~\ref{main}]
+First fix the conductor. Away from $P$ let $B$ be its places of
+exponent one and $A$ its places of exponent at least two.
+For $j\ne0,1728$, Lemma~\ref{local} implies
+\[
+               B\subseteq T_0(x)\subseteq B\cup A .
+\]
+Choose a reference curve with this $j$. Outside $A\cup P$ the
+parity of the twisting parameter is forced. At each $v\in A$
+outside $T_0(x)$ the parity is also forced, since the parity
+giving good reduction is forbidden. This leaves at most
+$O_k(2^{|A\cap T_0(x)|})$ twists. Summing gives
+\[
+ \#\E^*(\mathfrak n)
+     \ll_k 2^{|A|}\!
+         \sum_{B\subseteq T_0(x)\subseteq B\cup A}
+                  2^{-|A\setminus T_0(x)|}
+     \ll_k 2^a ,
+\]
+by Proposition~\ref{weighted}, since $37/6>6$. If just the
+exact bad set is prescribed, take $B=\varnothing$ and $A$ the
+bad set away from $P$. At a place of $A$ outside $T_0(x)$ the
+same good parity is forbidden. This yields $O_k(2^s)$.
+For good reduction outside a given set each $j$ allows
+$O_k(2^s)$ twists, and the unweighted consequence of
+Proposition~\ref{weighted} allows $O_k(2^s)$ invariants.
+
+It remains to consider the two exceptional invariants. For
+$j=0$ use $y^2=X^3+d$ with $d$ modulo sixth powers.
+For $j=1728$ use $y^2=X^3+dX$ with $d$ modulo fourth powers.
+At $v\notin P$ good reduction occurs exactly for valuation
+zero modulo six or four, respectively. Indeed after scaling
+to the least nonnegative valuation residue the discriminant
+valuation is twice or three times that residue, strictly below
+twelve. All bad reduction is additive since $j$ has no pole.
+Thus a prescribed conductor permits $O_k(5^a)$ and $O_k(3^a)$
+forms respectively. For an exact bad set replace $a$ by $s$.
+Allowing good reduction at the prescribed places gives
+$O_k(6^s)$ and $O_k(4^s)$. This proves the asserted bounds.
+\end{proof}
+
+For squarefree conductor, $T_0(x)=B$ in the first part of the
+proof, and $x$ has a pole at every place of $B$. Hence
+$W(B)\le h(x)$. The proof of Lemma~\ref{grid} with
+$t=7$, $b=1$ applies directly, absorbing $W(P)$ in the constant.
+This proves the assertion with $(\V_7)$ and arbitrary fixed $k$.
+
+\paragraph{An effective reduction over the rationals.}
+For squarefree conductor over $\Q$ one can express the bound
+in terms of just one exceptional locus and additive constant.
+Suppose in addition that for $(\V_7)$ at $\epsilon=1/84$
+one is given an upper bound $C\ge0$ for the constant in
+\eqref{v}, and a nonzero polynomial vanishing on its exceptional
+locus, of largest individual degree $D_0$. Put
+\[
+       T=12(C+\log 6+7\log 2),\qquad
+       M\in\Z,\quad M\ge\exp(T).
+\]
+Then for every squarefree $N$ the number of $\Q$-isomorphism
+classes of conductor $N$ is at most
+\[
+                     D_0+(2M+1)M+2.
+\]
+Indeed for seven invariants $j_i\ne0,1728$ of curves of this
+conductor, write $x_i=j_i/1728$ and $h_*=\min_i h(x_i)$.
+If the tuple lies outside the exceptional locus, then
+\eqref{fraction} and \eqref{v} give
+\[
+  \frac{13}{12}h_*
+     \le W(B)+\log 6+C+7\log 2
+     \le h_*+\log 6+C+7\log 2 ,
+\]
+since $7(1/6-1/84)=13/12$ and the places over $2,3$
+cost at most $\log6$ in total. Thus all seven-tuples from
+the parameters of height greater than $T$ lie on the given
+polynomial, leaving at most $D_0$ such parameters by the
+grid argument. A rational number of height at most $T$
+has numerator of absolute value at most $M$ and positive
+denominator at most $M$ in lowest terms.
+
+Finally a fixed $j$ contributes at most one semistable
+$\Q$-isomorphism class. To see this, let two such curves
+be isomorphic over $\overline\Q$. The Galois action on their
+geometric Hom lattice has finite image, since finitely many
+generators are defined over a finite extension. At each finite
+prime $p$, embed that lattice tensored with $\Q_\ell$ into
+the Hom of their rational Tate modules for some $\ell\ne p$.
+This injection follows by factoring maps killing $\ell^n$-torsion
+through multiplication by $\ell^n$ and passing to the limit.
+Semistability makes each inertia element unipotent on both
+modules \cite[IX, 3.5]{SGA}, hence also on the Hom space.
+A finite-order unipotent in characteristic zero is the identity.
+The splitting field of the Hom lattice is therefore unramified
+at every finite prime, hence trivial by Minkowski's discriminant
+bound. The isomorphism descends. The last summand accounts
+for the invariants $0$ and $1728$. No numerical
+values for the exceptional polynomial or $C$ are assumed available.
+
+\section{Sharpness}
+The constructions work over every fixed number field.
+At any fixed finite place there are only boundedly many conductor
+exponents for elliptic curves over the completion \cite{Tate}.
+Alternatively, in a family of twists of a single curve it suffices
+that local power classes form a finite group.
+
+\begin{proof}[Proof of the lower bounds in Theorem~\ref{main}]
+Choose $s$ distinct principal prime ideals away from $P$, with
+generators $\pi_1,\ldots,\pi_s$. Such primes exist by Chebotarev
+in the Hilbert class field. Taking
+$d=\prod_i\pi_i^{e_i}$ for $0\le e_i\le5$ gives $6^s$
+distinct curves with $j=0$ and good reduction outside these
+places and $P$. Restricting to $1\le e_i\le5$ gives $5^s$
+curves, all of conductor exponent two at every chosen place.
+A fixed positive fraction have the same conductor at $P$ by
+pigeonholing. The number of additive places and the size of
+the bad set are both $s+O_k(1)$.
+
+For the bound away from the exceptional invariants, take
+$x=\prod_i\pi_i/5$, now also avoiding primes above five in
+the choice of the $\pi_i$. Put $P'=P\cup\{v:v\mid5\}$
+and $T'=T(x)\setminus P'$. Thus $|T'|\ge s$, and $j=1728x$
+is not integral, so the curve is non-CM \cite{Sil}.
+At every place of $T'$ its $j$ is integral but no twist
+has good reduction. All twists there have conductor exponent two.
+
+Start with the displayed equation of Lemma~\ref{local}.
+Outside $P'\cup T'$ prescribe the parity of a twist giving good
+reduction. Only finitely many prescribed parities are nonzero.
+To meet the global ideal class constraint, fix a finite set $L$
+of places whose classes generate $\Cl(k)/2\Cl(k)$, and leave
+their parities free. The valuation map above now realizes the
+prescription, even with completely arbitrary parities on
+$T'\setminus L$. Indeed after assigning all parities outside
+$L$, the remaining obstruction can be canceled using $L$.
+This gives at least $2^{|T'|-|L|}$ distinct twists with
+identical conductor outside $P'\cup L$. A fixed positive
+fraction have a common conductor everywhere. Both its additive
+count and its number of bad places are $|T'|+O_k(1)$.
+This proves sharpness in the stated non-CM family.
+\end{proof}
+
+\section{Counting geometric classes and unit solutions}
+Assume now $(\V_t)$ for every $t$. In Proposition~\ref{weighted}
+one may take $r$ arbitrarily close to one. The notation
+$\exp(o_k(s))$ as an upper bound means
+$O_{k,\eps}(\exp(\eps s))$ for every $\eps>0$.
+
+\begin{corollary}\label{geo}
+With good reduction outside $s$ prescribed places the number
+of distinct $j$-invariants is at most $\exp(o_k(s))$. For a
+fixed conductor the bound is $\exp(o_k(a))$. Moreover, for a
+set $S$ of $s$ rational primes containing $2,3$, the number
+of $\Q$-isomorphism classes with good reduction outside $S$ is
+\[
+                2\cdot6^s+2\cdot4^s+
+                   O_{\eps}\big((2+\eps)^s\big).
+\]
+The last term cannot be replaced by $O(2^s)$.
+\end{corollary}
+\begin{proof}
+Use the unweighted conclusion with the same $B,A$ as in the proof
+of Theorem~\ref{main}. Over $\Q$ with $2,3\in S$, the two special
+invariants give exactly the first two terms, including either
+sign of $d$. Every other invariant that occurs gives exactly
+$2^{s+1}$ twists, by the sign and all parity choices in $S$,
+as in \cite[\S1.1]{BM}. This proves the formula. Arbitrarily
+many distinct invariants occur together by taking the union of
+the bad sets of finitely many curves.
+\end{proof}
+
+\begin{corollary}\label{units}
+For nonzero $\alpha,\beta\in k$ and a set $S$ of $s$ finite
+places, the number of solutions of
+\[
+       \alpha u+\beta v=1,\qquad
+       u,v\in\oo_{k,S}^{\times}
+\]
+is at most $\exp(o_k(s))$, uniformly in the coefficients.
+\end{corollary}
+\begin{proof}
+Choose the three indices infinite, and put $x=\alpha u$.
+Then $T(x)=D(x)$. Outside $S$ this set is precisely the
+union $B$ of the supports of the principal divisors of
+$\alpha,\beta$ outside $S$, since $1-x=\beta v$.
+Apply Proposition~\ref{weighted} with $A=S$. Each $x$
+determines the solution.
+\end{proof}
+
+The classical bounds for the two-variable unit equation are
+exponential in $s$, or more generally in the multiplicative
+rank \cite{BeS}. The argument here requires a fixed ground field
+and uses the prime support. It gives no uniform estimate in the
+rank of arbitrary multiplicative subgroups.
+
+There is also a substantial lower bound for the number of
+geometric classes at a single conductor. By
+\cite[Theorem 1]{KS}, for every $0<\gamma<2-\sqrt2$
+there are arbitrarily large sets of $s$ rational primes with
+at least $\exp(s^\gamma)$ primitive triples $a+b=c$ supported
+there. The ratios $u=a/c$ have bounded repetition. The Legendre
+curves with parameters $u$ have good reduction off those primes
+and $2$, and their $j$ map has degree six. At each allowed prime
+$p\ge5$ where a given curve is good or multiplicative, twist it
+by $p$, combining these choices in a single squarefree twist.
+At the other odd primes these twists are unramified. The new
+curves all have conductor exponent two at each allowed prime
+$p\ge5$, and zero at all other $p\ge5$. Pigeonholing
+the exponents at $2,3$ preserves a positive fraction of the
+invariants. Consequently along a sequence of rational conductors
+with additive count $a\to\infty$ the geometric count is at least
+$\exp(a^\gamma)$ for any such $\gamma$, by starting with a
+slightly larger exponent. This illustrates the gap between
+the subexponential bound and the more precise predictions for
+unit equations discussed in \cite[\S1]{KS}.
+
+\paragraph{Provenance.}
+This work belongs to the vibemath project directed by Danny Adkins.
+OpenAI Codex developed the argument, manuscript and checks.
+The accompanying Lean theorem
+\texttt{Conductors.weighted\_deletion} proves the finite
+weighted estimate in Proposition~\ref{weighted} given a uniform
+exceptional count and the remaining strict log-mass inequality
+at every subset. Its inputs correspond to $q=1/r$, $l=\lambda$,
+$b=W(B)$ and optional contacts $T(x)\setminus B$.
+The height argument establishing these inputs, the arithmetic of
+twists, the lower bounds and the external inequality are outside
+this formalization.
+
+\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{BM} A. J. Best and B. Matschke,
+\href{https://arxiv.org/abs/2007.10535v1}{Elliptic curves with good reduction outside of the first six primes}, \S\S1.1, 3.
+\bibitem{BeS} F. Beukers and H. P. Schlickewei,
+\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa78/aa7826.pdf}{The equation $x+y=1$ in finitely generated groups}, Acta Arith. 78 (1996), 189--199.
+\bibitem{BS} A. Brumer and J. H. Silverman,
+\href{https://doi.org/10.1007/BF02567942}{The number of elliptic curves over $\Q$ with conductor $N$}, Manuscripta Math. 91 (1996), 95--102.
+\bibitem{HV} H. A. Helfgott and A. Venkatesh,
+\href{https://arxiv.org/abs/math/0405180v2}{Integral points on elliptic curves and 3-torsion in class groups}, J. Amer. Math. Soc. 19 (2006), 527--550.
+\bibitem{KS} S. Konyagin and K. Soundararajan,
+\href{https://arxiv.org/abs/math/0604453v1}{Two $S$-unit equations with many solutions}, J. Number Theory 124 (2007), 193--199.
+\bibitem{Open} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{Vojta's conjecture and strong Bombieri--Lang}, December 11, 2026, Theorem A. Used as a hypothesis.
+\bibitem{SGA} A. Grothendieck, Modèles de Néron et monodromie, SGA 7 I, Exposé IX, Lecture Notes in Math. 288, Springer, 1972.
+\bibitem{Sil} J. H. Silverman, \emph{The arithmetic of elliptic curves}, second edition, Springer, 2009, Chs. VII, X, and \emph{Advanced topics in the arithmetic of elliptic curves}, Springer, 1994, Chs. II, IV.
+\bibitem{Tate} J. Tate, Algorithm for determining the type of a singular fiber in an elliptic pencil, in \emph{Modular functions of one variable IV}, Lecture Notes in Math. 476, Springer, 1975, 33--52. See also A. Brumer and K. Kramer, \href{https://www.numdam.org/item/CM_1994__92_2_227_0/}{The conductor of an abelian variety}, Compos. Math. 92 (1994), 227--248.
+\bibitem{Vojta} P. Vojta, \href{https://arxiv.org/abs/math/9806171}{A more general abc conjecture}, Int. Math. Res. Not. 1998, 1103--1116.
+\end{thebibliography}
+\end{document}
