@@ -20,6 +20,8 @@ A hyperbolic three-manifold can have an end shaped like a narrowing tube with to
 
 [The volume paper](ii/volumes/) assumes point comparison (P) and a finiteness condition (F) for the dilogarithm. Consider connected complete finite-volume hyperbolic three-manifolds without boundary, up to isometry, including nonorientable ones. Fix a volume ceiling and a bound on the transcendence degree of a field. Only boundedly many manifolds below the ceiling can have volume in that field, with the same bound as the field varies. To count a single volume $v$, take the field $\mathbb Q(v)$. The proof cuts the calculation into ideal tetrahedra, whose vertices are at infinity. The sign of a second derivative prevents a list of shapes satisfying the volume relation from moving along a complex curve. The arithmetic inputs limit how many relations to consider.
 
+For the [question about ratios](ii/volumes/volumes.pdf#page=12), a smaller comparison suffices. Take the twelfth root of unity $\zeta=\exp(2\pi i/12)$ and its fifth power. The automorphism interchanging them gives a second direction in a two-dimensional space. Under the joint group comparison (G) at this pair, closed orientable examples with invariant trace fields $\mathbb Q(i)$ and $\mathbb Q(\sqrt{-3})$ have irrational volume ratio. This argument alone gives no multiplicity bound.
+
 ## Choosing a number before seeing the equation
 
 The polynomial $X^2-t$ is irreducible with a variable $t$. Setting $t=4$ loses that property. Can a sequence of substitutions work eventually for every fixed irreducible polynomial? [Dèbes and Zannier](https://doi.org/10.1017/S0305004197001849) showed that the integers $2^m+m$ do so over the rationals.

@@ -1,6 +1,6 @@
 # Hyperbolic volume multiplicities and the dilogarithm
 
-[Paper · 16 pages](volumes.pdf) · [Source](volumes.tex) · [Arithmetic hypotheses](volumes.pdf#page=3) · [Collection](../../)
+[Paper · 19 pages](volumes.pdf) · [Source](volumes.tex) · [Arithmetic hypotheses](volumes.pdf#page=3) · [Collection](../../)
 
 Filling the cusp of a hyperbolic three-manifold with one cusp gives infinitely many different volumes below the original one. How often can **one** volume recur? And can two volumes have irrational ratio? [Gromov asked both questions in 1979–80](https://www.ihes.fr/~gromov/wp-content/uploads/2018/08/129-1.pdf).
 
@@ -15,10 +15,11 @@ The bounded interval is essential. A hyperbolic knot complement has cyclic cover
 | Inputs in §2 | Consequence |
 |---|---|
 | Point comparison (P) | All polynomial relations on a finite tuple of Bloch–Wigner values at algebraic arguments follow from rational homogeneous linear ones. |
-| (P) and finiteness (F) | The two volume conclusions, including the uniform field bound. |
+| (P) and finiteness (F) | Both answers, the uniform field bound and arbitrarily large algebraically independent lists in a bounded interval. |
+| Group comparison (G) at just $(\zeta_{12},\zeta_{12}^5)$ | Two closed orientable manifolds with irrational volume ratio. Their invariant trace fields can be taken to be $\mathbb Q(i)$ and $\mathbb Q(\sqrt{-3})$. No finiteness input is needed here. |
 | (P) and group comparison (G) | The five-term and conjugation relations suffice at algebraic arguments. The complex Bloch regulator on the rational Bloch group of the algebraic numbers is injective. The scissors statement for polyhedra requires algebraic vertices. |
 
-The [December comparison preprint](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf) is an external assumption. Theorem 7.6(ii) in setting U supplies (P) for the specified sums. [Appendix A](volumes.pdf#page=14) obtains the finite list needed in place of (F) from Theorem 7.6(i)–(ii), Lemmas 6.1 and 10.3 and §7 on the fixed dilogarithm powers. This bypasses any extension of Proposition 8.1 beyond its Shimura application. The separate (G) is the weight $-4$ consequence of Theorem 15.3. Neither answer to Gromov requires it.
+The [December comparison preprint](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf) is an external assumption. Theorem 7.6(ii) in setting U supplies (P) for the specified sums. [Appendix A](volumes.pdf#page=16) proves (F) itself by a rank test on logarithmic differentials from Theorem 7.6(i)–(ii), Lemmas 6.1 and 10.3 and §7 on the fixed dilogarithm powers. This bypasses any extension of Proposition 8.1 beyond its Shimura application. The separate (G) is the weight $-4$ consequence of Theorem 15.3. The uniform proof of both answers uses no (G). For the [separate proof of irrationality](volumes.pdf#page=12), (G) alone on the indicated pair suffices. The two coordinates are exchanged by the fifth power automorphism. The distribution identities for the dilogarithm recover the volume lines of the two imaginary quadratic fields.
 
 ## Checking the argument
 

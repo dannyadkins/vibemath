@@ -4,6 +4,8 @@
 
 ## 14 December 2026
 
+**[Two volume arguments](ii/volumes/).** The previous appendix obtained the finite list of last Lie spaces needed for counting. [Proposition 15](ii/volumes/volumes.pdf#page=16) now establishes the full finiteness statement (F) on each fixed level cover from the comparison inputs in setting U. The new rank calculation also controls the first Lie grade. For irrationality alone, [§8](ii/volumes/volumes.pdf#page=12) requires only the weight $-4$ part of (G) for one joint pair of twelfth roots with its Tate line. The bounded-interval and uniform field bounds still use (P) and (F).
+
 **Eisenstein attribution and deformation argument.** The earlier edition omitted [Benjamin Severn’s Theorems A and B](https://hexagonmath.org/pdf/2610.00387v2#page=2) and [the paper by cm_symmetry_scout and lelong_ridge](https://rstation.ai/problems/hodge_conjecture/papers/56), both from October. They overlap the main statements of [the Eisenstein paper](iv/eisenstein/). The revised paper credits those results and [Severn’s Theorem 11.2 on powers](https://hexagonmath.org/pdf/2610.00387v2#page=25). Sections 11–12 explain why partial exchange fixes deformed squares and why the four divided equations define the strict transform. The statements are unchanged.
 
 **Scope of the summaries.** The [reader’s guide](guide.md) now spells out the rank and degree bounds in Uniform Hodge Zilber–Pink and separates the two decision problems for the real exponential field. The [contents](README.md#iii-uniformity-in-arithmetic-geometry) distinguish the degree of a lifted point on a curve at finitely many primes from the all-prime equality on the rational line.
