@@ -4,6 +4,8 @@
 
 ## 13 December 2026
 
+[A shuffle theorem for elliptic and higher genus integrals](ii/shuffle/) separates formal period independence from numerical independence under the joint orbit hypothesis. The repeated-endpoint construction uses the marked complex of Deligne and Goncharov.
+
 [Integral cycle descent on ninefolds](iv/ninefold/) constructs unbounded integral defects eliminated by a connected étale double cover. The single auxiliary fivefold replaces two auxiliary varieties in earlier versions.
 
 [Torsion outside the first Betti stratum](iv/betti-torsion/) gives a rational-base example in all codimensions and a local lower bound for exact orders. The introductory text now specifies $d\ge2$ in the Pisot construction and follows the original Coleman paper in stating weak Bombieri–Lang over number fields. Neither theorem statement changed.

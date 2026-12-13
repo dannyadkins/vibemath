@@ -18,6 +18,8 @@ Two opening papers examine these possibilities through roots of polynomials modu
 
 ## II. Periods and Transcendence
 
+**A shuffle theorem for elliptic and higher genus integrals.** The formal period algebra admits free Lyndon coordinates under two geometric tests. For the actual integrals the paper assumes OpenAI’s joint period orbit bound, Theorem 7.3. The first page gives an example on $y^2=x^3-25x$. [Paper](ii/shuffle/shuffle.pdf) · [Source](ii/shuffle/shuffle.tex) · [Scope and Lean checks](ii/shuffle/)
+
 **Algebraic independence of 1-periods.** The question is whether all polynomial relations among specified integrals can be computed from exact input. The algorithm assumes the dyadic Mumford–Tate equality for the indicated 1-motives and the period orbit lower bound. [Paper](../notes/abelian-varieties/periods/periods.pdf) · [Source](../notes/abelian-varieties/periods/periods.tex) · [Worked example](../notes/abelian-varieties/verification/decision/example.py)
 
 ## III. Uniformity in Arithmetic Geometry
