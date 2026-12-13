@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=26mm,bottom=25mm,left=26mm,right=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163951}
+\definecolor{accent}{HTML}{086967}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Torsion outside the first Betti stratum},bookmarksopen=true,pdfdisplaydoctitle=true]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.07}\raggedbottom
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\End}{\operatorname{End}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\GL}{\operatorname{GL}}\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Oa}{\mathcal O}\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\fr}{^{[p]}}\newcommand{\HH}{\mathcal H}\newcommand{\M}{\mathfrak M}
+\newcommand{\lead}[1]{\smallskip\par{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\subt}[1]{\pdfbookmark[1]{#1}{p\thepage}{\Large\bfseries\color{ink}#1}\par\smallskip}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\color{accent}Hodge Classes, Periods, and Arithmetic \quad / \quad IV}
+\fancyhead[R]{\footnotesize\color{ink}13 December 2026}
+\fancyfoot[C]{\small\thepage}
+\begin{document}
+
+\newcommand{\C}{\mathbf C}\newcommand{\R}{\mathbf R}
+\newcommand{\CH}{\operatorname{CH}}\newcommand{\B}{\mathrm{Betti}}
+\newcommand{\PP}{\mathbf P}
+\begin{center}
+{\LARGE\bfseries\color{ink} Torsion outside the first Betti stratum}\\[5pt]
+{\large On Question 7.2 of Gao and Zhang}
+\end{center}
+
+In the cycle setting of [1, \S7], the first Betti stratum consists of the
+points where the normal section meets its local Betti leaf in positive
+dimension [1, (1.3)]. Question 7.2 asks whether the Chow class is
+nontorsion at every complex point of the complement.
+
+Already the constant elliptic scheme $E\times E\to E$ with divisor
+$[s]-[0]$ gives a negative answer. The normal section is the identity
+in flat coordinates, so the Betti fibers are discrete. Any nonzero torsion
+point gives a nonzero torsion divisor class. The same phenomenon occurs
+in a varying family in each codimension.
+
+\begin{theorem}
+For every $n\ge1$ there is a smooth projective family of relative
+dimension $2n-1$ over a nonempty open $S\subset\mathbb A^1$,
+with a relatively ample line bundle and a primitive family of homologically
+trivial codimension-$n$ cycles $Z$, all defined over $\Q$. The family is
+non-isotrivial and $S^\B(1)$ is empty. At a rational point the class has exact order
+two in the integral Chow group and vanishes in rational Chow. Moreover, for each nonempty analytic
+open $D\subseteq S(\C)$ there is $c_D>0$ such that for all sufficiently
+large integers $N$ at least $c_D N^2$ distinct points
+$s\in D\cap S(\overline\Q)$ have $Z_s$ of exact order $N$.
+\end{theorem}
+
+\lead{The elliptic family}
+Put
+\[
+  x=t^2/2,\qquad \lambda=x+\frac{4}{2-t^2},\qquad
+  E_t:\ y^2=X(X-1)(X-\lambda).
+\]
+Use the open $S$ where $2-t^2\ne0$ and $\lambda$ avoids $0,1$.
+The smooth projective Weierstrass model has origin $O$ at infinity,
+a section $T=(0,0)$ of order two and a section $P=(x,t)$,
+since $x(x-1)(x-\lambda)=t^2$. Its $j$-invariant varies, by the
+Legendre formula $256(1-\lambda+\lambda^2)^3/(\lambda^2(1-\lambda)^2)$.
+
+At $s_0=0$ one has $\lambda=2$ and $P=T$. The sections meet
+transversely. Indeed the derivative of the cubic in $X$ at zero
+is $2$ on this fiber, so $y$ is a relative coordinate, with
+values $t$ and $0$ on the two sections.
+
+\lead{Betti coordinates}
+On a simply connected disc a flat basis of the integral homology
+identifies the fibers as real tori with $\R^2/\Z^2$. This identification
+is real analytic in the base, as seen by expressing a local elliptic
+logarithm in a period basis. The Betti map of $T$ is constant.
+At the common point the difference of the two section derivatives is
+a vertical complex isomorphism by transversality. The differential
+of the fiberwise identification on that vertical tangent is a real
+isomorphism. Subtracting the two Betti derivatives therefore gives
+real rank two for $P$ at $s_0$.
+Under $\operatorname{Pic}^0(E_t)=E_t$, this is the normal function
+of $[P]-[O]$.
+
+\newpage
+\subt{Counting exact orders}
+
+The rank-two locus is dense and open. Indeed changes of flat basis are
+locally constant integral matrices, and the determinant of the real
+differential cannot vanish on an open set by analytic continuation.
+In particular no Betti leaf contains the section over an open set.
+A positive-dimensional intersection germ would do so, since the section
+and each local leaf are complex curves. Hence the first stratum is empty.
+
+Each $D$ contains an open set on which the Betti map is a diffeomorphism onto
+an open subset of the torus. Choose a rectangle $I\times J$ in that image
+inside one fundamental square. A point $(i/N,j/N)$ has exact order $N$
+if and only if $\gcd(i,j,N)=1$. By inclusion and exclusion their number
+in the rectangle is
+\[
+ \begin{aligned}
+ \sum_{d\mid N}\mu(d)
+  \left(|I|N/d+O(1)\right)\left(|J|N/d+O(1)\right)
+   &= |I||J|N^2\prod_{\ell\mid N}(1-\ell^{-2})\\
+   &\quad +O(N\log(2N)).
+ \end{aligned}
+\]
+Here $\ell$ runs over prime divisors. The product is at least
+$\prod_{m\ge2}(1-m^{-2})=1/2$. Every preimage is algebraic since the
+zero locus of $[N]P$ is closed over $\Q$ and proper on an irreducible
+curve, hence finite. It cannot equal the curve by the rank at $s_0$.
+
+\lead{Passage to every codimension}
+Put $m=n-1$, $B=(\PP^1)^{2m}$ and let $h_i$ be the pullbacks of the
+point classes. On $X_s=E_s\times B$ use
+\[
+ R=\prod_{i=1}^m(h_{2i-1}-h_{2i}),\qquad
+ Z_s=([P(s)]-[O])\times R,\qquad L=3[O]+\sum_i h_i.
+\]
+Empty products are one. The family varies because its Albanese varies.
+The class is homologically trivial. The required power of the ample
+class in [1, \S7] is $d+2-2n=1$. In Chow, $L Z_s=0$ by
+$h_i^2=0$ and the vanishing of codimension two on a curve.
+
+The correspondence given by multiplying by $\prod_i h_{2i}$ and
+pushing forward to $E_s$ is a left inverse on these classes. Indeed
+$\int_B R\prod_i h_{2i}=1$. Thus the exact order is unchanged, and $Z_{s_0}$ has order two.
+
+On cohomology the inclusion is external product with the constant
+integral class of $R$. It lands in the primitive kernel since
+$L$ kills its image. The same left inverse is integral and flat.
+The normal function is the image of the elliptic one. Indeed a
+bounding chain is a path from $O$ to $P$ times $R$, and integration
+of product forms over this chain pairs the second factor with $R$.
+K\"unneth gives all cohomology classes this way. Applying the left
+inverse carries any flat germ to a flat germ of the elliptic section,
+which is impossible. This proves the theorem.
+
+{\small
+\lead{Scope and sources}
+All the torsion specializations just counted are algebraic. The examples do not concern Conjecture 7.1 or
+the assertion about transcendental points following Question 7.2.
+[1] Z. Gao and S.-W. Zhang, \emph{Rank of normal functions and Betti
+strata}, \href{https://arxiv.org/abs/2601.11805v2}{arXiv:2601.11805v2},
+pp.~2, 21--22. For torsion values and heights in elliptic schemes
+see also P.~Corvaja, J.~Demeio, D.~Masser and U.~Zannier,
+\href{https://arxiv.org/abs/1909.01253}{arXiv:1909.01253}.
+The count above uses only local coordinates.}
+
+{\footnotesize\color{ink}A vibemath note directed by Danny Adkins.
+OpenAI Codex developed the example, proof and computational checks.}
+\end{document}

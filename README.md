@@ -2,9 +2,11 @@
 
 ## [Hodge Classes, Periods, and Arithmetic](collection/)
 
-[Hilbert irreducibility along a sequence of Pisot units](collection/iii/pisot/pisot.pdf) gives a point of every degree, with height tending to zero. Each fixed connected finite étale cover of an open rational line over a number field eventually has connected fiber at these points. On curves the same construction preserves the joint Galois image at every power of any fixed finite set of primes.
+[Hilbert irreducibility along a sequence of Pisot units](collection/iii/pisot/pisot.pdf) gives a point of every degree $d\ge 2$, with height tending to zero. Each fixed connected finite étale cover of an open rational line over a number field eventually has connected fiber at these points. On curves the same construction preserves the joint Galois image at every power of any fixed finite set of primes.
 
-[Four-page paper](collection/iii/pisot/pisot.pdf) · [LaTeX](collection/iii/pisot/pisot.tex) · [Proof guide and code](collection/iii/pisot/) · [Collection history](collection/history.md)
+[Torsion outside the first Betti stratum](collection/iv/betti-torsion/torsion.pdf) answers the nontorsion question in Gao and Zhang’s Question 7.2 (v2) by constructing families with algebraic torsion specializations in every codimension.
+
+[Contents and sources](collection/) · [Pisot construction](collection/iii/pisot/) · [Cycle example](collection/iv/betti-torsion/) · [History](collection/history.md)
 
 ## [Abelian varieties and 1-periods](notes/abelian-varieties/)
 

@@ -1,8 +1,15 @@
 # Hodge Classes, Periods, and Arithmetic
 
-Which arithmetic information survives when a family is evaluated at a single algebraic point? When can an integral tell two algebraic objects apart? These notes study both questions through the action of Galois groups on cohomology.
+An algebraic point can remember a great deal about the family it belongs to. On a curve, for instance, it can retain the entire Galois action on a finite cover. Yet even when an algebraic cycle varies genuinely in a family, its value at a single point can have finite order.
 
-**Start with [Hilbert irreducibility along a sequence of Pisot units](iii/pisot/pisot.pdf).** One sequence, chosen before the cover, eventually preserves every fixed finite Galois quotient. The points have height tending to zero and occur in every degree. The proof takes four pages. [Source](iii/pisot/pisot.tex) · [Construction and checks](iii/pisot/) · [Revision history](history.md)
+The two opening papers examine these possibilities. Their proofs use different local descriptions of a point. In the first, it is a root of a polynomial modulo a prime. In the second, it is a pair of real coordinates in a torus.
+
+| Start here | Result |
+|---|---|
+| [Hilbert irreducibility along a sequence of Pisot units](iii/pisot/pisot.pdf) · 4 pages | One sequence in degrees $d\ge2$ works for every fixed cover, with height tending to zero. [Construction](iii/pisot/) |
+| [Torsion outside the first Betti stratum](iv/betti-torsion/torsion.pdf) · 2 pages | In every codimension, a varying family with an empty first stratum has torsion of every sufficiently large order. [Example](iv/betti-torsion/) |
+
+[History and credits](history.md) · [Download the repository](https://github.com/dannyadkins/vibemath/archive/refs/heads/main.zip)
 
 ## I. The Arithmetic of Hodge Classes
 
@@ -14,12 +21,12 @@ Which arithmetic information survives when a family is evaluated at a single alg
 
 ## III. Uniformity in Arithmetic Geometry
 
-**Specialization in every degree.** The Pisot units also give points on curves that eventually preserve the full joint image at any **fixed finite set of primes**, simultaneously at all depths. [Corollary 2](iii/pisot/pisot.pdf#page=4) · [Source](iii/pisot/pisot.tex) · [Exact checks](iii/pisot/check.py)
+**Specialization in degrees $d\ge2$.** The Pisot units also give points on curves that eventually preserve the full joint image at any **fixed finite set of primes**, simultaneously at all depths. [Corollary 2](iii/pisot/pisot.pdf#page=4) · [Source](iii/pisot/pisot.tex) · [Exact checks](iii/pisot/check.py)
 
-**From Bombieri–Lang to Coleman's conjecture.** Assuming weak Bombieri–Lang over the rationals, the paper derives finiteness of endomorphism rings in bounded dimension and field degree, with consequences for integral Tate maps and Frey–Mazur. [Paper](../notes/abelian-varieties/coleman/coleman.pdf) · [Source](../notes/abelian-varieties/coleman/coleman.tex) · [Formal scope](../notes/abelian-varieties/verification/)
+**From Bombieri–Lang to Coleman's conjecture.** Assuming weak Bombieri–Lang over number fields, the paper derives finiteness of endomorphism rings in bounded dimension and field degree, with consequences for integral Tate maps and Frey–Mazur. [Paper](../notes/abelian-varieties/coleman/coleman.pdf) · [Source](../notes/abelian-varieties/coleman/coleman.tex) · [Formal scope](../notes/abelian-varieties/verification/)
 
 ## IV. Algebraic Cycles
 
-A first example is the graph of a homomorphism between abelian varieties. Its action on torsion is easy to define. Recovering a homomorphism from an equivariant map on torsion is subtler. The conditional integral Tate theorem in the [Coleman paper](../notes/abelian-varieties/coleman/coleman.pdf) gives a single multiplier for this recovery at every finite level. [Geometric inputs](../notes/abelian-varieties/verification/GEOMETRY.md)
+**Exact orders in Chow groups.** Can a cycle have finite order at a point where its normal function has a discrete Betti fiber? The answer is yes, even over a rational base. The example concerns algebraic points in [Question 7.2 of Gao and Zhang, version 2](https://arxiv.org/pdf/2601.11805v2#page=22). [Paper](iv/betti-torsion/torsion.pdf) · [Source](iv/betti-torsion/torsion.tex) · [Checks](iv/betti-torsion/check.py)
 
 [All earlier papers and the supplement](../notes/abelian-varieties/) · [Other notes](../README.md#notes) · [Credits and dates](history.md)
