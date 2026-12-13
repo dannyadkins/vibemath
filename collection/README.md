@@ -47,6 +47,8 @@ The contents below include earlier papers under their original hypotheses. A lin
 
 ## III. Uniformity in Arithmetic Geometry
 
+**Abelian quotients in semisimple adelic groups.** For open subgroups of $\mathrm{GL}_2(\widehat{\mathbb Z})$ of index at most $X$, the largest commutator index in $\mathrm{SL}_2(\widehat{\mathbb Z})$ is asymptotic to $e^{2\gamma}X^2(\log\log X)^2/\zeta(2)$. The largest least principal level is asymptotic to $e^\gamma X\log\log X$. One family with full determinant realizes both equivalents. [Paper](iii/commutators/levels.pdf) · [Source](iii/commutators/levels.tex) · [Proof guide and checks](iii/commutators/)
+
 **Counting by the number of bad places.** Fix a number field and a dimension or genus bound. Assuming bounded-degree Vojta with empty divisor, at most $\exp(o(s))$ geometric classes of abelian varieties or curves of genus at least two have good reduction outside $s$ given finite places. The semistable case counts ground-field classes as well. [Paper](iii/shafarevich/shafarevich.pdf) · [Source](iii/shafarevich/shafarevich.tex) · [Proof guide and Lean](iii/shafarevich/)
 
 **A prescribed set of bad primes.** Assume bounded-degree Vojta with empty divisor. Over a fixed number field the number of simple semistable abelian varieties of bounded dimension with exactly the prescribed bad support is uniformly bounded up to isomorphism. Over the rationals this bounds the number of weight-two newforms of trivial character and bounded coefficient degree at each squarefree level. [Paper](iii/exact-support/support.pdf) · [Source](iii/exact-support/support.tex) · [Scope and checks](iii/exact-support/)

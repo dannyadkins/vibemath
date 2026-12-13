@@ -1,0 +1,930 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathrsfs,mathtools,microtype,xcolor}
+\definecolor{pine}{HTML}{125749}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}\newcommand{\G}{\mathbb G}
+\newcommand{\A}{\mathcal A}\newcommand{\HH}{\mathcal H}
+\newcommand{\End}{\operatorname{End}}\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\GL}{\operatorname{GL}}\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Sp}{\operatorname{Sp}}\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\Lie}{\operatorname{Lie}}\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\disc}{\operatorname{disc}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ov}{\overline}\newcommand{\der}{\mathrm{der}}
+\newcommand{\qp}{\Q_p}\newcommand{\zp}{\Z_p}\newcommand{\fp}{\F_p}
+\newcommand{\fsp}{\mathfrak{sp}}\newcommand{\fsl}{\mathfrak{sl}}
+\newcommand{\mat}{\operatorname{Mat}}
+\newcommand{\hF}{h_{\rm F}}
+\newcommand{\exc}{\mathcal E}
+\newcommand{\ord}{\mathscr R}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\cD}{\mathcal D}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\raggedbottom
+\clubpenalty=7000 \widowpenalty=7000
+\begin{document}
+
+\newcommand{\GG}{\mathcal G}\newcommand{\DD}{\mathcal D}
+\newcommand{\KK}{\mathcal K}\newcommand{\HHH}{\mathcal H}
+\newcommand{\ZZ}{\widehat{\mathbb Z}}\newcommand{\Af}{\mathbb A_f}
+\newcommand{\Sh}{\operatorname{Sh}}\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Out}{\operatorname{Out}}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Ann}{\operatorname{Ann}}\newcommand{\scov}{\mathrm{sc}}
+\newcommand{\ad}{\mathrm{ad}}\newcommand{\im}{\operatorname{im}}
+\newcommand{\Endo}{\operatorname{End}}\newcommand{\Nm}{\operatorname N}
+\newcommand{\s}{\mathfrak s}\newcommand{\fm}{\mathfrak m}
+\newcommand{\fl}{\mathfrak l}\newcommand{\fz}{\mathfrak z}
+\newcommand{\ft}{\mathfrak t}\newcommand{\fr}{\mathfrak r}
+\newcommand{\X}{\mathcal X}
+\newcommand{\ab}{\mathrm{ab}}\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\fn}{\mathfrak n}\newcommand{\fe}{\mathfrak e}
+\newcommand{\fg}{\mathfrak g}
+\begin{center}
+{\LARGE\bfseries Abelian quotients in semisimple adelic groups\par}
+\vspace{5pt}
+{\large A bound of optimal exponent for arbitrary open subgroups\par}
+\vspace{4pt}
+{\small\color{pine}Galois specialization and uniformity \enspace$\cdot$\enspace 14 December 2026}
+\end{center}
+
+\begin{abstract}
+For the adelic product of the integral simply connected images
+of a fixed semisimple rational group, an open subgroup of index
+$n$ has abelianization of order at most $n^{1+o(1)}$. The exponent
+is optimal. The local bound is linear, uniformly in the prime.
+For subgroups of $\GL_2(\widehat\Z)$ of index at most $X$,
+the largest commutator index in $\SL_2(\widehat\Z)$ is asymptotic to
+$e^{2\gamma_{\rm E}}X^2(\log\log X)^2/\zeta(2)$, and the largest
+least principal level to $e^{\gamma_{\rm E}}X\log\log X$.
+One family with full determinant realizes both equivalents.
+\end{abstract}
+
+\section{Statement}
+Let $S\subset\GL_r$ be a connected semisimple group over $\Q$. At all good primes put $D_p$ equal to the image of $S^{\scov}(\Z_p)$ in $S(\Z_p)$ for the good models. At a fixed finite set also containing the bad primes let $D_p$ be any compact open subgroup of $S(\Q_p)$. Write $D=\prod_pD_p$. Choose stable integral lattices at the exceptional primes. Write $D_p(i)$ for the kernel at depth $i\ge1$, $D_p(0)=D_p$ and $D(m)=\prod_pD_p(v_p(m))$. Primes mean rational primes. All commutators of compact groups denote closed subgroups.
+
+\begin{theorem}\label{main}
+There are constants $C,c$ depending only on the fixed data with the following properties for every open subgroup $U\le D$ of index $n$.
+\begin{enumerate}
+\item $U$ contains $D(m)$ for some $m\le C n$.
+\item $|U^\ab|\le C n\exp(c\,\log(2n)/\log\log(3n))$. In particular
+\[
+                         [D:U']\ll_\eta n^{2+\eta}
+                    \qquad\text{for every }\eta>0 .
+\]
+\item Locally, $|B^\ab|\le C[D_p:B]$ for every prime $p$ and every open $B\le D_p$.
+\end{enumerate}
+The exponents one for the local abelianization and two for the global commutator index cannot be decreased when $S$ is nontrivial. A constant in place of the subpower correction in (2) is impossible in general.
+\end{theorem}
+
+The size of a level in (1) concerns one integer chosen for the subgroup. It is not a common multiple for all subgroups of index at most $n$. For arbitrary compact opens of the simply connected adelic group the abelianization estimate follows by commensurability. The simply connected image at almost every prime matters. Taking all integral adjoint points can give an infinite abelian quotient already at index one.
+
+Abelianization growth has been studied in particular by Lubotzky--Martin and Sabatini, see \cite{Sab}. Principal congruence subgroups of classical groups admit direct calculations. Theorem~\ref{main} treats arbitrary subgroups, including unbounded residual images and arbitrarily many primes with entanglements. For $\SL_2(\ZZ)$ Section~\ref{rankone} determines
+the maximum up to a constant factor. The secondary term in
+its logarithm has coefficient $\log 2$. Section~\ref{linear} gives
+an asymptotic equivalent for the maximal commutator index in
+the determinant-one group when the subgroup varies in $\GL_2(\ZZ)$. Section~8
+computes the sharp principal levels.
+
+The main local difficulty is that the reduction of a subgroup
+can be large without filling the first congruence layer.
+Sections 2--4 use the bracket as a semistable tensor under
+independent changes of basis. An algebraic group constructed
+from polynomial commutator curves accounts for the missing
+residual term. Section 5 allows arbitrary relations among
+different primes. In rank one, working modulo scalars makes
+the bracket an isomorphism from an exterior square even in
+characteristic two. This permits an exact local calculation
+at every prime.
+
+\section{The bracket tensor}
+Let $V=\Lie S$ and $h=\dim V>0$. Consider $\mu:V\otimes V\to V$, the Lie bracket. Treat the two inputs and the output separately.
+
+\begin{lemma}\label{git}
+There is a homogeneous rational polynomial $F$ of positive degree $ht$ in the structure coefficients, nonzero at $\mu$, such that
+\[
+ F(C^{-1}\mu(A\,\cdot,B\,\cdot))=
+                  (\det A\,\det B/\det C)^t F(\mu)
+\]
+for all three invertible matrices. The transformation rule holds as a polynomial identity on the tensor space after clearing the determinant.
+\end{lemma}
+\begin{proof}
+Over $\C$ use the orthonormal basis of a compact real form for the negative Killing form. Lower the output index using this inner product. The structure coefficients are real and totally alternating by invariance. The three one-slot Gram matrices of the tensor are all the identity. Indeed for the first slot their entries are
+\[
+        \sum_{j,k}\mu_{ij}^k\mu_{i'j}^k
+                       =-\tr(\ad(e_i)\ad(e_{i'}))=\delta_{ii'} ,
+\]
+and alternating symmetry gives the other two. In particular the derivative of the squared norm along every triple of traceless Hermitian matrices is zero. Convexity along their exponential paths follows by unitary diagonalization, reducing squared norm to a positive sum of real exponentials. Polar decomposition gives minimum norm on the $\SL_h^3$-orbit. Thus zero is outside its closure, also algebraically since an algebraic group orbit is constructible. Invariant separation for reductive groups gives a positive-degree homogeneous invariant with nonzero value \cite{GIT}. The invariant subspace in this degree is defined by rational linear equations in the chosen rational basis. Nonvanishing therefore holds for some rational invariant. The scalar roots of unity in one special linear factor force its degree to be a multiple $ht$ of $h$. Removing determinant scalars gives the formula. This argument uses the Killing metric on each ideal, including when the simple summands have different types.
+\end{proof}
+
+Two consequences will be used. Fix a lattice in $V$ and clear fixed denominators. Over $\Q_p$, if $L$ is a full sublattice and $[L,L]$ denotes the module spanned by all brackets, then
+\begin{equation}\label{volume}
+     v_p(\det[L,L])\le2v_p(\det L)+O_p(1)
+\end{equation}
+relative to this lattice. Indeed take basis matrices $A=B$ of $L$ and $C$ of $[L,L]$, which spans $V$ by perfectness. The transformed tensor is integral. Evaluating $F$ gives the bound, with zero loss for almost all primes.
+
+Over $\F_p$ at sufficiently large $p$ let $V_i,W_i$ be two increasing filtrations of $\fg=V_{\F_p}$ starting at $i=0$ and eventually equal to $\fg$. If
+\[
+                  [V_i,V_j]\subset W_{i+j}\quad(i,j\ge0),
+\]
+then
+\begin{equation}\label{weights}
+              \sum_i\codim W_i\le2\sum_i\codim V_i.
+\end{equation}
+Choose adapted bases for the two filtrations and give basis vectors the first indices $a_i,b_k$ at which they occur. Over $\F_p((z))$ scale the input bases by $z^{a_i}$ and the output basis by $z^{b_k}$. The resulting tensor has power-series entries since a nonzero coefficient requires $b_k\le a_i+a_j$. The determinant identity has unit constant factor because $F(\mu)\ne0\bmod p$. Its valuation is $t(2\sum_i a_i-\sum_k b_k)$, which is nonnegative. The sums of the first indices are precisely the codimension sums.
+
+\section{One fixed prime}
+An arbitrary open subgroup need not itself be uniform. The following argument compares its index with that of a Lie lattice. Constants in this section can depend on $p$. Choose a normal open logarithm chart $D_0=\exp\Lambda$ sufficiently deep in $D_p$, with $\Lambda$ an integral Lie lattice. It suffices to bound abelianizations for open $B\subset D_0$, since intersection with $D_0$ costs bounded index. Put $L=\operatorname{span}_{\Z_p}\log B$. This is a full sublattice, stable under $\Ad(B)$.
+
+There is a fixed $c$ with $[L,L]\subset p^{-c}L$. For $x=\log u$ with $u\in B$, the operator $T=\Ad(u)-1$ preserves $L$ and satisfies $T^h L\subset p L$ by Cayley--Hamilton. Its characteristic polynomial is computed on the fixed deep chart, so it reduces to $X^h$ independently of $B$. Therefore $\log(1+T)$ maps $L$ into $p^{-c}L$ by the estimate $\lfloor j/h\rfloor-v_p(j)$ on its $j$-th term. This logarithm is $\ad x$. Linearity proves the assertion.
+
+Take $a$ fixed large enough for $P=p^aL$ to have $[P,P]\subset p^6P$. Then
+\begin{equation}\label{chart}
+                      \exp P\subset B,\qquad
+                      \exp [P,P]\subset B'.
+\end{equation}
+Here are details including the small primes. The Baker--Campbell--Hausdorff series converges on $P$ and on $Q=[P,P]$ and defines groups there. Its reduction on either lattice modulo $p$ is addition. Moreover
+\[
+              \log [\exp x,\exp y]\equiv [x,y]\pmod {pQ}
+                              \quad(x,y\in P).
+\]
+Indeed $[P,Q]\subset p^6 Q$ by Jacobi. A term of bracket length $j\ge3$ lies before coefficients in $p^{6(j-2)}Q$. In the logarithm of a product of two or four exponentials the word coefficients in degree $j$ lose at most $j-1$ in valuation, since a product of $k$ nonconstant terms loses at most $j-k$ from factorials and $\log$ costs $v_p(k)\le k-1$. Passing to nested brackets by the Dynkin--Specht--Wever projection costs at most $v_p(j)$ more \cite{Reu}. This suffices even at two. Terms of length two have the usual exact coefficient in the commutator. The same estimates give addition modulo $p$ and convergence on both lattices, with agreement with the fixed matrix chart.
+
+Choose from $\log B$ a basis of $L$ by reduction modulo $p$. The $p^a$-th powers of the corresponding group elements lie in $\exp P$ and generate modulo $\exp(pP)$. Successive powering gives every layer, proving the first assertion of \eqref{chart}. The commutator congruence proves the second in exactly this manner on $Q$. For the index calculation one may count cosets modulo a sufficiently deep fixed-chart layer contained in the sublattice under consideration. In the deep chart the group reductions identify with the additive reductions as sets. Hence $[D_0:\exp P]=[\Lambda:P]$ and likewise for $Q$. Also $[D_0:B]\ge[\Lambda:L]$ since $\log B\subset L$. Equation~\eqref{volume} proves
+\[
+                       [D_0:B']\ll_p [D_0:B]^2.
+\]
+This gives the fixed-prime assertion with a prime-dependent constant.
+
+\section{Uniformity at the large primes}
+All bounds on degrees and numbers of equations in this section are independent of the large prime and the subgroup. Use a good model embedded in $\GL_r$, adjoining the inverse determinant as a coordinate when useful. Write $\bar B\subset S(\F_p)$ for the reduction of an open $B\subset D_p$ and $\bar C=\bar B'$ for its commutator. For $i\ge1$ use the subspaces
+\[
+ V_i=\im(B\cap D_p(i)\to\fg),\qquad
+ W_i=\im(B'\cap D_p(i)\to\fg)
+\]
+where the layer map takes $(u-1)/p^i$ modulo $p$. The central isogeny is \'etale and all positive ambient layers are full. The subspaces are increasing by powering and are full eventually, by the fixed-prime argument. Brackets satisfy $[V_i,V_j]\subset W_{i+j}$ for $i,j\ge1$. The issue is to account for the residual group with the correct exponent.
+
+\begin{lemma}[Residual spaces]\label{res}
+There exist Lie subspaces $\fe,\fn_1\subset\fg$ over $\F_p$ with
+\[
+ \begin{aligned}
+ |\bar B|&\ll p^{\dim\fe}, & |\bar C|&\gg p^{\dim\fn_1},\\
+ [\fe,\fe]&\subset\fn_1, & \fn_1&\subset W_1,\qquad
+ [\fe,V_i]\subset W_i\quad (i\ge1).
+ \end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+Use exponential lines as in Nori \cite{Nori}. For each $u\in\bar B$ of order $p$, put $X_u=\log u$ and $u(t)=\exp(tX_u)$, using truncated polynomials. The lines lie in $S$ by interpolation at their $p$ values in the finite group. Over the algebraic closure form a connected algebraic group
+\[
+       N_1=\langle b\,u(t)\,b^{-1}u(t)^{-1}: b\in\bar B\rangle
+\]
+where every generating $u$ is allowed. It is defined over $\F_p$ and normalized by $\bar B$, by conjugation of the generating curves. A generating curve for $N_1$ has all of its $\F_p$-parameter values in $\bar C$, though its points need not be unipotent.
+
+A product of exactly $\dim N_1$ generating curves has dense image in $N_1$. Append a curve raising the dimension of the closure whenever possible. If none does so the irreducible closure is stable under right multiplication by each curve and hence by the group, since a translate of the closure contained in it must be equal to it. Each increase is by one. The product map has bounded degree in a bounded number
+of parameters, so the group closure has bounded degree
+by taking the graph and projecting. In a fixed affine space
+such a variety is cut out set-theoretically by equations of
+bounded degree. To separate a point off its projective closure
+project to dimension one greater than that of the variety,
+with the fiber through the point disjoint from the closure.
+Such a general linear projection gives a hypersurface of
+at most the original degree. Pull back its equation and
+take a basis of the resulting space of polynomials. The dominant product map is generically separable for $p$ large since its generic degree is bounded by B\'ezout. For $N_1$ the nonzero maximal Jacobian minor gives $\gg p^{\dim N_1}$ parameter tuples at which each point in the fiber is isolated. There are boundedly many such points per fiber, by B\'ezout again. Thus
+\[
+                               |\bar C|\gg p^{\dim N_1}.
+\]
+The zero-dimensional case is immediate.
+
+To prove $\fn_1=\Lie N_1\subset W_1$, take $z\in B$ lifting $u$. The binomial expansion gives $(z^p-1)/p\equiv X_u\bmod p$ since $(z-1)^r\equiv0\bmod p$ and $p>2r$. Thus $X_u\in V_1$. For every $b\in\bar B$, $\Ad b$ preserves $V_i,W_i$ and $(\Ad b-1)V_i\subset W_i$ for $i\ge1$, by taking commutators with a lift in $B$. These properties also hold on the entire lines $u(t)$ by interpolation, and are preserved by products and inverses. The right logarithmic derivative of the generating commutator curve is
+\[
+                       \Ad(b)X_u-\Ad(b\,u(t)\,b^{-1})X_u ,
+\]
+which belongs to $W_1$. The right-translated differentials of a product of these curves therefore take values in $W_1$. Generic separability of the product for $N_1$ proves the inclusion.
+
+\textit{Passing to bounded-degree equations.}
+Let $U$ be the subgroup of $\bar B$ generated by its $p$-elements
+and put $K=\bar B\cap N_1$. Both are normal. In $\bar B/K$
+the image of $U$ is central, by evaluation of the generating
+curves at $1$. It is an elementary abelian $p$-group, since
+all nontrivial $p$-elements have order $p$ for $p>r$.
+
+There exists $B_0\subset\bar B$ of bounded index containing
+$U$ with $B_0/U$ abelian of order prime to $p$.
+Indeed use the normal series of Larsen--Pink
+\cite[Theorem 0.2]{Jor}. Below a top quotient of bounded
+order it has a product of simple groups of Lie type in
+characteristic $p$, an abelian prime-to-$p$ layer, and a
+$p$-group. Modulo $U$ the last group disappears and the
+simple groups have trivial image modulo the abelian layer,
+since the full quotient $\bar B/U$ has order prime to $p$.
+Take the product with $U$ of the bounded-index member of
+that series. Consequently $[B_0,B_0]\subset N_1$.
+In fact its image modulo $K$ is contained in the central
+$p$-group just described. Commutators are then bilinear
+on the abelian prime-to-$p$ quotient and must vanish.
+
+In $S$ take the common zero set $E$ of all polynomials of
+degree at most $b$ vanishing on $B_0$, with $b$ sufficiently
+large but bounded independently of $p,B$. This construction
+is defined over $\F_p$ by linear algebra. It gives a subgroup.
+Translations preserve the degree bound, so first translate
+by elements of $B_0$ and then by points of $E$ to see that
+$E$ is closed under multiplication. For $z\in E$ the descending
+chain $E\supset zE\supset z^2 E\supset\cdots$ stabilizes,
+hence $zE=E$. Give the group the reduced structure. It is smooth
+over the perfect field.
+
+The conditions $[x,y]\in N_1$ are polynomial equations of
+bounded degree in each argument, using the inverse determinant
+coordinate. They hold on $B_0\times B_0$, hence on $E\times E$
+by applying the defining property twice. Put $\fe=\Lie E$.
+Taking the mixed tangent coefficient of the commutator gives
+$[\fe,\fe]\subset\fn_1$. Indeed, the commutator on the
+smooth product factors through $N_1$ by reducedness. Evaluate
+it on $1+sX,1+tY$ modulo $s^2,t^2$ to obtain
+$1+st[X,Y]$. The conditions
+$(\Ad x-1)V_i\subset W_i$ hold on $B_0$ and have a common
+degree bound for every $i$. Thus they hold on $E$, and
+differentiation gives $[\fe,V_i]\subset W_i$.
+
+Finally $|\bar B|\le O(1)|E(\F_p)|\ll p^{\dim E}$ by the degree bound. This finishes the proof.
+\end{proof}
+
+\begin{proof}[Completion of the local bound]
+The argument needs increasing filtrations even if $\fe$ does not
+lie in the first positive layer. Use
+\[
+ V^*_0=\fe,\qquad V^*_i=V_i+\fe\ (i\ge1),\qquad
+ W^*_0=\fn_1,\qquad W^*_i=W_i\ (i\ge1).
+\]
+These are increasing by Lemma~\ref{res}. Adding $\fe$ at
+every positive index can only decrease the input codimension
+sum. Every new bracket lands either in $\fn_1$ or in $W_j$
+for the positive index $j$ of the other original term.
+Thus \eqref{weights} gives
+\[
+                \codim\fn_1+\sum_{i\ge1}\codim W_i
+              \le 2\left(\codim\fe+\sum_{i\ge1}\codim V_i\right).
+\]
+The residual ambient order is comparable to $p^h$ by the finite-field group orders and bounded central kernel. All subsequent indices are counted exactly by the layer codimensions. Lemma~\ref{res} and this inequality yield $[D_p:B']\ll[D_p:B]^2$ uniformly. This proves (3).
+\end{proof}
+
+\section{Assembly and sharpness}
+\begin{proof}[Proof of Theorem~\ref{main}]
+The trivial group needs no argument. First consider the group structure outside a sufficiently large fixed finite set $T$. There $D_p$ is perfect and is generated topologically by its pro-$p$ subgroups. Its only finite simple quotients are nonabelian simple groups of Lie type in characteristic $p$. Indeed the residual simply connected images have these properties by the finite-field theory \cite{Serre,Zyw}. A closed subgroup surjecting onto the residual image already equals $D_p$. To see this, lifts of order-$p$ elements give all first-layer directions by taking $p$-th powers as above. The logarithms span $\fg$ since their span is stable under the residual image and thus under the algebraic group by its order and the bounded degree of a subspace stabilizer. This ideal has nonzero projection on each simple ideal, since the residual image is generated by $p$-elements and cannot be trivial on any simple projection by the same degree bound. These Lie facts hold for large primes by the root decomposition or spreading the characteristic-zero assertions. Powering fills all later layers. This proves the lifting statement and gives perfectness. The generation assertion follows also by lifting finite $p$-subgroups to pro-$p$ subgroups.
+
+No simple quotient of $D_p$ for $p\notin T$ can occur as a section of a closed subgroup of the product at the other primes. A finite simple quotient of such a subgroup is a section of a single finite factor, by passing to finite reductions and using the successive coordinate kernels. The pro-$q$ kernels contribute no nonabelian simple factors. At residue characteristic $q\ne p$ use the characteristic separation in \cite[Theorems 4--5]{Serre} and the bounded Jordan index for prime-to-$q$ subgroups, or the normal series of \cite[Theorem 0.2]{Jor} and the disjointness of large simple groups of different characteristics. Finitely many fixed small reductions contribute only bounded orders. Thus if $U$ projects onto $D_p$ it contains that \emph{supported} factor by profinite Goursat. A proper local projection has proper residual projection, necessarily of index at least $p$, by generation by $p$-elements and the coset action.
+
+Let $P$ be the product of the depth-one kernels away from $T$ and fixed sufficiently deep normal logarithm kernels at $T$. Put $n_1=[P:P\cap U]$ and $n_0=[D:PU]$, so $n=n_0n_1$. The product of the large primes with proper local projection is at most $n_0$, by projecting the residual quotient onto those coordinates. The subgroup $P\cap U$ splits into its pro-$p$ projections, since the primes are different. Its local index is $p^{v_p(n_1)}$, and thus it contains every $p^{v_p(n_1)}$-th power in that local kernel, by cyclic orbits on cosets. In logarithm coordinates this costs exactly $v_p(n_1)$ more layers. At large primes one may also use successive powering on the layers. Together with the supported full factors this gives (1), using a level dividing a fixed integer times $n_1$ times the product of the indicated large primes.
+
+For the abelianization discard the full supported perfect factors. For a closed subgroup of a finite product take its projection on one factor and the kernel in the remaining product. The index is the product of their respective indices and its abelianization has order at most the product of their abelianization orders by the exact sequence. Induct and use (3). If $s$ is the number of large primes retained, this gives
+\[
+                        |U^\ab|\le C_0^{s+|T|}\,n .
+\]
+Since $s!\le n_0\le n$, this gives (2). All constants are uniform even when the subgroup does not split as a product.
+
+For sharpness fix a sufficiently large good prime. There $D_p(i)'=D_p(2i)$ for $i\ge1$ by the group commutator on layers, perfectness of the Lie algebra and successive powering. The index of $D_p(i)$ grows as $p^{hi}$ up to fixed factors. This proves the exponent assertions. For $D=\SL_2(\ZZ)$ take at each of a finite set of primes $p\ge5$ the inverse image of the center modulo $p$, with full group elsewhere. Each local index is $p(p^2-1)/2$ and the local abelianization has order $2p^3$, since the center lifts centrally and the depth-one group has commutator of depth two. The ratio to the index exceeds four at each chosen prime. Taking the first $s$ such primes also shows that a correction of order $\exp(c\log n/\log\log n)$ is necessary on a sequence for some $c>0$, by the prime number theorem.
+\end{proof}
+
+\begin{corollary}\label{commlevel}
+For an open $U$ of index $n$, its closed commutator contains $D(m)$ for some $m\le C_1 n^2$.
+\end{corollary}
+\begin{proof}
+Use the level from Theorem~\ref{main}(1). Square it at all good primes, using the preceding layer argument. At the finitely many other primes, starting at a fixed depth and taking the Lie bracket of the logarithm lattice loses a bounded extra number of layers beyond twice the depth, by \eqref{chart}. The product of the resulting local commutators is contained in the closed commutator.
+\end{proof}
+
+\section{The sharp correction for the split group of rank one}\label{rankone}
+
+For $D=\SL_2(\ZZ)$ set
+\[
+ \mathcal B(X)=\max\{|U^\ab|:U\le D\text{ open},\ [D:U]\le X\}.
+\]
+Write $p_1<p_2<\cdots$ for the primes at least five and put
+\[
+ r(X)=\max\left\{j:\prod_{i=1}^j (p_i^2-1)/2\le X\right\}
+                       \qquad(X\ge1).
+\]
+
+\begin{theorem}\label{sl}
+One has $\mathcal B(X)\asymp X\,4^{r(X)}$. In particular
+\[
+ \log\mathcal B(X)=\log X+
+       (\log 2+o(1))\frac{\log X}{\log\log X}.
+\]
+\end{theorem}
+\begin{proof}
+Fix a large prime $p$ and an open $B\subset D_p=\SL_2(\Z_p)$.
+Write $H=\bar B$, $n_p=[D_p:B]$ and
+$R_p=|B^\ab|/n_p$. The two bounds needed are
+\begin{equation}\label{profit}
+ R_p\le\frac4{1-p^{-2}},\qquad
+ R_p>1\ \Longrightarrow\ n_p\ge (p^2-1)/2 .
+\end{equation}
+For the positive layers $V_i,W_i$ above, let $a_j,b_j$
+be the three first indices of adapted basis vectors, all
+positive. Counting the layers gives the exact formula
+\[
+ R_p=\frac{|H|^2}{(1-p^{-2})|H'|}
+              p^{\sum b_j-2\sum a_j}.
+\]
+The bracket $\bigwedge^2\fsl_2\to\fsl_2$ is an isomorphism.
+Bracketing the three pairs of input basis vectors gives
+independent output directions at depths at most $a_i+a_j$.
+Thus $\sum b_j\le2\sum a_j$, proving both claims when $H$
+is central. For every $u\in H$ the layer argument gives
+$(\Ad u-1)V_i\subset W_i$.
+
+Suppose first $p\nmid |H|$ and $H$ is noncentral. For
+noncentral $u\in H$ decompose $\fsl_2=L\oplus P$ into its
+fixed axis and the image of $\Ad u-1$. Every $V_i$ splits
+accordingly by semisimplicity. Let $a$ be the axis weight
+and $c,d$ the plane weights. The plane directions enter
+$W$ by $c,d$ and their bracket spans $L$, as one sees in
+an eigenbasis of $u$. Hence $\sum b_j\le 2c+2d$ and the
+exponent of $p$ in the displayed ratio is at most $-2$.
+This proves \eqref{profit} when $|H|\le2p$, since the
+residual index is then at least $(p^2-1)/2$. Otherwise a
+normal abelian subgroup of bounded index given by Jordan's
+theorem is noncentral. Its centralizer is a torus, normalized
+by $H$. Thus $H$ lies in a torus normalizer of order at
+most $2(p+1)$. An element off the torus acts by inversion,
+so $H'$ contains the squares of the torus intersection and has
+order at least $|H|/4$. This gives $R_p<1$ for large $p$.
+
+Suppose now $p\mid |H|$. Two distinct subgroups of order $p$
+have distinct fixed lines and generate $\SL_2(\F_p)$ by
+elementary matrices in a basis of these two lines. In that
+case $B=D_p$ by lifting. Otherwise $H$ is upper triangular
+in suitable coordinates and contains the full upper
+unipotent group. Its generator $u$ acts on $\fsl_2$ in a
+single Jordan block, with invariant flag spanned successively
+by the upper root $e$, the diagonal $h$ and the lower root $f$.
+Thus the $V_i$ are members of this flag with weights $1,c,d$
+in that order, since $e\in V_1$ by $p$-th powering.
+The image of $\Ad u-1$ gives $e,h$ in $W$ by $c,d$, and
+$[h,f]$ gives $f$ by $c+d$. This saves at least two
+powers as before. This suffices for $|H|\le2p$. Otherwise its
+diagonal image contains an element outside the center.
+Conjugation by an upper unipotent makes that element
+diagonal. It gives $e,f$ in $W$ by $1,d$. Together with
+$h$ by $d$ this saves at least $1+2c\ge3$ powers.
+Since $|H'|=p$ and $|H|\le p(p-1)$, this gives
+$R_p\le(p-1)^2/(p^2-1)<1$. This proves \eqref{profit}.
+
+The upper bound follows by applying the projection and
+kernel argument of Theorem~\ref{main} to finitely many
+coordinates containing every nontrivial test on $U$.
+At most $r(X)$ of the large-prime local ratios can exceed
+one since the local indices multiply to the global index.
+Use convergence of $\prod_p(1-p^{-2})^{-1}$ and the
+fixed-prime bounds on the remaining exceptional factors.
+
+Conversely take the full inverse image of the center times
+the upper unipotent group at a large prime. Its index is
+$(p^2-1)/2$ and $R_p=4/(1-p^{-2})$. Indeed its commutator
+contains the second kernel and has first layer exactly
+$(\Ad u-1)\fsl_2$, of dimension two. Modulo the second
+kernel the group is generated by $-1$, one lift of $u$
+and the abelian first layer, proving equality. Use these
+subgroups for the first $r(X)$ primes except for a fixed
+finite set, reserving one good prime. At that prime choose
+the deepest principal subgroup affordable with the rest
+of the index. Its abelianization is comparable with its
+index and successive index ratios are bounded. This gives
+the lower bound up to constants. Finally the prime number
+theorem gives $r(X)\sim\log X/(2\log\log X)$.
+\end{proof}
+
+\section{Commutators in the full linear group of rank two}\label{linear}
+
+The determinant changes the local maximum substantially. Let
+$G=\GL_2(\ZZ)$, $D=\SL_2(\ZZ)$ and
+\[
+ \mathcal C(X)=\max\{[D:U']:U\le G\text{ open},\ [G:U]\le X\}.
+\]
+Use $G_p,D_p$ for the corresponding integral groups at $p$.
+For an open subgroup $H\le G_p$ put
+\[
+ R(H)=\frac{[D_p:H']}{[G_p:H]^2},\qquad
+ M_p=\sup_H R(H).
+\]
+These suprema are positive and finite, by applying
+Theorem~\ref{main}(3) to $H\cap D_p$.
+
+\begin{theorem}\label{gl}
+For every prime $p$,
+\[
+                   M_p=\frac{p+1}{p-1},
+\]
+attained by the inverse image of a nonsplit Cartan modulo $p$.
+With $\gamma_{\rm E}$ denoting Euler's constant,
+\[
+ \mathcal C(X)\sim
+ \frac{e^{2\gamma_{\rm E}}}{\zeta(2)}
+                 X^2(\log\log X)^2 .
+\]
+The equivalent is unchanged if $\det U=\ZZ^\times$ is required.
+\end{theorem}
+\begin{proof}
+Write $A\subset\GL_2(\F_p)$ for the reduction of $H$.
+For $i\ge1$ let $V_i$ be the image of the $i$th layer of $H$
+in $\mathfrak{pgl}_2(\F_p)$, that is, take displacement matrices
+modulo scalars. Write $W_i$ for the $i$th layer of $H'$ in
+$\fsl_2(\F_p)$. Put
+\[
+         s=\sum_{i\ge1}(3-\dim V_i),\qquad
+         w=\sum_{i\ge1}(3-\dim W_i).
+\]
+Omitting scalar directions can only lower the input cost. Hence
+\begin{equation}\label{rescost}
+ R(H)\le
+ \frac{|A|^2}{|A'|(p-1)^2p(p^2-1)}\,p^{w-2s}.
+\end{equation}
+The spaces $V_i$ are $A$-stable and for $u\in A$ one has
+$(\Ad u-1)V_i\subset W_i$, where the difference is taken
+on any lifts to matrices. Also $[V_i,V_j]\subset W_{i+j}$.
+At every prime the bracket
+$\wedge^2\mathfrak{pgl}_2\to\fsl_2$ is an isomorphism, as seen
+on $E_{11},E_{12},E_{21}$.
+
+Here is a bound valid even at two. Choose a basis adapted to the
+increasing spaces $\sum_{j\le i}V_j$, with entry depths $a_1,a_2,a_3$.
+Then $s\ge\sum a_i-3$. The brackets of the three basis pairs are
+independent and occur by the three depths $a_i+a_j$.
+Indeed $W_k\subset W_{k+1}$ for $k\ge2$ by powering, so each
+bracket of sums lies in the required layer. It follows that
+\begin{equation}\label{bare}
+                w\le 2\sum a_i-3,\qquad w-2s\le3 .
+\end{equation}
+In particular a scalar $A$ gives $R(H)\le p^2/(p^2-1)$.
+
+\paragraph{Odd primes.}
+Now $\mathfrak{pgl}_2$ identifies with $\fsl_2$, and both
+filtrations increase from depth one. Suppose first that $p\nmid|A|$.
+If $A$ is abelian and nonscalar, it lies in the centralizer of
+a nonscalar semisimple element $u$, so $|A|\le p^2-1$.
+Split the input into the fixed axis and the complementary
+plane of $\Ad u$ as in Section~\ref{rankone}. For entry depths
+$a$ on the axis and $c,d$ on the plane, $s=a+c+d-3$.
+The plane is present in the output by $c,d$ and its bracket
+gives the axis by $c+d$. Thus $w-2s\le3-2a\le1$. Substitution
+in \eqref{rescost} gives the claimed upper bound.
+
+If $A$ is nonabelian it has scalar centralizer, since the
+centralizer of any nonscalar two-by-two matrix is commutative.
+Averaging over $A$ on $\fsl_2$ is therefore zero, and
+$V_i\subset W_i$ by the difference test. In particular $w\le s$.
+The number of conjugacy classes of $A$ is the average size
+of an element centralizer in $A$. The scalar elements contribute
+at most $p-1$ to this average and the others at most $p^2-1$.
+Since every element of the abelianization is hit by a conjugacy
+class and $|A|$ divides the prime-to-$p$ part of the group order,
+\[
+ \frac{|A|^2}{|A'|}\le(p-1)(p^2-1)(p^2+p-2)
+                      \le p(p^2-1)^2 .
+\]
+This proves the upper bound without a list of exceptional groups.
+
+Suppose $p\mid|A|$. If $A$ contains $\SL_2(\F_p)$, every
+nonzero $V_i$ is the full space. Indeed the elementary unipotents
+act by quadratic polynomials in their parameter. Interpolation
+even at three gives stability under the infinitesimal brackets,
+and $\fsl_2$ is simple at odd primes. The difference test again
+gives $w\le s$. For $p\ge5$ the residual commutator contains
+$\SL_2(\F_p)$, so the residual factor in \eqref{rescost} is
+at most one. At three the two possibilities are the full linear
+and special linear group. The former has commutator the latter,
+by commuting diagonal matrices with elementary matrices.
+The latter has commutator of order eight, since its projective
+quotient is $A_4$ and the central involution is a commutator
+of two anticommuting determinant-one matrices, for example
+$\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$
+and $\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$.
+Thus again the residual factor is at most one.
+
+Otherwise $A$ is upper triangular and contains the upper root
+group, by the two-root argument of Section~\ref{rankone}.
+Use the single Jordan flag there with depths $a,c,d$ on
+$e,h,f$, without assuming $a=1$. The output has directions
+$e,h,f$ by $c,d,c+d$, so $w-2s\le3-2a\le1$.
+If all diagonal entries agree in pairs, $|A|\le p(p-1)$
+and this suffices. Otherwise a diagonal element with different
+entries can be obtained by unipotent conjugation. The output
+then has the three directions by $a,d,d$, so
+$w-2s\le3-a-2c\le0$. Now $|A'|=p$ and $|A|\le p(p-1)^2$,
+giving $R(H)\le(p-1)/(p+1)$.
+
+\paragraph{The prime two.}
+The possible residual orders in $\GL_2(\F_2)=S_3$ are
+$1,2,3,6$. The scalar case is settled. If $|A|=2$, let $u$
+be its generator. The map $\Ad u-1$ from projective matrices
+to trace-zero matrices has one-dimensional kernel, the centralizer
+modulo scalars. At the first depth $j$ for which $V_j$ is not
+contained in that kernel, $W_j$ is nonzero. No bracket between
+independent basis directions was counted at that depth in
+\eqref{bare}, since the sum of the earlier spaces has dimension
+at most one. This saves one unit in $w$, giving $w-2s\le2$.
+Thus $R(H)\le(4/6)2^2<3$.
+
+For $3\mid |A|$ restrict to a subgroup of order three.
+Projective matrices split as its fixed line and an irreducible
+plane, the latter the trace-zero subspace modulo scalars.
+Indeed the centralizer is the field $\F_4$ in the matrix
+algebra. Its nonscalar elements have trace one, and taking
+invariants is exact for the group of order three.
+Let $b$ be the first depth where the input contains this plane.
+Then $s\ge2(b-1)$. The differences on the plane supply
+an irreducible plane in $W_b$, projecting isomorphically onto
+the trace-zero plane modulo scalars. It persists at all later
+depths. For $b=1$ this uses
+$(1+2X)^2\equiv1+4(X+X^2)\bmod8$ and the fact that $X^2$
+is scalar for trace-zero $X$ modulo two. At $2b$ the bracket
+of the two input directions supplies the scalar matrix,
+by $[E_{12},E_{21}]=I$ modulo two. It persists thereafter.
+Consequently
+\[
+                      w\le 2b+2b-3,\qquad w-2s\le1 .
+\]
+This gives $R(H)\le(9/6)2=3$ when $|A|=3$.
+
+When $A=S_3$, if the fixed line is absent from $V_1$, the
+bound on $s$ improves by one. If it is present, a transposition
+conjugates a generator of $\F_4^\times$ to its square and their
+difference is $I$. Thus $W_1$ already contains the scalar,
+saving one unit in $w$ regardless of whether that scalar
+survives squaring. Either way $w-2s\le0$, giving
+$R(H)\le36/(6\cdot3)=2$.
+
+\paragraph{Equality and assembly.}
+At every prime take the inverse image of $\F_{p^2}^\times$
+acting by multiplication. Its index is $p(p-1)$. The Cartan
+lifts to commuting units of the unramified quadratic ring.
+Modulo $p^2$ the first kernel is the additive matrix algebra,
+and its commutators with the Cartan form a plane. Indeed after
+splitting the torus these are exactly the two off-diagonal
+directions. These commutators generate the entire derived
+subgroup at that level. The bracket on projective matrices
+fills the second special linear layer, and powering from
+depth two gives the full second kernel. Consequently
+\[
+             [D_p:H']=|\SL_2(\F_p)|p=p^2(p^2-1),
+      \qquad R(H)=(p+1)/(p-1).
+\]
+In particular the least local level is $p^2$, including at
+two and three. The determinant is onto by the finite-field
+norm and the first principal kernel.
+
+For any $H$ with $R(H)>1$ and $p\ge5$ one has
+$[G_p:H]\ge p$. Otherwise the coset action kills the residual
+root groups and the first principal kernel, so $H$ contains
+$D_p$ and $R(H)\le1$.
+
+Project an open subgroup of $G$ onto one coordinate and
+then take the kernel in the remaining ones. The indices
+multiply, and the index of the commutator in $D$ is at
+most the product of the two corresponding indices, since
+the projected commutator is the full commutator of the
+projection and the kernel commutator lies in the kernel.
+Iterate on a finite product containing every nontrivial
+test on $U$, including the finitely many small primes.
+The omitted factors are perfect on their determinant-one
+part. Write $x=\log X$. Among primes $p>x$ at most
+$x/\log x$ local ratios can exceed one. Their combined
+contribution is therefore $1+O(1/\log x)$. For the other
+primes Mertens' product theorem gives
+\[
+ \prod_{p\le x}M_p\sim
+ \frac{e^{2\gamma_{\rm E}}}{\zeta(2)}
+                 (\log x)^2 ,
+\]
+using $(p+1)/(p-1)=(1-p^{-2})(1-p^{-1})^{-2}$.
+This proves the upper estimate.
+
+For the lower bound take the nonsplit Cartan preimages at
+all primes $p\le x/4$. If $Y$ is the multiplicative budget
+left after paying their indices $p(p-1)$, the prime number
+theorem gives $\log Y\sim x/2$. Take the largest prime
+$q\le Y-1$, so $q\sim Y$ and $q>x/4$. Use the inverse
+image of the upper triangular subgroup at $q$ and full groups
+elsewhere. Its index at $q$ is $q+1$ and its residual
+commutator is the upper unipotent group. Hence its local
+commutator index is at least $q^2-1$, for a ratio at least
+$(q-1)/(q+1)$. The total index is asymptotic to $X$, every
+determinant is onto, and replacing $x$ by $x/4$ in the
+Mertens product leaves the equivalent unchanged. This gives
+the lower bound and proves the theorem.
+\end{proof}
+
+\section{Sharp levels of commutator subgroups}
+
+For $V$ open in $D$ write $\ell(V)$ for the least positive
+integer $m$ with $D(m)\subset V$. This is the product of
+the least supported local levels. The same notation on a
+finite set of primes uses only the indicated factors.
+Define
+\[
+  L_T=\sup_{H\le\prod_{p\in T}G_p}
+           \frac{\ell(H')}{[\prod_{p\in T}G_p:H]},
+       \qquad T=\{2,3\},
+\]
+over open subgroups.
+
+\begin{theorem}\label{levels}
+One has $L_T=3$. As $X\to\infty$,
+\begin{align*}
+ \max_{U\le G,\ [G:U]\le X}\ell(U')
+      &\sim e^{\gamma_{\rm E}}X\log\log X,\\
+ \max_{U\le D,\ [D:U]\le X}\ell(U')
+      &\asymp X\,2^{r(X)}
+\end{align*}
+with the maxima over open subgroups. The first equivalent
+holds also for the subgroups with full determinant and
+is attained asymptotically by the same subgroups as in
+Theorem~\ref{gl}. Locally at every
+$p\ge5$ the largest ratio of level to index is
+$p/(p-1)$ for $G_p$ and $2/(1-p^{-2})$ for $D_p$.
+\end{theorem}
+\begin{proof}
+For an open subgroup of either product it suffices to
+consider a finite initial segment of primes containing
+$T$ and all nontrivial defining conditions. Outside that
+segment the full factors are present and have commutator
+$D_p$. Write $A_p$ for either $G_p$ or $D_p$ throughout
+a given argument.
+
+\paragraph{The positive layers.}
+For a local open $B\le A_p$, let $V_i$ be the image of
+$B\cap A_p(i)$ in the $i$th matrix layer, followed for
+$A_p=G_p$ by reduction modulo scalar matrices. For the
+special linear group take the whole image in $\fsl_2$.
+The ambient vector space has dimension three in both
+cases. For $i\ge i_0$, where $i_0=1$ at odd primes and
+$i_0=2$ at two, these spaces increase by powering.
+Put
+\[
+ k=\min\{i\ge i_0:\dim V_i\ge2\},\qquad
+ t=\min\{i\ge i_0:\dim V_i=3\}.
+\]
+With $b=[\overline{A_p}:\bar B]$, using the corresponding
+matrix groups over $\F_p$ in the residual index, one obtains
+\begin{equation}\label{positivecost}
+               [A_p:B]\ge b\,p^{\,k+t-2i_0}.
+\end{equation}
+Indeed the codimension is at least two before $k$ and
+at least one before $t$ in this range. Dropping scalar
+directions can only decrease the codimension.
+
+At odd primes the bracket induces an isomorphism
+$\wedge^2\fsl_2\simeq\fsl_2$. For the general linear
+group use $\wedge^2\mathfrak{pgl}_2\simeq\fsl_2$, which
+holds also at two by taking the classes of
+$E_{11},E_{12},E_{21}$. Commutators of depths $k,t$
+therefore span the whole special linear layer at $k+t$,
+since a plane wedged against the full space spans its
+exterior square. Powering fills all higher layers.
+In the special linear case at two the conclusion holds
+at $k+t+1$, since the integral bracket of a basis of
+$\fsl_2(\Z_2)$ spans a lattice containing $2\fsl_2(\Z_2)$.
+Indeed choose two leading vectors independent modulo two
+at depth $k$ and three forming a basis at $t$. The matrix
+coefficients after dividing the displacements by the
+depth powers are traceless modulo four since both depths
+are at least two. Lift them as traceless matrices.
+The first two wedge the last three onto the integral
+exterior square by reduction modulo two. The commutator
+calculation agrees with the bracket modulo four after
+division by $2^{k+t}$. Products realizing twice the
+three basis elements thus fill the layer at $k+t+1$.
+These estimates also give a linear local bound at
+two and three with an absolute constant. On the block
+$T$ the positive first kernels of any subgroup split
+by coprimality. The product of the positive-layer costs
+in \eqref{positivecost} is bounded by the index on this
+block. The same commutators can thus be taken with
+individual support, proving finiteness of $L_T$ and
+the analogous assertion in the special linear case.
+
+\paragraph{Residual savings.}
+For $p\ge5$ suppose first that $\bar B$ contains
+$\SL_2(\F_p)$. Then $B'$ contains $D_p$. Indeed the
+residual commutator contains the perfect residual group.
+Lifting its transvections in $B'$ and taking $p$-th
+powers yields the first layer.
+Indeed lift $1+X$ with $X^2=0$ integrally. Modulo $p^2$
+the perturbation of the $p$-th power is $p$ times a sum
+over $\F_p$ of a matrix polynomial of degree at most
+two, which vanishes. Thus one obtains the direction $X$.
+These directions span $\fsl_2$ and successive powering
+finishes.
+
+Otherwise $b\ge p$ by the coset action and generation
+by elements of order $p$. If the centralizer of
+$\bar B$ on $\fsl_2$ is zero, the images of
+$\Ad(x)-1$ for $x\in\bar B$ span $\fsl_2$ by the
+nondegenerate trace form. Commuting lifts of these
+elements with the $t$th layer already gives $D_p(t)$
+in $B'$. Thus the ratio of level to index is at most
+one by \eqref{positivecost}.
+
+In the remaining case $\bar B$ centralizes a nonscalar
+matrix. Its centralizer in the linear group is the
+unit group of the two-dimensional algebra generated by
+the matrix. This has at most $p^2-1$ elements. In the
+special linear group the corresponding bound is $2p$,
+by the split, nonsplit and double-root cases. Therefore
+$b\ge p(p-1)$ or $b\ge(p^2-1)/2$, respectively.
+The level $p^{k+t}$ and \eqref{positivecost} now give
+the claimed bounds. Equality is attained by the Cartan
+and center times unipotent examples of
+Theorems~\ref{gl} and~\ref{sl}. In both, the commutator
+contains the second kernel but misses a direction of
+the first layer.
+
+\paragraph{The primes two and three.}
+The bound on $L_T$ must account for linked projections. Write $R\subset\GL_2(\F_2)\times\GL_2(\F_3)$
+for the joint residual image, $b_p$ for the indices of
+its projections, and $a=[\prod_p\mathrm{pr}_p R:R]$.
+The index of the original subgroup equals
+$a\prod_{p\in T} b_p n_p$, where $n_p$ is the local index
+of the supported intersection with the first principal
+kernel. Indeed the joint intersection with these kernels
+splits by coprimality. Use $V_i$ from those supported
+positive layers. Any residual conjugating element can
+be lifted in the joint group, since the other entry
+of a commutator has support at one prime.
+For any $p$, a scalar centralizer on the full matrix
+space gives
+\[
+ \sum_{x\in\mathrm{pr}_p R}
+       (\Ad x-1)\mat_2(\F_p)=\fsl_2(\F_p)
+\]
+by the perfect trace form on matrices. This sum depends
+only on the inputs modulo scalars.
+
+At two put $c=3-\dim V_1$. If the residual image is
+full and $c=0$, the preceding identity fills the first
+commutator layer. Brackets of first-layer elements fill
+the second, and powering fills the rest. The level
+therefore divides two. If the residual image is full
+and $c>0$, the same identity at depth $t\ge2$ gives
+level at most $2^t$, with $n_2\ge2^{c+t-2}$.
+In the remaining cases $b_2\ge2$. For $c=0$ the second
+layer gives level at most four. For $c=1$, commutators
+in depths $1,t$ give level at most $2^{1+t}$, with
+$n_2\ge2^{t-1}$. For $c\ge2$ use the depths $k,t$
+and $n_2\ge 2^{c+k+t-4}$. In all cases the supported
+level at two is at most $2 b_2 n_2$.
+
+At three a nonscalar centralizer costs $b_3\ge6$, so
+the positive-layer bound gives level at most
+$(3/2)b_3 n_3$. With scalar centralizer the level is at
+most $3^t$, where $n_3\ge3^{t-1}$. This suffices when
+$b_3\ge2$. If $b_3=1$ and $t>1$, the first layer $V_1$
+vanishes by irreducibility of the residual adjoint action.
+Indeed the adjoint actions of elementary unipotents are
+quadratic polynomials in their parameter, so invariance
+over $\F_3$ implies invariance under the infinitesimal
+brackets. The Lie algebra is simple. Thus $n_3\ge3^{t+1}$.
+If $b_3=t=1$ the level at most three suffices for the
+joint bound when $a\ge2$. When $a=1$ the subgroup
+trivial modulo two surjects onto $\GL_2(\F_3)$. Lifting
+each residual elementary subgroup by a pro-three Sylow
+subgroup gives lifts trivial at two, since the first
+kernel there is pro-two. Commuting with lifts of
+$\operatorname{diag}(-1,1)$ gives both root groups modulo three with
+support, hence the full special linear group there.
+Together with the first kernel this gives level one.
+
+This proves $L_T\le3$. Equality follows by taking
+the full group at two and the inverse image of
+$\SL_2(\F_3)$ at three. The first residual commutator
+misses transpositions. The second misses the cyclic
+quotient of order three of $\SL_2(\F_3)$, visible
+already in $\operatorname{PSL}_2(\F_3)\simeq A_4$.
+Thus the level is a multiple of six and the index is two.
+
+\paragraph{Passing to the product.}
+Order the primes in the finite segment from large to
+small, treating $T$ last as one block. At $p\ge5$ let
+$B_p$ be the projection of the subgroup of $U$ trivial
+at all preceding primes. The local indices and the
+final index of the supported subgroup at $T$ multiply
+to $[\,\prod A_p:U\,]$. Crucially, the local level
+bounds just proved can be used with support at $p$.
+Every pro-$p$ subgroup of $B_p$ occurs with this support.
+In fact take its preimage with preceding coordinates
+trivial and a pro-$p$ Sylow subgroup surjecting onto it.
+Each later group at $q<p$ has pro-order prime to $p$,
+since $p$ divides none of $q,q-1,q+1$ for such primes
+when $p\ge5$. The Sylow subgroup is therefore trivial
+on all later coordinates too.
+
+In particular all the positive-layer elements are
+available with support. In the zero-centralizer argument
+the other entry of the commutator may be any lift.
+In the full residual case take supported Sylow lifts
+of the two residual root groups, then take commutators
+and use the same lifting argument. This proves the
+local estimates for the supported levels of $U'$.
+
+For $D$ the ratios above one cost index at least
+$(p^2-1)/2$ each. Thus there are at most $r(X)$ of
+them, and the convergent correction product gives the
+upper bound. For the lower bound use the center times
+unipotent examples at the first $r(X)$ primes, reserving
+one fixed prime. There choose the inverse image of the
+upper triangular group modulo the highest affordable
+power $p^j$, with $j=0$ allowed. For $j\ge1$ the cost
+is $(p+1)p^{j-1}$ by the projective line and the level
+of the commutator is at least $p^j$, by the missing lower
+entry. Thus the remaining budget can be filled within
+a fixed factor.
+
+For $G$, write $r_*(X)$ for the largest number of
+consecutive initial primes from five whose product of
+$p(p-1)$ is at most $X$. The proof gives explicitly
+\[
+       \ell(U')\le 3X
+            \prod_{i\le r_*(X)}\frac{p_i}{p_i-1}
+             \qquad ([G:U]\le X).
+\]
+Indeed primes where the ratio exceeds one cost at
+least $p(p-1)$ each. At a given budget the product
+of the corresponding $p/(p-1)$ is largest on an initial
+segment of the primes starting at five. Its last prime
+is asymptotic to $(\log X)/2$ by the prime number theorem
+when the segment is chosen maximally. Mertens' theorem
+gives an upper bound
+\[
+             (1+o(1))L_T X(e^{\gamma_{\rm E}}/3)\log\log X.
+\]
+For the lower bound take the very same subgroups as at the
+end of Theorem~\ref{gl}, including the nonsplit Cartan
+preimages at two and three. They have full determinant.
+Each Cartan contributes level $p^2$ and ratio $p/(p-1)$.
+At $q$ the missing lower entry forces the level to be at
+least $q$, with ratio at least $q/(q+1)$. Thus the product
+through $(\log X)/4$ gives the required equivalent by
+Mertens' theorem. The two maxima in the general linear
+group are attained asymptotically by a single family.
+\end{proof}
+
+\paragraph{Provenance and verification.}
+This paper is part of the vibemath project directed by
+Danny Adkins. OpenAI Codex contributed to the proofs, exposition,
+verification and computational tests.
+The program \texttt{census.cpp} enumerates all subgroups of
+$\GL_2(\Z/m\Z)$ for $m=2,3,4,6,8,9$ and computes their derived
+subgroups. For these moduli the ambient group is solvable, by
+the principal kernels and the residual groups $S_3$ and
+$\GL_2(\F_3)$, the latter an extension of $S_4$ by scalars.
+Every nontrivial subgroup therefore has a normal subgroup of
+index two or three. Starting with the identity, the program
+adjoins normalizing elements of prime order modulo the current
+subgroup, discarding repetitions. Commutators of generators
+with arbitrary elements generate the derived group, by the
+commutator identity or by checking normality. The maxima in
+the finite quotients are as follows. Here $n$ denotes the
+index of the subgroup and $d$ the index of its commutator
+in the special linear group at that modulus.
+\[
+ \begin{array}{c|rrrrrr}
+  m&2&3&4&6&8&9\\ \hline
+  \text{Subgroups}&6&55&234&758&24587&6656\\
+  \max \ell/n&2&3/2&2&3&2&3/2\\
+  \max d/n^2&2&1&3&2&3&2
+ \end{array}
+\]
+The Python tests check the Cartan and root examples in the
+second congruence quotient.
+The file \texttt{Growth.lean} checks a more precise
+filtration insertion identity and bracket compatibility under
+given hypotheses. The shorter insertion in the local proof
+only uses an inequality. The file \texttt{Layers.lean}
+proves the cumulative bracket and cost implications used
+in \eqref{bare}, including for non-nested input spaces.
+The invariant polynomial, residual
+group construction, group indices and sharp rank-one calculation
+are paper arguments.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{Jor} M. Larsen and R. Pink, \href{https://people.math.ethz.ch/~pinkri/ftp/LP5.pdf}{Finite subgroups of algebraic groups}, J. Amer. Math. Soc. 24 (2011), Theorem 0.2 and the discussion of Jordan's theorem.
+\bibitem{GIT} D. Mumford, J. Fogarty and F. Kirwan, \emph{Geometric invariant theory}, third edition, Springer, 1994. See also the minimum norm criterion of G. Kempf and L. Ness, \emph{The length of vectors in representation spaces}, LNM 732 (1979).
+\bibitem{Nori} M. Nori, \emph{On subgroups of $\GL_n(\F_p)$}, Invent. Math. 88 (1987).
+\bibitem{Reu} C. Reutenauer, \emph{Free Lie algebras}, Oxford University Press, 1993, Chapter 3, Dynkin's formula.
+\bibitem{Sab} L. Sabatini, \href{https://arxiv.org/abs/2106.04472}{The growth of abelian sections}, Annali di Matematica Pura ed Applicata.
+\bibitem{Serre} J.-P. Serre, \href{https://arxiv.org/abs/1006.2442}{Un crit\`ere d'ind\'ependance pour une famille de repr\'esentations $\ell$-adiques}, Sections 5--6.
+\bibitem{Zyw} D. Zywina, \href{https://arxiv.org/abs/1910.14174}{Families of abelian varieties and large Galois images}, Section 3.
+\end{thebibliography}
+
+\end{document}
