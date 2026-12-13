@@ -1,6 +1,6 @@
 # Ten results and their hypotheses
 
-[Contents](README.md) · [Corrections and credits](history.md) · [Edition of 14 December 2026](https://github.com/dannyadkins/vibemath/tree/c57b8a8b706888bfd54ee81e5caa7a8e33b20cde/collection)
+[Contents](README.md) · [Corrections and credits](history.md) · [Corrected guides of 14 December 2026](https://github.com/dannyadkins/vibemath/tree/fb9af44b9171123fb1e3c1642684bbeae0f6147a/collection)
 
 The first column links to each paper, its guide and its exact source revision. “Conditional” marks a result that depends on additional comparison or decision hypotheses. The other three results use the cited literature without the December comparison hypotheses. All ten remain subject to scrutiny. Codex developed and checked the arguments under Danny Adkins’s direction. Only the particular deductions identified in the paper guides have been checked in Lean.
 
