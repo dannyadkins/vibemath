@@ -70,6 +70,8 @@ The contents below include earlier papers under their original hypotheses. A lin
 
 **Simply connected varieties and algebraic correspondences.** Except for the Picard and dual Picard pieces, the rational Chow motive of a smooth connected projective complex variety of dimension $n\ge 2$ splits off that of a simply connected variety of the same dimension with ample canonical bundle. This reduces the rational Hodge conjecture in each dimension to these targets. [Paper](iv/simply-connected/simply.pdf) · [Source](iv/simply-connected/simply.tex) · [Proof guide](iv/simply-connected/)
 
+**Two reductions and the integral cycle map.** A ninefold with nine independent obstructions to integral algebraicity has three geometric double covers. Two eliminate all obstructions and the third has fifteen. The paper computes both maps on defects for an infinite family. [Paper](iv/two-reductions/exact.pdf) · [Source](iv/two-reductions/exact.tex) · [Proof guide and checks](iv/two-reductions/)
+
 **Integral descent.** Rational combinations of complex algebraic cycles represent all degree-four rational cohomology classes on these ninefolds. Modulo torsion, the quotient of integral cohomology by cycle classes has exponent two and unbounded rank. [Paper](iv/ninefold/ninefold.pdf) · [Source](iv/ninefold/ninefold.tex) · [Checks](iv/ninefold/check.py)
 
 **Exact orders in Chow groups.** Can a cycle have finite order at a point where its normal function has a discrete Betti fiber? The answer is yes, even over a rational base. The example concerns algebraic points in [Question 7.2 of Gao and Zhang, version 2](https://arxiv.org/pdf/2601.11805v2#page=22). [Paper](iv/betti-torsion/torsion.pdf) · [Source](iv/betti-torsion/torsion.tex) · [Checks](iv/betti-torsion/check.py)

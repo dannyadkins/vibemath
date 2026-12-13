@@ -1,0 +1,739 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.05in,right=1.05in,top=1.02in,bottom=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{145D61}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Two reductions and a cycle defect}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}Two reductions and a cycle defect}
+\fancyhead[R]{\small Ninefolds}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Hdg}{\operatorname{Hdg}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sp}{\operatorname{span}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\fr}{\mathrm{free}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\Dp}{\mathcal D_p}
+\newcommand{\eu}{\operatorname{eu}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\ol}{\overline}
+\newcommand{\Zt}{\Z_{(2)}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\G}{\mathbb G}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cY}{\mathcal Y}
+\raggedbottom
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Two reductions and the integral cycle map\par}
+\vspace{6pt}
+{\large Exact defects on a ninefold and its three geometric double covers\par}
+\vspace{6pt}
+{\small\color{sea}Developed with OpenAI Codex \quad 13 December 2026}
+\end{center}
+
+\begin{abstract}
+The integral cycle map in degree four is computed for smooth
+projective ninefolds over the rationals with geometric fundamental
+group the Klein four-group. Two of the three geometric double covers
+eliminate the defect and the third increases it. Its pullback and
+transfer are the inclusion of symmetric tensors and the sum with
+the transpose, modulo a common line. The key is to use
+two reductions of a labeled hyperelliptic curve. Each reduction
+forces a different cyclic symmetry of a divisor class. Together
+the symmetries leave only the diagonal. Independent labels
+on the two factors give a second family realizing every positive multiple of four
+as a defect rank.
+\end{abstract}
+
+\section{Result}
+
+Write $D(X)$ for $H^4(X(\C),\Z)$ modulo torsion and classes of
+codimension-two cycles on $X_\C$. For a positive even integer
+$r\ge4$ let $M$ be the augmentation subspace of $\F_2^{r+1}$,
+the vectors of coordinate sum zero. The dot product is alternating
+and perfect on $M$. Set $T_0=M\otimes M$, let $\tau$ interchange
+the two slots and let $\omega$ be the inverse form, viewed as
+a tensor.
+
+\begin{theorem}\label{result}
+For each such $r$ there exists a smooth projective geometrically
+connected ninefold $Y/\Q$ with a geometrically simply connected
+cover $P$ and group $G=\langle\sigma,\gamma\rangle\simeq(\Z/2)^2$.
+Put $Z=P/\langle\gamma\rangle$. All these covers are finite \'etale.
+There are identifications
+\[
+  D(Y)=T_0^\tau/\langle\omega\rangle,\qquad
+  D(Z)=T_0/\langle\omega\rangle .
+\]
+Pullback is induced by inclusion and pushforward by $1+\tau$.
+The defects of $P$, $P/\langle\sigma\rangle$ and
+$P/\langle\sigma\gamma\rangle$ vanish. In particular
+\[
+ \dim_{\F_2}D(Y)=r(r+1)/2-1,\qquad
+ \dim_{\F_2}D(Z)=r^2-1.
+\]
+Pullback $D(Y)\to D(Z)^\tau$ has cokernel of dimension one.
+The image of transfer in $D(Y)$ has codimension $r$.
+
+For each variety listed above, rational degree four is spanned
+by cycles over $\Q$, and the integral cycle images over $\Q$ and
+$\C$ agree and contain all torsion. The torsion ranks over $\F_2$
+are five for $Y$, two for each intermediate quotient and zero
+for $P$. The full $H^4_{\et}(-_{\ol\Q},\Z_2(2))$ has trivial
+Galois action and the same defect with dyadic coefficients.
+\end{theorem}
+
+The earlier \emph{Integral cycle descent on ninefolds} gives a
+lower bound for the Klein four action using a diagonal Chow
+calculation. The equations here are different. They allow two
+reductions, which impose separate constraints on the same lattice.
+The fixed-curve test originates in the project manuscript
+\emph{Parity obstructions to cycle descent}, where different
+surfaces with incompatible fixed curves rule out every mixed
+divisor. In Theorem~\ref{result} the two surfaces are identical.
+The diagonal survives,
+and the central issue is to prove it is the only relation.
+Theorem~\ref{independent} uses the two reductions in a different
+way, keeping the labels on one surface fixed and changing only
+those on the other. This recovers the defect calculation for
+unequal surfaces without a condition on their genera and also
+gives examples on rational nineteenfolds. For other mechanisms
+obstructing integral classes see
+\cite{Benoist,BO,Paulsen}.
+
+\section{A simultaneous choice of equations}
+Put $n=r+1$ and $d=(n+1)/2$. Take distinct primes
+$q_1,q_2>13$ congruent to one modulo $n$, by Dirichlet.
+Write $c=(1\,2\,\cdots\, n)$ and $c'=(1\,2)c(1\,2)$.
+At the two primes label the $n$th roots of unity so that
+multiplication by a chosen primitive root induces respectively
+$c,c'$ on the labels. Take simultaneous integer lifts
+$a_1,\ldots,a_n$ by the Chinese remainder theorem. On $\PP^1$ put
+\[
+              f=t_1\prod_{j=1}^n(t_0-a_jt_1).
+\]
+In the bundle of lines in
+$\cO(d)\oplus\cO(d)\oplus\cO$ take the conic bundle
+\[
+              T:\quad xy=fz^2,\qquad s(x,y,z)=(y,x,z).
+\]
+This is smooth over each $\Z_{(q_i)}$ since the discriminant
+has simple roots. Index infinity by $n+1$ and denote by $E_j$
+the line $x=0$ in a singular fiber. Write $F$ for the class
+of a fiber and $H$ for the section $[1:0:0]$.
+
+Projection to $[x:z]$ identifies $T$ with the blowup of
+$\PP(\cO(d)\oplus\cO)$ at the points $[0:1]$ over the roots.
+On the affine chart with coordinate $a=x/z$ the inverse has
+coordinates $[a^2:f:a]$, giving the blowup of $(a,f)$.
+The other chart is regular. In particular Chow groups on $T^2$
+have external integral bases over the field of definition of
+the roots, by the blowup and projective bundle formulas. They
+map isomorphically to even integral Betti cohomology in
+characteristic zero and, after extension to $\Z_2$, to geometric
+even dyadic cohomology in the two reductions, with the usual
+twists. Odd cohomology is zero.
+
+The basis $F,H,E_1,\ldots,E_{n+1}$ satisfies
+\[
+      s^*E_j=F-E_j,\quad s^*H=H+dF-\sum_j E_j,\quad
+      E_i E_j=-\delta_{ij}.
+\]
+Indeed $H^2=-d$, $H$ misses all exceptional curves, and $s^*H$
+is disjoint from $H$ and meets each $E_j$ once.
+A convenient integral basis of $\Pic(T)$ consists of
+\[
+   E_{n+1},s^*E_{n+1},H,s^*H,\qquad
+   u_i=E_i-E_{n+1}\quad(1\le i\le r).                    \tag{1}
+\]
+It recovers $F$ from the first pair and $E_n$ from the section
+formula. This gives two regular modules and $r$ sign lines.
+
+\paragraph{The auxiliary fivefold.}
+Use coordinates $z=(a,b,c_0,d')$ in four blocks of three on
+$\PP^{11}$. In this paragraph write $C_i$ for the entries of
+$c_0$. Let $\gamma$ negate $b,d'$ and $\sigma$ negate $c_0,d'$.
+For $1\le i\le6$ set $D_i=\sum_{j=1}^{12}j^{i-1}z_j^4$ and take
+\[
+\begin{aligned}
+ Q_1&=a_1^3a_2,& Q_2&=a_1^3a_3,&
+ Q_3&=C_1^3 C_2,& Q_4&=C_1^3 C_3,\\
+ Q_5&=a_1^2 b_1 b_3+a_1 C_1 b_2 d'_1,&
+ Q_6&=a_1 C_1(b_1d'_1+b_2d'_2).
+\end{aligned}
+\]
+Let $V$ be defined by $q_1q_2 D_i+13Q_i=0$ for all six indices.
+These are invariant quartics. At 13 every six Vandermonde columns
+are independent. Every common zero therefore has at least seven
+nonzero coordinates and Jacobian rank six. The two eigenspaces of
+any nonidentity element have dimension six each, so there are no
+fixed points. Properness of the two bad incidences proves both
+assertions in characteristic zero. Projective dimension and the
+connectedness theorem give a geometrically connected smooth
+complete intersection of dimension five.
+
+At each selected prime keep the open $\cV$ of relative Jacobian
+rank six and free action. It is smooth and contains the whole
+generic fiber. With $k=\ol\F_{q_i}$ and $U=\A^2_k\setminus0$
+there is a $\gamma$-equivariant map
+\[
+     U\to \cV_k,\qquad
+     (x,y)\mapsto[1:0:0:x:y:0:1:0:0:0:0:0],              \tag{2}
+\]
+with $\gamma$ acting by negation on $U$. Indeed after removing
+the factor 13 the first four normal derivatives give the identity
+and the remaining two rows in columns $b_3,d'_1,d'_2$ give
+$\left(\begin{smallmatrix}x&y&0\\0&x&y\end{smallmatrix}\right)$.
+The nonzero blocks exclude every projective stabilizer.
+
+Take $P=T^2\times V$ and let $\gamma$ act on $T^2$ by $(s,s)$,
+$\sigma$ by interchange. The free quotients have all the stated
+geometric properties by the blowup description and the Lefschetz
+theorem for $V$. They have smooth open models using $\cV$.
+In particular $P$ is simply connected over $\C$, which gives the
+geometric fundamental group by comparison.
+
+
+\section{The candidate tensors}
+
+By weak Lefschetz $V$ has just the powers of the hyperplane class
+in degrees through four. The integral K\"unneth basis in degree
+four on $P$ is therefore algebraic over $\Q$. Transfer gives
+rational spanning on all quotients, and pullback embeds each
+lattice modulo torsion into the corresponding invariants.
+
+For the $\gamma$-quotient the only possible missing generators
+are the products $u_i\boxtimes u_j$ in degree four on $T^2$.
+Indeed any tensor product involving a regular module is regular,
+so its invariants are norms of algebraic classes. A point at a
+fixed node and the linearized hyperplane bundle supply the pure
+degree-four classes. For the $\sigma$-quotient all invariant
+classes are algebraic over $\Q$. The interchange permutes the
+external basis, so use transfer on pairs and actual invariant
+cycles $D\boxtimes D$ for the fixed products. An invariant cycle
+on an \'etale torsor descends by grouping its components with
+equal multiplicities over each image. The hyperplane class
+descends separately. Conjugation by $(1,s)$ on $T^2$ deals with
+$\sigma\gamma$ as well.
+
+For the full quotient use (1). The terms using just regular
+basis elements are permuted on representatives, chosen as the
+indicated sections and exceptional components. Orbit sums
+descend. A tensor with one regular and one sign slot has a free
+orbit of the underlying basis positions under $G$, so the signed
+orbit sum is a transfer. For the mixed products with the
+hyperplane only regular divisor slots can contribute. The point
+classes can be represented by the same fixed node on both axes.
+Thus only symmetric tensors on the $u_i$ remain. Every assertion
+about cycle images so far uses representatives over $\Q$.
+
+All these candidates occur in the integral pullback. In fact for
+any $u$ in the sign span, $L=\cO_T(u)$ has a trivialization of
+$L\otimes s^*L$ given by ratios of fiber equations. It gives
+pairings $\phi_p:L_p\otimes L_{sp}\to\C$ symmetric under
+interchange since the ratio with the transpose is constant and
+equal to one at a fixed node. Rescale a Hermitian norm by the
+square root of the norm of $\phi$, so that the pairing is isometric.
+In paired unit frames ordinary conjugation defines an antiunitary
+involution over $s$, independent of the frames. On the direct sum
+of the two pullback lines let $\gamma$ use both such involutions.
+The real four-plane is oriented since both summands reverse
+orientation. On $Z$ its Euler class pulls back to $u\boxtimes v$
+for arbitrary sign classes on the two factors. With the same
+line on both, the swap commutes and preserves orientation, giving
+a lift of $u\boxtimes u$ on $Y$. Taking differences of squares
+produces the off-diagonal symmetric sums integrally.
+
+Twice every candidate on $Z$ is a norm and twice every candidate
+on $Y$ is algebraic by transfer from $P/\langle\sigma\rangle$,
+which has zero defect. It suffices to work with matrices of
+sign coefficients modulo two. The diagonal $\Delta_T$ is an
+invariant cycle and supplies a nonzero relation in both quotients.
+To see its matrix, write the intersection form of (1) in blocks.
+On the sign slots it is $-I-J$ for $J$ the all-ones matrix.
+Modulo two this is invertible with inverse $I+J$, since $r$ is even.
+For each regular pair the two cross rows against the sign slots
+coincide modulo two. In the inverse form the two cross columns
+also coincide by invariance. Thus the cross term in the sign
+block of the product with the inverse vanishes modulo two.
+The sign block of the inverse, which gives the corresponding
+diagonal coefficients, is $I+J$.
+
+Identify the sign slots modulo two with
+$M=\F_2^n/\langle{\bf1}\rangle$ by sending $u_i$ to the class
+of $e_i$ for $i\le r$. This quotient identifies canonically with
+the augmentation subspace by $v\mapsto v+(\sum v_i){\bf1}$.
+The dot product on that subspace has matrix $I+J$ in this basis,
+so the diagonal relation is $\omega$.
+
+\section{The fixed-curve test}
+
+It suffices to prove the reverse bound on $Z$. Every relation
+on $Y$ pulls back to a relation on $Z$.
+Work at either of the selected primes, with the notation $k,U$
+of (2). Set
+\[
+ B=U/\{\pm1\},\qquad W=(T^2\times U)/\langle(s,s,-1)\rangle,
+ \qquad p:W\to B .
+\]
+The fixed curve $C$ of $s$ is the smooth completion of
+$y^2=t^n-1$. It is obtained by putting $x=y$ in the conic bundle,
+where $z$ cannot vanish on the fixed locus. Denote its branch
+points by $P_i$, including $P_{n+1}$ at infinity. At the node the
+two local coordinates are $x,y$ with the base parameter given by
+their product up to a unit. Thus $\cO_T(u_i)|_C$ is
+$\cO_C(P_i-P_{n+1})$. Write $\alpha_i$ for its Kummer class in
+$H^1_{\et}(C,\F_2)$.
+
+These classes for $1\le i\le r$ are a basis. A function regular
+away from infinity with pole order at most $r$ belongs to $k[t]$
+since the other summand $y k[t]$ has pole orders at least $n$,
+of opposite parity to those of polynomials. A polynomial has
+even orders at finite branch points. Thus no nonempty subset
+of the first $r$ differences is principal. Each is killed by two
+using the corresponding linear polynomial. Their total over all
+$n$ finite labels is zero using $y$, and $2g(C)=r$.
+Consequently the identification by labels with $M$ above is
+also the identification with $H^1(C,\F_2)$, including the
+permutation action on the branch classes.
+
+\begin{lemma}\label{test}
+If an integral combination $\sum n_{ij}u_i\boxtimes u_j$ is
+the restriction to a fiber of a class in $\CH^2(W)$, then
+$\sum\bar n_{ij}\alpha_i\otimes\alpha_j$ is the mixed part
+of a mod-two divisor class on $C\times C$.
+\end{lemma}
+\begin{proof}
+All cohomology here is geometric \'etale. First,
+\[
+         H^4(W,\Z_2(2))\longrightarrow H^4(T^2,\Z_2(2))
+                                                              \tag{3}
+\]
+is injective. In Leray for $p$ the odd fiber rows vanish, and
+the only positive base degrees in total degree four are two and
+four. The base is $\cO_{\PP^1}(-2)$ minus its zero section, since
+taking the quotient by sign on the punctured tautological
+line squares its transition functions.
+The Gysin sequence gives $H^4(B,\Z_2)=H^1(B,\Z_2)=0$, using
+injectivity of multiplication by two. The local system in fiber
+degree two is built as a direct sum of regular and sign systems
+by (1), with constant twists. For the regular system the required
+vanishing is $H^2(U,\Z_2)=0$ by purity. For the sign system
+$\mathcal S$, use the exact sequence with $\mathcal S$ the kernel
+of the summation map from the regular to the constant system.
+The end groups in
+$H^1(B,\Z_2)\to H^2(B,\mathcal S)\to H^2(U,\Z_2)$ vanish.
+The only remaining piece embeds in the global sections of the
+fourth fiber system, which are detected at one point. One may
+pass to limits from finite levels by finiteness. This argument
+uses integral dyadic coefficients before reducing modulo two.
+
+On $W$ take the torus given by descent of $\G_m$ via inversion
+on the double cover. For each sign line $L_i$ on the first factor,
+its nonzero vectors form a torsor for this torus after descent by
+the rule $v\mapsto w$ with $\phi(v,w)=1$. Symmetry gives the
+cocycle condition. The Kummer boundaries for powers of two give
+a Chern class in $H^2(W,\Z_2(1)\otimes p^*\mathcal S)$.
+It restricts to $u_i$ on the fiber after choosing a lift.
+Taking a second such class on the other factor and multiplying
+cancels the signs. By (3) the resulting products are the unique
+lifts of the candidate classes.
+
+Let $t_B\in H^1(B,\F_2)$ be the double-cover class.
+On $C^2\times B$ the torsor for $L_i$ comes from the
+$\mu_2$-torsor $\phi(v,v)=1$ on $C$. Its Chern class modulo
+two is the boundary of $\alpha_i$ in the extension of $\mu_2$
+by $\mu_2$ given by the four-torsion of the twisted torus.
+This boundary is $t_B\cup\alpha_i$. Indeed the untwisted boundary
+vanishes since the order-two line admits a square root in
+$\Pic^0(C)$ of order dividing four. In additive fourth-root
+coordinates twisting changes the coboundary of a lifted
+one-cocycle by
+$((-1)^{t_{B,01}}-1)\widetilde\alpha_{i,12}$.
+After dividing by two and reducing, this is the indicated cup
+product. Thus the restriction of the product is
+$\alpha_i\boxtimes\alpha_j\boxtimes t_B^2$.
+
+Finally for every smooth $D$ the bundle description of $B$
+and localization give
+$\CH^*(D\times B)=\CH^*(D)[h]/(2h,h^2)$ with $h$ the sign
+line class. Its Kummer class is $t_B^2\ne0$, by the boundary
+for the fourth roots and injectivity on $\Pic(B)/2$.
+The coefficient of $h$ in the Chow restriction to $C^2\times B$
+is a divisor on $C^2$. Taking its mixed component gives the
+assertion by K\"unneth.
+\end{proof}
+
+
+\section{Two Frobenius calculations}
+
+\begin{lemma}\label{rotation}
+For $q\equiv1\bmod n$ as above, put $\rho(t,y)=(\xi t,y)$
+on $C$, where $\xi\in\F_q$ is the chosen primitive $n$th root.
+The mixed class of every divisor on $C^2$ modulo two is invariant
+under $\rho\times\rho$.
+\end{lemma}
+\begin{proof}
+On $H^1(C,\ol\Q_2)$ each nontrivial character of $\rho$
+occurs once. Indeed each nonidentity power fixes the two points
+above zero and the point above infinity, all simply since the
+stabilizers are tame and act faithfully on the tangent line.
+Its trace is $-1$ by the Lefschetz formula. The dimension is
+$n-1$, proving the assertion.
+
+Let $\Phi$ be the $q$-power Frobenius endomorphism, acting
+by pullback. Its eigenvalues on these lines are, up to a common
+choice of labeling,
+\[
+       \lambda_a=-\sum_{x\in\F_q^\times}
+                  \chi(x)^a\,\eta(x-1),\qquad 1\le a<n,      \tag{4}
+\]
+where $\eta$ is the quadratic character extended by zero and
+$\chi$ lifts $x\mapsto x^{(q-1)/n}$ to cyclotomic roots of
+unity. Indeed a fixed point of $\rho^j\Phi$ with $t\ne0,\infty$
+has $x=t^n\in\F_q^\times$ and $x^{(q-1)/n}=\xi^{-j}$.
+There are $n$ choices of $t$ when this holds, and
+$1+\eta(x-1)$ choices of $y$. Expand the indicator times $n$
+by the $n$ characters, add the points above zero and infinity,
+and the trivial term gives $q+1$. All fixed points have
+multiplicity one since the differential vanishes. The Lefschetz
+trace formula for curves \cite{Trace} and Fourier inversion
+give (4). In applying the formula to the pullback on $H^1$,
+the Kummer sequence identifies $H^1(C,\Z_2(1))$ with the
+Tate module of the Jacobian. The endomorphisms are over the
+algebraically closed field, so a choice of constant twist
+does not change these traces.
+
+At the prime of the cyclotomic ring specified by this lift,
+reduction gives
+\[
+ \lambda_a\equiv-\sum_{x\in\F_q^\times}
+          x^{a(q-1)/n}(x-1)^{(q-1)/2}\pmod q .
+\]
+The powers in the sum are positive and below $2(q-1)$.
+Exactly when $a>n/2$ the exponent $q-1$ occurs, with a unit
+binomial coefficient. Therefore the reduction is nonzero exactly
+on this upper half.
+
+For every $h\ge1$ the values $\lambda_a^h$ are pairwise distinct.
+If two powers with the same positive exponent were equal, apply
+all cyclotomic automorphisms raising the $n$th roots to $2^j$
+for $j\ge0$. They exist since $n$ is odd. Reduction would put
+the residues of $2^j a$ and $2^j b$ on the same side of $n/2$
+for all $j$. These are precisely the tests for successive binary
+digits of $a/n$ and $b/n$, neither dyadic. Hence $a=b$.
+This argument needs no primality condition on $n$.
+
+A divisor is defined over a finite extension, so its mixed dyadic
+class, viewed by Poincar\'e duality as an endomorphism of $H^1$,
+commutes with a positive power of Frobenius. Over $\ol\Q_2$ it
+must preserve every eigenline, and thus commute with $\rho^*$.
+Equivalently its tensor is invariant under simultaneous rotation,
+since $\rho$ preserves the pairing. The mixed lattice is free, so
+the same holds integrally and after reduction modulo two.
+\end{proof}
+
+\begin{proposition}\label{spec}
+The sign coefficient matrix modulo two of any algebraic class
+on $Z$ is in $\langle\omega\rangle$.
+\end{proposition}
+\begin{proof}
+Subtracting the classes already constructed, assume that on
+$P$ the cycle has just the combination
+$\sum n_{ij}u_i\boxtimes u_j$. One may work over a number
+field. Indeed spread the finitely many subvarieties in flat
+families on smooth connected parameter spaces over $\ol\Q$.
+Their classes on the constant complex variety are locally
+constant and the parameter spaces have algebraic points.
+
+At either prime take a place of the number field above it.
+Over the geometric residue field, (2) induces a map from $W$
+to the smooth open model of $Z$ on its special fiber. Pull back
+the specialization of the cycle to $W$. Its fiber class at a
+point of $U$ is precisely the indicated combination. To justify
+this, lift the chosen point of $\cV$ to a section after an
+\'etale local extension of the trait, using smoothness. The
+section may be taken over a local ring of a number field by
+localizing an \'etale neighborhood. On the generic fiber,
+pullback along that section on the cover gives the claimed
+combination already in the Chow group of $T^2$, by the
+split blowup formulas and Betti comparison. The restriction
+commutes with specialization. Flat pullback by the \'etale cover
+and intersection with the regular immersion of the section
+commute with intersection with the special fiber by refined
+Gysin compatibility \cite[Ch.~6 and \S20.3]{Fulton}. These
+squares are Tor-independent by flatness, and changing a closure
+by a class supported on the special fiber has zero effect by
+triviality of the normal line. The argument requires no proper
+model of the auxiliary open.
+
+By Lemmas~\ref{test} and \ref{rotation} the same tensor in
+$M\otimes M$ is fixed by both simultaneous permutations $c,c'$,
+possibly inverted according to pullback convention. There is
+no identification of the two Jacobians involved here. The basis
+is fixed by the branch labels and (1) at both primes.
+
+The two cycles generate a doubly transitive group. In fact
+$c'c^{-1}=(1\,2)(2\,3)$, and conjugation by $c$ gives all
+consecutive three-cycles. Those on $2,\dots,n$ already act
+transitively on these letters fixing 1. Hence the simultaneous
+invariants in $\F_2^n\otimes\F_2^n$ have just two coefficients,
+on and off the diagonal. Imposing zero row and column sums
+leaves the single line of the projection $I_n+J_n$ to the
+augmentation subspace. Its tensor there is $\omega$.
+\end{proof}
+
+\section{Transfers, torsion and descent}
+
+Together with the descended diagonal, Proposition~\ref{spec}
+proves the two quotient descriptions in Theorem~\ref{result}.
+In particular for either quotient the entire image modulo torsion
+is already attained by cycles over $\Q$. The formulas for the
+two maps follow by pulling to $P$, since restriction leaves the
+tensor unchanged and transfer adds the interchanged tensor.
+The image of $1+\tau$ on $T_0$ is the space of symmetric matrices
+with zero diagonal of dimension $r(r-1)/2$. It contains $\omega$.
+Consequently the transfer image on the quotient has dimension
+$r(r-1)/2-1$. A class modulo $\omega$ is fixed by $\tau$ when
+the sum with its transpose is either zero or $\omega$. Both
+possibilities occur, proving the asserted cokernel.
+
+For completeness let $J\subset G$ be any nontrivial subgroup
+and $X=P/J$. In the integral Cartan--Leray sequence in degree
+four, the torsion is the kernel of restriction to $P$, since
+transfer kills this kernel by $|J|$ and the lattice on $P$ is
+free. The odd rows through degree three vanish. Its only possible
+pieces are subquotients of
+\[
+                H^4(J,\Z),\qquad H^2(J,H^2(P,\Z)).
+\]
+The second group is just $H^2(J,\Z)$ from the hyperplane line.
+Indeed for $J=\langle\gamma\rangle$ the divisor modules on the
+two surfaces are sums of regular and sign modules, both with
+vanishing second group cohomology. Either interchange gives
+regular modules. For $G$ the sum of the two surface modules
+is induced from the one surface module for
+$\langle\gamma\rangle$, so use Shapiro's lemma.
+
+All these pieces survive and split by actual Chern products.
+For the cyclic group $H^4(J,\Z)$ is generated by the square of
+the first Chern class of its sign character. For $G$ the three
+products $x_1^2,x_1x_2,x_2^2$ of the two character classes form
+a basis over $\F_2$, by integral K\"unneth for the classifying
+spaces. The second piece uses each $x_i$ times the descended
+hyperplane class. All these products are defined over $\Q$ and
+killed by two. To see independence, fix the same rational node
+in both surface slots and restrict to $V/J$. On $V/J$ there
+is no incoming differential at $(4,0)$ or $(2,2)$, since
+$H^1(J,H^2(V,\Z))=H^1(J,\Z)=0$ and the relevant odd rows vanish.
+The products survive by multiplicativity as their factors are
+actual classes, the hyperplane having a linearization. Thus the
+products are independent there, proving the torsion statements
+and injectivity on torsion of this restriction.
+
+Finally use comparison with geometric dyadic cohomology of
+twist two. The quotient by torsion is fixed by rational spanning.
+Any Galois difference is torsion and restricts to zero on $V/J$,
+where all degree-four classes are generated over $\Z_2$ by the
+Chern products just considered and the square of the hyperplane.
+The latter maps to a generator on $V$. Injectivity on torsion
+therefore makes the entire Galois action trivial. The integral
+cycle calculation now gives the same quotient with dyadic
+coefficients and proves Theorem~\ref{result}.
+
+\section{Independent labels on the two surfaces}
+
+The same method also gives an example in which \emph{no} sign
+tensor descends as a cycle modulo two. This time the two factors
+may have different ranks, and there is no interchange in the group.
+The distinction is in how the two primes identify the branch labels.
+
+\begin{theorem}\label{independent}
+For all positive even $r,s$ there is a smooth projective ninefold
+$X/\Q$ with geometric fundamental group of order two. Its
+geometric universal cover is defined over $\Q$ and has zero defect.
+The degree-four integral cycle cokernel on $X$ is
+\[
+      M_{r+1}\otimes_{\F_2}M_{s+1}\simeq(\Z/2)^{rs},
+\]
+where $M_j$ denotes the augmentation subspace on $j$ letters.
+The same formula holds modulo torsion. The torsion subgroup
+of degree-four cohomology is $(\Z/2)^2$. The images of cycles
+over $\Q$ and $\C$ agree, rational cycle classes over $\Q$ span,
+and the whole twisted dyadic module in Theorem~\ref{result}
+is again Galois fixed.
+\end{theorem}
+
+\begin{proof}
+Put $n=r+1$, $m=s+1$ and $L=\operatorname{lcm}(n,m)$.
+Choose two primes as in Section 2 with $L$ in place of $n$.
+At either prime $q$ fix a primitive $L$th root $\zeta$ and use
+$\zeta^{L/n},\zeta^{L/m}$ as the two rotations. For the first
+surface $T_n$ label the roots by the same cycle $c_n$ at both
+primes. On $T_m$ use $c_m$ at the first prime and
+$c'_m=(1\,2)c_m(1\,2)$ at the second. Lift each list separately.
+Use the fivefold $V$ of Section 2 and take the quotient of
+$T_n\times T_m\times V$ by simultaneous involution on the surfaces
+and $\gamma$ on $V$.
+
+The $\gamma$ calculations in Sections 2--4 apply to this product.
+In detail, each Picard lattice has two regular pairs and respectively
+$r$ or $s$ sign lines. Transfer and the fixed nodes account for
+all other invariants, and the Euler classes lift every product of
+sign lines. Twice each product is a norm. In (3) the fiber
+degree-two sheaf is still a sum of regular and sign systems. The
+two Kummer boundaries restrict to $\alpha_i t_B$ and $\alpha'_j t_B$
+on the two fixed curves. Thus specialization as in
+Proposition~\ref{spec} sends any relation to the mixed tensor of
+a divisor on $C_n\times C_m$, where $C_j$ is the completion of
+$y^2=t^j-1$. These arguments work also for three finite labels.
+
+Such a tensor is invariant under the chosen simultaneous rotation.
+Indeed as a map from $H^1(C_n)$ to $H^1(C_m)$ it intertwines equal
+positive powers of the two Frobenius operators. Use the same lift
+of $\zeta$ in both instances of (4), with the same reduction
+and the same embedding into $\ol\Q_2$. A nonzero entry between
+characters $a$ and $b$ requires
+$\lambda_{n,a}^h=\lambda_{m,b}^h$ for some $h\ge1$.
+Applying the automorphisms of the $L$th cyclotomic field given
+by the powers of two and reducing as in Lemma~\ref{rotation}
+shows that $a/n$ and $b/m$ have identical binary digits.
+The two rotation eigenvalues are therefore equal. This proves
+intertwining for the rotations and hence invariance of the mixed
+tensor, first rationally and then integrally and modulo two.
+
+The two permutations on the tensor factors are now
+$(c_n,c_m)$ and $(c_n,c'_m)$, up to simultaneous inversion.
+Their group contains $(1,c'_m c_m^{-1})$ and its conjugates
+by powers of $(c_n,c_m)$. These act transitively on the second
+set alone, since the consecutive three-cycles do so even for
+$m=3$. Each row of an invariant tensor is constant. Its sum
+is zero in $\F_2$, and $m$ is odd, so it is the zero row.
+This proves the full tensor formula. The calculation on $V/J$
+in Section 6 for $J=\langle\gamma\rangle$ applies verbatim,
+since both surface nodes are rational and fixed and both
+degree-two surface modules have vanishing second group cohomology.
+It gives the torsion, rationality and Galois assertions.
+\end{proof}
+
+\begin{corollary}
+For each $g\ge1$ a smooth projective rational variety $R/\Q$
+of dimension $19$ is geometrically simply connected, has
+$H^6(R(\C),\Q)$ spanned by cycles over $\Q$, and satisfies
+\[
+        H^6(R(\C),\Z)/\cl\CH^3(R_\C)\simeq(\Z/2)^{4g}.
+\]
+\end{corollary}
+\begin{proof}
+Take $r=2$, $s=2g$ in Theorem~\ref{independent}. Embed $X$
+over $\Q$ in $\PP^{19}$ by general projection from a sufficiently
+ample embedding. The closed secant variety, including tangent
+lines, has dimension at most $19$, so a center disjoint from it
+exists over the infinite ground field. Blow up the image.
+The complement of the center of the blowup in projective space
+is simply connected by general position and surjects on the
+fundamental group of the blowup, again by general position.
+The integral blowup formulas in cohomology and Chow are
+compatible with cycle classes. In degree six they add summands
+from degrees four, two and zero of $X$ with the corresponding
+twists. In degree two rational spanning over $\Q$ follows by
+transfer, and integral algebraicity over $\C$ by the Lefschetz
+$(1,1)$ theorem. Thus the only contribution to the cokernel
+comes from degree four.
+\end{proof}
+
+\section{A tower with defects of ranks nine and fifteen}
+
+For $r=4$ one may use $q_1=31,q_2=41$ and the following
+simultaneous labels, with infinity as the sixth branch point.
+\[
+ \begin{array}{c|rrrrr}
+ j&1&2&3&4&5\\ \hline
+ a_j&1&529&748&1248&16\\
+ a_j\bmod31&1&2&4&8&16\\
+ a_j\bmod41&1&37&10&18&16
+ \end{array}
+\]
+Multiplication by $2$ at 31 gives $(1\,2\,3\,4\,5)$.
+Multiplication by $10$ at 41 gives $(2\,1\,3\,4\,5)$.
+The reductions of the four sums (4), in order, are
+$(0,0,10,17)$ and $(0,0,7,18)$. The entire calculation takes place in the sixteen-dimensional
+tensor square of the four-dimensional $M$. Its symmetric part
+has dimension ten and the norm image has dimension six. Removing
+the diagonal leaves ranks nine and fifteen on $Y$ and $Z$,
+respectively, and a transfer image of rank five. Of the three
+geometrically connected intermediate double covers, one thus
+increases the rank by six and two make it zero.
+
+The script \texttt{check.py} computes the reductions directly
+from the sums.
+It calculates the full inverse intersection form modulo two
+before extracting its sign block. It also enumerates ordered
+pair orbits under the two permutations. These tests include
+composite odd $n$ through 101. For the example above it checks
+the Jacobian of the auxiliary open on all nonzero pairs in
+both prime fields. It computes the invariant and transfer ranks by enumeration
+of all $2^{16}$ binary matrices and tests the independent-label
+argument for every ordered pair of odd sizes from 3 to 17.
+
+\paragraph{Provenance and verification.}
+Danny Adkins directs the vibemath project. OpenAI Codex developed
+the arguments and performed the computational checks. This
+two-prime variant combines the Klein four construction in
+\emph{Integral cycle descent on ninefolds} with the sign lattice,
+Euler classes and fixed-curve test of the project manuscript
+\emph{Parity obstructions to cycle descent}, especially its
+Lemmas on restriction and twisted first Chern classes. The latter
+manuscript also gives the blowup application. All ingredients
+needed here have been proved above or cited separately. The additional
+ingredients are the two labeled reductions, the rotational
+constraint on a self-product, and the simultaneous calculation
+on the tower of covers. The accompanying program checks finite
+instances of the equations and linear algebra. It provides
+no formal verification of the geometry.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{Benoist} O.~Benoist, \emph{Steenrod operations and algebraic
+classes}, \href{https://arxiv.org/abs/2209.03685}{arXiv:2209.03685}.
+\bibitem{BO} O.~Benoist and J.~C.~Ottem, \emph{Two coniveau filtrations},
+\href{https://arxiv.org/abs/2003.02199}{arXiv:2003.02199}.
+\bibitem{Fulton} W.~Fulton, \emph{Intersection Theory}, second
+edition, Springer, 1998.
+\bibitem{Paulsen} M.~Paulsen, \emph{On the degree of algebraic cycles
+on hypersurfaces}, \href{https://arxiv.org/abs/2109.06303}{arXiv:2109.06303}.
+\bibitem{Trace} The Stacks Project,
+\href{https://stacks.math.columbia.edu/tag/03U1}
+{The Trace Formula, Tag 03U1}, fixed points of an endomorphism
+of a nonsingular projective curve. For proper base change and
+K\"unneth see also Tags
+\href{https://stacks.math.columbia.edu/tag/095T}{095T} and
+\href{https://stacks.math.columbia.edu/tag/0F13}{0F13}.
+\end{thebibliography}
+\end{document}

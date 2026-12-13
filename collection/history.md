@@ -4,6 +4,8 @@
 
 ## 13 December 2026
 
+[Two reductions and the integral cycle map](iv/two-reductions/) computes exact defects on a tower of covers, combines two constructions of the parity obstruction and treats independently labeled factors. The earlier lower bound uses different equations.
+
 [The first exceptional Hodge class](i/exceptional/) gives the leading constant for the maximum finite first power and first exceptional codimension. The examples include exact first powers, a separate family for the asymptotic estimate, and a cohomological cycle criterion.
 
 [Paths to conjugate points](ii/conjugate-paths/) pairs a specialization theorem with a quintic example. The exact arithmetic tests include a resultant calculation. Lean proves a square-class test from the prescribed valuation pattern.
