@@ -4,6 +4,8 @@
 
 ## 13 December 2026
 
+[Short relations among vanishing cycles of nodal hypersurfaces](i/nodes/) treats the minimum support, equality for the total number of nodes and the unique family of largest dimension in one paper. The last sections include a qualitative lifting proof and an étale argument for general singular loci.
+
 [Sharp multiplicity bounds for elliptic conductors](iii/elliptic-conductors/) uses a rational-point case of truncated Vojta. The paper includes a seven-factor reduction for squarefree conductors, sharpness examples and a formal proof of the finite weighted count from the stated height inputs.
 
 [Bit complexity of integration and exact tests for periods](ii/integration/) separates the fixed-format approximation algorithm from the conditional exact tests. The opening summaries of the Chow retraction now specify dimension $n\ge2$, as in the paper.

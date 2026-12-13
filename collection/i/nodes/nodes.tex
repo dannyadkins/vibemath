@@ -1,0 +1,2919 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.05in,right=1.05in,top=1.02in,bottom=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{145D61}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdfauthor={OpenAI Codex},pdftitle={Short relations among vanishing cycles}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}Short relations among vanishing cycles}
+\fancyhead[R]{\small Nodal hypersurfaces}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Hdg}{\operatorname{Hdg}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sp}{\operatorname{span}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\HS}{\operatorname{HS}}
+\newcommand{\gr}{\operatorname{Gr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\av}{\operatorname{avg}}
+\newcommand{\Ler}{\mathcal L}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ol}{\overline}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\uc}{\mathsf u}
+\newcommand{\Alb}{\operatorname{Alb}}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\ev}{\mathrm{ev}}
+\newcommand{\odd}{\mathrm{odd}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\free}{\mathrm{free}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\kb}{\overline{\Q}}
+\newcommand{\OOX}{\mathcal O_X}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\td}{\operatorname{trdeg}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\RR}{\C[\epsilon]/(\epsilon^2)}
+\newcommand{\KS}{\operatorname{KS}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\R}{\mathbb R}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\newcommand{\ch}{\operatorname{ch}}
+\begin{center}
+{\LARGE\bfseries Short relations among vanishing cycles\\[3pt]
+of nodal hypersurfaces\par}
+\vspace{7pt}
+{\large Sharp node bounds and maximal families with prescribed defect\par}
+\vspace{7pt}
+{\small\color{sea}Prepared with OpenAI Codex \quad 13 December 2026}
+\end{center}
+
+\begin{abstract}
+For a nodal hypersurface of degree $m$ in $\PP^{2r}$, how many
+nodes are needed to support $k$ independent relations among the
+vanishing cycles? For $m$ sufficiently large and $1\le k\le
+\epsilon_r m$ the sharp minimum is
+$k(m-1)^r-\binom{k}{2}(m-1)^{r-1}$. The same number is the
+minimum total node count for defect at least $k$. Equality
+in the latter problem forces $k$ linear $r$-planes in a
+common $(r+1)$-plane. This configuration gives the unique
+component of largest dimension, and the germ preserving the
+nodes is smooth at its general member. The formulas extend
+to prescribed lower bounds on the degrees of the subvarieties.
+
+The main step works on any fixed smooth polarized complex
+$2r$-fold. Relations supported at fewer than $c_Xm^{r+1}$
+nodes come from algebraic cycles in the base locus of the
+linear system singular at those points. There is no bound
+on the other nodes. The proof uses interpolation to control
+the signs of vanishing spheres and a trace of differential
+forms to count nodes on singular subvarieties.
+\end{abstract}
+
+\section{Relations, support and defect}
+
+A general degree-$m$ hypersurface in $\PP^{2r}$ through a
+fixed $r$-plane has $(m-1)^r$ nodes on that plane. For several
+planes the same node can contribute to several relations.
+The largest savings occur when each pair of planes meets
+in dimension $r-1$ and no node lies on three of them.
+Proving optimality requires first recovering subvarieties
+from relations, then controlling both the nodes on each
+subvariety and the overlaps. The argument allows the
+subvarieties and their degrees to vary with $m$.
+
+For example, in $\PP^4$ take two planes in a common $\PP^3$.
+A general degree-$m$ equation containing them has $(m-1)^2$
+nodes on each, of which $m-1$ lie on their common line.
+The union therefore accounts for $2(m-1)^2-(m-1)$ nodes.
+For large $m$ there is no way to support two independent
+relations on fewer nodes, even if the hypersurface has
+many more nodes elsewhere. This last qualification is the
+reason for working with marked subsets.
+
+Let $X\subset\PP^N$ be a smooth connected complex projective
+variety of dimension $n=2r$, $r\ge1$, with $L=\OO_X(1)$
+and $h=c_1(L)$. Until Section~\ref{finite}, homology and cohomology
+have rational coefficients. Let $D=(f=0)$ in $|L^m|$
+have only ordinary double points, with set of nodes $S$.
+The set $S$ may be empty. In dimension one the divisor
+may be reducible.
+For a smoothing $D_*$ in the complete system write
+\[
+ R(D)=\ker\left(\Q^S\longrightarrow H_{n-1}(D_*),
+                 \quad e_p\longmapsto\delta_p\right),
+\]
+where $\delta_p$ is an oriented local vanishing sphere.
+The \emph{defect} is $\dim R(D)$. In projective space this
+is $b_n(D)-1$. Write $R_T(D)$ for the subspace supported
+in $T\subset S$. Equivalently use the boundary map
+\begin{equation}\label{exact}
+ 0\longrightarrow H^{n-2}(X)
+   \xrightarrow{\ \cap[D]\ } H_n(D)
+   \xrightarrow{\ \partial\ } R(D)\longrightarrow 0 .
+\end{equation}
+Here the first map restricts before capping. Lemma~\ref{top} gives
+the identifications.
+
+For any finite $T\subset X$ set
+\[
+ V_T=H^0(X,\mathcal I_T^2\otimes L^m),\qquad
+ B_T=\bigcap_{s\in V_T}\{s=0\}\subset X .
+\]
+Use the reduced support of the base locus. The degree of a
+subvariety is always measured by $h$. Define
+\[
+ H_r(m,e)=\binom{m+r+1}{r+1}
+                 -\binom{m-e+r+1}{r+1},
+\]
+where the second term is zero for $e>m$.
+
+\begin{theorem}[Extraction]\label{extraction}
+There are $c_X>0$ and $m_0$ depending only on the embedding
+such that for $T\subset S$, if $m\ge m_0$ and $|T|<c_Xm^{r+1}$, then
+$\dim B_T\le r$. Its distinct $r$-dimensional components
+$W_1,\ldots,W_b$ lie in $D$ and satisfy
+\begin{equation}\label{bound}
+ H_r\left(m,\sum_i\deg W_i\right)\le (2r+1)|T|.
+\end{equation}
+Moreover
+\begin{equation}\label{span}
+          R_T(D)\ \subset\
+                  \Sp_\Q\{\partial[W_i]:1\le i\le b\}.
+\end{equation}
+In particular if $T=S$ there is equality. If $|T|\le C m^r$
+then the sum of the degrees is bounded in terms of $X,C$.
+\end{theorem}
+
+The inclusion in \eqref{span} permits the individual generators to have
+components of their boundary outside $T$. The input is an
+arbitrary homology relation. No algebraic cycle giving
+the relation is required in advance. The next assertion concerns just
+detection on the ambient variety and has a simpler proof.
+
+\begin{theorem}[Primitive detection]\label{prim}
+Suppose $x\in H^n(X)$, $hx=0$, and $x|_D\ne0$. If
+\begin{equation}\label{primsize}
+                  (2r+1)|S|<\binom{m+r+1}{r+1},
+\end{equation}
+some $r$-dimensional component $W$ of $B_S$ satisfies
+$\int_W x\ne0$, and \eqref{bound} holds for $T=S$.
+This conclusion also holds for a divisor with arbitrary
+isolated hypersurface singularities if $V_S$ is replaced
+by the linear space in Section~\ref{isolated} and the left
+side of \eqref{primsize} and right side of \eqref{bound}
+by $(2r+2)$ times the total Tjurina number. Section~\ref{sec:contact-base}
+reduces this factor to $2r+1$ using a larger system.
+\end{theorem}
+
+\begin{theorem}[Projective space]\label{pk}
+For each $r\ge1$ there is $\epsilon_r>0$ such that for
+all sufficiently large $m$ and $1\le k\le\epsilon_r m$,
+among nodal hypersurfaces of degree $m$ in $\PP^{2r}$
+and $k$-dimensional subspaces of relations, the smallest
+cardinality of the union of their supports is
+\begin{equation}\label{pkformula}
+              k(m-1)^r-\binom{k}{2}(m-1)^{r-1}.
+\end{equation}
+It is also the smallest total number of nodes for defect
+at least $k$. Equality for the total number requires $k$
+linear $r$-planes in a common $\PP^{r+1}$ and defect exactly
+$k$. A general hypersurface containing a general configuration
+of this kind attains equality.
+
+In addition, a hypersurface with positive defect and at most
+$2(m-2)(m-1)^{r-1}$ nodes contains an $r$-plane or an
+integral quadric of dimension $r$. In the absence of a plane
+the bound is attained.
+\end{theorem}
+
+For a single primitive $x$, write $N_m(x)$ for the minimum
+number of nodes of a nodal member of $|L^m|$ to which $x$
+restricts nontrivially, with minimum of the empty set equal
+to infinity. Call a reduced pure $r$-dimensional $W\subset X$
+\emph{admissible} if it lies on nodal members of $|L^m|$
+for arbitrarily large $m$. An \emph{algebraic witness} is an integral
+$r$-fold pairing nontrivially with $x$.
+Section~\ref{counts} gives a finite local criterion for
+admissibility.
+
+\begin{theorem}[The eventual minimum]\label{minimum}
+Let $x\in H^n(X)$ with $hx=0$. If there is an algebraic
+$r$-fold pairing nontrivially with $x$, then $N_m(x)$
+agrees for all sufficiently large $m$ with a polynomial of
+degree $r$. Its leading coefficient is the least degree of
+an admissible integral $r$-fold pairing nontrivially with $x$.
+If there is no witness then
+\[
+             N_m(x)\ \ge\ (2r+1)^{-1}\binom{m+r+1}{r+1}.
+\]
+\end{theorem}
+
+\paragraph{The maximal family.}
+Components of a constructible locus mean the irreducible
+components of its Zariski closure in the complete linear
+system. For the range in Theorem~\ref{pk}, there is a unique
+component of largest dimension for defect at least $k$.
+It is the closure of the family through the indicated
+configurations. Its codimension is
+\[
+ H_r(m,k)-
+ \begin{cases}
+ r(r+1),& k=1,\\
+ (r+2)(r-1)+k(r+1),& k\ge 2 .
+ \end{cases}
+\]
+Theorems~\ref{nodeprescribed} and~\ref{nodefamilymax}
+treat both extremal problems for integral $r$-folds with
+prescribed lower bounds on their degrees. Proposition~\ref{nodegerm} computes
+the tangent space at a general member and gives rationality
+of this component.
+On a fixed $X$ the analogous minimum codimension for nodal
+sections detecting a primitive class with an algebraic
+witness is eventually polynomial with leading coefficient
+$1/r!$ times that in Theorem~\ref{minimum}
+(Theorem~\ref{nodefamilyprimitive}).
+
+\paragraph{Relation to earlier work.}
+In $\PP^4$ the minimum for positive defect and the plane
+in the equality case are due to Cheltsov
+\cite{Cheltsov,CheltsovPlane}. Kloosterman
+\cite[Theorems 1.1, 1.2 and 1.4]{Kloosterman}
+gives a proof, treats the plane-or-quadric bound for
+$m\ge7$ and establishes the asymptotic maximal dimension
+for positive defect in higher dimensions. His
+higher-dimensional node bound there assumes an additional
+Hilbert-function conjecture. The results here for large $m$
+require no such hypothesis. The optimal starting degree is
+left open. The known $k=1$ dimension bound should be
+distinguished from the statements on uniqueness, supports
+and growing $k$.
+
+Thomas \cite{Thomas} formulates the Hodge problem using
+nodal sections. Green and Griffiths \cite{GG} and Saito
+\cite{Saito} relate detection of a primitive class to
+singularities and to relations among vanishing cycles.
+Here a sufficiently short relation has actual algebraic
+representatives modulo the ambient term in \eqref{exact}.
+The proof uses no inductive Hodge conjecture. Existence
+of detecting divisors for arbitrary Hodge classes in the
+required range remains open.
+
+\paragraph{Proof strategy.}
+The main difficulty in using the global invariant cycle
+theorem is that transporting a vanishing sphere at a
+fixed point can change its sign. Sections singular just
+at the support of a relation give more variations than
+those singular at every node. A rank-one Hessian variation
+would isolate a single sphere unless certain differentials
+are isotropic. Interpolation gives enough of them to force
+the determinant to be a square. An invariant class on a
+general resolution then yields the required relation on the
+original divisor after tracking the unmarked coordinates.
+
+The count uses the blowup of the polar ideal on a prescribed
+subvariety. Projection to a hypersurface gives the right
+twist for its conormal determinant. A trace calculation
+extends the determinant over the original reduced scheme,
+and apparent double points improve the estimate whenever
+an integral subvariety spans too large a linear space.
+Finally the family calculation uses a gap in the Hilbert
+function to compensate for the freedom to vary this span.
+
+The last sections address primitive detection with more
+general singularities and in good reductions. They are
+independent of the extremal statements in projective space.
+
+\section{Incidence and the primitive image}\label{inc}
+
+Call a subspace of sections $V\subset H^0(X,L^m)$ a linear
+system and use $\PP(V)$ for its parameter space.
+If its base locus $B$ has dimension $s$, then
+\[
+            \operatorname{codim}V\ \ge\ \binom{m+s}{s}.
+\]
+Indeed a general linear projection of an $s$-dimensional
+component dominates $\PP^s$, so all the monomials of degree
+$m$ in the corresponding linear forms restrict independently.
+If $\dim B\le r$ and the union of its $r$-dimensional
+components has degree $e$, then
+\begin{equation}\label{hilbert}
+                 \operatorname{codim} V\ge H_r(m,e).
+\end{equation}
+Project that union generically to $\PP^{r+1}$. The image
+is a reduced hypersurface of degree $e$. For example use a
+general finite projection to $\PP^r$ and one more form
+separating the generic sheets of its distinct components.
+Its degree-$m$ Hilbert function gives the assertion.
+In particular for $e\le m+1$ the bound is
+$\sum_{j=0}^{e-1}\binom{m-j+r}{r}$.
+A bound $O(m^r)$ on the codimension bounds $e$ by using
+the terms with $j\le m/2$ first. A node at a fixed point
+imposes at most $n+1$ linear equations. These facts prove
+the base and degree assertions in Theorems~\ref{extraction}
+and~\ref{prim} after decreasing $c_X$.
+
+\begin{lemma}[The invariant classes]\label{fixed}
+Suppose $\dim B\le r$ and $V$ has dimension at least two.
+Let $D_t$ be a general member, with a smooth projective
+resolution $p_t:Y_t\to D_t$ in a family over a dense
+open of $\PP(V)$. Choose the resolution to be an
+isomorphism off the base locus. For every invariant class
+$\gamma\in H^{n-2}(Y_t)$,
+\[
+        (p_t)_*(\gamma\cap[Y_t])
+         \in H^{n-2}(X)\cap[D_t]
+                   +\sum_{\dim W_i=r}\Q[W_i]\quad
+                       \text{in }H_n(D_t),
+\]
+where the $W_i$ are the $r$-dimensional components of $B$.
+Here invariance is under the full fundamental group of the
+open over which the family is smooth proper.
+\end{lemma}
+\begin{proof}
+Resolve the closure of the total incidence, keeping the
+smooth family and the incidence over $X-B$ unchanged.
+For a prescribed family obtained by a modification one
+can first take its graph closure and then resolve.
+Over $X-B$ the incidence is the projective bundle of lines
+of sections vanishing at the given point. Its relative
+hyperplane class comes from $\PP(V)$. The resolution may
+be chosen as stated by Bertini and resolution relative to
+the smooth open. In the application with prescribed nodes
+use the blowup of those nodes and their moving companions
+over the smooth parameter open, as detailed below.
+
+By Deligne's global invariant cycle theorem \cite{Deligne},
+$\gamma$ lifts to cohomology of the smooth projective
+total space. Restrict to the projective bundle. On
+$D_t-B$ the terms involving positive powers of its relative
+hyperplane class vanish. The remaining term is the
+restriction of a class in $H^{n-2}(X-B)$, which lifts to
+$H^{n-2}(X)$ by purity since $\operatorname{codim} B\ge r$.
+Equivalently the obstruction group with supports is dual
+to homology of $B$ above its real dimension.
+In Borel--Moore homology of $D_t-B$ the two capped
+classes therefore agree. Their difference on $D_t$ comes
+from $H_n(B)$ by localization, giving precisely the
+stated generators.
+\end{proof}
+
+The resolution convention in the lemma means that the
+modification over the open parameter set changes nothing
+over $X-B$, so the two open models glue. Explicitly, for
+a blowup, take the closure of its center in the incidence,
+contained over the closed set $B$, then resolve away from
+the union of the two smooth opens. For the general member
+one may simply start with a resolution of the total
+incidence which is unchanged over $X-B$, and shrink the
+parameter space by generic smoothness. The lemma applies directly
+for $r\ge2$, when the base has dimension strictly
+less than the divisor. For $r=1$ fixed divisorial
+components can occur. In that case take also the
+normalizations of the components over $B$, resolving
+the whole reduced incidence component by component.
+Their contributions over $B$ have exactly the indicated
+form. A one-dimensional $V$ with $\dim B\le r$ is
+possible only for $r=1$, where all components already
+lie in $B$.
+
+\begin{proof}[Proof of Theorem~\ref{prim} for nodes]
+Take $V=V_S$. The nodal condition with exactly the fixed
+nodes holds on a nonempty open about $D$. Indeed the
+Hessians remain nonsingular, and locally the prescribed
+critical point is unique. Properness excludes any other
+singularities near this parameter. Blowing up the nodes
+gives a simultaneous resolution. The restriction is
+nonzero on this resolution. For $r\ge2$ the pullback
+on $H^n(D)$ is injective by the exact sequence for
+collapsing the exceptional quadrics, since their
+$H^{n-1}$ vanishes. For curves use the component
+fundamental classes. The restriction of $x$ stays
+nonzero on a general resolved member by parallel
+transport. The pairing with invariant classes in degree
+$n-2$ detects it by Poincar\'e duality and semisimplicity
+of the smooth projective monodromy representation. Apply
+Lemma~\ref{fixed}. The ambient term pairs to zero because
+$hx=0$. One $W_i$ must therefore detect $x$.
+\end{proof}
+
+
+\section{Keeping isolated singularities}\label{isolated}
+
+For a local equation $f$ let $J=(f,\partial_1 f,\ldots,
+\partial_n f)$. The ideal is intrinsic and the local
+colength is the Tjurina number. Write $\tau$ for their
+sum for a divisor $D$ with isolated singularities and
+$\mathcal J$ for the resulting ideal sheaf. Take
+\[
+                 V=\C f+H^0(X,\mathcal J^2\otimes L^m).
+\]
+The colength of $\mathcal J^2$ is at most $(n+2)\tau$
+because $\mathcal J/\mathcal J^2$ is locally generated
+over $\OO/\mathcal J$ by $n+1$ elements.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{prim}]
+The germ of the pair $(X,D)$ is locally trivial under
+small perturbations by this system, up to multiplication
+of equations by units. Indeed for $g\in J^2$ one can write
+$g$ as a combination of the listed generators with
+coefficients in $J$, and the first derivatives of $g$
+belong to $J$. For a small perturbation set $f_t=f+tg$,
+$0\le t\le1$. The column $(f_t,\partial f_t)$ is obtained
+from $(f,\partial f)$ by a matrix congruent to the identity
+at perturbation zero. Use a fixed basis of the perturbation
+space and fixed local expressions, so for sufficiently
+small coefficients the matrix is invertible on smaller
+neighborhoods uniformly in $t$. Thus
+\[
+            \partial_t f_t=a_t f_t+\sum b_{it}\partial_i f_t
+                     \qquad(a_t,b_{it}\in J).
+\]
+Integrate the vector field with coefficients $-b_{it}$.
+It fixes the marked point and transports the equation
+up to a unit. Outside these neighborhoods the smooth
+zero locus is stable by compactness. Smooth lifts with
+the prescribed time component patch by a partition of
+unity since tangency to the moving zero locus is a
+linear condition. The resulting isotopy transports
+restriction of the original cohomology class. Rescaling
+the coefficient of $f$ handles the whole neighborhood
+in the linear system.
+
+Choose a parameter in that neighborhood on the dense
+open for a resolution of the incidence as in
+Lemma~\ref{fixed}. A nonzero restriction from the
+smooth projective $X$ remains nonzero on the resolution
+of this fiber. In fact the kernel of pullback to a
+resolution of a proper variety on $H^n$ has weights
+at most $n-1$, by proper cohomological descent, and
+the image from $X$ is pure of weight $n$. The same
+argument with invariant dual classes and \eqref{hilbert}
+proves the assertion.
+\end{proof}
+
+\section{Local signs and moving the unmarked nodes}
+
+The following topological calculation is the starting point
+for Theorem~\ref{extraction}. Write
+\[
+    U_T=\{g\in V_T:\det Q_p(g)\ne0\quad(p\in T)\},
+\]
+where $Q_p$ denotes the Hessian using fixed coordinates
+and a local trivialization. Here the parameter space consists of actual sections. Scaling
+a section gives no sign around a loop since $n$ is even.
+
+\begin{lemma}\label{top}
+For a nodal divisor \eqref{exact} holds. Over $U_T$ the
+relation space supported on the marked nodes transports
+as a subsystem of the direct sum of the sign systems
+\[
+           \chi_p(\gamma)=(-1)^{
+               \operatorname{wind}_\gamma(\det Q_p)},\qquad p\in T .
+\]
+This holds on paths along which other singularities are
+arbitrary, by interpreting the relations in nearby smooth
+sections. At nodal endpoints the identifications agree
+with \eqref{exact}. For all $m\ge3$, no nonzero relation is
+supported at a single node.
+\end{lemma}
+\begin{proof}
+The smoothing sequence for isolated hypersurface
+singularities, in homology, gives
+\[
+ 0\to H_n(D_*)\to H_n(D)\to
+        \bigoplus_{p\in S}\widetilde H_{n-1}(F_p)
+                       \to H_{n-1}(D_*),
+\]
+where $F_p$ is the local Milnor fiber
+\cite[Prop.~1, (0.2)]{Saito}, \cite[Section 5.1, Example 5.2]{Maxim}.
+Use a general line transverse to all the marked
+smoothing coordinates, giving smooth total space near
+the central fiber. By duality and weak Lefschetz the first
+term is $H^{n-2}(X)$ capped with the smooth fiber, and
+specialization carries this to the corresponding ambient
+class on $D$. This follows also by taking the cap product
+off small balls and collapsing the local fibers to cones.
+A local sphere is a generator of the reduced homology
+of $F_p$. This proves \eqref{exact}.
+
+More explicitly, the local component of $\partial$ is
+given by cutting a cycle at the link and mapping the
+result to the homology of the Milnor fiber. The link is
+the unit tangent sphere bundle of $S^{n-1}$, and for $n\ge4$ inclusion
+into the Milnor fiber followed by retraction to the zero
+section induces an isomorphism in degree $n-1$. Indeed
+the Euler class vanishes since $n-1$ is odd. For $n=2$
+there are two circles in the link and the map is a
+surjection with one-dimensional kernel. In that case
+take the indicated image in $H_1(F_p)$ throughout.
+The description follows by the boundary maps of the
+pairs obtained by deleting small balls, or by the
+local map from the cone pair to the mapping cone of
+$F_p\to\mathrm{pt}$. In particular the component vanishes
+if the boundary on the link bounds on a local smoothing.
+
+To transport relations along a compact piecewise smooth
+path in $U_T$, perturb the whole path by an arbitrarily
+small constant section so that it consists of smooth
+divisors. Such perturbations exist since the bad choices
+belong to the difference of a complex algebraic
+discriminant and a real path. This has real measure zero
+by smooth stratification and dimension. In fixed small
+balls about the marked points the perturbed equations
+have a unique nearby nondegenerate critical point,
+uniformly by compactness and the implicit function
+theorem. The local smoothings and the inclusions of the
+local fibers transport along the path. At an endpoint
+different sufficiently small smooth perturbations give
+the same kernel in oriented sphere coordinates. Join
+them in a small ball off the discriminant. The Hessian
+is close to a fixed one there, and winding of a critical
+value acts by the antipodal map on $S^{n-1}$, of degree
+$(-1)^n=1$. This argument defines the marked kernel even
+if an unmarked singularity is nonisolated.
+
+For a loop, the parameter Morse lemma reduces the local
+transport to the quadratic forms and the nonzero
+smoothing values. To see the reduction directly, translate
+the critical point and write the nonconstant part of
+the function as $z^t A(z)z$ by Taylor expansion. After
+a choice of frame at the center, a convergent matrix
+square root near the identity removes the $z$-dependence
+on smaller balls. A returning orthonormal frame differs
+by an element of $O(n,\C)$. The identity component acts
+trivially, a reflection has degree $-1$ on the real
+sphere, and the component is exactly the continuation
+sign of the determinant square root. Small perturbations
+of the Hessian preserve its winding. Critical values
+contribute no sign as just seen. This proves the claimed
+action. For a nodal family the same orientation systems
+describe the link maps defining \eqref{exact}, by
+naturality of the pairs.
+
+For the last assertion transport the singleton in
+$U_{\{p\}}$, which is connected, to a general divisor
+singular only at $p$. Such a divisor exists by separation
+of quadratic jets and Bertini off $p$. In the blowup
+of $X$ at $p$ the strict transform is smooth ample of
+class $mh-2E$ for $m\ge3$. Indeed $h-E$ is generated
+and the graph embedding for projection from $p$ makes
+$2h-E$ very ample. Weak Lefschetz and duality give
+$b_n(\widetilde D)=b_{n-2}(X)+1$ for $r\ge2$.
+Collapsing the exceptional quadric subtracts one since
+its $H_n$ has rank one with nonzero image by ample
+degree and its $H_{n-1}$ vanishes. For $r=1$ the smooth
+strict transform is connected and collapsing the two
+points does not change its $H_2$. Thus \eqref{exact}
+has zero final term in both cases.
+\end{proof}
+
+\section{Interpolation and triviality of the signs}
+
+\begin{lemma}\label{interpolation}
+Put $d_*=\lfloor(m-1)/2\rfloor$. For some $c_X>0$ and
+all sufficiently large $m$, any nonempty finite
+$A\subset X$ with $|A|<c_Xm^{r+1}$ has a point $p$ where
+\[
+  \dim\Sp\{du(p):u\in H^0(\mathcal I_A\otimes L^{d_*})\}
+                       \ \ge\ r .
+\]
+Here one may use just ambient homogeneous polynomials.
+\end{lemma}
+\begin{proof}
+Take an affine chart containing the points. Choose
+$n$ ambient linear coordinates giving local coordinates
+on $X$ at every one, and $N-n$ equations cutting $X$
+smoothly there with invertible Jacobian in the remaining
+variables. The equations have degrees bounded in terms
+of $X$ alone. Indeed choose general combinations of fixed
+generators after homogenizing to a common degree and use
+the finitely many open conditions.
+
+For affine polynomials of degree at most $d$ vanishing
+on $A$, take $t(d)$ to be the maximum rank of their
+differentials on $X$ at a point of $A$. Suppose
+$t(d_*)\le r-1$. In the $r+1$ scales
+$\lfloor d_*/(n+3)^i\rfloor$, $0\le i\le r$, two
+consecutive ones have the same rank, say $t(d)=t(d')=t$
+with $d<d'$. Here $d\gg_X m$ and $d'\ge(n+3)d$.
+Choose $g_1,\ldots,g_t$ attaining the rank at $p$ at
+degree $d$. Complete their differentials there by
+$s=n-t$ of the chosen coordinates $z_1,\ldots,z_s$.
+Let $M$ be the full ambient Jacobian determinant of
+the defining equations, the $g_i$ and the $z_j$.
+Thus $M(p)\ne0$ and $\deg M\le td+O_X(1)$.
+
+Put $A_0=A\cap\{M\ne0\}$. If a polynomial $P$ in the
+$z_j$ alone of degree at most $d$ vanishes on $A_0$,
+then $MP$ vanishes on $A$ and has degree at most $d'$.
+On $A_0$ its differential on $X$ lies in the span of
+the $dg_i$ by maximality at the larger degree.
+Since it equals $M\,dP$ and the $dz_j$ complete the
+basis, all first partials of $P$ vanish on $A_0$.
+Repeat with the partials. The same multiplier $M$ can
+be used each time, with no increase in the degree of
+the polynomial being tested. In characteristic zero
+this proves $P=0$. Thus evaluation on $A_0$ is
+injective and
+\[
+                 |A|\ge\binom{d+s}{s}\gg_X m^{r+1},
+\]
+since $s\ge r+1$. Choose $c_X$ smaller than this constant.
+Homogenization and multiplication by the missing power
+of the chart coordinate preserve the differential rank.
+\end{proof}
+
+\begin{proposition}\label{trivial}
+Under the size hypothesis of Theorem~\ref{extraction},
+the action of $\pi_1(U_T,f)$ on $R_T(D)$ is trivial.
+\end{proposition}
+\begin{proof}
+The finite diagonal sign action splits the invariant
+subspace into characters. Take a nonzero character
+vector $v$ with support $A\subset T$. All $\chi_p$
+for $p\in A$ restrict to its character on $U_T$.
+Use Lemma~\ref{interpolation} for $A$ to choose $p$
+and let $E$ be the indicated gradient span at $p$.
+The claim is that $E$ is totally isotropic for the inverse
+of $Q_p(f)$.
+
+Otherwise, by polarization choose a polynomial $u$
+of degree $d_*$ vanishing on $A$ with
+$Q_p(f)^{-1}(du,du)\ne0$. For each $q\in A-\{p\}$
+take a linear form $l$ vanishing at $q$ and nonzero
+at $p$. Consider the affine line of sections
+\[
+                     f+z\,u^2 l^{m-2d_*}.
+\]
+These sections remain singular at every point of $A$.
+No condition is imposed at $T-A$. At $q$ the Hessian is unchanged. At $p$
+the change is a nonzero scalar times $z\,du\otimes du$,
+so the determinant is affine with nonzero slope by
+the rank-one determinant formula. There is a loop
+based at zero avoiding the finitely many marked
+Hessian degeneracies and winding once about this simple
+root. Its sign at $p$ is negative and at $q$ positive.
+By Lemma~\ref{top} applied now to $U_A$, the kernel
+$R_A(D)$ is stable under this action. Project to the
+negative eigenspace, preserving the $p$ coordinate
+and killing the $q$ coordinate. Repeat for every $q$,
+always using the original marked set $A$. This gives
+a singleton relation, impossible by the same lemma.
+If $A$ was a singleton there was already a contradiction.
+
+The argument works with $f$ replaced by every section of
+a small neighborhood in $U_T$, since the relation with
+support $A$ persists and there are still no singleton
+relations by transport. The fixed $E$ is thus totally
+isotropic for every such inverse Hessian. Its dimension
+is at least $r$, so it has dimension exactly $r$.
+The common tangent annihilator $E^\perp\subset T_pX$
+is totally isotropic for the Hessians themselves, since
+$Q_p^{-1}E$ is contained in that annihilator with the
+same dimension. Vanishing on this fixed space is a
+linear condition on the Hessian, hence holds on
+\emph{all} of $V_T$. In adapted coordinates the
+determinant therefore has the form
+\[
+       \det\begin{pmatrix}0&M\\ M^t&N\end{pmatrix}
+                              =(-1)^r(\det M)^2 .
+\]
+The sign at $p$ is trivial on $U_T$. Since $p$ is in
+the support of the original character vector, its
+character is trivial. This proves the proposition.
+\end{proof}
+
+
+In particular the step isolating a coordinate uses stability
+only for relations supported on the indicated subset.
+The operators for the smaller subset need not preserve
+relations with larger support.
+
+\section{Recovering the relations on the original divisor}
+
+\begin{proof}[Proof of Theorem~\ref{extraction}]
+Only \eqref{span} remains. Work in $\PP(V_T)$. A general
+section has just nodes, including the prescribed ones,
+possibly with additional moving nodes. Indeed having no
+singularity worse than a node is open by properness and
+the Hessian condition, and holds at $f$. The relative
+singular set on this open is finite over it. After shrinking
+it is finite \'etale, by the nonsingular Hessians and
+generic flatness. By Bertini it lies over $B_T$.
+Blowing up that center on the family gives a smooth
+projective family of resolutions, as is seen locally in
+Morse coordinates along the nodes. This includes separation
+of the branches for curves.
+
+Take a general section $g$ in this open sufficiently near
+$f$. Transport $v\in R_T(D)$ to the nearby section by
+Lemma~\ref{top}. Its image $v_g$ in the relation space
+of $D_g$ has zeros at all unmarked coordinates. It is
+monodromy invariant by Proposition~\ref{trivial}. Indeed
+any loop in the projective parameter open lifts to a
+path of sections that can be closed by scaling. The
+moving coordinates outside $T$ may permute, but all
+are zero.
+
+For the resolution $Y_g$ the pushforward on $H_n$
+surjects onto $H_n(D_g)$ by the sequence for collapsing
+the exceptional quadrics. The composite
+\[
+       H^{n-2}(Y_g)\ \simeq\ H_n(Y_g)
+            \longrightarrow H_n(D_g)\longrightarrow R(D_g)
+\]
+is thus an equivariant surjection of local systems,
+using the link description on the nodal stratum.
+Geometric semisimplicity of the first term gives an
+invariant lift of $v_g$. Apply Lemma~\ref{fixed} to get
+rational coefficients $a_i$ with
+\[
+                       v_g=\sum_i a_i\partial_g[W_i].
+\]
+
+It remains to return to $f$, including zeros at unmarked
+coordinates. Use disjoint small balls about \emph{all}
+nodes of $D$. In each ball a nearby divisor is either
+a local smoothing or has a single node translated
+slightly. Its section of the boundary sphere varies by
+isotopy. The link cycle of the fixed subvariety $W_i$
+on this sphere is unchanged as a class under the
+identification. Indeed take a common transverse sphere
+for stratifications of the finitely many $W_i$ and use
+the product trivialization of the nearby smooth boundary
+family along the interval from $f$ to $g$. The fixed
+link cycle defines a homotopy of cycles there since
+$W_i$ belongs to every member. The map of each link
+to the reference Milnor fiber is locally constant under
+these identifications, by transport to a nearby smooth
+level in the local Morse family. The ambiguity from
+winding of the level is trivial on the indicated
+homology. If a node is smoothed, the link cycle now
+bounds $W_i$ inside that local smoothing. Its image is
+therefore zero. At a node that remains, the image is
+the corresponding component of $\partial_g[W_i]$.
+This proves \eqref{span} with the same coefficients.
+\end{proof}
+
+\paragraph{What happens when an ambient class is prescribed.}
+If $x$ is primitive, evaluation on it kills the first
+term in \eqref{exact}, so defines a functional on $R(D)$.
+For $v$ supported on $T$ the preceding result replaces
+$v$ by actual algebraic cycles modulo ambient homology.
+A nonzero value on $v$ therefore supplies a detecting
+component of $B_T$ even if $|S|$ is much larger.
+When a rational Hodge class itself is in the pushforward
+from $D$, the primitive projection of the resulting
+algebraic combination need not be known algebraic. The
+claim concerns representatives on $D$ modulo the ambient
+term and about complementary witnesses.
+
+\begin{lemma}\label{local}
+If an $r$-fold $W\subset D$ is smooth at a node $p$,
+the component $\partial_p[W]$ is a generator of the
+local integral vanishing homology up to sign.
+If $p\notin W$ the component is zero.
+\end{lemma}
+\begin{proof}
+In coordinates with $W=\{z_1=\cdots=z_r=0\}$ write
+$f=\sum z_i g_i$. All $g_i$ vanish at $p$ and their
+differentials along $W$ are independent by nonsingularity
+of the Hessian. This gives the standard pair
+$\sum z_i w_i=0$, $z=0$. After linear change to the
+sum-of-squares model the link of the plane is given,
+up to orthogonal change, by $(u,Ju)$ in the orthogonal
+real two-frame description of the link, with $u$ on
+$S^{2r-1}$ and $J$ an orthogonal complex structure on
+$\R^{2r}$. The map to the retract of the smoothing is
+projection onto $u$, of degree one. For example a real
+positive smoothing is given by real and imaginary parts
+of fixed squared-length difference, mutually orthogonal,
+and retracts onto the real sphere. This proves the claim
+also for $r=1$.
+\end{proof}
+
+\section{The general nodal member through a bounded subvariety}
+\label{counts}
+
+Uniformity as the subvariety varies must include singular
+subvarieties. Let $W\subset X$ be reduced pure
+of dimension $r$ and degree $e$, and fix an upper bound
+$e\le E$. Stratify $W$ into finitely many smooth irreducible
+locally closed strata $T$ such that
+\[
+       c(T)=\dim\im(\mathcal I_W\to\Omega_X^1\otimes k(p),
+                               \ u\mapsto du(p))
+                   =n-\dim T_pW
+                       \qquad(p\in T)
+\]
+is constant on each stratum. Include dense smooth opens
+of the components disjoint from the others. For a stratum
+of dimension $c=c(T)$ ask whether at a general point of
+it some local equation vanishing on $W$ has zero first
+jet and nonsingular Hessian. This is a condition on the
+image of the local ideal in the second jet space.
+
+\begin{proposition}\label{admissible}
+For all $m\gg_{X,E}1$ a nodal member of $|L^m|$ containing
+$W$ exists if and only if
+\begin{enumerate}
+\item $\dim T\le c(T)$ on all strata,
+\item the second jet condition holds on every stratum
+with equality.
+\end{enumerate}
+When it exists, the smallest number of nodes for such
+members is attained by a general member through $W$ and
+equals a polynomial $P_W(m)$ with integral coefficients
+and leading term $e m^r$. For fixed $X,E$ only finitely
+many polynomials occur. The leading contribution comes
+from nodes on the dense smooth opens of the components.
+The two conditions thus characterize admissibility.
+\end{proposition}
+
+Here and in the uniform statement take strata in a fixed
+bounded algebraic description, as constructed in the proof.
+Further refinements do not change the two conditions.
+In particular a smooth $W$ is admissible. In smooth
+coordinates along it use $\sum z_i w_i$ as in
+Lemma~\ref{local} for the local jet test.
+
+\begin{proof}
+First fix $W$. Take $a$ large enough
+that $\mathcal I_W(a)$ is generated by its global
+sections. For $m\ge a+2$ sections of $\mathcal I_W(m)$
+realize the whole image of the ideal in the second jet
+space at each point. Multiply generators by sections
+with prescribed two-jets using very ampleness.
+Stratify also by the ranks of the jet maps and the
+condition on the determinant. Off $W$ use Bertini.
+On a stratum the incidence of singularity at a marked
+point imposes $c$ independent conditions at that point,
+since membership in the ideal is already imposed.
+Thus a general member has no singular points on strata
+of dimension less than $c$. On strata of dimension $c$
+the bad Hessian condition, if proper at the general
+point, cuts the incidence dimension by at least one
+over a dense open and the remaining locus is too small
+as well.
+
+The following calculation shows that a stratum of
+dimension at least $c$ cannot be missed by a general
+section and gives the exact count in dimension $c$.
+On $T$ take the rank-$c$ subbundle of $\Omega_X^1|_T$
+spanned by the differentials of the ideal, and present
+it as a quotient of a sum of copies of $\OO_T(-a)$
+by the chosen generators. Take the closure $\widehat T$
+of this quotient map in the relative Grassmannian over
+$\ol T$, and denote the universal rank-$c$ quotient by
+$F_T$. For $c=0$ just take $\ol T$ and the zero bundle.
+The closure has dimension $\dim T$ and is isomorphic
+over $T$. The bundle $F_T(m)$ is generated by the
+products of the chosen generators with sections of
+$L^{m-a}$. Those products correspond to equations
+vanishing on $W$. For large $m$ they span
+$H^0(\mathcal I_W(m))$ by Serre vanishing on the
+kernel of the presentation. Any two expressions for
+the same section give the same section of $F_T(m)$
+since they agree over the dense open $T$.
+Using the \emph{quotient} bundle is important. Its map to ambient
+cotangent forms can drop rank on the boundary.
+
+If $\dim T=c$, a general section has no zero on the
+boundary by generation and dimension, and its zeros on
+$T$ are simple by transversality on the smooth stratum.
+Their exact number is
+\begin{equation}\label{stratum}
+    P_T(m)=\int_{\widehat T} c_c(F_T(m))
+         =\sum_{j=0}^c m^{c-j}
+                    \int_{\widehat T} h^{c-j} c_j(F_T).
+\end{equation}
+In particular the count is positive for all sufficiently
+large $m$ since the leading coefficient is $\deg\ol T$.
+If $\dim T>c$, cut first by $\dim T-c$ general hyperplanes
+pulled back from $X$. The same calculation on this cut,
+using $h^{\dim T-c}$ in the integrand, gives a positive
+count on the open. The preimage of the boundary on the
+cut has dimension less than $c$ by generality of each cut.
+Thus a general section has a positive-dimensional singular
+locus in this case, also directly by the rank of the
+bundle at an interior zero. These statements for $c=0$
+amount to singularity on the whole stratum.
+
+Existence of one nodal member implies that a general
+one is nodal by openness. At such a member the number
+of nodes cannot increase under a small perturbation.
+The critical point in each small ball is unique by the
+implicit function theorem, and compactness excludes new
+singularities outside. Hence the general number is a
+minimum. The preceding calculations give the criterion
+and $P_W=\sum_{\dim T=c(T)}P_T$. Only the dense
+smooth opens of $W$ contribute in degree $r$.
+
+For uniformity, argue as follows. Reduced equidimensional
+subschemes of bounded degree in a fixed projective space
+form a bounded family. One can see this using the finitely
+many Chow schemes and their incidence supports. Over a
+smooth dense open of each irreducible parameter variety
+take the reduced support of the universal incidence,
+shrink for flatness and geometrically reduced fibers, then
+repeat on the complement by Noetherian induction. This
+gives finitely many flat families with the required reduced
+fibers. Relative generation and Serre vanishing on a
+finite affine cover give a common $a$ and a common bound
+for surjectivity of multiplication.
+
+Rank and jet conditions are constructible on the total
+families by the finite presentations, and the fiberwise
+strata and their graph closures can be taken in finitely
+many algebraic families. More explicitly, stratify a
+geometric generic fiber into smooth integral pieces with
+these conditions. Spread the finite data after a
+generically finite base change and shrinking. The pieces
+remain smooth with geometrically integral fibers of fixed
+dimension. For each graph closure spread its dense open
+and the closure, shrinking for flatness and geometric
+integrality and for smaller dimension of the complement.
+Then each fiber is the graph closure required above.
+Partition and density hold after shrinking by constructibility.
+The base change covers a dense open, and induction on the
+remaining closed sets terminates. The numbers in
+\eqref{stratum}, and their analogues with hyperplane
+cuts, are constant on connected flat strata by invariance
+of intersection numbers. Thus there are finitely many
+polynomials and the threshold for positivity can be taken
+uniformly. This proves the proposition.
+\end{proof}
+
+
+\section{Counting distinct nodes on a prescribed subvariety}
+
+The estimate allows the subvariety, its degree
+and its singularities to vary. Write $\OO_X(1)=L$ and use the
+associated projective embedding. Fix an integer $a$ such that
+$T_X(a)$ is globally generated.
+
+\begin{proposition}\label{uniformnodes}
+Let $D=(f=0)$ be nodal in $|L^m|$ on the smooth projective
+$2r$-fold $X$, $r\ge1$, with node set $S$, and suppose $m+a>0$.
+Let $W\subset D$ be any reduced pure $r$-fold of degree $\Delta$.
+Then
+\[
+ \Delta(m+a)^{r-1}\big(m+a-r(\Delta+a)\big)
+ \ \le\ |S\cap W_{\rm sm}|\ \le\ \Delta(m+a)^r .
+\]
+Here smoothness is taken on the whole reduced union.
+In particular if $\Delta=o(m)$ the number of distinct nodes on
+its smooth part is $\Delta m^r+O_{X,L}(\Delta^2m^{r-1})$,
+taking $a$ fixed in terms of the embedding.
+\end{proposition}
+
+\begin{proof}
+First prove the lower bound with $r(\Delta+a)$ replaced by
+$b+ra$, given a section
+\begin{equation}\label{nodeconormal}
+ \tau\in H^0(W,\Omega_X^r(b)|_W)
+\end{equation}
+which generically on each component generates the determinant of
+the conormal space up to the twist, and has zero value at each
+$p\in S\cap W_{\rm sing}$. A construction with
+$b=r\Delta$ follows below.
+
+Along $W$ the differential of $f$ gives a homomorphism
+$T_X(a)|_W\to\OO_W(m+a)$. Its image ideal after untwisting
+is precisely the ideal of the reduced finite set $S\cap W$.
+Indeed at each node the partial derivatives in a local frame
+generate the maximal ideal of $X$ by the nonsingular Hessian
+and Nakayama's lemma. Restrict to $W$, on which the equation
+vanishes. Elsewhere one partial derivative is a unit.
+
+Let $\pi:Z\to W$ be the blowup of that ideal, with exceptional
+Cartier divisor $E$. Write $H=\pi^*h$ and use additive notation
+for line bundles. After removing the exceptional factor the
+differential induces a surjection
+\[
+    \varphi:\pi^*(T_X(a)|_W)\longrightarrow M=(m+a)H-E .
+\]
+Thus $M$ is generated by the images of the fixed space
+$V=H^0(X,T_X(a))$. Write $E=E_{\rm sm}+E_{\rm sing}$ for
+the disjoint parts over smooth and singular points of $W$,
+retaining all divisor multiplicities. The pullback $H$ is
+trivial on each exceptional fibre. Consequently
+\begin{align}
+ \Delta(m+a)^r
+     &=\int_Z M^r+\int_E M^{r-1}, \label{polaridentity}\\
+ \int_Z H M^{r-1}&=\Delta(m+a)^{r-1}. \notag
+\end{align}
+For the first identity factor $((m+a)H)^r-M^r$ by $E$.
+Over a smooth point the exceptional divisor is $\PP^{r-1}$
+with $M$ restricting to $\OO(1)$, also with the point
+interpretation for $r=1$. Hence $\int_{E_{\rm sm}} M^{r-1}$
+equals $|S\cap W_{\rm sm}|$. The other terms in
+\eqref{polaridentity} are nonnegative, proving the upper bound.
+
+Choose $r-1$ general elements $v_1,\ldots,v_{r-1}$ of $V$.
+Their images under $\varphi$ cut an effective curve cycle of
+class $M^{r-1}$, possibly empty. For $r=1$ use $[Z]$.
+At the general point of each curve component the following hold.
+Its image lies in $W_{\rm sm}\setminus S$, the conormal
+determinant is nonzero there, and the $v_i$ are independent
+modulo the twisted tangent space of $W$.
+To verify these claims, work
+first on the dense open of each component where $\pi$ is
+an isomorphism, $W$ is smooth, $\dd f\ne0$ and $\tau$
+generates the twisted determinant. At any point of $Z$ the
+cuts impose $r-1$ independent conditions on $V^{r-1}$,
+so a general tuple meets the complementary closed subset
+in dimension at most zero. On the dense open, conditioned
+on the cuts, the vectors range independently in the kernel
+of $\varphi$ by global generation. Its quotient by the twisted
+tangent space has dimension $r-1$, so dependence imposes one
+further condition for $r>1$. The same incidence count gives
+only a zero-dimensional exceptional locus on a general cut.
+Successive general Cartier cuts compute the curve cycle with
+positive multiplicities.
+
+Consider the functional on $\pi^*(T_X(a)|_W)$ obtained by
+contracting $\pi^*\tau$ with the first $r-1$ vectors.
+It takes values in
+\[
+                       (b+ra)H-E_{\rm sing}.
+\]
+Indeed all coefficients of $\tau$ lie in the maximal ideals
+at the marked singular points of $W$, giving the indicated
+exceptional factor on the blowup. At the general point of
+each curve the functional is nonzero and annihilates
+$\ker\varphi$, since the $v_i$ together with the twisted
+tangent space span that kernel there. On the entire reduced
+curve component the restriction to $\ker\varphi$ is therefore
+zero. As $\varphi$ is a bundle surjection, this gives on that
+component a nonzero homomorphism of line bundles
+\[
+                         M\longrightarrow(b+ra)H-E_{\rm sing}.
+\]
+Taking degrees and summing with the curve multiplicities gives
+\[
+       \int_Z M^r+\int_{E_{\rm sing}} M^{r-1}
+                    \le (b+ra)\Delta(m+a)^{r-1}.
+\]
+This and \eqref{polaridentity} give the desired general bound.
+
+For the elementary construction of \eqref{nodeconormal},
+recall why forms of degree $\Delta$ vanishing on $W$
+generate its conormal space at general smooth points.
+In $\PP^N$ project generally to $\PP^{r+1}$. The image is a
+reduced hypersurface of degree $\Delta$. Indeed a general
+centre misses $W$, giving a finite projection, and separates
+a fixed general point of each component from every other point
+and from its tangent directions. The closed cone of secants
+through each such smooth point has dimension at most $r+1$,
+including the limiting tangent directions, so a general
+$(N-r-2)$-plane misses it. Thus the projection is generically
+one-to-one on each component with distinct images. At the
+chosen points it is locally an embedding with no other
+preimages, so the image there is smooth. Use the identity
+projection if $N=r+1$.
+
+Pull back the equation of this hypersurface. Its tangent
+hyperplane at a chosen point $p$ is the span of the projection
+centre and the projective tangent $r$-plane of $W$ at $p$.
+As the centre varies this gives a dense set of hyperplanes
+containing that tangent plane. Indeed a general subspace of
+the required dimension inside any such hyperplane spans it
+together with the tangent plane. Hence these differentials
+span the ambient conormal space, and so also its quotient
+in $X$. Take $r$ general forms of degree $\Delta$ vanishing
+on $W$, independent in conormal directions at one such point
+of every component. Their differentials along $W$ wedge to
+\eqref{nodeconormal} with $b=r\Delta$. At a singular point
+the Zariski tangent space has dimension greater than $r$,
+so this wedge vanishes. This proves the proposition.
+\end{proof}
+
+\section{An improved determinant from projection and trace}
+
+\begin{proposition}\label{sharpnodes}
+In Proposition~\ref{uniformnodes} choose also $e$ such that
+$K_X(e)$ is globally generated. Then
+\[
+ |S\cap W_{\rm sm}|\ \ge\
+ \Delta(m+a)^{r-1}
+       \big(m+a-(\Delta-r-2+e+ra)\big).
+\]
+For $X=\PP^{2r}$ with its usual polarization and $m\ge2$
+this gives
+\[
+              |S\cap W_{\rm sm}|\ \ge\
+                     \Delta(m-\Delta)(m-1)^{r-1}.
+\]
+The latter bound is attained for every $1\le\Delta<m$.
+\end{proposition}
+
+\begin{proof}
+The goal is a section as in \eqref{nodeconormal} with
+$b=\Delta-r-2+e$. The point requiring care is vanishing
+in the actual fibres of the bundle on the possibly singular
+$W$. The extension argument follows.
+
+Choose general linear projections
+\[
+         W\xrightarrow{\ v\ } Y\subset\PP^{r+1}
+                   \longrightarrow\PP^r,\qquad u:W\to\PP^r
+\]
+where $u$ is the composite. As in the elementary proof,
+$v$ is finite and birational onto a reduced hypersurface
+$Y$ of degree $\Delta$. Both projections are finite on
+their indicated sources. For each of the finitely many
+$p\in S\cap W_{\rm sing}$ choose one limit of smooth
+tangent $r$-planes, taken along the smooth locus of a
+component. Arrange that $\dd u$ is
+nonsingular on each chosen plane, using the ambient map
+near $p$. This is a nonempty open condition on the linear
+forms, since their values and first derivatives on an
+embedded tangent plane can be prescribed. The limit can
+also be taken along any dense algebraic open of the given
+component, by taking the closure of the graph of its
+tangent-plane map.
+
+On the dense open where $v$ is an isomorphism to a smooth
+open of $Y$, restriction of ambient forms and hypersurface
+adjunction give a map
+\begin{equation}\label{nodetrace}
+       \Omega_X^r|_W\longrightarrow \OO_W(\Delta-r-2).
+\end{equation}
+To extend the map, work in coordinates. Write $[x_0:\cdots:x_r:y]$
+for coordinates on $\PP^{r+1}$ with $u=[x_0:\cdots:x_r]$.
+On the chart $x_0=1$ write $z=(x_1,\ldots,x_r)$ and let
+$F(z,T)$ be the equation of $Y$, monic of degree $\Delta$
+in $T$. Monicity holds because the projection centre misses
+$Y$. For an ambient $r$-form $\eta$ along $W$ over this
+chart let $A$ be the rational function on the components
+defined generically by
+\[
+                  \eta|_{W_{\rm sm}}= A\,u^*(\dd z_1\wedge
+                                       \cdots\wedge\dd z_r).
+\]
+By the residue formula for adjunction, the coefficient
+of \eqref{nodetrace} in this chart is
+$A F_T(z,y)$ up to the chosen sign of the residue.
+
+First, for every $j\ge0$ the sum of $y^j A$ over the sheets
+of $u$ is regular on the base chart. This rational function
+is the coefficient of the trace of the top form $y^j\eta$.
+For a direct proof pass to the normalization of $W$. It is
+finite over the base, smooth away from codimension at least
+two, and the pullback of the form is regular on its smooth
+locus. At a general point of any prime divisor of the base,
+the map near each preimage has local analytic coordinates
+\[
+                (t,z')\longmapsto (t^h,z')
+\]
+for some $h\ge1$. Indeed the divisors above it are generically
+smooth and generically \'etale over it after reduction. Take
+the pullbacks of the tangential coordinates and absorb the
+unit in the normal parameter by a local $h$-th root. A form
+$g(t,z')\,\dd t\wedge\dd z'$ contributes, in these coordinates,
+the sum of $g(t,z')/(h t^{h-1})$ over the $h$ local sheets.
+In the convergent power series the terms with negative powers
+cancel. This proves regularity in codimension one and hence
+on the smooth base.
+
+Now form the interpolation polynomial over a general $z$,
+using subscripts for the sheets,
+\[
+             B_\eta(z,T)=\sum_{\nu=1}^{\Delta}
+                    A_\nu\,\frac{F(z,T)}{T-y_\nu}.
+\]
+Its coefficients are regular on the chart, since monic
+division expresses them in terms of the coefficients of $F$
+and the sums just proved regular. On each sheet,
+$B_\eta(z,y_\nu)=A_\nu F_T(z,y_\nu)$.
+Thus the required function is regular on $W$ itself by
+evaluation of this polynomial. This argument works for
+sections over the entire inverse image of each affine base
+chart, which is affine by finiteness. It defines a sheaf
+map there by linearity on the dense open and reducedness.
+The maps agree on overlaps by the same argument, giving
+\eqref{nodetrace} globally.
+
+For $p\in S\cap W_{\rm sing}$, the point $v(p)$ is singular
+on $Y$. Otherwise the finite birational map would be an
+isomorphism over a normal neighborhood of $v(p)$.
+Thus $F_T$ vanishes at $v(p)$ in an appropriate chart.
+Along a sequence of general smooth points with tangent
+planes tending to the chosen plane at $p$, the ratios $A$
+are bounded, since the denominator is nonzero on the limiting
+plane. By continuity the extended map \eqref{nodetrace} is
+zero on the fibre at $p$.
+
+As $\dim X=2r$, duality of exterior powers identifies the
+map with a section of
+$\Omega_X^r\otimes K_X^{-1}(\Delta-r-2)$ restricted to $W$.
+It is generically a conormal determinant on each component,
+since the original map restricts $r$-forms to the tangent
+$r$-plane. Multiply by a general section of $K_X(e)$.
+This gives \eqref{nodeconormal} with the required twist and
+vanishing, proving the first assertion by the earlier argument.
+
+For $\PP^{2r}$ one may take $a=-1$ by the Euler sequence,
+and $e=2r+1$. For equality let $W$ be a smooth complete
+intersection of $r-1$ hyperplanes and one hypersurface of
+degree $\Delta$. A general degree-$m$ equation in their ideal
+is smooth off $W$ by Bertini. On $W$ its normal derivatives
+are the coefficients of the defining equations, of degrees
+$m-1,\ldots,m-1,m-\Delta$. They have transverse common
+zeroes, numbering $\Delta(m-\Delta)(m-1)^{r-1}$. At each
+zero the mixed tangent-normal block of the Hessian is
+invertible and the tangent-tangent block is zero. Thus
+these are exactly the nodes.
+\end{proof}
+
+\section{A correction for the linear span}
+
+A projection can fail to be an embedding even on the
+smooth locus. Its double points on a linear
+section force extra zeros of \eqref{nodetrace}.
+
+\begin{lemma}\label{apparentpairs}
+Let $B\subset\PP^{c+1}$ be a nondegenerate integral complex
+curve, $c\ge2$. A general linear projection to $\PP^2$
+identifies at least $\binom{c}{2}$ pairs of distinct smooth
+points with pairwise disjoint endpoints and independent projected
+tangents at the two points of each pair. The endpoints can
+avoid any prescribed finite set.
+\end{lemma}
+\begin{proof}
+The secant variety of $B$ has dimension three. Otherwise the
+two-dimensional joins $J_p$ for smooth $p$ would all coincide
+with the secant variety. Here $J_p$ is the closure of
+the union of lines joining $p$ to a second point of $B$.
+It is a surface since $B$ is not a line. If these joins
+coincided, every smooth $p$ would be a vertex of that
+surface. The vertices form a linear subspace, since
+translation by any vertex vector preserves the affine
+cone. As $B$ spans, the surface would fill $\PP^{c+1}$,
+which is impossible. By differentiating the parametrization
+of a general secant point, two general tangent lines span a
+$\PP^3$. Indeed this parametrization has differential of rank
+three at a general point in characteristic zero, and the
+projective tangent image lies in that span.
+
+Choose $c$ general smooth points $p_1,\ldots,p_c$ of $B$.
+They span a $(c-1)$-plane, and adjoining the tangent lines
+at any two of them spans $\PP^{c+1}$. For each pair this
+follows by first taking the two general tangent lines, and
+then choosing the other $c-2$ points successively outside
+the preceding span. The finitely many open conditions hold
+simultaneously.
+
+Project to the plane from a hyperplane of that $(c-1)$-plane
+missing all the $p_i$. This projection is defined near each
+$p_i$. The $c$ points have the same image, and the projected
+tangents at any two are independent by the spanning assertion.
+Hence each of these $\binom{c}{2}$ pairs persists under a
+small general perturbation of the projection by the analytic
+implicit function theorem in the two curve parameters.
+
+The perturbed pairs have distinct endpoints. Indeed choose
+disjoint neighborhoods of the $p_i$ missing the prescribed
+finite set and such that any triple from three different
+neighborhoods is noncollinear, using linear independence of the
+$p_i$. A general linear map to $\PP^2$ is defined throughout
+$B$ and identifies no noncollinear triple from $B$. For a fixed
+such triple the rank-one condition on three columns imposes
+codimension four, while the triples vary in dimension three.
+Thus no two of the persisting pairs share an endpoint. Finally,
+existence of this many pairs with the stated properties is
+constructible by incidence. Since such projections contain a nonempty analytic
+open, the assertion holds for a general projection.
+\end{proof}
+
+\begin{theorem}\label{nodestrongspan}
+Let $D\subset\PP^{2r}$ be a nodal hypersurface of degree
+$m\ge2$ with node set $S$. Let $W\subset D$ be an integral
+$r$-fold of degree $\Delta<m$, with
+$\dim\langle W\rangle=r+c$. If $c\ge2$, then
+\[
+ |S\cap W_{\rm sm}|\ \ge\
+ \big(\Delta(m-1)+c(c-1)\big)
+                             (m-\Delta)(m-1)^{r-2}.
+\]
+Consequently equality in the projective space bound of
+Proposition~\ref{sharpnodes} requires that $W$ be a
+hypersurface in a linear $\PP^{r+1}$, allowing also
+a linear $W$.
+\end{theorem}
+\begin{proof}
+Choose a general flag $\Lambda\subset P\subset\langle W\rangle$
+of projective dimensions $c-2$ and $c+1$. Projection from
+$\Lambda$ gives the map $v$ of Proposition~\ref{sharpnodes},
+and $P$ is the inverse linear space over a plane in the
+target. Take the trace determinant $\tau$ constructed there
+with the projective space choices. Let $A$ be the reduced
+closure of its zero divisor on $W_{\rm sm}$, where it is
+a section of the twisted determinant line of the conormal
+bundle. Its zeros there are exactly the zeros of the
+associated fibre map \eqref{nodetrace}. By generality the
+projection is a local isomorphism onto a smooth open at
+each of the finitely many points of $S\cap W_{\rm sm}$,
+so $A$ avoids all these points.
+
+The required estimate on $\mu=\deg A$ is
+\[
+                         \mu\ge c(c-1).
+\]
+Indeed $B=W\cap P$ with reduced structure is an integral
+curve by successive Bertini \cite[Th\'eor\`eme 6.3(4)]{jouanolou},
+smooth at points in $W_{\rm sm}$,
+and has degree $\Delta$ and span $P$. For the span assertion,
+a general hyperplane cut of an integral nondegenerate variety
+of dimension at least two is generically reduced, irreducible
+and meets its smooth locus densely. If a second independent
+linear form vanished on that cut, its ratio to the cutting
+form on the normalization would have no poles in codimension
+one. This follows from simple vanishing of the denominator
+at the generic point of the cut and finiteness of normalization.
+The ratio would be constant, contradicting nondegeneracy.
+Apply this successively.
+
+For fixed general $P$ the centre $\Lambda$ is general in
+$P$. Apply Lemma~\ref{apparentpairs} to $B$, excluding the
+finite intersection with the singular locus of $W$. At
+each endpoint the image on $Y$ is singular because there are
+two preimages. The projection of $W$ is immersive at the
+endpoint, since its projective tangent plane intersects $P$
+in the tangent line of $B$, which misses $\Lambda$.
+Choose the final projection to $\PP^r$ in the trace
+calculation to be immersive there also. Then
+\eqref{nodetrace} vanishes at that point by the same
+$F_T$ computation as before. At a general point of $B$
+the map to $Y$ is a local isomorphism onto a smooth open.
+Indeed the projection is immersive and every preimage of
+its image belongs to $P$. A general plane projection of
+the integral curve $B$ is birational by the finite projection
+argument of Section~\ref{inc}, so this fibre is a singleton.
+Thus $B$ is not contained in $A$. The intersection of $A$
+with $P$ is proper, proving the claim by counting distinct
+endpoints.
+
+Write $\widetilde A\subset Z$ for the reduced strict transform,
+pure of dimension $r-1$. The divisor $E_{\rm sm}$ misses it.
+Using the triviality of $H$ on the exceptional fibres gives
+\begin{equation}\label{apparentpolar}
+  \int_{\widetilde A} M^{r-1}
+       =\mu(m-1)^{r-1}
+              -\int_{\widetilde A} E_{\rm sing} M^{r-2}.
+\end{equation}
+The second term is at most
+$(\Delta-1)\mu(m-1)^{r-2}$. In fact take a second general
+projection independent of $A$. Its determinant is nonzero
+at the generic point of every component of $A$, by choosing
+the projection to be a local isomorphism at one smooth point
+of $W$ on each. Contract with $r$ general sections of
+$T_{\PP^{2r}}(-1)$. The result, after pullback and removal
+of the exceptional factor at the singular points of $W$ in
+$S$, is a section of $(\Delta-1)H-E_{\rm sing}$ generically
+nonzero on each component of $\widetilde A$. Intersect its
+effective divisor with the generated class $M^{r-2}$ to
+obtain the stated bound.
+
+Finally let $\gamma:Z\to(\PP^{2r})^\vee$ be the morphism
+given by the partial derivatives after removal of the exceptional
+factor, so $M=\gamma^*\OO(1)$. Use the first determinant in
+the contraction on the polar curve of Proposition~\ref{uniformnodes}, choosing the
+polar sections generally after $A$. The degree inequality
+there improves by at least $\int_{\widetilde A}M^{r-1}$.
+To check this, the $r-1$ general polar sections cut on
+$\widetilde A$ a reduced finite set off $E$ and in the
+smooth locus of $W$, or the empty set. Indeed the cuts
+avoid every fixed lower-dimensional exceptional subset by
+the incidence count. On a component with full-dimensional
+image under $\gamma$ they meet the open of immersivity
+transversally by generic smoothness and general linear
+section, and components of smaller image give nothing.
+At every such point of the polar curve the contracted
+functional vanishes because $\tau$ does. The resulting
+line bundle map is generically nonzero as before, so each
+point improves its degree inequality by at least one.
+By \eqref{apparentpolar} the improvement is at least
+$\mu(m-\Delta)(m-1)^{r-2}$. This gives the theorem.
+\end{proof}
+
+
+\section{Independent classes and support estimates}
+
+Let $T\subset S$ and let $A\subset R_T(D)$ have dimension
+$k>0$. Assume $|T|<c_Xm^{r+1}$ and $m\ge m_0$. Choose
+an independent list from Theorem~\ref{extraction} spanning
+a space containing $A$. Delete any member with identically
+zero coefficient on $A$ in that basis. Let $W$ be the
+reduced union of the remaining members, of degree $e$.
+Every node on $W_{\rm sm}$ belongs to $T$. In fact such
+a node belongs to exactly one member and its local
+coordinate on that member is nonzero by Lemma~\ref{local}.
+Some vector of $A$ therefore uses this coordinate. In
+particular Proposition~\ref{uniformnodes} gives
+\begin{equation}\label{supportbound}
+        |T|\ge e(m+a)^{r-1}(m+a-r(e+a)),\qquad e\ge k .
+\end{equation}
+If $|T|=o(m^{r+1})$, \eqref{bound} gives $e=o(m)$
+and hence
+\[
+                       k\le e\le(1+o(1))\,|T|/m^r .
+\]
+For $T=S$ this argument also proves that all the
+$r$-dimensional components in Theorem~\ref{extraction}
+give an independent basis of $R(D)$ for $|S|=o(m^{r+1})$
+and $m$ large. To justify independence, any dependence
+would have support a nonempty union of degree $o(m)$.
+Apply Proposition~\ref{uniformnodes} to that union and
+use a node on its smooth part and Lemma~\ref{local}.
+In fact any other integral $r$-fold on $D$ of degree
+$o(m)$ must be among these components, by the same
+argument after adjoining it to the list.
+
+\begin{theorem}[Prescribed degree bounds]\label{nodeprescribed}
+For each $r\ge1$ there is an $\epsilon_r>0$ with the
+following property for all sufficiently large $m$.
+Let $k\ge1$ and let $d_1,\ldots,d_k$ be integers with
+\[
+       1\le d_1\le\cdots\le d_k,\qquad
+       d=\sum_i d_i\le\epsilon_r m .
+\]
+Consider degree-$m$ nodal hypersurfaces $D\subset\PP^{2r}$
+with these lower bounds on the first $k$ degrees of integral
+$r$-folds. Precisely, for each $1\le i\le k$ at most $i-1$
+distinct integral $r$-folds on $D$ have degree less than $d_i$.
+
+The minimum support size of a $k$-dimensional space of
+relations, and the minimum total number of nodes for defect
+at least $k$, both equal
+\begin{equation}\label{prescribednumber}
+       \left(d(m-d)+\sum_{i<j}d_i d_j\right)(m-1)^{r-1}.
+\end{equation}
+Equality for the total number forces defect exactly $k$.
+In this case $D$ contains $k$ distinct integral $r$-folds
+of degrees $d_1,\ldots,d_k$ in a common linear $\PP^{r+1}$.
+Their union contains
+all nodes, and they are the only integral $r$-folds on $D$
+of degree less than $m-d$. A general member through a general
+configuration of this kind attains equality.
+\end{theorem}
+
+\begin{proof}
+Put $M=m-1$. Two elementary degree estimates suffice. On a
+projective set of dimension at most $r-1$ with sum of component
+degrees $a$, there are at most $a M^{r-1}$ nodes of $D$.
+Indeed the partial derivatives of the defining equation have
+finite common zero set. On each component of dimension $j$
+use $j$ general linear combinations of them and B\'ezout,
+giving the bound $\deg(\text{component}) M^j$. For $M>1$,
+equality in the first bound rules out components of smaller
+dimension.
+
+For any two reduced pure $r$-folds of degrees $b,b'$ without
+a common component, their intersection has dimension at most
+$r-1$ and sum of component degrees at most $bb'$. To recall
+the degree inequality even for improper intersections, place
+the two factors in disjoint coordinate spaces in $\PP^{4r+1}$
+and take their join. Its cone is the product of the two
+affine cones, so its degree is $bb'$ by multiplication of
+Hilbert series. Cutting by the linear equations equating
+the two blocks of coordinates gives the intersection.
+Successive hyperplane cuts do not increase the sum of
+component degrees, also when a component is contained in
+the next hyperplane.
+
+\smallskip
+\noindent\emph{The lower bound.}
+Let $A\subset R_T(D)$ have dimension $k$ and suppose $|T|$
+is at most \eqref{prescribednumber}. This is at most
+$dm^r\le\epsilon_r m^{r+1}$. Choose $\epsilon_r<1/4$ so small
+that Theorem~\ref{extraction} applies and the sum of degrees
+of \emph{all} the $r$-dimensional base components is less
+than $m/2$. Indeed otherwise the first $\lfloor m/2\rfloor$
+terms in \eqref{hilbert} already exceed
+$(2r+1)\epsilon_r m^{r+1}$, contradicting \eqref{bound}.
+
+Use the independent list and deletion preceding
+\eqref{supportbound}. The coefficient functionals on $A$
+span its dual. Select $k$ independent ones and write
+$W_1,\ldots,W_k$ for their components, ordered by degrees
+$b_1\le\cdots\le b_k$. Thus $b_i\ge d_i$. Let $P$ denote
+their union and $Y$ the reduced union of the remaining
+components of the list. Put
+\[
+          b=\deg P=\sum_i b_i,\qquad
+          u=\deg Y,\qquad e=b+u<m/2 ,
+\]
+taking $u=0$ for the empty union.
+
+Every node on $(W_i)_{\rm sm}$ off $Y$ belongs to $T$,
+even when other selected components pass through it.
+Indeed the selected coefficients may be prescribed to be
+one at $i$ and zero at the other selected indices. At that
+node the resulting vector has nonzero coordinate by
+Lemma~\ref{local}. The nodes on $Y_{\rm sm}$ off $P$
+belong to $T$ by the preceding support argument.
+Apply Proposition~\ref{sharpnodes} to the $W_i$ individually
+and to $Y$ as a union. Subtract the pairwise overlaps among
+the selected components and the intersections with $Y$ on
+both sides, using the degree estimates above. This gives
+\begin{align*}
+ \frac{|T|}{M^{r-1}}
+   &\ge \sum_i b_i(m-b_i)-\sum_{i<j}b_i b_j
+                     -2bu+u(m-u)\\
+   &=e(m-e)+\sum_{i<j}b_i b_j\\
+   &\ge d(m-d)+\sum_{i<j}d_i d_j .
+\end{align*}
+The last inequality uses strict increase of $t(m-t)$ up
+to $m/2$. Thus equality holds throughout, $e=d$, $u=0$
+and $b_i=d_i$ for every $i$.
+
+\smallskip
+\noindent\emph{Equality for the total count.}
+Now take $T=S$ with equality. Every node lies on $P$,
+since the lower bound already counts that many nodes on
+the union of the smooth loci of the $W_i$. No other integral
+$r$-fold of degree $\delta<m-d$ can lie on $D$. It would
+have at least $\delta(m-\delta)M^{r-1}$ nodes on its smooth
+locus by Proposition~\ref{sharpnodes}, while its intersection
+with $P$ contains at most $\delta d M^{r-1}$. In particular
+there are no other $r$-dimensional base components, since
+all have degree less than $m/2$. Theorem~\ref{extraction}
+now gives defect exactly $k$.
+
+Each $W_i$ attains its individual bound, so by
+Theorem~\ref{nodestrongspan} it is a hypersurface in a
+linear $\PP^{r+1}$. Each pair of smooth loci must share
+$d_i d_j M^{r-1}$ nodes and no node can belong to three
+smooth loci, by equality in the pairwise subtraction.
+In particular $W_i\cap W_j$ has pure dimension $r-1$ and
+sum of component degrees $d_i d_j$.
+
+If some $W_i$ is nonlinear, it spans an $(r+1)$-plane.
+Every other $W_j$ lies in that plane. Otherwise a hyperplane
+through the span cuts $W_j$ properly and contains the
+intersection of dimension $r-1$ and degree $d_i d_j>d_j$,
+which is impossible. If all are linear, each pair intersects
+in an $(r-1)$-plane. For $k\ge2$ the first two span an
+$(r+1)$-plane. A third outside it would meet these two in
+the same $(r-1)$-plane, their intersection, which contains
+$M^{r-1}$ nodes. This contradicts the absence of triple
+nodes. For $k=1$ the assertion is immediate.
+
+\smallskip
+\noindent\emph{Attainment.}
+In a fixed $\PP^{r+1}$ take general forms $G_i$ of degrees
+$d_i$, with smooth integral zero loci $W_i$. Write
+$G=\prod_i G_i$, extend these equations to $\PP^{2r}$,
+and let $z_1,\ldots,z_{r-1}$ cut out the fixed linear space.
+The union $P$ has ideal generated by the $z_j$ and $G$.
+Take a general equation
+\[
+           G B+\sum_{j=1}^{r-1}z_j A_j=0,\qquad
+           \deg B=m-d,\quad \deg A_j=M .
+\]
+Bertini applies off $P$. On $W_i$ away from the others
+the singular points are the transverse common zeros of
+$B,A_1,\ldots,A_{r-1}$, numbering $d_i(m-d)M^{r-1}$.
+On each pairwise intersection there are $d_i d_j M^{r-1}$
+transverse common zeros of the $A_j$, with $B$ nonzero
+and no third component there. These assertions follow
+by generality and dimension, in particular the $A_j$
+have no common zero on a triple intersection. In the
+first case the equation pairs the normal coordinates
+with complementary local coordinates. In the second
+case the two vanishing factors give one quadratic pair
+and the $z_j,A_j$ give the others, so these singularities
+are all nodes. For $r=1$ the ambient linear space is
+$\PP^2$, the list of $A_j$ is empty and the pairwise
+intersections themselves are the nodes of the second kind.
+
+The count is \eqref{prescribednumber}. The nodes on just
+one $W_i$ show independence of the $k$ boundary vectors.
+All nodes lie on $P$, so the same intersection estimate
+as in the equality argument excludes every other integral
+$r$-fold of degree less than $m-d$. In particular the
+prescribed bounds on the sorted degrees hold. Taking the
+span of the $k$ vectors also attains the support minimum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pk}]
+With $d_i=1$ for every $i$, the degree conditions are
+automatic and \eqref{prescribednumber} becomes
+\eqref{pkformula}. In particular the first possible
+positive defect requires $(m-1)^r$ nodes, with a plane
+in the equality case. In the absence of an $r$-plane
+take $k=1$ and $d_1=2$. The minimum is then
+$2(m-2)(m-1)^{r-1}$, with an integral quadric required
+at equality. The construction above attains it without
+a plane.
+\end{proof}
+
+
+\section{Large families of nodal divisors}\label{nodefamilies}
+
+For a reduced projective set $Z$ let $h_Z(t)$ be the rank of
+restriction of \emph{ambient forms} of degree $t$ to $Z$.
+It is nondecreasing by multiplication by a linear form
+nonzero on each component. Write $d_*=\lfloor(m-1)/2\rfloor$.
+
+\begin{corollary}[Extraction by evaluation rank]\label{nodeHF}
+For some $c_X>0$ and all sufficiently large $m$, the
+conclusions of Theorem~\ref{extraction} about the base,
+\eqref{bound} and \eqref{span} hold under the hypothesis
+\[
+                     h_T(d_*)<c_Xm^{r+1}.
+\]
+If $e$ is the total degree of the $r$-dimensional base
+components, then also
+\begin{equation}\label{nodeHFbound}
+                     H_r(d_*,e)\le h_T(d_*).
+\end{equation}
+In particular $h_T(d_*)=O(m^r)$ bounds $e$ independently of $m$.
+\end{corollary}
+\begin{proof}
+Every degree-$d_*$ form $u$ vanishing on $T$ vanishes on
+$B_T$. Indeed $u^2$ times any form of degree $m-2d_*$
+restricts to a member of $V_T$. Apply the projection argument
+of Section~\ref{inc} in degree $d_*$ to get the dimension
+bound and \eqref{nodeHFbound}, taking $c_X$ sufficiently small.
+The original degree-$m$ estimate \eqref{bound} still follows
+by counting first jets. In Lemma~\ref{interpolation} the
+injection of polynomials in the $s$ coordinates into functions
+on $A_0$ gives in fact
+\[
+               h_T(d_*)\ge h_A(d_*)\ge\binom{d+s}{s}
+                                  \gg_X m^{r+1}
+\]
+in the contradiction argument for any nonempty $A\subset T$.
+Use the affine chart coordinate to homogenize to degree $d_*$.
+Thus the same interpolation lemma applies to each such $A$,
+and Proposition~\ref{trivial} and the proof of \eqref{span}
+apply unchanged.
+\end{proof}
+
+For nodal divisors the two size tests are in fact comparable
+up to a constant depending on the embedding. Here is a direct
+proof. Take $a\ge0$ fixed with $T_X(a)$ generated. On $D$ the
+sections of $\OO_D(m+a)$ obtained by differentiating $f$
+along these generators have finite base $S$. Take $n-1$
+general such sections. They cut out a finite complete
+intersection $J$ on the Cohen--Macaulay divisor $D$ containing
+$S$, since the cuts are proper successively. At
+$t=nm+(n-1)a+C$ for a fixed sufficiently large $C$,
+the Koszul resolution on $D$ gives surjectivity of
+$H^0(\OO_D(t))\to H^0(\OO_J(t))$. Indeed all higher
+cohomology of $\OO_D(t-j(m+a))$ vanishes for
+$0\le j\le n-1$ by the divisor sequence and Serre vanishing
+on $X$. Ambient forms surject onto $H^0(\OO_D(t))$ by
+the same sequence and Serre vanishing for the embedding.
+Thus $h_T(t)=|T|$ for $T\subset S$.
+
+For a homogeneous ideal in $N+1$ variables its quotient
+Hilbert function divided by $\binom{t+N}{N}$ is nonincreasing.
+Indeed pass to an initial monomial ideal. Delete a uniformly
+chosen factor, counting repetitions, from a uniformly chosen
+monomial of degree $t>0$. The output is uniform in degree
+$t-1$, since for each possible output the sum of the
+incoming multiplicities is $t-1+N+1$. A standard monomial
+always gives a standard monomial. Consequently
+\begin{equation}\label{nodecomparable}
+           h_T(d_*)\le |T|\le C_X h_T(d_*) .
+\end{equation}
+
+\paragraph{Families and tangent spaces.}
+Take closures and codimensions in $|L^m|$. The components
+of a constructible locus are the irreducible components
+of its closure. For an empty locus take the codimension
+to be infinite. If the general member of an irreducible
+family $\Lambda$ is nodal, then for such a general member
+with node set $S$,
+\begin{equation}\label{nodetangent}
+            h_S(d_*)\le h_S(m)\le\operatorname{codim}\Lambda .
+\end{equation}
+Indeed work on a smooth dense open with the node scheme
+finite \'etale, as in the proof of Theorem~\ref{extraction}.
+Locally follow each node and differentiate the equation at
+that point. The term from its motion vanishes because
+$\dd f=0$. Thus the projective tangent space of the family
+lies in the kernel of evaluation at $S$ modulo $\C f$.
+The rank for all sections is at least the rank for ambient
+forms. In particular \eqref{nodecomparable} bounds the total
+number of nodes of a general member by $O_X(\operatorname{codim}
+\Lambda)$.
+
+The loci used below are constructible. For each $m$ stratify
+the nodal open by smooth locally closed pieces with finite
+\'etale node scheme, using generic flatness and induction.
+Blowing up the nodes gives a smooth proper family on each
+piece. Defect is locally constant there by the simultaneous
+resolution and collapse of the exceptional quadrics, or by
+local topological triviality of the pairs in Morse coordinates.
+Nonzero restriction of a fixed ambient class is locally
+constant as well, by injectivity on $H^n$ of pullback to
+the resolution. Conditions on the existence of distinct
+integral subvarieties of specified degrees use finite-type
+incidence and constructibility of images. For each degree
+use the integral locus of the finitely many relevant
+Hilbert schemes, by boundedness as in Section~\ref{counts}.
+
+\paragraph{The dimension of an incidence.}
+For an irreducible family $B$ of ordered tuples of distinct
+integral $r$-folds write $W$ for the reduced union of a
+tuple. Use the subvarieties themselves as parameters, without
+additional choices. For fixed $m$ stratify so that the rank
+$q_B(m)$ of restriction from $H^0(X,L^m)$ to $W$ is constant.
+The sections containing $W$ then give a projective bundle
+when nonempty. This follows from base change on strata and
+the kernel of restriction to the individual members of the
+tuple. If the nodal incidence is nonempty and generically
+finite over its image, the image has codimension
+\begin{equation}\label{nodeincdim}
+                         q_B(m)-\dim B .
+\end{equation}
+For fixed bounds on the degrees, a fixed finite stratification
+works for all large $m$ by relative Serre vanishing and
+flatness of the unions on strata. Then $q_B(m)$ equals the
+Hilbert polynomial of $W$ evaluated at $m$. For projective
+space the equality $q_B(m)=h_W(m)$ holds without any regularity
+bound.
+
+Also, for $m\ge\deg W$ the system through
+$W$ has no base points off $W$. Given $p\notin W$, project
+generally to $\PP^{r+1}$ with centre missing the join of $p$
+and $W$, of dimension at most $r+1$. As in
+Section~\ref{inc}, pull back the equation of the projected
+hypersurface of degree $\deg W$, which misses the image of
+$p$, and multiply to the required degree. Use the identity
+when the ambient space is already $\PP^{r+1}$. Thus if
+the system contains a nodal member, its general member is
+nodal with all nodes on $W$, by openness and Bertini.
+Throughout, an open condition on the general pair in a
+projective bundle may be tested first over a general base
+point and then in its fibre.
+
+\subsection*{The largest family in projective space}
+
+For $\mathbf d=(d_1,\ldots,d_k)$ as in
+Theorem~\ref{nodeprescribed} put
+\[
+ \begin{split}
+   P(\mathbf d)&=\sum_{i=1}^k\left(\binom{d_i+r+1}{r+1}-1\right),\\
+   A(\mathbf d)&=
+   \begin{cases}
+       r(r+1),& d=1,\\
+       P(\mathbf d)+(r+2)(r-1),&d\ge2 .
+   \end{cases}
+ \end{split}
+\]
+Let $\mathcal F_m(\mathbf d)$ be the locus of degree-$m$
+nodal hypersurfaces in $\PP^{2r}$ with defect at least $k$
+and with the lower bounds of Theorem~\ref{nodeprescribed}
+on the first $k$ degrees.
+
+\begin{theorem}\label{nodefamilymax}
+For all sufficiently large $m$ and $d\le\epsilon_r m$ with
+$\epsilon_r>0$ sufficiently small depending only on $r$,
+$\mathcal F_m(\mathbf d)$ has a unique component of largest
+dimension. Its codimension is
+\begin{equation}\label{nodefamilycodim}
+                    H_r(m,d)-A(\mathbf d).
+\end{equation}
+It is the closure of the family of hypersurfaces through
+unions of $k$ distinct integral hypersurfaces of degrees
+$d_i$ in a common linear $\PP^{r+1}$. Its general member
+also attains \eqref{prescribednumber}.
+
+More generally, every component of codimension at most
+$c_r m^{r+1}$, for a sufficiently small $c_r>0$, has
+general defect exactly $k$. Its general member contains
+exactly $k$ integral $r$-folds of degree less than $m/2$.
+\end{theorem}
+
+\begin{proof}
+Call a union \emph{planar} here if it lies in a linear
+$\PP^{r+1}$. The ordered planar configurations of the
+prescribed degrees form an irreducible family of dimension
+$A(\mathbf d)$. Indeed, for $d\ge2$ the span is the unique
+$(r+1)$-plane, giving the Grassmannian term in addition to
+the dimensions of the systems of equations there. For $d=1$
+use the Grassmannian of $r$-planes instead. Restriction
+has rank $H_r(m,d)$ everywhere. By the construction in
+Theorem~\ref{nodeprescribed} the general incidence member
+lies in $\mathcal F_m(\mathbf d)$, attains the indicated
+node count and determines the configuration up to ordering.
+Thus \eqref{nodeincdim} gives \eqref{nodefamilycodim} for
+this irreducible closed image after taking closure.
+
+\smallskip
+\noindent\emph{Components of small codimension.}
+Fix a small $\eta>0$ depending only on $r$, say
+$\eta=1/(16r^2)$. Choose $c_r$ so small that
+\eqref{nodetangent} and Corollary~\ref{nodeHF} apply on
+every component $\Lambda$ of codimension at most
+$c_r m^{r+1}$ and bound the sum of degrees of the
+$r$-dimensional base components by $\eta m$. Indeed the
+first $\lfloor\eta m\rfloor$ terms of $H_r(d_*,e)$ alone
+would otherwise exceed $c_r m^{r+1}$ for large $m$.
+Decrease $\epsilon_r$ so the planar family is in the range
+of this comparison, using $H_r(m,d)\le d\binom{m+r}{r}$.
+
+For a general $D\in\Lambda$ choose $k$ distinct integral
+$r$-folds on $D$ from the extracted list, possible by the
+defect hypothesis. Write their sorted degrees as
+$b_i\ge d_i$ and $e=\sum b_i\le\eta m$. Choose a tuple
+family $B$ for which the corresponding incidence with
+$D\in\Lambda$ dominates $\Lambda$ and the tuples are dense
+in $B$. Such a choice follows by finite stratification for
+this fixed $m$, taking an irreducible piece of the incidence
+and shrinking the image in the tuple space for constant
+rank as above. It suffices here to take the ordinary incidence
+of tuples on $D$ with the indicated degrees. The degrees
+belong to a finite set for fixed $m$, and no condition on
+the moving base locus is needed to define the incidence.
+
+Now take the full system through the union $W$ of a general
+tuple in $B$. Its general member $D'$ is nodal with all nodes
+on $W$. No other integral $r$-fold of degree $\delta<m-e$
+can lie on $D'$, since by Proposition~\ref{sharpnodes} it
+would have at least $\delta(m-\delta)(m-1)^{r-1}$ nodes on
+its smooth locus,
+while at most $\delta e(m-1)^{r-1}$ lie on its intersection
+with $W$, by the degree estimates in the proof of
+Theorem~\ref{nodeprescribed}. Each component of $W$ also
+has a node on its smooth locus away from the others, by
+the same comparison with the other components of total
+degree $e-b_i$. Hence the $k$ boundary vectors are
+independent by Lemma~\ref{local}. Since $m-e>e$, the first
+$k$ degrees on $D'$ are precisely $b_i$. In particular all
+the prescribed lower bounds persist.
+
+The enlarged incidence is irreducible and has general image
+in $\mathcal F_m(\mathbf d)$. Its image closure contains
+$\Lambda$ since the full projective bundle retains the dense
+subfamily of the original incidence. The closure
+is itself contained in $\overline{\mathcal F_m(\mathbf d)}$,
+so equals $\Lambda$ by maximality. The tuple
+is recoverable up to ordering from a general member by
+the degree exclusion just proved. This gives
+\begin{equation}\label{nodeBdimension}
+             \operatorname{codim}\Lambda=h_W(m)-\dim B .
+\end{equation}
+Applying extraction on the general member again, every
+base component of dimension $r$ belongs to the tuple, and
+the defect is exactly $k$. This proves the last assertion.
+
+\smallskip
+\noindent\emph{The parameter bound.}
+The parameter estimate is
+\begin{equation}\label{nodeparameter}
+         \dim B\le P(\mathbf b)+(r-1)\sum_i(b_i+r)
+                     \le P(\mathbf b)+(r^2-1)e .
+\end{equation}
+For a single integral $r$-fold of degree $b$ use a fixed
+linear projection to $\PP^{r+1}$ finite and birational
+on the general member of its family. Such a projection
+exists by the argument of Section~\ref{inc} and generality
+in the product of the two parameter spaces. The image
+hypersurface $Y$ uses at most $\binom{b+r+1}{r+1}-1$
+parameters. Fix $Y$ and let $\widetilde Y$ be its
+normalization. This is also the normalization of every
+lift, with the hyperplane bundle pulled back from $Y$.
+The complete system of this bundle gives a finite birational
+map onto a nondegenerate $r$-fold of degree $b$, since its
+subsystem already gives the finite normalization map.
+Thus the space of sections has dimension at most $b+r$,
+by the elementary inequality
+$\deg Z\ge1+\operatorname{codim} Z$ for a nondegenerate
+integral projective variety. For instance, cut successively
+by general hyperplanes down to points. Nondegeneracy
+persists, by the restriction sequence and
+$H^1(\mathcal I_Z)=0$ for an integral projective variety,
+and the final points must span.
+
+The remaining $r-1$ coordinates of a lift are sections of
+this bundle, with the projection coordinates fixed. These
+parameters bound the dimension of the fibre over $Y$.
+Indeed they give an algebraic family of maps of the fixed
+$\widetilde Y$ whose reduced images determine the lifts.
+All these dimension counts may be taken on constructible
+sets. The graph of the projected hypersurface is specified
+by vanishing of its equation on the source and integrality
+of the hypersurface of the given degree. For fixed $Y$ the
+graph of the reduced image is given by containment of
+the image in the proposed integral lift, which implies
+equality by dimension. Containment is constructible by
+projecting the incidence of a point violating it.
+Summing the bounds for individual components proves
+\eqref{nodeparameter}.
+
+\smallskip
+\noindent\emph{A gap in the Hilbert function.}
+If $W$ is not planar, then
+\begin{equation}\label{nodeHilbertgap}
+                  h_W(m)\ge H_r(m,e)+\binom{m+r-2}{r-1}.
+\end{equation}
+Project the reduced union finitely and birationally to
+a reduced hypersurface $Y\subset\PP^{r+1}$ of degree $e$.
+For the homogeneous coordinate rings write
+$A=\C[Y]\subset R=\C[W]$, and choose $u\in R_1$ outside
+$A_1$. The graded submodule generated by its class in
+$R/A$ is $(A/I)(-1)$ for a homogeneous ideal $I$.
+Its projective support has dimension at least $r-1$.
+Otherwise, away from a subset of codimension at least two
+on $Y$, the section $u$ descends to $\OO_Y(1)$, by
+sheafifying the inclusion of graded rings for this finite
+projection. It extends on $Y$ by the $S_2$ property of
+the hypersurface, valid also for a reduced reducible
+hypersurface. The extension belongs to $A_1$ by
+$H^1(\PP^{r+1},\OO(1-e))=0$. Its pullback agrees with $u$
+on a dense open of every component, hence everywhere by
+reducedness, a contradiction. The dimension estimate of
+Section~\ref{inc} in degree $m-1$ for this support gives
+\eqref{nodeHilbertgap}.
+
+\smallskip
+\noindent\emph{Comparison.}
+If $e>d$, then
+\begin{align*}
+ H_r(m,e)-H_r(m,d)&\ge (e-d)\binom{m-e+1+r}{r},\\
+ P(\mathbf b)-P(\mathbf d)&\le(e-d)\binom{e+r}{r}.
+\end{align*}
+The difference between the right sides exceeds
+$(r^2-1)e$ for large $m$, uniformly for $e\le\eta m$.
+Indeed the difference of the binomials is bounded below
+by a positive multiple of $m^r$, and $(r^2-1)e=0$
+when $r=1$. By \eqref{nodeBdimension},
+\eqref{nodeparameter} and $A(\mathbf d)\ge P(\mathbf d)$,
+such a component has strictly larger codimension than
+\eqref{nodefamilycodim}. If $e=d$ then $\mathbf b=\mathbf d$.
+A nonplanar union requires $r\ge2$, and
+$\binom{m+r-2}{r-1}>(r^2-1)e$ for large $m$ by the choice
+of $\eta$, including $r=2$. Thus \eqref{nodeHilbertgap}
+again gives strictly larger codimension. The remaining
+components lie in the planar image closure. Since that
+irreducible closure lies in some component, this proves
+its maximality and uniqueness.
+\end{proof}
+
+\subsection*{The germ at a general member}
+
+\begin{proposition}\label{nodegerm}
+The largest component of Theorem~\ref{nodefamilymax} is
+rational. At its general member $D$, with node set $S$, the
+analytic germ of hypersurfaces preserving the nodes, with
+their positions allowed to move, is smooth and equals the
+germ of this component. In particular
+\[
+                  h_S(m)= H_r(m,d)-A(\mathbf d).
+\]
+More precisely, put $d_0=m-d$. The full Hilbert series is
+\[
+ \sum_{t\ge0}h_S(t)z^t
+    =\frac{(1-z^{m-1})^{r-1}}{(1-z)^{r+2}}
+       \left(1-\sum_{i=0}^k z^{m-d_i}+kz^m\right).
+\]
+\end{proposition}
+\begin{proof}
+For $d\ge2$ use the configurations in the proof of
+Theorem~\ref{nodefamilymax}, forgetting order among the factors
+of the same degree. The base is rational. Over a standard
+affine chart of the Grassmannian it is birational to a product
+of the chart and symmetric powers of projective spaces.
+Indeed each symmetric power of an affine space is rational.
+On the open of distinct first coordinates use their monic
+root polynomial and the interpolation polynomials for the
+remaining coordinates. The coefficients give birational
+coordinates, as all polynomials of the indicated degrees
+are allowed on the open of simple roots. For $d=1$ the
+base is just the Grassmannian of $r$-planes. The projective
+bundle of equations through the union is defined over this
+unordered base, as one sees from the product of the equations
+on an affine chart. Its map to the component is generically
+one-to-one by the degree exclusion in
+Theorem~\ref{nodeprescribed}. This proves rationality in
+characteristic zero.
+
+At $D$ the germ preserving the nodes is defined by the
+vanishing of their critical values. Each nearby critical
+point in its own ball is an analytic function of the equation
+by the invertible Hessian, and there are no additional
+singularities nearby. The tangent equations are therefore
+evaluation at $S$. Every degree-$m$ form $H$
+vanishing at $S$ comes from differentiating the construction
+in Theorem~\ref{nodeprescribed}.
+
+Write $\Lambda=\PP^{r+1}$ for the common plane, defined by
+$z_1,\ldots,z_{r-1}$. Take $F_0=B$ and $F_i=G_i$ for
+$1\le i\le k$, and put $F=\prod_{i=0}^k F_i$. The ambient
+equation is
+\[
+                    F+\sum_{j=1}^{r-1} z_j A_j .
+\]
+For $d=1$ one may choose a general $\Lambda$ containing
+the given $r$-plane, since the same forms span its ideal
+in degree $m$. The equations $A_j|_\Lambda=0$ cut out
+a smooth complete-intersection surface $Q$, with $Q=\PP^2$
+if $r=1$. The curves $C_i=Q\cap\{F_i=0\}$ are smooth
+and connected, intersect transversely and have no triple
+points. These assertions follow by Bertini for the general
+choices and connectedness of complete intersections. By the
+node calculation, $S$ is exactly their pairwise intersections,
+including those involving $C_0$.
+
+Consider the codimension-two hypersurface configuration
+determined by the $F_i$, cut by the equations of $Q$.
+For the general theory of these ideals see
+\cite[Proposition 2.3 and Corollary 3.5]{GHMN}.
+Here is a direct calculation on the surface.
+Let $R$ be the homogeneous coordinate ring of $Q$ in
+$\Lambda$. The ideal $J=(F/F_i:0\le i\le k)$ in $R$ has
+a resolution
+\[
+  0\longrightarrow R(-m)^k
+  \longrightarrow \bigoplus_{i=0}^k R(d_i-m)
+  \longrightarrow J\longrightarrow 0 .
+\]
+Indeed in any relation $\sum_i U_i F/F_i=0$, reduction
+modulo $F_i$ shows that $F_i$ divides $U_i$ in $R$,
+since $F/F_i$ is a non-zero-divisor modulo $F_i$.
+The quotients sum to zero, giving precisely the free
+relations $F_i e_i-F_0 e_0$ for $i>0$. The ring $R$
+is Cohen--Macaulay of dimension three, so $R/J$ has depth
+at least one at the irrelevant ideal by this resolution.
+Thus $J$ is saturated. On $Q$ its scheme is the reduced
+set $S$, since exactly two curves meet at a time, with
+independent tangent directions. All forms on $\Lambda$
+extend to the ambient space, so the resolution yields
+the displayed Hilbert series.
+
+In particular the restriction of $H$ to $Q$ belongs to
+$J_m$. Lifting the coefficients to the ambient space
+leaves an element of the ideal of the complete intersection
+$Q$, and therefore
+\[
+       H=\sum_{i=0}^k U_i F/F_i
+                  +\sum_{j=1}^{r-1} L_j A_j
+                  +\sum_{j=1}^{r-1} z_j V_j
+\]
+with $\deg U_i=d_i$, $L_j$ linear and $\deg V_j=m-1$.
+These are exactly variations of the factors, the equations
+of the plane and the coefficients $A_j$. Vary the ambient
+forms themselves, restricting to the moving plane for the
+new configuration. The resulting nearby hypersurfaces still
+belong to the general open of the construction and preserve
+the nodes. This proves tangent surjectivity, including after
+quotienting by the defining equation of $D$.
+
+At a general point the component is smooth and its germ
+lies in the germ preserving the nodes, since on a dense
+open the node count is constant and equal to $|S|$.
+The tangent calculation gives the reverse inclusion of
+tangent spaces. Equality of the local dimension and the
+embedding dimension proves smoothness of the latter germ
+and then equality of the germs. Its codimension is the
+rank of evaluation at $S$, proving the claimed degree-$m$
+identity. As a check, the Hilbert series gives the same
+identity directly. In the coefficient of degree $m$ the
+case $d=1$ has $d_0=m-1$, so the $r-1$ equations of $Q$
+also contribute to the correction in degree $d_0$.
+\end{proof}
+
+\subsection*{Families detecting a primitive class}
+
+Return to the fixed polarized $X$ of dimension $2r$.
+For $x\in H^n(X)$ with $hx=0$ let $\mathcal D_m(x)$
+be the locus of nodal members of $|L^m|$ with
+$x|_D\ne0$.
+
+\begin{theorem}\label{nodefamilyprimitive}
+If $x$ has no algebraic witness, then
+\[
+             \operatorname{codim}\mathcal D_m(x)
+                                \ge c_Xm^{r+1}
+\]
+for all sufficiently large $m$. If there is a witness,
+the codimension agrees eventually with a polynomial of
+degree $r$ and leading coefficient $e_x/r!$, where $e_x$
+is the least degree of an admissible integral detecting
+$r$-fold.
+
+For each fixed $C$ and all sufficiently large $m$, every
+component of $\mathcal D_m(x)$ of codimension at most $C m^r$
+is the closure of a nodal incidence through a family of
+admissible integral detecting $r$-folds of bounded degree.
+Its general member has defect one. The codimensions of
+all such components are given by a fixed finite list
+of polynomials.
+\end{theorem}
+
+\begin{proof}
+If the codimension is less than $c_Xm^{r+1}$, apply
+\eqref{nodetangent} and Corollary~\ref{nodeHF} on a
+component of largest dimension. By \eqref{exact}, the
+nonzero restriction gives a nonzero functional on the
+relation space since $hx=0$. Thus \eqref{span} supplies
+an integral detecting component. This proves the first
+assertion.
+
+For a component of codimension at most $C m^r$ the same
+argument bounds the degree of the detecting component by
+some $E=E(X,C)$ by \eqref{nodeHFbound}. By
+Proposition~\ref{admissible} the extracted subvariety is
+admissible for $m$ sufficiently large uniformly in this
+range. Stratify all integral detecting admissible $W$ of
+degree at most $E$ into finitely many irreducible locally
+closed Hilbert families $B$. Admissibility is constructible
+by Section~\ref{counts}, and the pairing with $x$ is
+constant on connected flat strata by constancy of the
+homology class in an algebraic family. Denote the common
+Hilbert polynomial on a stratum by $Q_B$.
+
+For each stratum the nodal incidence is a nonempty open
+in a projective bundle for every sufficiently large $m$.
+Every member of its image detects $x$. Its general divisor
+has all nodes on $W$ by Bertini. For any other integral
+$r$-fold $W'$ of degree $\delta$ on this divisor,
+Proposition~\ref{uniformnodes} gives
+\[
+  \delta(m+a)^{r-1}\big(m+a-r(\delta+a)\big)
+     \le |S\cap W'_{\rm sm}|
+     \le E\delta(m+a)^{r-1}.
+\]
+Indeed all these nodes lie on $W\cap W'$, of dimension
+at most $r-1$ and sum of degrees at most $E\delta$ by
+the join argument in Theorem~\ref{nodeprescribed}.
+On each component cut by the appropriate number of
+general polar sections of $\OO_D(m+a)$, just as for the
+partial derivatives in projective space. Thus no other
+$W'$ of any fixed bounded degree is possible for large
+$m$. In particular the general divisor determines $W$,
+and by \eqref{nodeincdim} the image closure has codimension
+\begin{equation}\label{nodeHilbpolynomial}
+                          Q_B(m)-\dim B .
+\end{equation}
+The general nodes are all on $W$, hence their number is
+$O_{X,E}(m^r)$, by the same polar cuts in dimension $r$.
+Theorem~\ref{extraction} therefore uses only bounded-degree
+components, so by the exclusion just proved only $W$ can
+occur. The defect is one since $x$ is detected.
+
+The finitely many incidence closures are contained in
+$\overline{\mathcal D_m(x)}$ and together cover a dense
+open of each component in the prescribed codimension
+range. Each such component must equal one of the closures
+by irreducibility and maximality. This proves the component
+assertions.
+
+Finally if a witness exists there is a smooth detecting
+one, by the bundle construction in the proof of
+Theorem~\ref{minimum} below, which uses no result about
+families. This gives codimension $O(m^r)$ by the system
+through that witness and Proposition~\ref{admissible}.
+Choose $C$ accordingly and enlarge $E$ to include this
+witness. The minimum of the finite nonempty list
+\eqref{nodeHilbpolynomial} now computes the codimension
+for all large $m$. It eventually agrees with a single
+polynomial, and the least leading coefficient is $e_x/r!$
+by the leading term of the Hilbert polynomial.
+\end{proof}
+
+
+\section{Least degree and least number of nodes}
+
+\begin{proof}[Proof of Theorem~\ref{minimum}]
+The assertion in the absence of a witness follows
+from Theorem~\ref{prim}. Suppose a witness exists.
+One can take a smooth one, without any assertion of
+degree preservation. Recall Kleiman's construction
+\cite{Kleiman}, as used by Thomas \cite[Theorems 4.1--4.2]{Thomas}. For an integral witness $Z$ take a
+resolution of $\OO_Z$ by sums of twists, ending
+in a locally free kernel $E$ by regularity of $X$.
+The Chern character in degrees below $2r$ is a
+polynomial in $h$, and $\ch_r(E)=\pm[Z]+\lambda h^r$
+by the leading term formula for $\OO_Z$. After
+stabilization and twisting, $E$ can be taken globally
+generated of rank $e\ge r$. Newton's identities give
+$c_r(E)=\pm(r-1)![Z]+\lambda' h^r$. Its pairing
+with $x$ is nonzero. The rank drop of $e-r+1$ general
+sections represents this class and is smooth of the
+expected dimension. Evaluation is submersive in the
+section variables and the next drop has codimension
+$2(r+1)>2r$. Take a detecting component.
+
+Thus $N_m(x)\le C m^r$ for all sufficiently large $m$
+by Proposition~\ref{admissible}. For a minimizing member
+Theorem~\ref{prim} gives a detecting integral component
+$W$ of bounded degree independent of $m$. Increase
+the bound $E$ once to include the smooth example.
+For large $m$ every such $W$ lying on a nodal member
+is admissible by uniformity. Conversely every nodal
+member containing a detecting $W$ has nonzero
+restriction of $x$. Hence the minimum for large $m$
+is the minimum of a finite nonempty list of polynomials
+$P_W$ for admissible detecting $W$ of degree at most $E$.
+It agrees eventually with one of them and its leading
+coefficient is the least such degree. A witness of degree
+larger than $E$ cannot improve that coefficient.
+\end{proof}
+
+The same calculation gives an unconditional description
+of the ordinary algebraic pairing space on the primitive
+part for any fixed $X$. Take all nodal members with at
+most $C_X m^r$ nodes. For $C_X$ large enough and all
+sufficiently large $m$, the span of their relation
+functionals on primitive cohomology is exactly the
+space of pairings with algebraic $r$-cycles. Indeed for
+the inclusion into the algebraic image use
+Theorem~\ref{extraction}. For the converse choose a
+finite basis of pairings and use the smooth replacement
+argument modulo $h^r$ and the divisors through the
+resulting smooth subvarieties. This last step uses the
+existing algebraic span. It does not assert its rank
+is the Hodge rank.
+
+
+\section{A test in good reductions, including nonmiddle degrees}
+\label{finite}
+
+Return to $X$ smooth projective of dimension $n$, now arbitrary,
+embedded by $L$ in $\PP^N$. Fix $n/2\le q<n$ and write
+\[
+                    s=2q-n,\qquad c=n-q.
+\]
+Work over $\C$ with Betti cohomology or over the algebraic
+closure of a finite field of odd characteristic with
+$\Q_\ell$ cohomology away from that characteristic, suppressing
+twists. Assume $x\in H^{2q}(X)$ and $hx=0$.
+
+\begin{theorem}\label{transverse}
+Let $D\in|L^m|$ have smooth singular locus $Z$ of pure
+dimension $s$ and nonsingular Hessian normal to $Z$.
+Suppose $x|_D\ne0$. Put
+\[
+ C_m(Z)=
+ \begin{cases}
+    (n+1)|Z|,& s=0,\\
+    (N+2)\deg Z\binom{m+s}{s},&s>0.
+ \end{cases}
+\]
+If $C_m(Z)<\binom{m+q+1}{q+1}$, a $q$-dimensional
+component $W$ of the base locus of
+$V=H^0(\mathcal I_Z^2\otimes L^m)$ detects $x$.
+The total degree $e$ of the $q$-dimensional components
+satisfies $H_q(m,e)\le C_m(Z)$. In particular for
+$\deg Z\le C m^{n-q}$ and large $m$ one gets a bound
+for the witness degree independent of $m$, also
+independent of the residue characteristic.
+\end{theorem}
+\begin{proof}
+The colength estimate when $s=0$ is as before.
+Otherwise let $U$ be the image of the ambient degree-$m$
+equations vanishing to order two along $Z$ in the
+ambient projective space. This is contained in $V$.
+Use the double structure defined by the square of the
+ambient ideal. The conormal bundle of $Z$ in projective
+space is contained in $\OO_Z(-1)^{\oplus(N+1)}$. Thus the
+codimension of $U$ in the image of all ambient equations
+is at most $(N+2)h^0(Z,L^m)$. The latter section count
+before multiplication is at most $\deg Z\binom{m+s}{s}$
+by successive general hyperplane cuts and induction
+on $m$ and the dimension, starting at degree zero
+on each connected component. Here smoothness and
+Bertini for the embedded $Z$ suffice. In particular the
+codimension of $V$ \emph{inside the ambient image},
+meaning the codimension of its intersection there,
+is at most $C_m(Z)$. This is all that
+\eqref{hilbert} and the dimension test use. Apply them
+in dimension $q$ to the base of $V$. The bound for $e$
+follows. No projective normality is assumed.
+
+The fixed singular locus persists on an open of the
+system containing $D$. Along $Z$ the normal partials
+generate its ideal on each such fiber by the Hessian
+condition. Equivalently this holds relatively near
+$Z$ by Nakayama, since every member vanishes to order
+two there. Properness and shrinking exclude every other
+singularity. The strict transforms in the blowup of
+$X$ along $Z$ are smooth, as can be checked on the
+exceptional projective normal bundle where the leading
+form is a smooth quadric on each fiber. They give a
+smooth projective family of resolutions on that open.
+The nonzero restriction of $x$ stays nonzero there.
+Indeed the kernel of pullback to the resolution
+has weights at most $2q-1$ by the proper modification
+sequence with exceptional locus, while the ambient
+image has pure weight $2q$. In the finite-field case
+descend the data to a finite field before using
+weights. This argument separates the two spaces by
+Frobenius eigenvalues even for a vector $x$ that is
+not individually invariant.
+
+Apply the proof of Lemma~\ref{fixed} with $n-2$
+in the source of the cap product replaced by $2c-2$,
+and the target homology degree by $2q$. Over the finite field the Hilbert function argument uses a
+general linear projection with independent differentials at
+a smooth point of each component, hence generically separable,
+and a further linear form separating the generic sheets.
+The base has
+codimension at least $c$ and $H_{2q}$ of the base is
+generated by its $q$-dimensional components. The
+ambient contribution again vanishes against $x$.
+For clarity in the finite-field case, take the
+projective closure of the strict-transform family,
+unchanged off the base. It contains the projective
+bundle there since the original universal incidence
+off the base is irreducible and meets the general
+family densely. When an entire component lies over
+the base, work componentwise and sum. Fibers above
+the base itself contribute only the indicated
+generators. If $V$ has dimension one the statement
+follows directly from the dimension bound on the
+base, which then contains all of $D$.
+
+Here is the invariant-cycle argument without using
+resolution of the compactified total space in positive
+characteristic. For the proper projection to $\PP(V)$
+apply the geometric decomposition theorem to the
+intersection complex of the closure
+\cite[Sections 4.1.3--4.1.4]{dCM}. Over the smooth
+parameter open the semisimple local system of cohomology
+in degree $2c-2$ has a constant summand of invariants.
+Its intermediate extension, placed in the corresponding
+degree, is a summand of the direct image since the
+parameter space is smooth. Constant sections thus lift
+to intersection cohomology of the total closure in
+degree $2c-2$, using the convention that its complex
+is constant in degree zero on the smooth locus.
+Restriction to the two smooth opens gives ordinary
+cohomology with compatible restrictions, which is
+all that the projective bundle argument requires.
+Use geometric semisimplicity also for the invariant dual
+class as in Theorem~\ref{prim}. The localization and
+top homology statements are the corresponding facts
+of \'etale duality. This proves the theorem.
+\end{proof}
+
+\begin{corollary}[One reduction]\label{reduction}
+Fix a smooth projective number-field model away from finitely
+many primes and an embedding. For each $E\ge1$ there is a
+nonzero integer $B_E$ depending only on the model, the embedding,
+$q$ and $E$, with the following property. Fix a geometric
+specialization at a good place over $p\ne2,\ell$ and use
+$\Q_\ell$ coefficients, identifying Betti vectors by comparison
+if necessary. Suppose $D$ in the reduction is as in
+Theorem~\ref{transverse} and detects the specialized vector
+$x_v$. If
+\[
+           C_m(Z)<H_q(m,E+1),\qquad p\nmid B_E ,
+\]
+there is an integral $q$-fold in characteristic zero of
+degree at most $E$ pairing nontrivially with $x$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{transverse} and monotonicity of $H_q$, a
+detecting component in the reduction has degree at most $E$.
+The following qualitative argument suffices to lift it.
+In characteristic zero reduced integral $q$-folds of this
+bounded degree have finitely many Hilbert polynomials.
+The same finite-type boundedness holds uniformly after
+discarding finitely many residue characteristics. Here are
+details to account for possible changes of Hilbert polynomial.
+
+Use finitely many equations of bounded degree as parameters
+for the \emph{supports}. Indeed, as in the projection argument
+in Section~\ref{nodefamilies}, a point off an integral
+$q$-fold of degree at most $E$ is excluded by an ambient
+form of degree $E$ containing the $q$-fold. It suffices
+to pull back an equation of the image under a finite
+projection to $\PP^{q+1}$. The degree of the image is at
+most the original degree, even without separability.
+Use a basis of the space of equations and pad by zeros.
+This describes all these supports among the fibres of a
+single projective family over a finite-type parameter scheme
+over the ring of integers with finitely many primes inverted.
+
+Over the number field stratify its parameter scheme into
+finitely many reduced locally closed strata on which the
+reduced total families are flat with geometrically reduced
+fibres. This follows by generic flatness, openness of geometric
+reducedness for flat projective families and induction on the
+complement, using perfection at the generic points in
+characteristic zero. Spread out these strata and families.
+After excluding finitely many primes they still cover the
+parameter scheme, with flat geometrically reduced fibres
+having the required supports. Indeed all assertions are
+constructible, including equality of supports by projecting
+the differences. A constructible subset of the arithmetic
+base missing the generic point contains only finitely many
+primes. This proves the claimed uniform boundedness of
+Hilbert polynomials.
+
+Take the corresponding finite union of relative Hilbert
+schemes. Remove the finitely many primes supporting vertical
+irreducible components, incorporating all exclusions in $B_E$.
+Base change to the strict henselization at the chosen
+place. The point of the Hilbert scheme corresponding to
+the geometric component still lies on a horizontal component.
+Indeed use the reduction of the Hilbert scheme before base
+change. Multiplication by a uniformizer is injective by
+horizontality and remains so by flatness. In the local
+domain of a component through the point, complete the
+uniformizer to a system of parameters, kill the remaining
+parameters and take a one-dimensional component on which
+the uniformizer is nonzero. Such a component exists by
+the principal ideal theorem. Normalize and localize to
+obtain a trait. The generic field is algebraic over the
+number field by the dimension formula and the algebraicity
+of strict henselization on fraction fields. This procedure
+can be performed inside an algebraic closure with the
+given specialization, extending the chosen branch of the
+valuation. The flat universal subscheme over the trait has
+geometrically integral generic fibre by openness and the same
+degree by flatness. Compatibility of cycle classes with
+specialization and smooth proper base change preserves
+the pairing.
+
+\end{proof}
+
+This argument supplies no numerical bound on the excluded primes.
+
+\begin{theorem}\label{whole}
+For $x$ as in this section over the algebraic numbers,
+the following are equivalent.
+\begin{enumerate}
+\item Some algebraic $q$-fold pairs nontrivially with $x$.
+\item There is a smooth projective modification $g:Y\to X$
+with a very ample polarization $H$ satisfying $H\,g^*x=0$
+such that for an unbounded sequence of $m$, members of
+$|mH|$ as in Theorem~\ref{transverse} detect $g^*x$ and
+have $\deg_H Z=O(m^{n-q})$.
+\item On one fixed such polarized modification over a
+number field, there are tests of item 2 in geometric good
+reductions at distinct rational primes, with $m\to\infty$
+and the same uniform asymptotic bound.
+\end{enumerate}
+One can take $g$ to be the identity for $n=2q$.
+For arbitrary complex varieties the equivalence of
+items 1 and 2 holds as well.
+\end{theorem}
+\begin{proof}
+A geometric witness over $\C$ specializes to one over
+$\kb$ for a variety defined there. For a smooth witness
+$W$ take a general large-degree hypersurface through
+it. The normal derivative is a transverse section of
+$N_{W/X}^\vee(m)$ by generation. Its zero scheme is
+smooth of dimension $s$ and degree
+\[
+                 \int_W h^s c_c(N_{W/X}^\vee(m))
+                    =(\deg W)m^c+O(m^{c-1}).
+\]
+The mixed tangent-normal pairing is perfect in the
+$c$ transverse directions inside $W$ and the $c$ normal
+directions to $W$, giving the required transverse
+quadratic singularity. Bertini applies outside $W$.
+
+For a possibly singular integral witness resolve it
+by a smooth embedded resolution, an isomorphism away
+from its singular locus. The strict transform is
+smooth and detects the pullback. Each exceptional
+divisor has image of dimension less than $q$, so the
+pullback of $x$ restricts to zero on it. A very ample
+class obtained from a multiple of $h$ and exceptional
+divisors still kills that pullback. This proves item 2.
+In middle degree use the smooth witness construction
+of Theorem~\ref{minimum} on $X$ itself.
+
+In the number-field case these data can all be chosen
+over $\kb$, with a fixed field for the modification and
+polarization. For fixed $m$ the constructed divisor, its
+smooth witness and all transverse conditions spread out
+over a finite extension after finitely many exclusions.
+The nonzero witness pairing persists by smooth proper
+base change. Choose successive distinct primes for the
+successive $m$, giving item 3. Conversely item 3 bounds
+the extracted degrees by a constant $E$ independent of
+the prime, hence avoids $B_E$ eventually. Apply
+Corollary~\ref{reduction} or lift the extracted cycle
+directly. For item 2 apply Theorem~\ref{transverse} in
+characteristic zero. Push forward to $X$ to finish.
+\end{proof}
+
+For an arbitrary nonzero rational Hodge class $y$ of
+degree $2j$ take $x=h^i y$ with $i$ maximal for nonvanishing.
+Then $q=j+i\ge n/2$ by hard Lefschetz. The case $q=n$
+uses $X$ itself. Otherwise a $q$-fold detecting $x$
+cuts down by $i$ hyperplanes to a witness for $y$.
+Thus item 3 for all nonzero rational Hodge vectors $x$
+with $hx=0$ in the indicated number-field range is
+equivalent to rational Hodge over $\kb$, by the perfect
+pairing on complementary rational Hodge spaces.
+No passage from numerical to homological equivalence
+on algebraic classes occurred. The assertion is for the indicated number-field range. It
+does not require comparing the Hodge spaces of an arbitrary
+complex variety with those of its specializations.
+
+\section{Recovering the least witness degree from singular loci}
+
+A limit over polarizations on modifications removes the
+admissibility qualification. This also gives a
+sharp version of the good-reduction test. Keep the
+notation $s=2q-n$, $c=n-q$ and $hx=0$. Write $\delta_h(x)$
+for the least $h$-degree of any detecting integral $q$-fold,
+with value $+\infty$ if there is none.
+
+\begin{lemma}\label{cutbound}
+For a fixed smooth polarized $n$-fold as above and a
+divisor of the transverse type of Theorem~\ref{transverse},
+suppose $W\subset D$ is an integral $q$-fold of degree
+$d$. Then
+\[
+        \deg Z\ \ge\
+           d(m+a)^{c-1}\big(m+a-c(d+a)\big)
+\]
+for a fixed sufficiently large $a$. The same $a$ works
+over the geometric good reductions of a fixed projective
+model after fixed model exclusions.
+\end{lemma}
+\begin{proof}
+Intersect with $s$ general hyperplanes. The cut of $X$
+is smooth of dimension $2c$, the cut of $D$ is nodal
+by transversality to $Z$ and Bertini off $Z$, and the
+cut of $W$ has dimension $c$ and degree $d$. The nodes
+are exactly the $\deg Z$ transverse intersection points
+with $Z$. Relative generation of the twisted tangent
+bundle in the bounded smooth family of such cuts allows
+one $a$ by relative Serre generation. Use the elementary
+proof of Proposition~\ref{uniformnodes}. It also works
+over algebraically closed fields of odd characteristic.
+In the conormal construction take the general projection
+separable by imposing differential rank at smooth points.
+The remaining arguments there use the invertible Hessian,
+linear generation, dimensions and intersection numbers,
+without the trace of differential forms in
+Proposition~\ref{sharpnodes}.
+\end{proof}
+
+Take a projective birational morphism $g:Y\to X$ of
+smooth varieties and a very ample $A$ on $Y$ satisfying
+$A g^*x=0$. For integers $b\ge1$ put
+$H_b=A+b g^*h$, very ample since the second summand
+is generated. At fixed $g,A,b$ take sequences of
+transverse sections as in Theorem~\ref{transverse} for
+$g^*x$ in degrees $m_i\to\infty$ relative to $H_b$.
+Require nonzero restriction, and let $Z_i$ be the
+respective singular loci. Choose one of two
+conventions and keep it fixed throughout the infimum.
+\begin{enumerate}
+\item work in characteristic zero.
+\item for number-field data use geometric good reductions
+at distinct rational primes, with the fixed modification
+and polarization defined over a single number field.
+\end{enumerate}
+In the first convention one can also use arbitrary complex
+varieties. In the second take a fixed coefficient prime
+and omit it and the fixed model exclusions.
+
+\begin{theorem}\label{least}
+Under either convention,
+\[
+     \delta_h(x)=
+       \inf_{g,A,b,\,(D_i)}
+             \liminf_{i\to\infty}
+                 \frac{\deg_{H_b}Z_i}{b^q m_i^c}.
+\]
+The infimum over an empty collection is $+\infty$.
+No relation between the sizes of $m_i$ and the primes
+is required.
+\end{theorem}
+\begin{proof}
+Pass to a subsequence attaining a finite liminf, the
+only case needing a lower bound. Theorem~\ref{transverse}
+gives detecting $W_i\subset D_i$ of bounded $H_b$-degree
+$d_i$. In characteristic zero each $W_i$ pushes forward
+to a detecting cycle for $x$. In the second convention
+the lifting argument of Corollary~\ref{reduction}
+applies for all large
+$i$, since the degree bound is fixed and the primes
+are distinct. Lift $W_i$ with the same degree before
+pushing forward. In either case positivity of mixed
+degrees for nef divisors gives
+\[
+                    d_i\ge b^q\,\delta_h(x).
+\]
+Indeed $H_b^q$ dominates $b^q g^*h^q$ on effective
+$q$-cycles. At least one component of the pushed
+cycle detects $x$. Lemma~\ref{cutbound} gives
+$\deg_{H_b}Z_i\ge d_i m_i^c-O(m_i^{c-1})$ with uniform
+error on this subsequence. This proves the lower bound,
+including impossibility of a finite liminf when no
+witness exists.
+
+Conversely take a witness of least degree. Resolve it
+as in Theorem~\ref{whole}, giving a smooth strict
+transform $W'$ and a fixed $A$ as above. At every
+fixed $b$ the general sections through $W'$ constructed
+there have
+\[
+       \lim_{i\to\infty}\frac{\deg_{H_b}Z_i}{m_i^c}
+                     =\int_{W'} H_b^q .
+\]
+The required good reductions for the second convention
+can be taken at distinct primes for each sequence.
+Divide by $b^q$ and let $b$ tend to infinity. The
+result is $\int_{W'}g^*h^q=\delta_h(x)$.
+\end{proof}
+
+\section{Arbitrary singular loci by an \'etale change of coordinates}
+\label{sec:contact-base}
+
+Use the notation $n,q,c=n-q$ of Section~\ref{finite}, with
+$n/2\le q<n$. Here the ground field is $\C$ or an algebraic
+closure of a finite field of \emph{any} characteristic. Use rational
+Betti cohomology or geometric $\Q_\ell$ cohomology with $\ell$
+invertible, respectively, suppressing twists. Let $D=(f=0)$
+in $|L^m|$ and let $\mathcal J$ be the ideal generated in local
+coordinates by the equation and its first partial derivatives.
+Both $\mathcal J$ and
+\[
+                    \mathcal I=\mathcal I_D+\mathcal J^2
+\]
+are intrinsic. No smoothness or dimension condition on the
+singular locus is imposed separately.
+
+\begin{theorem}\label{thm:contact-base}
+Let $f\in V\subset H^0(X,\mathcal I\otimes L^m)$ and let
+$B$ be its reduced base locus. Suppose $\dim B\le q$.
+If $x\in H^{2q}(X)$, $hx=0$ and $x|_D\ne0$, a
+$q$-dimensional component of $B$ pairs nontrivially with $x$.
+For the sum $e$ of the degrees of all such components,
+with $A$ the image of the ambient degree-$m$ equations, one has
+\begin{equation}\label{eq:contact-degree}
+             H_q(m,e)\le \dim A-\dim(A\cap V)
+                   \le \operatorname{codim}_{H^0(X,L^m)} V .
+\end{equation}
+Thus a bound $a<\binom{m+q+1}{q+1}$ on either codimension
+guarantees the dimension hypothesis and bounds $e$ by the
+largest integer $j\ge0$ with $H_q(m,j)\le a$.
+\end{theorem}
+
+\begin{proof}
+The degree statements follow from \eqref{hilbert} and the
+dimension test, using only ambient equations for the projections.
+In positive characteristic a general finite linear projection
+of the reduced union to $\PP^q$ is generically separable on
+every component. Indeed one can require independent differentials
+at a smooth point of each component, a nonempty open condition
+for each point by the embedding. An additional general linear
+form then separates the geometric generic sheets.
+If $\dim V=1$ then $B=D_{\rm red}$, $q=n-1$ and top homology
+gives the assertion. Assume $\dim V\ge2$.
+
+\paragraph{The local calculation.}
+Take an affine parameter chart about $[f]$ in $\PP(V)$ with
+origin $0$. In a local trivialization and \'etale coordinates
+$z_1,\ldots,z_n$ about any point of $D$, put
+$u_0=f$, $u_i=\partial_i f$ for $i>0$. The universal equation is
+\[
+        (1+v)f+\sum_{i,j=0}^n a_{ij}u_i u_j ,
+\]
+where $v$ and every $a_{ij}$ vanish identically at parameter
+zero. Indeed choose expressions for the finitely many generator
+sections before inserting the parameters. Divide by $1+v$
+and denote the new coefficients by $c_{ij}$.
+
+With variables $b_{ij}$ put $h_i=\sum_j b_{ij}u_j$.
+On an \'etale neighborhood of the point with $b=0$ choose
+$y$ with $z_i(y)=z_i+h_i$ for $i>0$, on the diagonal branch
+at $b=0$. This is the pullback of the \'etale coordinate map.
+Modulo the square of the diagonal ideal,
+$f(y)-f(z)=\sum_{i>0} h_i\partial_i f(z)$. Thus locally
+\[
+       (1+h_0)f(y)-f(z)
+            =\sum_{i,j}\big(b_{ij}+Q_{ij}(z,b)\big)u_i u_j ,
+        \qquad Q_{ij}\in (b)^2 .
+\]
+In fact the diagonal ideal near the chosen point is generated
+by the coordinate differences, so every remainder term contains
+two increments. Substitution of the $h_i$ gives the indicated
+factorization without any factorials. Solve the equations
+$b_{ij}+Q_{ij}=c_{ij}$ near $b=0$ by the \'etale Jacobian
+criterion. Their Jacobian in $b$ there is the identity.
+The solution restricts to $b=0$ along the central fiber locally,
+by uniqueness on the chosen \'etale branch. The map to $(y,t)$,
+with $t$ the parameters, is therefore also \'etale at the
+chosen point, since it is the identity in the $X$ directions
+at $t=0$. Both scalar factors are units there.
+
+This gives common \'etale neighborhoods over the parameter
+space of the universal divisor and the product with $D$.
+The images of these neighborhoods cover the central fiber,
+so by properness they cover all fibers over a nonempty open
+about $[f]$. Moreover the relative singular ideal equals the
+pullback of $\mathcal J$ after shrinking. There is containment
+in that ideal by differentiation, and equality along the
+central fiber gives equality nearby by Nakayama and properness.
+In particular every member here is smooth away from $B$.
+
+\paragraph{Persistence in ordinary cohomology.}
+The restriction of $x$ remains nonzero on a general member.
+Over $\C$ the local products give local acyclicity in the
+classical topology. In the \'etale case use
+\cite[Th\'eor\`emes de finitude, Corollaire 2.16]{SGAfin}
+for the structural map of $D$ to the point with constant
+$\Z/\ell^a$ coefficients. Its universal local acyclicity
+passes to the product and to the common \'etale neighborhoods.
+For a proper family this identifies the cohomologies under
+specialization. Indeed over a strict localization of the base,
+write $i,j$ for the maps of the closed and a geometric
+generalization fiber into the pulled-back family. Local
+acyclicity gives $i^*Rj_*\Lambda=\Lambda$ for the indicated
+coefficients. Proper base change \cite[XII, 5.1]{SGAproper}
+then gives the identification on cohomology. Pass to
+$\Q_\ell$. These maps commute with restriction from the
+constant ambient family.
+
+Over $\C$ one can now apply the proof of Lemma~\ref{fixed}
+in the degrees of Theorem~\ref{transverse}. Resolve the total
+incidence componentwise, unchanged over $X-B$, and take a
+general fiber. Its pullback of the restriction is nonzero by
+the weight argument for proper resolutions in
+Section~\ref{isolated}. The invariant dual class on the
+resolution and the projective bundle argument give the result.
+In positive characteristic use the following replacement.
+
+\paragraph{The intersection complex.}
+Let $Y$ be the reduced total incidence over $\PP(V)$.
+It is pure dimensional since the incidence is a Cartier divisor
+in the smooth product. Use intersection complexes normalized
+to be constant in degree zero on the smooth locus, on a
+reducible variety taking the sum over its components. The
+natural map $\Q_\ell\to IC_Y$ is induced by the unit into
+$\mathcal H^0(IC_Y)$, the direct image of the constant sheaf
+from a dense smooth open, and ordinary truncation. It restricts
+over the parameter open on each fiber to the same map
+$\Q_\ell\to IC_{(D_t)_{\rm red}}$. Indeed the product charts
+give this identification by smooth pullback of intersection
+complexes in the stated normalization. The identifications
+agree on overlaps by their restriction to the dense smooth
+loci and uniqueness of intermediate extension.
+
+For a proper fiber the kernel of
+$H^{2q}(D_t)\to IH^{2q}(D_t)$ has weights at most $2q-1$.
+To see this, descend to a finite field and form the cone of
+the unit map on that fiber. This cone has weights at most
+zero. The intersection complex has weight zero by Gabber
+purity with the indicated shift. On ordinary cohomology sheaves the
+cone has no negative degree since the unit is injective on
+degree-zero stalks. Its degree zero is a quotient of
+$\mathcal H^0(IC)$ and its positive degrees are those of $IC$.
+Apply the weight bound for proper direct image in degree
+$2q-1$ of the cone
+\cite[Definition 4.4 and Theorems 4.5, 4.14]{dCM}.
+Thus the image from the smooth projective $X$, of pure weight
+$2q$, still detects $x$ in intersection cohomology. As before
+the individual vector need not be Frobenius invariant.
+
+Apply the geometric decomposition theorem
+\cite[Theorem 4.16]{dCM} to the proper projection of $Y$.
+On a smaller dense parameter open the fiber intersection
+cohomology groups are semisimple local systems. The map from
+the constant ambient cohomology supplies a nonzero invariant
+in degree $2q$. By duality and semisimplicity there is an
+invariant $\gamma\in IH^{2c-2}(D_t)$ pairing nontrivially
+with it. Here the duality of the local systems follows by
+proper pushforward of Verdier self-duality of the intersection
+complex, with fiber dimension $n-1$. The invariant lifts to
+$IH^{2c-2}(Y)$ by the constant summand argument of
+Theorem~\ref{transverse}.
+
+Dualize $H^{2q}(D_t)\to IH^{2q}(D_t)$ to send $\gamma$
+to ordinary homology in degree $2q$. This map is cap product
+on the smooth open, by dualizing the unit there. Over $X-B$
+the total incidence is still the smooth projective bundle
+of sections vanishing at the point. Hence the lifted class
+there is ordinary cohomology, and on $D_t-B$ only the
+term pulled back from $H^{2c-2}(X-B)$ survives. It lifts
+to $X$ by purity since $\operatorname{codim}_X B\ge c$.
+Localization shows that the homology class differs from
+this ambient class capped with $[D_t]$ by a combination of
+the $q$-dimensional components of $B$. This uses the divisor
+cycle with its multiplicities, which agrees with the smooth
+cycle off $B$. As $hx=0$, one of the components must detect
+$x$. This finishes the proof.
+\end{proof}
+
+For isolated singularities of total Tjurina number $\tau$,
+take the full space of sections of $\mathcal I\otimes L^m$.
+Its codimension is at most $(n+1)\tau$, since
+$\mathcal J/\mathcal I$ is locally generated by just the
+$n$ partial derivatives over $\OO_X/\mathcal J$. Thus the
+same cost as for nodes, with their number replaced by $\tau$,
+suffices in arbitrary allowed characteristic. For a smooth
+singular locus $Z$ with nonsingular normal Hessian, the normal
+derivatives generate $\mathcal I_Z$ by Nakayama and
+$f\in\mathcal I_Z^2$ by the conormal sequence. In this case
+$\mathcal I=\mathcal I_Z^2$, recovering the base used in
+Theorem~\ref{transverse}.
+
+
+\paragraph{Scope and preparation.}
+The arguments give constraints on the singularities needed
+to detect a class. Constructing them in the indicated range
+from Hodge type alone remains open.
+
+Danny Adkins directs the vibemath project. OpenAI Codex
+developed, wrote and checked the arguments. The companion file \texttt{NodeSigns.lean}
+verifies five linear algebra statements on diagonal actions,
+including decomposition by characters and isolation of a
+coordinate. The interpolation, geometric transport, extraction,
+node estimates and family theorems are proved here in prose.
+The script \texttt{nodecheck.py} tests the point counts,
+Hilbert series and evaluation ranks in split finite-field
+examples. It does not test the deformation argument.
+
+\begin{thebibliography}{99}\small\raggedright
+\setlength{\itemsep}{1.5pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{Cheltsov} I.~Cheltsov,
+\href{https://webhomes.maths.ed.ac.uk/cheltsov/pdf/jag10.pdf}{Factorial threefold hypersurfaces},
+J. Algebraic Geom. 19 (2010), 781--791.
+\bibitem{CheltsovPlane} I.~A.~Cheltsov,
+\href{https://webhomes.maths.ed.ac.uk/cheltsov/pdf/paper48.pdf}{On a conjecture of Ciliberto},
+Sb. Math. 201 (2010), 1069--1090.
+\bibitem{Deligne} P.~Deligne,
+\href{https://www.numdam.org/item/PMIHES_1971__40__5_0/}
+{Th\'eorie de Hodge II}, Publ. Math. IH\'ES 40 (1971), 5--57,
+especially Section 4.
+\bibitem{dCM} M.~A.~A.~de Cataldo and L.~Migliorini,
+\href{https://www.math.stonybrook.edu/~mde/papers/bams.pdf}
+{The decomposition theorem, perverse sheaves and the topology
+of algebraic maps}, July 2008 version, Sections 4.1.3--4.1.4.
+\bibitem{GG} M.~Green and P.~Griffiths,
+\href{https://publications.ias.edu/sites/default/files/acycles1(609).pdf}
+{Algebraic cycles and singularities of normal functions}.
+\bibitem{GHMN} A.~V.~Geramita, B.~Harbourne, J.~Migliore and
+U.~Nagel, \href{https://arxiv.org/abs/1507.00380}
+{Matroid configurations and symbolic powers of their ideals}.
+\bibitem{Kloosterman} R.~Kloosterman,
+\href{https://doi.org/10.1007/s00209-021-02814-7}
+{Maximal families of nodal varieties with defect},
+Math. Z. 300 (2022), 1141--1156.
+\bibitem{Maxim} L.~Maxim,
+\href{https://people.math.wisc.edu/~lmaxim/hypersurface.pdf\#page=12}
+{On the topology of complex projective hypersurfaces}.
+\bibitem{Saito} M.~Saito,
+\href{https://arxiv.org/abs/0806.1461}
+{Generalized Thomas hyperplane sections and relations
+between vanishing cycles}.
+\bibitem{Thomas} R.~P.~Thomas,
+\href{https://arxiv.org/abs/math/0212216}
+{Nodes and the Hodge conjecture}.
+\bibitem{Kleiman} S.~Kleiman,
+\href{https://www.numdam.org/item/PMIHES_1969__36__281_0/}
+{Geometry on Grassmannians and applications to splitting
+bundles and smoothing cycles}, Publ. Math. IH\'ES 36 (1969),
+281--297.
+
+\bibitem{jouanolou} J.-P.~Jouanolou, \emph{Th\'eor\`emes de Bertini
+et applications}, Progress in Mathematics 42, Birkh\"auser, 1983.
+\bibitem{SGAfin} P.~Deligne, \emph{Cohomologie \'etale},
+SGA~4$\frac12$, Lecture Notes in Math. 569 (1977),
+Th\'eor\`emes de finitude en cohomologie $\ell$-adique,
+Corollaire 2.16.
+\bibitem{SGAproper} M.~Artin, A.~Grothendieck and J.-L.~Verdier (eds.),
+\emph{Th\'eorie des topos et cohomologie \'etale des sch\'emas},
+SGA~4, tome 3, Lecture Notes in Math. 305 (1973), Expos\'e XII,
+Th\'eor\`eme 5.1.
+\end{thebibliography}
+\end{document}

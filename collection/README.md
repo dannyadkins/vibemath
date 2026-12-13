@@ -15,6 +15,8 @@ The contents below include earlier papers under their original hypotheses. A lin
 
 ## I. The Arithmetic of Hodge Classes
 
+**Short relations among vanishing cycles.** For fixed $r\ge1$, sufficiently large $m$ and $1\le k\le\epsilon_r m$, the minimum support of $k$ independent relations for a nodal degree-$m$ hypersurface in $\mathbb P^{2r}$ is $k(m-1)^r-\binom{k}{2}(m-1)^{r-1}$. The locus with defect at least $k$ also has a unique component of largest dimension. [Paper](i/nodes/nodes.pdf) · [Source](i/nodes/nodes.tex) · [Proof guide and checks](i/nodes/)
+
 **Fields of definition of Betti strata.** For the families of cycles in Gao and Zhang’s §7, the reduced strata are defined over the original number field. The argument computes local fiber dimension by geometric monodromy and gives [Conjecture 7.1 in v2](https://arxiv.org/pdf/2601.11805v2#page=22). [Paper](i/betti/betti.pdf) · [Source](i/betti/betti.tex) · [Proof guide](i/betti/)
 
 **Hodge–Tate weights from congruences.** How much of a characteristic-zero restriction can be seen on finite torsion? Theorem 9 of the surface paper studies polynomial identities on the Galois image at a fixed prime and their consequences for the Hodge–Tate cocharacter. [Paper, p. 15](../notes/abelian-varieties/surfaces/surfaces.pdf#page=15) · [Source](../notes/abelian-varieties/surfaces/surfaces.tex) · [Checks](../notes/abelian-varieties/CHECKS.md)
